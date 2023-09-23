@@ -1,5 +1,8 @@
 <?php
 
+use App\Models\City;
+use App\Models\Segment;
+use App\Models\Service;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -18,7 +21,11 @@ use Illuminate\Support\Facades\Route;
 });*/
 
 Route::get('/', function () {
-    return view('home');
+    return view('home', [
+        'services' => Service::with('segments')
+            ->get()
+            ->sortBy('name')
+    ]);
 });
 
 Route::middleware([
