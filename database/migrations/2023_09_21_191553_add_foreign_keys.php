@@ -8,18 +8,35 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::table('companies', function (Blueprint $table) {
-            $table->foreignId('user_id')->constrained();
-            $table->foreignId('service_id')->constrained();
-            $table->foreignId('country_id')->constrained();
+            $table->foreignId('user_id')->nullable()->constrained();
             $table->foreignId('employee_id')->constrained();
             $table->foreignId('sale_id')->constrained();
         });
+
+        Schema::table('cities', function (Blueprint $table) {
+            $table->foreignId('country_id')->constrained();
+        });
+
+        Schema::table('segments', function (Blueprint $table) {
+            $table->foreignId('service_id')->constrained();
+        });
+
     }
 
     public function down(): void
     {
         Schema::table('companies', function (Blueprint $table) {
-            //
+            $table->dropForeign(['user_id']);
+            $table->dropForeign(['employee_id']);
+            $table->dropForeign(['sale_id']);
+        });
+
+        Schema::table('cities', function (Blueprint $table) {
+            $table->dropForeign(['country_id']);
+        });
+
+        Schema::table('segments', function (Blueprint $table) {
+            $table->dropForeign(['service_id']);
         });
     }
 };
