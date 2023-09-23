@@ -11,7 +11,7 @@ return new class extends Migration {
             $table->id();
             $table->string('name');
             $table->text('description');
-            $table->integer('experience')->nullable();
+            $table->string('experience')->nullable();
             $table->boolean('public');
             $table->boolean('multinational');
             $table->timestamps();
