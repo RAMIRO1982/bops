@@ -18,4 +18,18 @@ class Segment extends Model
     {
         return $this->belongsTo(Service::class);
     }
+
+    public function scopeServices($query, $services)
+    {
+        if (count($services) > 0) {
+            return $query->whereIn('service_id', $services);
+        }
+    }
+
+    public function scopeId($query, $id)
+    {
+        if ($id) {
+            return $query->where('id', $id);
+        }
+    }
 }

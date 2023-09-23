@@ -13,7 +13,7 @@ class EmployeeFactory extends Factory
     public function definition(): array
     {
         return [
-            'detail' => $this->faker->word(),
+            'detail' => $this->faker->word,
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
         ];

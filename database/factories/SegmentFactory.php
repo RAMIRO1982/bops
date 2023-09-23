@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Segment;
+use App\Models\Service;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Carbon;
 
@@ -13,9 +14,10 @@ class SegmentFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => $this->faker->name(),
+            'name' => $this->faker->word,
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
+            'service_id' => Service::factory()->create()->id,
         ];
     }
 }

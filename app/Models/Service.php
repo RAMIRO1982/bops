@@ -14,13 +14,8 @@ class Service extends Model
         'name',
     ];
 
-    public function companies()
-    {
-        return $this->hasMany(Company::class);
-    }
-
     public function segments(): HasMany
     {
-        return $this->hasMany(Segment::class);
+        return $this->hasMany(Segment::class)->orderBy('name');
     }
 }

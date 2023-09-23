@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 class Company extends Model
 {
@@ -19,19 +20,24 @@ class Company extends Model
         'multinational',
     ];
 
-    public function service(): BelongsTo
-    {
-        return $this->belongsTo(Service::class);
-    }
-
-    public function country(): BelongsTo
-    {
-        return $this->belongsTo(Country::class);
-    }
-
-    public function coverages(): BelongsToMany
+    public function locations(): BelongsToMany
     {
         return $this->belongsToMany(City::class);
+    }
+
+    public function cities(): MorphToMany
+    {
+        return $this->morphedByMany(City::class, 'coverageable');
+    }
+
+    public function countries(): MorphToMany
+    {
+        return $this->morphedByMany(Country::class, 'coverageable');
+    }
+
+    public function continents(): MorphToMany
+    {
+        return $this->morphedByMany(Continent::class, 'coverageable');
     }
 
     public function segments(): BelongsToMany
@@ -62,5 +68,12 @@ class Company extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function scopeSearch($query, $name)
+    {
+        if ($name) {
+            return $query->where('name', 'LIKE', "%$name%");
+        }
     }
 }

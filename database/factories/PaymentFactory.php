@@ -13,7 +13,7 @@ class PaymentFactory extends Factory
     public function definition(): array
     {
         return [
-            'detail' => $this->faker->word(),
+            'detail' => $this->faker->sentence(3),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
         ];
