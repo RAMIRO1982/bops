@@ -7,15 +7,15 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up(): void
     {
-        Schema::create('company_city', function (Blueprint $table) {
+        Schema::create('city_company', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('company_id')->constrained();
             $table->foreignId('city_id')->constrained();
+            $table->foreignId('company_id')->constrained();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('company_city');
+        Schema::dropIfExists('city_company');
     }
 };
