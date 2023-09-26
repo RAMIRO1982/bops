@@ -17,7 +17,7 @@
     <!-- Styles -->
     @livewireStyles
 </head>
-<body class="antialiased" x-data="{ search: '' }">
+<body class="antialiased" x-data="{ search: '', otherFilters: false }">
 <div>
     <nav class="bg-white border-b border-gray-100">
         <!-- Primary Navigation Menu -->
@@ -30,26 +30,11 @@
                             <x-application-mark class="block h-14 w-auto"/>
                         </a>
                     </div>
-                    <form class="flex-1 w-52 mt-5 ml-3" autocomplete="off">
-                        <label for="default-search"
-                               class="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white">Search</label>
-                        <div class="relative">
-                            <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                                <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true"
-                                     xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
-                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                                          stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
-                                </svg>
-                            </div>
-                            <input type="text" id="default-search" x-model="search" @keyup="$dispatch('update-search', { search: $event.target.value })"
-                                   class="block w-full p-3 pl-10 text-sm text-gray-900 border border-gray-300 rounded-full bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                                   placeholder="Search any company">
-                        </div>
-                    </form>
+                    <x-header-search-filter/>
                 </div>
             </div>
             @if (Route::has('login'))
-                <div class="sm:top-1 sm:right-0 p-6 mt-1 text-right">
+                <div class="sm:top-1 sm:right-0 p-6 mt-1 text-right xs:hidden">
                     @auth
                         <a href="{{ url('/dashboard') }}"
                            class="font-semibold text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Dashboard</a>
@@ -68,31 +53,48 @@
         </div>
     </nav>
     <div
-        class="relative sm:flex sm:justify-center min-h-screen bg-dots-darker bg-center bg-gray-100 dark:bg-dots-lighter dark:bg-gray-900 selection:bg-red-500 selection:text-white">
+        class="relative xs:flex sm:flex xs:overflow-x-scroll md:flex md:overflow-x-scroll md:justify-start sm:justify-center min-h-screen bg-dots-darker bg-center bg-gray-100 dark:bg-dots-lighter dark:bg-gray-900 selection:bg-red-500 selection:text-white">
         <div class="max-w-7xl mx-auto p-6 lg:p-8">
             <div class="flex">
                 <div class="mt-2 flex">
-                    <livewire:service-filter :services="$services" />
-                    <livewire:segment-filter :services="$services" />
-                    <livewire:location-filter />
-                    <livewire:coverage-filter />
-                    <livewire:experience-filter />
-
-                    <x-select-filter placeholder="Otros filtros" id="selectedOther">
-                        <optgroup label="Label 1">
-                            <option value="1">One</option>
-                            <option value="2">Two</option>
-                            <option value="3">Three</option>
-                        </optgroup>
-                        <optgroup label="Label 2">
-                            <option value="4">Four</option>
-                            <option value="5">Five</option>
-                            <option value="6">Six</option>
-                        </optgroup>
-                    </x-select-filter>
+                    <livewire:service-filter :services="$services"/>
+                    <livewire:segment-filter :services="$services"/>
+                    <livewire:location-filter/>
+                    <livewire:coverage-filter/>
+                    <livewire:experience-filter/>
                 </div>
-                <button @click="$dispatch('clear-filters'); search=''" id="clearFilters"
-                        class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold px-4 rounded inline-flex items-center">
+                <button @click="otherFilters=!otherFilters" :class="{'ring-2' : otherFilters === true}"
+                        class="min-w-max bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold px-3 rounded inline-flex items-center mr-3">
+                    <svg :class="{'hidden' : otherFilters === true}"
+                         xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                         class="fill-current w-6 h-6 mr-2">
+                        <path
+                            d="M8 7C8.55228 7 9 7.44772 9 8V16C9 16.5523 8.55228 17 8 17C7.44772 17 7 16.5523 7 16V8C7 7.44772 7.44772 7 8 7Z"
+                            fill="#000000"/>
+                        <path
+                            d="M17 16V8C17 7.44772 16.5523 7 16 7C15.4477 7 15 7.44772 15 8V16C15 16.5523 15.4477 17 16 17C16.5523 17 17 16.5523 17 16Z"
+                            fill="#000000"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                              d="M6.44444 2C3.98985 2 2 3.98985 2 6.44444V17.5556C2 20.0102 3.98985 22 6.44444 22H17.5556C20.0102 22 22 20.0102 22 17.5556V6.44444C22 3.98985 20.0102 2 17.5556 2H6.44444ZM17.5556 4H6.44444C5.09442 4 4 5.09442 4 6.44444V17.5556C4 18.9056 5.09442 20 6.44444 20H17.5556C18.9056 20 20 18.9056 20 17.5556V6.44444C20 5.09442 18.9056 4 17.5556 4Z"
+                              fill="#000000"/>
+                        <path
+                            d="M16 14.75C16.9665 14.75 17.75 13.9665 17.75 13C17.75 12.0335 16.9665 11.25 16 11.25C15.0335 11.25 14.25 12.0335 14.25 13C14.25 13.9665 15.0335 14.75 16 14.75ZM8 12.75C8.9665 12.75 9.75 11.9665 9.75 11C9.75 10.0335 8.9665 9.25 8 9.25C7.0335 9.25 6.25 10.0335 6.25 11C6.25 11.9665 7.0335 12.75 8 12.75Z"
+                            fill="white" stroke="#000000" stroke-width="1.5"/>
+                    </svg>
+                    <svg :class="{'hidden' : otherFilters === false}"
+                         xmlns="http://www.w3.org/2000/svg" fill="#000000" class="fill-current w-6 h-6 mr-2"
+                         viewBox="0 0 96 96">
+                        <g>
+                            <path
+                                d="M48,0A48,48,0,1,0,96,48,48.0512,48.0512,0,0,0,48,0Zm0,84A36,36,0,1,1,84,48,36.0393,36.0393,0,0,1,48,84Z"/>
+                            <path d="M60,42H36a6,6,0,0,0,0,12H60a6,6,0,0,0,0-12Z"/>
+                        </g>
+                    </svg>
+                    <span>Otros filtros</span>
+                </button>
+                <button
+                    @click="$dispatch('clear-filters'); search=''; clearServices(); clearSegments(); clearLocations(); clearCoverages(); clearExperiences(); clearCompanyTypes(); clearMultinationals(); clearEmployees(); clearSales(); clearCertifications(); clearPayments();"
+                    class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold px-3 rounded inline-flex items-center">
                     <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
                          class="fill-current w-6 h-6 mr-2"
                          id="Layer_1" viewBox="0 0 328.498 328.498" xml:space="preserve">
@@ -122,7 +124,39 @@
                     <span>Limpiar filtros</span>
                 </button>
             </div>
-
+            <div x-cloak x-show="otherFilters" class="mt-2 flex" x-transition.duration.500ms>
+                <x-select-filter placeholder="Tipo de Empresa" id="selectedCompanyTypes">
+                    <option value="1">Pública</option>
+                    <option value="0">Privada</option>
+                </x-select-filter>
+                <x-select-filter placeholder="Multinacional" id="selectedMultinationals">
+                    <option value="1">Sí</option>
+                    <option value="0">No</option>
+                </x-select-filter>
+                <x-select-filter placeholder="Nro de empleados" id="selectedEmployees">
+                    @foreach($employees as $employee)
+                        <option value="{{ $employee->id }}">{{ $employee->detail }}</option>
+                    @endforeach
+                </x-select-filter>
+                <x-select-filter placeholder="Ventas (USD)" id="selectedSales">
+                    <option value="<10.000"><10.000</option>
+                    <option value="10.000 a 100.000">10.000 a 100.000</option>
+                    <option value="100.000 a 500.000">100.000 a 500.000</option>
+                    <option value="500.000 a 1.000.000">500.000 a 1.000.000</option>
+                    <option value="1.000.000 a 5.000.000">1.000.000 a 5.000.000</option>
+                    <option value="Mayor a 5M">Mayor a 5M</option>
+                </x-select-filter>
+                <x-select-filter placeholder="Certificaciones" id="selectedCertifications">
+                    @foreach($certifications as $certification)
+                        <option value="{{ $certification->id }}">{{ $certification->name }}</option>
+                    @endforeach
+                </x-select-filter>
+                <x-select-filter placeholder="Término de pagos" id="selectedPayments">
+                    <option value="Contado">Contado</option>
+                    <option value="Crédito 30 días">Crédito 30 días</option>
+                    <option value="Crédito 60 días">Crédito 60 días</option>
+                </x-select-filter>
+            </div>
             <div class="mt-8">
                 <div class="flex">
                     <livewire:search-company/>
