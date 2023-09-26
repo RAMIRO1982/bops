@@ -13,7 +13,7 @@ class Country extends Model
     use HasFactory;
 
     protected $fillable = [
-        'name',
+        'name', 'continent_id'
     ];
 
     public function cities(): HasMany

@@ -11,7 +11,7 @@ class Segment extends Model
     use HasFactory;
 
     protected $fillable = [
-        'name',
+        'name', 'service_id'
     ];
 
     public function service(): BelongsTo

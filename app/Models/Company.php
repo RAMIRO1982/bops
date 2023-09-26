@@ -15,10 +15,18 @@ class Company extends Model
     protected $fillable = [
         'name',
         'description',
-        'experience',
+        'experience_id',
+        'employee_id',
         'public',
         'multinational',
+        'sale_id',
+        'user_id'
     ];
+
+    public function experience(): BelongsTo
+    {
+        return $this->belongsTo(Experience::class);
+    }
 
     public function locations(): BelongsToMany
     {
