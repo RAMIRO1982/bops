@@ -25,6 +25,7 @@ class ServiceResource extends Resource
             ->schema([
                 Forms\Components\TextInput::make('name')
                     ->required()
+                    ->unique('services', 'name')
                     ->maxLength(255),
             ]);
     }
@@ -36,12 +37,6 @@ class ServiceResource extends Resource
                 Tables\Columns\TextColumn::make('name')
                     ->searchable()
                     ->sortable(),
-                Tables\Columns\TextColumn::make('created_at')
-                    ->sortable()
-                    ->date('Y-m-d H:i:s'),
-                Tables\Columns\TextColumn::make('updated_at')
-                    ->sortable()
-                    ->date('Y-m-d H:i:s'),
             ])
             ->filters([
                 //
@@ -59,7 +54,7 @@ class ServiceResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            RelationManagers\SegmentsRelationManager::class
         ];
     }
 

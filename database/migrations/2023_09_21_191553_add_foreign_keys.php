@@ -8,17 +8,17 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::table('companies', function (Blueprint $table) {
-            $table->foreignId('user_id')->nullable()->constrained();
-            $table->foreignId('employee_id')->constrained();
-            $table->foreignId('sale_id')->constrained();
+            $table->foreignId('user_id')->nullable()->constrained()->onDelete('set null');
+            $table->foreignId('employee_id')->nullable()->constrained()->onDelete('set null');
+            $table->foreignId('sale_id')->nullable()->constrained()->onDelete('set null');
         });
 
         Schema::table('cities', function (Blueprint $table) {
-            $table->foreignId('country_id')->constrained();
+            $table->foreignId('country_id')->nullable()->constrained()->onDelete('set null');
         });
 
         Schema::table('segments', function (Blueprint $table) {
-            $table->foreignId('service_id')->constrained();
+            $table->foreignId('service_id')->nullable()->constrained()->onDelete('set null');
         });
 
     }

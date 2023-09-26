@@ -15,10 +15,10 @@ class Company extends Model
     protected $fillable = [
         'name',
         'description',
-        'experience_id',
-        'employee_id',
         'public',
         'multinational',
+        'experience_id',
+        'employee_id',
         'sale_id',
         'user_id'
     ];

@@ -8,7 +8,7 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::table('companies', function (Blueprint $table) {
-            $table->foreignId('experience_id')->nullable()->constrained();
+            $table->foreignId('experience_id')->nullable()->nullable()->constrained()->onDelete('set null');
         });
     }
 

@@ -25,6 +25,7 @@ class EmployeeResource extends Resource
             ->schema([
                 Forms\Components\TextInput::make('detail')
                     ->required()
+                    ->unique('employees', 'detail')
                     ->maxLength(255),
             ]);
     }
@@ -36,12 +37,6 @@ class EmployeeResource extends Resource
                 Tables\Columns\TextColumn::make('detail')
                     ->searchable()
                     ->sortable(),
-                Tables\Columns\TextColumn::make('created_at')
-                    ->sortable()
-                    ->date('Y-m-d H:i:s'),
-                Tables\Columns\TextColumn::make('updated_at')
-                    ->sortable()
-                    ->date('Y-m-d H:i:s'),
             ])
             ->filters([
                 //

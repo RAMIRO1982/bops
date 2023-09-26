@@ -9,8 +9,8 @@ return new class extends Migration {
     {
         Schema::create('certification_company', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('certification_id')->constrained();
-            $table->foreignId('company_id')->constrained();
+            $table->foreignId('certification_id')->constrained()->onDelete('cascade');
+            $table->foreignId('company_id')->constrained()->onDelete('cascade');
         });
     }
 

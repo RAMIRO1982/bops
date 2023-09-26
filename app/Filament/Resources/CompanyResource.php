@@ -4,18 +4,12 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\CompanyResource\Pages;
 use App\Filament\Resources\CompanyResource\RelationManagers;
-use App\Filament\Resources\CountryResource\RelationManagers\ContinentRelationManager;
-use App\Models\City;
 use App\Models\Company;
-use App\Models\Continent;
-use App\Models\Country;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class CompanyResource extends Resource
 {
@@ -34,8 +28,7 @@ class CompanyResource extends Resource
                 Forms\Components\Select::make('employee_id')
                     ->relationship('employee', 'detail')
                     ->searchable()
-                    ->preload()
-                    ->required(),
+                    ->preload(),
 
                 Forms\Components\Select::make('sale_id')
                     ->relationship('sale', 'detail')
@@ -47,12 +40,16 @@ class CompanyResource extends Resource
                     ->searchable()
                     ->preload(),
 
+                Forms\Components\Select::make('experience_id')
+                    ->relationship('experience', 'detail')
+                    ->searchable()
+                    ->preload(),
+
                 Forms\Components\Select::make('locations')
                     ->multiple()
                     ->relationship('locations', 'name')
                     ->searchable()
-                    ->preload()
-                    ->required(),
+                    ->preload(),
 
                 Forms\Components\Select::make('segments')
                     ->multiple()
@@ -129,7 +126,13 @@ class CompanyResource extends Resource
     public static function getRelations(): array
     {
         return [
-            ContinentRelationManager::class
+            RelationManagers\ContinentsRelationManager::class,
+            RelationManagers\CountriesRelationManager::class,
+            RelationManagers\CitiesRelationManager::class,
+            RelationManagers\CertificationsRelationManager::class,
+            RelationManagers\PaymentsRelationManager::class,
+            RelationManagers\SegmentsRelationManager::class,
+            RelationManagers\LocationsRelationManager::class
         ];
     }
 
