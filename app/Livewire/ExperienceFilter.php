@@ -8,6 +8,9 @@ class ExperienceFilter extends Component
 {
     public function render()
     {
-        return view('livewire.experience-filter');
+        return view('livewire.experience-filter', [
+            'experiences' => \App\Models\Experience::all()
+                ->sortBy('detail'),
+        ]);
     }
 }

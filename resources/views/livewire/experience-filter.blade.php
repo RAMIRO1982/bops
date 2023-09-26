@@ -1,7 +1,7 @@
 <div>
     <x-select-filter placeholder="Años en mercado" id="selectedExperiences">
-        <option value="<10">Menos de 10 años</option>
-        <option value="10 a 20">10 a 20 años</option>
-        <option value=">20">Más de 20 años</option>
+        @foreach($experiences as $experience)
+            <option value="{{ $experience->id }}">{{ $experience->detail }}</option>
+        @endforeach
     </x-select-filter>
 </div>
