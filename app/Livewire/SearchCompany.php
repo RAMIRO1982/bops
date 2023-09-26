@@ -4,8 +4,9 @@ namespace App\Livewire;
 
 use App\Models\City;
 use App\Models\Company;
-use App\Models\Segment;
-use App\Models\Service;
+use App\Models\Continent;
+use App\Models\Country;
+
 use Livewire\Attributes\On;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -17,16 +18,38 @@ class SearchCompany extends Component
 
     public string $search = '';
 
-    #[Url]
+    #[Url(as: 'industrias')]
     public array $selectedServices = [];
 
+    #[Url(as: 'segmentos')]
     public array $selectedSegments = [];
 
+    #[Url(as: 'ubicaciones')]
     public array $selectedLocations = [];
 
+    #[Url(as: 'coberturas')]
     public array $selectedCoverages = [];
 
+    #[Url(as: 'anios-de-experiencia')]
     public array $selectedExperiences = [];
+
+    #[Url(as: 'tipo-de-empresa')]
+    public array $selectedCompanyTypes = [];
+
+    #[Url(as: 'multinacionales')]
+    public array $selectedMultinationals = [];
+
+    #[Url(as: 'nro-de-empleados')]
+    public array $selectedEmployees = [];
+
+    #[Url(as: 'facturacion-anual')]
+    public array $selectedSales = [];
+
+    #[Url(as: 'certificaciones')]
+    public array $selectedCertifications = [];
+
+    #[Url(as: 'metodos-de-pago')]
+    public array $selectedPayments = [];
 
     #[On('clear-filters')]
     public function clearFilters(): void
@@ -37,6 +60,12 @@ class SearchCompany extends Component
         $this->selectedLocations = [];
         $this->selectedCoverages = [];
         $this->selectedExperiences = [];
+        $this->selectedCompanyTypes = [];
+        $this->selectedMultinationals = [];
+        $this->selectedEmployees = [];
+        $this->selectedSales = [];
+        $this->selectedCertifications = [];
+        $this->selectedPayments = [];
     }
 
     #[On('update-search')]
@@ -56,11 +85,17 @@ class SearchCompany extends Component
                 ->when($this->selectedLocations, fn ($query) => $query->whereHas('locations', fn ($query) => $query->whereIn('cities.id', $this->selectedLocations)))
                 ->when($this->selectedCoverages, function ($query) {
                     $query->where(function($query) {
-                        $query->whereHas('cities', fn ($query) => $query->whereIn('cities.id', $this->selectedCoverages))
-                            ->orWhereHas('countries', fn ($query) => $query->whereIn('countries.id', $this->selectedCoverages));
-                    })->orWhereHas('continents', fn ($query) => $query->whereIn('continents.id', $this->selectedCoverages));
+                        $query->whereHas('cities', fn ($query) => $query->whereIn('coverageable_id', $this->selectedCoverages)->where('coverageable_type', City::class))
+                            ->orWhereHas('countries', fn ($query) => $query->whereIn('coverageable_id', $this->selectedCoverages)->where('coverageable_type', Country::class));
+                    })->orWhereHas('continents', fn ($query) => $query->whereIn('coverageable_id', $this->selectedCoverages)->where('coverageable_type', Continent::class));
                 })
-                ->when($this->selectedExperiences, fn ($query) => $query->whereIn('experience', $this->selectedExperiences))
+                ->when($this->selectedExperiences, fn ($query) => $query->whereIn('experience_id', $this->selectedExperiences))
+                ->when($this->selectedCompanyTypes, fn ($query) => $query->whereIn('public', $this->selectedCompanyTypes))
+                ->when($this->selectedMultinationals, fn ($query) => $query->whereIn('multinational', $this->selectedMultinationals))
+                ->when($this->selectedEmployees, fn ($query) => $query->whereIn('employee_id', $this->selectedEmployees))
+                ->when($this->selectedSales, fn ($query) => $query->whereIn('sale_id', $this->selectedSales))
+                ->when($this->selectedCertifications, fn ($query) => $query->whereHas('certifications', fn ($query) => $query->whereIn('certifications.id', $this->selectedCertifications)))
+                ->when($this->selectedPayments, fn ($query) => $query->whereHas('payments', fn ($query) => $query->whereIn('payments.id', $this->selectedPayments)))
                 ->paginate(5)
         ]);
     }
