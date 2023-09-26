@@ -22,5 +22,5 @@ export default {
         },
     },
 
-    plugins: [forms, typography],
+    plugins: [forms, typography, require("tw-elements/dist/plugin.cjs")],
 };
