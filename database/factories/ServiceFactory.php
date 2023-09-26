@@ -13,7 +13,7 @@ class ServiceFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => $this->faker->word,
+            'name' => $this->faker->unique()->randomElement(['Servicios de software', 'Dotaciones empresariales', 'Material publicitario']),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
         ];
