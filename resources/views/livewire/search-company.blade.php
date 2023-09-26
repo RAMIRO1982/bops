@@ -80,29 +80,48 @@
     <script>
         document.addEventListener('livewire:initialized', () => {
 
-            const selectedServices = document.getElementById('selectedServices');
             selectedServices.addEventListener('valueChange.te.select', (e) => {
                 @this.set('selectedServices', e.value);
             });
 
-            const selectedSegments = document.getElementById('selectedSegments');
             selectedSegments.addEventListener('valueChange.te.select', (e) => {
                 @this.set('selectedSegments', e.value);
             });
 
-            const selectedLocations = document.getElementById('selectedLocations');
             selectedLocations.addEventListener('valueChange.te.select', (e) => {
                 @this.set('selectedLocations', e.value);
             });
 
-            const selectedCoverages = document.getElementById('selectedCoverages');
             selectedCoverages.addEventListener('valueChange.te.select', (e) => {
                 @this.set('selectedCoverages', e.value);
             });
 
-            const selectedExperiences = document.getElementById('selectedExperiences');
             selectedExperiences.addEventListener('valueChange.te.select', (e) => {
                 @this.set('selectedExperiences', e.value);
+            });
+
+            selectedCompanyTypes.addEventListener('valueChange.te.select', (e) => {
+                @this.set('selectedCompanyTypes', e.value);
+            });
+
+            selectedMultinationals.addEventListener('valueChange.te.select', (e) => {
+                @this.set('selectedMultinationals', e.value);
+            });
+
+            selectedEmployees.addEventListener('valueChange.te.select', (e) => {
+                @this.set('selectedEmployees', e.value);
+            });
+
+            selectedSales.addEventListener('valueChange.te.select', (e) => {
+                @this.set('selectedSales', e.value);
+            });
+
+            selectedCertifications.addEventListener('valueChange.te.select', (e) => {
+                @this.set('selectedCertifications', e.value);
+            });
+
+            selectedPayments.addEventListener('valueChange.te.select', (e) => {
+                @this.set('selectedPayments', e.value);
             });
         });
     </script>
