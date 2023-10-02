@@ -34,6 +34,7 @@ class CompanyFactory extends Factory
             'employee_id' => $employees[random_int(0, $employeesCount)]->id,
             'sale_id' => $sales[random_int(0, $salesCount)]->id,
             'experience_id' => $experiences[random_int(0, $experiencesCount)]->id,
+            'email' => $this->faker->unique()->safeEmail(),
         ];
     }
 }

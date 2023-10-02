@@ -13,6 +13,7 @@ use App\Models\Payment;
 use App\Models\Sale;
 use App\Models\Segment;
 use App\Models\Service;
+use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -67,5 +68,11 @@ class CompanyTableSeeder extends Seeder
         $companies->each(function ($company) use ($payments) {
             $company->payments()->attach($payments[random_int(0, 2)]);
         });
+
+        User::create([
+            'name' => 'Ramiro Rimoldi',
+            'email' => 'ramirorimoldi@gmail.com',
+            'password' => bcrypt('password'),
+        ]);
     }
 }

@@ -13,6 +13,7 @@ return new class extends Migration {
             $table->text('description')->nullable();
             $table->boolean('public')->default(true);
             $table->boolean('multinational')->default(false);
+            $table->string('email')->nullable();
             $table->timestamps();
         });
     }

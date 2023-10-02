@@ -25,6 +25,14 @@ class CompanyResource extends Resource
                     ->required()
                     ->maxLength(255),
 
+                Forms\Components\TextInput::make('email')
+                    ->required()
+                    ->maxLength(255),
+
+                Forms\Components\Checkbox::make('public'),
+
+                Forms\Components\Checkbox::make('multinational'),
+
                 Forms\Components\Select::make('employee_id')
                     ->relationship('employee', 'detail')
                     ->searchable()
