@@ -2,20 +2,22 @@
 
 namespace App\Livewire;
 
-use App\Models\Company;
+use App\Models\City;
+use App\Models\Continent;
+use App\Models\Country;
+use App\Models\Coverageable;
 use Livewire\Component;
 
 class CoverageFilter extends Component
 {
     public function render()
     {
-        $companies = Company::with('cities', 'countries', 'continents')->get();
-        $coverage = $companies->map(function ($company) {
-            return $company->cities->merge($company->countries)->merge($company->continents);
-        })->flatten()->unique('id')->sortBy('name');
+        $countries = Coverageable::where('coverageable_type', Country::class)->get()->unique('coverageable_id');
+        $continents = Coverageable::where('coverageable_type', Continent::class)->get()->unique('coverageable_id');
+        $cities = Coverageable::where('coverageable_type', City::class)->get()->unique('coverageable_id');
 
         return view('livewire.coverage-filter', [
-            'coverages' => $coverage
+            'coverageables' => $countries->merge($continents)->merge($cities),
         ]);
     }
 }

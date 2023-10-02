@@ -1,11 +1,11 @@
 <div>
     <x-select-filter placeholder="Cobertura" id="selectedCoverages">
-        @foreach($coverages as $coverage)
-            @if(class_basename($coverage) == 'City')
-                <option value="{{ $coverage->id }}">{{ $coverage->name }} ({{ $coverage->country->name }})</option>
+        @foreach($coverageables as $coverageable)
+            @if($coverageable->coverageable_type == 'App\Models\City' && isset($coverageable->coverageable->country))
+                <option value="{{ $coverageable->id }}">{{ $coverageable->coverageable->name }} ({{ $coverageable->coverageable->country->name }})</option>
             @else
-                <option value="{{ $coverage->id }}">{{ $coverage->name }}</option>
-            @endif{{ class_basename($coverage) }}
+                <option value="{{ $coverageable->id }}">{{ $coverageable->coverageable->name }}</option>
+            @endif
         @endforeach
     </x-select-filter>
 </div>

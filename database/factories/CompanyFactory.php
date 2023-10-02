@@ -18,8 +18,11 @@ class CompanyFactory extends Factory
     public function definition(): array
     {
         $employees = Employee::all();
+        $employeesCount = $employees->count() -1;
         $sales = Sale::all();
+        $salesCount = $sales->count() -1;
         $experiences = Experience::all();
+        $experiencesCount = $experiences->count() -1;
 
         return [
             'name' => $this->faker->unique()->randomElement(['Gorilla Logic', 'Grupo Oruss', 'BairesDev', 'CENTRAL DE DOTACIONES S.A.S.', 'JSG dotaciones y uniformes', 'Juan Preciado', 'Promo select', 'CGP Creativos']),
@@ -28,9 +31,9 @@ class CompanyFactory extends Factory
             'multinational' => $this->faker->boolean(),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
-            'employee_id' => $employees[random_int(0, 6)]->id,
-            'sale_id' => $sales[random_int(0, 5)]->id,
-            'experience_id' => $experiences[random_int(0, 2)]->id,
+            'employee_id' => $employees[random_int(0, $employeesCount)]->id,
+            'sale_id' => $sales[random_int(0, $salesCount)]->id,
+            'experience_id' => $experiences[random_int(0, $experiencesCount)]->id,
         ];
     }
 }

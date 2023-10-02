@@ -33,7 +33,9 @@
                 <td class="px-6 py-4 text-left">
                     <ul class="list-disc">
                         @foreach($company->segments as $segment)
-                            <li>{{ $segment->service->name }}</li>
+                            @if(isset($segment->service))
+                                <li>{{ $segment->service->name }}</li>
+                            @endif
                         @endforeach
                     </ul>
                 </td>

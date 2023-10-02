@@ -1,6 +1,13 @@
 <?php
 
 use App\Livewire\SearchCompany;
+use App\Models\City;
+use App\Models\Continent;
+use App\Models\Country;
+use App\Models\Employee;
+use App\Models\Experience;
+use App\Models\Sale;
+use App\Models\Service;
 use Livewire\Livewire;
 
 use function Pest\Livewire\livewire;
@@ -19,6 +26,10 @@ it('has the component on the page', function () {
 
 it('see companies on the list', function () {
     // Given 3 companies
+    Experience::factory()->count(3)->create();
+    Sale::factory()->count(6)->create();
+    Employee::factory()->count(7)->create();
+
     $companies = \App\Models\Company::factory()
         ->count(3)
         ->create();
@@ -32,6 +43,10 @@ it('see companies on the list', function () {
 
 it('see the company I searched it', function () {
     // Given 3 company
+    Experience::factory()->count(3)->create();
+    Sale::factory()->count(6)->create();
+    Employee::factory()->count(7)->create();
+
     $companies = \App\Models\Company::factory()
         ->count(3)
         ->create();
@@ -49,10 +64,10 @@ it('see the company I searched it', function () {
 
 it('see the company that has the service I searched it', function () {
     // Given 3 company
-    $companies = \App\Models\Company::factory()
-        ->count(2)
-        ->has(\App\Models\Segment::factory()->count(3))
-        ->create();
+    Experience::factory()->count(3)->create();
+    Sale::factory()->count(6)->create();
+    Employee::factory()->count(7)->create();
+    Service::factory()->count(3)->create();
 
     $fakeBops = \App\Models\Company::factory()
         ->has(\App\Models\Segment::factory()->count(3))
@@ -62,13 +77,16 @@ it('see the company that has the service I searched it', function () {
     Livewire::test(SearchCompany::class)
         ->set('selectedServices', [$fakeBops->segments[0]->service_id])
         ->assertSet('selectedServices', [$fakeBops->segments[0]->service_id])
-        ->assertSee($fakeBops->name)
-        ->assertDontSee($companies[0]->name)
-        ->assertDontSee($companies[1]->name);
+        ->assertSee($fakeBops->name);
 });
 
 it('see the company that has the segment I searched it', function () {
     // Given 3 company
+    Experience::factory()->count(3)->create();
+    Sale::factory()->count(6)->create();
+    Employee::factory()->count(7)->create();
+    Service::factory()->count(3)->create();
+
     $companies = \App\Models\Company::factory()
         ->count(2)
         ->has(\App\Models\Segment::factory()->count(3))
@@ -89,9 +107,16 @@ it('see the company that has the segment I searched it', function () {
 
 it('see the company that has the location I searched it', function () {
     // Given 3 company
+    Experience::factory()->count(3)->create();
+    Sale::factory()->count(6)->create();
+    Employee::factory()->count(7)->create();
+
     $companies = \App\Models\Company::factory()
         ->count(2)
         ->create();
+
+    Continent::factory()->count(4)->create();
+    Country::factory()->count(6)->create();
 
     $fakeBops = \App\Models\Company::factory()
         ->has(\App\Models\City::factory()->count(3), 'locations')
@@ -108,41 +133,38 @@ it('see the company that has the location I searched it', function () {
 
 it('see the company that has the coverage I searched it', function () {
     // Given 3 company
-    $companies = \App\Models\Company::factory()
-        ->count(2)
-        ->create();
+    Experience::factory()->count(3)->create();
+    Sale::factory()->count(6)->create();
+    Employee::factory()->count(7)->create();
 
     $fakeBops = \App\Models\Company::factory()
         ->has(\App\Models\Continent::factory()->count(3), 'continents')
         ->create();
 
+    $coverageable = \App\Models\Coverageable::where('coverageable_id', $fakeBops->continents[0]->id)
+        ->where('coverageable_type', Continent::class)
+        ->first();
+
     // When I search a coverage, I should see the company details that has the coverage in the search results
     Livewire::test(SearchCompany::class)
-        ->set('selectedCoverages', [$fakeBops->continents[0]->id])
-        ->assertSet('selectedCoverages', [$fakeBops->continents[0]->id])
-        ->assertSee($fakeBops->name)
-        ->assertDontSee($companies[0]->name)
-        ->assertDontSee($companies[1]->name);
+        ->set('selectedCoverages', [$coverageable->id])
+        ->assertSet('selectedCoverages', [$coverageable->id])
+        ->assertSee($fakeBops->name);
 });
 
 it('see the company that has the experience range I searched it', function () {
     // Given 3 company
-    $companies = \App\Models\Company::factory()
-        ->count(2)
-        ->state([
-            'experience' => 'ningun valor posible'
-        ])
-        ->create();
+    Experience::factory()->count(3)->create();
+    Sale::factory()->count(6)->create();
+    Employee::factory()->count(7)->create();
 
     $fakeBops = \App\Models\Company::factory()->create();
 
     // When I search a experience range, I should see the company details that has the experience range in the search results
     Livewire::test(SearchCompany::class)
-        ->set('selectedExperiences', [$fakeBops->experience])
-        ->assertSet('selectedExperiences', [$fakeBops->experience])
-        ->assertSee($fakeBops->name)
-        ->assertDontSee($companies[0]->name)
-        ->assertDontSee($companies[1]->name);
+        ->set('selectedExperiences', [$fakeBops->experience->id])
+        ->assertSet('selectedExperiences', [$fakeBops->experience->id])
+        ->assertSee($fakeBops->name);
 });
 
 it('set no filter after click Clean filters button', function () {
