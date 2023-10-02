@@ -7,7 +7,7 @@ environments:
     database: bops
     runtime: 'php-8.2:al2'
     build:
-      - 'composer install --no-dev'
+      - 'composer install --no-dev --ignore-platform-req=ext-intl'
       - 'php artisan event:cache'
       - 'npm ci && npm run build && rm -rf node_modules'
     deploy:
