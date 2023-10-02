@@ -29,7 +29,7 @@
                 <th scope="row"
                     class="px-6 py-4 mr-5 font-medium text-gray-900 whitespace-nowrap dark:text-white  overflow-auto">{{ $company->name }}
                 </th>
-                <td class="px-6 py-4 ml-6">{{ $company->description }}</td>
+                <td class="px-6 py-4 ml-6">{!! $company->description !!}</td>
                 <td class="px-6 py-4 text-left">
                     <ul class="list-disc">
                         @foreach($company->segments as $segment)
