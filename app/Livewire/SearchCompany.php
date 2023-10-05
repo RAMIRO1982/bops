@@ -79,22 +79,26 @@ class SearchCompany extends Component
     {
         return view('livewire.search-company', [
             'companies' => Company::search($this->search)
-                ->when($this->selectedServices || $this->selectedSegments, function ($query) {
-                    $query->whereHas('segments.service', fn ($query) => $query->whereIn('id', $this->selectedServices))
-                        ->orWhereHas('segments', fn ($query) => $query->whereIn('segments.id', $this->selectedSegments));
+                ->when($this->selectedServices, function ($query) {
+                    $query->whereHas('segments.service', fn ($query) => $query->whereIn('id', $this->selectedServices));
                 })
-                ->when($this->selectedLocations, fn ($query) => $query->whereHas('locations', fn ($query) => $query->whereIn('cities.id', $this->selectedLocations)))
+                ->when($this->selectedSegments, function ($query) {
+                    $query->whereHas('segments', fn ($query) => $query->whereIn('segments.id', $this->selectedSegments));
+                })
+                ->when($this->selectedLocations, fn ($query) => $query->whereHas('locations', fn ($query) => $query->whereIn('city_id', $this->selectedLocations)))
                 ->when($this->selectedCoverages, function ($query) {
                     $coverageables = Coverageable::whereIn('id', $this->selectedCoverages)->get();
                     $cityCoverage = $coverageables->filter(fn ($coverageable) => $coverageable->coverageable_type === City::class)->pluck('coverageable_id')->toArray();
                     $countryCoverage = $coverageables->filter(fn ($coverageable) => $coverageable->coverageable_type === Country::class)->pluck('coverageable_id')->toArray();
                     $continentCoverage = $coverageables->filter(fn ($coverageable) => $coverageable->coverageable_type === Continent::class)->pluck('coverageable_id')->toArray();
 
-                    $query->where(function($query) use ($cityCoverage, $countryCoverage) {
-                        $query->orWhereHas('cities', fn ($query) => $query->whereIn('coverageable_id', $cityCoverage)->where('coverageable_type', City::class))
-                            ->orWhereHas('countries', fn ($query) => $query->whereIn('coverageable_id', $countryCoverage)->where('coverageable_type', Country::class));
+                    $query->where(function($query) use ($cityCoverage, $countryCoverage, $continentCoverage) {
+                        $query->where(function($query) use ($cityCoverage, $countryCoverage) {
+                            $query->orWhereHas('cities', fn ($query) => $query->whereIn('coverageable_id', $cityCoverage)->where('coverageable_type', City::class))
+                                ->orWhereHas('countries', fn ($query) => $query->whereIn('coverageable_id', $countryCoverage)->where('coverageable_type', Country::class));
                         })
                         ->orWhereHas('continents', fn ($query) => $query->whereIn('coverageable_id', $continentCoverage)->where('coverageable_type', Continent::class));
+                    });
                 })
                 ->when($this->selectedExperiences, fn ($query) => $query->whereIn('experience_id', $this->selectedExperiences))
                 ->when($this->selectedCompanyTypes, fn ($query) => $query->whereIn('public', $this->selectedCompanyTypes))
