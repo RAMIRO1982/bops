@@ -106,7 +106,7 @@ class SearchCompany extends Component
                 ->when($this->selectedEmployees, fn ($query) => $query->whereIn('employee_id', $this->selectedEmployees))
                 ->when($this->selectedSales, fn ($query) => $query->whereIn('sale_id', $this->selectedSales))
                 ->when($this->selectedCertifications, fn ($query) => $query->whereHas('certifications', fn ($query) => $query->whereIn('certifications.id', $this->selectedCertifications)))
-                ->when($this->selectedPayments, fn ($query) => $query->whereHas('payments', fn ($query) => $query->whereIn('payments.id', $this->selectedPayments)))
+                ->when($this->selectedPayments, fn ($query) => $query->whereHas('payments', fn ($query) => $query->whereIn('payment_id', $this->selectedPayments)))
                 ->paginate(5)
         ]);
     }

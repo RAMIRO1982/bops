@@ -158,9 +158,9 @@
                     @endforeach
                 </x-select-filter>
                 <x-select-filter placeholder="Término de pagos" id="selectedPayments">
-                    <option value="Contado">Contado</option>
-                    <option value="Crédito 30 días">Crédito 30 días</option>
-                    <option value="Crédito 60 días">Crédito 60 días</option>
+                    @foreach($payments as $payment)
+                        <option value="{{ $payment->id }}">{{ $payment->detail }}</option>
+                    @endforeach
                 </x-select-filter>
             </div>
             <div class="mt-8">

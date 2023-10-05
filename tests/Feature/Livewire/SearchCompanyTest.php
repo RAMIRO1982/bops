@@ -6,6 +6,7 @@ use App\Models\Continent;
 use App\Models\Country;
 use App\Models\Employee;
 use App\Models\Experience;
+use App\Models\Payment;
 use App\Models\Sale;
 use App\Models\Service;
 use Livewire\Livewire;
@@ -190,3 +191,26 @@ it('set no filter after click Clean filters button', function () {
         ->assertNotSet('selectedCoverages', [1])
         ->assertNotSet('selectedExperiences', [1]);
 });
+
+it('see the company that has the payment method I chose it', function () {
+    // Given 3 company
+    Experience::factory()->count(3)->create();
+    Sale::factory()->count(6)->create();
+    Employee::factory()->count(7)->create();
+
+    $fakeBops = \App\Models\Company::factory()->create();
+    $anotherCompany = \App\Models\Company::factory()->create();
+
+    $payments = Payment::factory()->count(3)->create();
+
+    $fakeBops->payments()->attach($payments[1]);
+    $anotherCompany->payments()->attach($payments[2]);
+
+    // When I search an experience range, I should see the company details that has the experience range in the search results
+    Livewire::test(SearchCompany::class)
+        ->set('selectedPayments', [$fakeBops->payments->first()->id])
+        ->assertSet('selectedPayments', [$fakeBops->payments->first()->id])
+        ->assertSee($fakeBops->name)
+        ->assertDontSee($anotherCompany->name);
+});
+

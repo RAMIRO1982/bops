@@ -49,6 +49,7 @@ Route::get('/', function () {
             ->sortBy('name'),
         'employees' => \App\Models\Employee::all(),
         'locations' => City::has('locatedCompanies')->get()->sortBy('name'),
+        'payments' => \App\Models\Payment::has('companies')->get()->sortBy('detail'),
     ]);
 });
 
