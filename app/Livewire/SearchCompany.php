@@ -78,8 +78,7 @@ class SearchCompany extends Component
     public function render()
     {
         return view('livewire.search-company', [
-            'companies' => Company::search($this->search)
-                ->when($this->selectedServices, function ($query) {
+            'companies' => Company::when($this->selectedServices, function ($query) {
                     $query->whereHas('segments.service', fn ($query) => $query->whereIn('id', $this->selectedServices));
                 })
                 ->when($this->selectedSegments, function ($query) {
@@ -107,6 +106,10 @@ class SearchCompany extends Component
                 ->when($this->selectedSales, fn ($query) => $query->whereIn('sale_id', $this->selectedSales))
                 ->when($this->selectedCertifications, fn ($query) => $query->whereHas('certifications', fn ($query) => $query->whereIn('certifications.id', $this->selectedCertifications)))
                 ->when($this->selectedPayments, fn ($query) => $query->whereHas('payments', fn ($query) => $query->whereIn('payment_id', $this->selectedPayments)))
+                ->when($this->search, function ($query) {
+                    return $query->whereHas('keywords', fn ($query) => $query->where('name', $this->search))
+                        ->orWhere('name', 'like', "%{$this->search}%");
+                })
                 ->paginate(5)
         ]);
     }

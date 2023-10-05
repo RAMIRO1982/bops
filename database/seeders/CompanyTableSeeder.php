@@ -9,6 +9,7 @@ use App\Models\Continent;
 use App\Models\Country;
 use App\Models\Employee;
 use App\Models\Experience;
+use App\Models\Keyword;
 use App\Models\Payment;
 use App\Models\Sale;
 use App\Models\Segment;
@@ -67,6 +68,12 @@ class CompanyTableSeeder extends Seeder
 
         $companies->each(function ($company) use ($payments) {
             $company->payments()->attach($payments[random_int(0, 2)]);
+        });
+
+        $keywords = Keyword::factory()->count(3)->create();
+
+        $companies->each(function ($company) use ($keywords) {
+            $company->keywords()->attach($keywords[random_int(0, 2)]);
         });
 
         User::create([

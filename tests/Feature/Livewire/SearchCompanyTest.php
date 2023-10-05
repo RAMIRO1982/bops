@@ -62,6 +62,30 @@ it('see the company I searched it', function () {
         ->assertDontSee($companies[2]->name);
 });
 
+it('see the company that has the keyword I searched it', function () {
+    // Given 3 company
+    Experience::factory()->count(3)->create();
+    Sale::factory()->count(6)->create();
+    Employee::factory()->count(7)->create();
+
+    $companies = \App\Models\Company::factory()
+        ->count(3)
+        ->create();
+
+    $keyword = \App\Models\Keyword::factory()->count(3)->create();
+
+    $companies[0]->keywords()->attach($keyword[0]);
+
+    // When I search a keyword, I should see the company that has that keyword in the search results
+    Livewire::withQueryParams(['search', $keyword[0]->name])
+        ->test(SearchCompany::class)
+        ->set('search', $keyword[0]->name)
+        ->assertSet('search', $keyword[0]->name)
+        ->assertSee($companies[0]->name)
+        ->assertDontSee($companies[1]->name)
+        ->assertDontSee($companies[2]->name);
+});
+
 
 it('see the company that has the service I searched it', function () {
     // Given 3 company

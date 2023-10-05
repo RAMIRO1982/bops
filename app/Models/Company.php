@@ -84,4 +84,9 @@ class Company extends Model
             return $query->where('name', 'LIKE', "%$name%");
         }
     }
+
+    public function keywords(): BelongsToMany
+    {
+        return $this->belongsToMany(Keyword::class);
+    }
 }
