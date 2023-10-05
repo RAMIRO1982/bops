@@ -59,7 +59,13 @@
                 <div class="mt-2 flex">
                     <livewire:service-filter :services="$services"/>
                     <livewire:segment-filter :services="$services"/>
-                    <livewire:location-filter/>
+
+                    <x-select-filter placeholder="Ubicaciones" id="selectedLocations">
+                        @foreach($locations as $city)
+                            <option value="{{ $city->id }}">{{ $city->name }}</option>
+                        @endforeach
+                    </x-select-filter>
+
                     <livewire:coverage-filter/>
                     <livewire:experience-filter/>
                 </div>
