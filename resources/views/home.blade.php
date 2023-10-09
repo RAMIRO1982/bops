@@ -67,7 +67,12 @@
                     </x-select-filter>
 
                     <livewire:coverage-filter/>
-                    <livewire:experience-filter/>
+
+                    <x-select-filter placeholder="Años en mercado" id="selectedExperiences">
+                        @foreach($experiences as $experience)
+                            <option value="{{ $experience->id }}">{{ $experience->detail }}</option>
+                        @endforeach
+                    </x-select-filter>
                 </div>
                 <button @click="otherFilters=!otherFilters" :class="{'ring-2' : otherFilters === true}"
                         class="min-w-max bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold px-3 rounded inline-flex items-center mr-3">
