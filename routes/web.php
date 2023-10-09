@@ -44,7 +44,7 @@ Route::get('/', function () {
     return view('home', [
         'services' => Service::with('segments')
             ->has('segments.companies')
-            ->orderBy('order')
+            ->orderBy('name')
             ->get(),
         'certifications' => \App\Models\Certification::all()
             ->sortBy('name'),

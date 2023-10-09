@@ -11,7 +11,7 @@ class Service extends Model
     use HasFactory;
 
     protected $fillable = [
-        'name', 'order'
+        'name',
     ];
 
     public function segments(): HasMany
