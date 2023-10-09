@@ -43,8 +43,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('home', [
         'services' => Service::with('segments')
-            ->get()
-            ->sortBy('name'),
+            ->has('segments.companies')
+            ->orderBy('order')
+            ->get(),
         'certifications' => \App\Models\Certification::all()
             ->sortBy('name'),
         'employees' => \App\Models\Employee::all(),

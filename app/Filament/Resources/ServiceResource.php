@@ -25,7 +25,10 @@ class ServiceResource extends Resource
             ->schema([
                 Forms\Components\TextInput::make('name')
                     ->required()
-                    ->unique('services', 'name')
+                    ->maxLength(255),
+
+                Forms\Components\TextInput::make('order')
+                    ->required()
                     ->maxLength(255),
             ]);
     }
@@ -35,6 +38,9 @@ class ServiceResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('name')
+                    ->searchable()
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('order')
                     ->searchable()
                     ->sortable(),
             ])
