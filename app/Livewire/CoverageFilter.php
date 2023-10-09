@@ -16,8 +16,15 @@ class CoverageFilter extends Component
         $continents = Coverageable::where('coverageable_type', Continent::class)->get()->unique('coverageable_id');
         $cities = Coverageable::where('coverageable_type', City::class)->get()->unique('coverageable_id');
 
+        $coverageables = $countries
+            ->merge($continents)
+            ->merge($cities)
+            ->sortBy(function($coverageable) {
+                return $coverageable->coverageable->name;
+            });
+
         return view('livewire.coverage-filter', [
-            'coverageables' => $countries->merge($continents)->merge($cities),
+            'coverageables' => $coverageables,
         ]);
     }
 }
