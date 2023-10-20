@@ -11,6 +11,7 @@ use App\Models\Employee;
 use App\Models\Experience;
 use App\Models\Keyword;
 use App\Models\Payment;
+use App\Models\Rating;
 use App\Models\Sale;
 use App\Models\Segment;
 use App\Models\Service;
@@ -29,7 +30,7 @@ class CompanyTableSeeder extends Seeder
         Sale::factory()->count(6)->create();
         Employee::factory()->count(7)->create();
 
-        $companies = Company::factory()->count(8)->create();
+        $companies = Company::factory()->has(Rating::factory()->count(3))->count(8)->create();
 
         $certifications = Certification::factory()->count(4)->create();
 

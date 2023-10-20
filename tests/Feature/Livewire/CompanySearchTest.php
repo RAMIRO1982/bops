@@ -1,7 +1,6 @@
 <?php
 
-use App\Livewire\SearchCompany;
-use App\Models\City;
+use App\Livewire\CompanySearch;
 use App\Models\Continent;
 use App\Models\Country;
 use App\Models\Employee;
@@ -13,15 +12,16 @@ use Livewire\Livewire;
 
 use function Pest\Livewire\livewire;
 
+
 it('renders successfully', function () {
-    Livewire::test(SearchCompany::class)
+    Livewire::test(CompanySearch::class)
         ->assertStatus(200);
 });
 
 it('has the component on the page', function () {
     // When I visit the home page, I should see the search component
     \Pest\Laravel\get('/')
-        ->assertSeeLivewire(SearchCompany::class);
+        ->assertSeeLivewire(CompanySearch::class);
 
 });
 
@@ -36,7 +36,7 @@ it('see companies on the list', function () {
         ->create();
 
     // When I visit the home page, I should see the search component
-    Livewire::test(SearchCompany::class)
+    Livewire::test(CompanySearch::class)
         ->assertSee($companies[0]->name)
         ->assertSee($companies[1]->name)
         ->assertSee($companies[2]->name);
@@ -54,7 +54,7 @@ it('see the company I searched it', function () {
 
     // When I search for the company, I should see the company details in the search results
     Livewire::withQueryParams(['search', $companies[0]->name])
-        ->test(SearchCompany::class)
+        ->test(CompanySearch::class)
         ->set('search', $companies[0]->name)
         ->assertSet('search', $companies[0]->name)
         ->assertSee($companies[0]->name)
@@ -78,7 +78,7 @@ it('see the company that has the keyword I searched it', function () {
 
     // When I search a keyword, I should see the company that has that keyword in the search results
     Livewire::withQueryParams(['search', $keyword[0]->name])
-        ->test(SearchCompany::class)
+        ->test(CompanySearch::class)
         ->set('search', $keyword[0]->name)
         ->assertSet('search', $keyword[0]->name)
         ->assertSee($companies[0]->name)
@@ -99,7 +99,7 @@ it('see the company that has the service I searched it', function () {
         ->create();
 
     // When I search a service, I should see the company details that has the service in the search results
-    Livewire::test(SearchCompany::class)
+    Livewire::test(CompanySearch::class)
         ->set('selectedServices', [$fakeBops->segments[0]->service_id])
         ->assertSet('selectedServices', [$fakeBops->segments[0]->service_id])
         ->assertSee($fakeBops->name);
@@ -122,7 +122,7 @@ it('see the company that has the segment I searched it', function () {
         ->create();
 
     // When I search a segment, I should see the company details that has the segment in the search results
-    Livewire::test(SearchCompany::class)
+    Livewire::test(CompanySearch::class)
         ->set('selectedSegments', [$fakeBops->segments[0]->id])
         ->assertSet('selectedSegments', [$fakeBops->segments[0]->id])
         ->assertSee($fakeBops->name)
@@ -148,7 +148,7 @@ it('see the company that has the location I searched it', function () {
         ->create();
 
     // When I search a city, I should see the company details that has the city in the search results
-    Livewire::test(SearchCompany::class)
+    Livewire::test(CompanySearch::class)
         ->set('selectedLocations', [$fakeBops->locations[0]->id])
         ->assertSet('selectedLocations', [$fakeBops->locations[0]->id])
         ->assertSee($fakeBops->name)
@@ -171,7 +171,7 @@ it('see the company that has the coverage I searched it', function () {
         ->first();
 
     // When I search a coverage, I should see the company details that has the coverage in the search results
-    Livewire::test(SearchCompany::class)
+    Livewire::test(CompanySearch::class)
         ->set('selectedCoverages', [$coverageable->id])
         ->assertSet('selectedCoverages', [$coverageable->id])
         ->assertSee($fakeBops->name);
@@ -186,7 +186,7 @@ it('see the company that has the experience range I searched it', function () {
     $fakeBops = \App\Models\Company::factory()->create();
 
     // When I search a experience range, I should see the company details that has the experience range in the search results
-    Livewire::test(SearchCompany::class)
+    Livewire::test(CompanySearch::class)
         ->set('selectedExperiences', [$fakeBops->experience->id])
         ->assertSet('selectedExperiences', [$fakeBops->experience->id])
         ->assertSee($fakeBops->name);
@@ -194,7 +194,7 @@ it('see the company that has the experience range I searched it', function () {
 
 it('set no filter after click Clean filters button', function () {
     // Given set search input, services, segments, locations, coverages and experiences, after click Clean filters button, all filters should be empty
-    Livewire::test(SearchCompany::class)
+    Livewire::test(CompanySearch::class)
         ->set('search', 'fake')
         ->set('selectedServices', [1])
         ->set('selectedSegments', [1])
@@ -231,7 +231,7 @@ it('see the company that has the payment method I chose it', function () {
     $anotherCompany->payments()->attach($payments[2]);
 
     // When I search an experience range, I should see the company details that has the experience range in the search results
-    Livewire::test(SearchCompany::class)
+    Livewire::test(CompanySearch::class)
         ->set('selectedPayments', [$fakeBops->payments->first()->id])
         ->assertSet('selectedPayments', [$fakeBops->payments->first()->id])
         ->assertSee($fakeBops->name)

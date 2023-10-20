@@ -53,7 +53,7 @@ Route::get('/', function () {
         'payments' => \App\Models\Payment::has('companies')->get()->sortBy('detail'),
         'experiences' => \App\Models\Experience::all()->sortBy('detail')
     ]);
-});
+})->name('home');
 
 Route::middleware([
     'auth:sanctum',
