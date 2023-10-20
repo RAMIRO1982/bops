@@ -67,4 +67,19 @@ class User extends Authenticatable implements FilamentUser
 //        return str_ends_with($this->email, '@yourdomain.com') && $this->hasVerifiedEmail();
         return $this->email == 'ramirorimoldi@gmail.com';
     }
+
+    public function getCompanyRating(Company $company): mixed
+    {
+        if (\Auth::check()) {
+            $rating = Rating::where('company_id', $company->id)
+                ->where('user_id', \Auth::id())
+                ->first();
+
+            if (isset($rating)) {
+                $userRating = $rating->rating;
+            }
+        }
+
+        return $userRating ?? null;
+    }
 }

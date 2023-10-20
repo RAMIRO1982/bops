@@ -32,30 +32,12 @@ class CompanyRating extends Component
 
     public function render()
     {
-        $userRating = null;
-
-        if (\Auth::check()) {
-            $rating = Rating::where('company_id', $this->company->id)
-                ->where('user_id', \Auth::id())
-                ->first();
-
-            if (isset($rating)) {
-                $userRating = $rating->rating;
-            }
-        }
-
+        $userRating = \Auth::check() ? \Auth::user()->getCompanyRating($this->company) : null;
+        $stars = $userRating ?? $this->company->getRating();
         $starColor = isset($userRating) ? '#2684FC' : '#FFA41C';
         $starBorderColor = isset($userRating) ? 'blue' : '#E5944D';
 
-        $totalRating = $this->company
-            ->ratings
-            ->map(function ($rating) {
-                return $rating->rating;
-            })
-            ->sum();
-
-        $companyRating = $totalRating / $this->company->ratings->count();
-
-        return view('livewire.company-rating', compact('userRating', 'companyRating', 'starColor', 'starBorderColor'));
+        return view('livewire.company-rating', compact('userRating', 'stars', 'starColor', 'starBorderColor'));
     }
+
 }

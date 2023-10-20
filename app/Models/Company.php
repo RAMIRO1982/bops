@@ -95,4 +95,22 @@ class Company extends Model
     {
         return $this->hasMany(Rating::class);
     }
+
+    /**
+     * @return float|int
+     */
+    public function getRating(): int|float
+    {
+        if ($this->ratings->count() > 0) {
+            $totalRating = $this->ratings
+                ->map(function ($rating) {
+                    return $rating->rating;
+                })
+                ->sum();
+
+            $companyRating = $totalRating / $this->ratings->count();
+        }
+
+        return $companyRating ?? 0;
+    }
 }

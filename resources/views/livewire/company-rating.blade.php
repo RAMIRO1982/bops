@@ -1,7 +1,6 @@
 <div class="flex" x-data="{ open: false }">
     @php
         $rating = 1;
-        $stars = isset($userRating) ? $userRating : $companyRating
     @endphp
     <div class="flex flex-col">
         <div class="flex flex-row text-right">
