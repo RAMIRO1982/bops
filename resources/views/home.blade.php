@@ -22,7 +22,7 @@
                     </x-select-filter>
                 </div>
                 <button @click="otherFilters=!otherFilters" :class="{'ring-2' : otherFilters === true}"
-                        class="min-w-max bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold px-3 rounded inline-flex items-center mr-3">
+                        class="min-w-max bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 rounded inline-flex items-center mr-3 font-medium transition ease-in-out duration-150">
                     <svg :class="{'hidden' : otherFilters === true}"
                          xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
                          class="fill-current w-6 h-6 mr-2">
@@ -52,7 +52,7 @@
                 </button>
                 <button
                     @click="$dispatch('clear-filters'); search=''; clearServices(); clearSegments(); clearLocations(); clearCoverages(); clearExperiences(); clearCompanyTypes(); clearMultinationals(); clearEmployees(); clearSales(); clearCertifications(); clearPayments();"
-                    class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold px-3 rounded inline-flex items-center">
+                    class="bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 rounded inline-flex items-center font-medium transition ease-in-out duration-150">
                     <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
                          class="fill-current w-6 h-6 mr-2"
                          id="Layer_1" viewBox="0 0 328.498 328.498" xml:space="preserve">
