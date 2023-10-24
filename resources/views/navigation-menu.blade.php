@@ -5,11 +5,13 @@
             <div class="flex">
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
-                    <a href="{{ route('dashboard') }}">
+                    <a href="{{ route('home') }}">
                         <x-application-mark class="block h-14 w-auto"/>
                     </a>
                 </div>
-                <x-header-search-filter/>
+                @if(request()->routeIs('home'))
+                    <x-header-search-filter/>
+                @endif
             </div>
 
             @if (Route::has('login'))
