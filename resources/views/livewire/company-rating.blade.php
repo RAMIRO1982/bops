@@ -28,14 +28,3 @@
         <div class="text-xs font-bold mt-1 text-right">{{ $this->company->ratings->count() }} valoraciones</div>
     </div>
 </div>
-<script>
-    function rateCompany(e) {
-        @auth
-        let rating = e.target.getAttribute('data-rating');
-        let company = e.target.getAttribute('data-company');
-        let user = e.target.getAttribute('data-user');
-
-        @endauth
-    }
-</script>
-
