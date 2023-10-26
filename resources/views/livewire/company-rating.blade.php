@@ -5,7 +5,7 @@
     <div class="flex flex-col">
         <div class="flex flex-row text-right">
             <div
-                class="text-xs mr-1 font-bold mt-1 {{ is_int($stars) ? 'ml-3' : '' }}">{{ is_int($stars) ? $stars : number_format($stars, 2, ',') }}</div>
+                class="text-xs mr-1 font-bold mt-1 {{ is_int($stars) ? 'ml-3' : '' }}">{{ is_int($stars) ? $stars : number_format($stars, 1, ',') }}</div>
             <div class="flex flex-row text-right">
                 @while($rating <= $stars)
                     <x-full-star :starColor="$starColor" :starBorderColor="$starBorderColor" :rating="$rating"
