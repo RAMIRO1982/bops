@@ -2,27 +2,33 @@
     <div
         class="relative xs:flex sm:flex xs:overflow-x-scroll md:flex md:overflow-x-scroll md:justify-start sm:justify-center min-h-screen bg-dots-darker bg-center bg-gray-100 dark:bg-dots-lighter dark:bg-gray-900 selection:bg-red-500 selection:text-white">
         <div class="max-w-7xl mx-auto p-6 lg:p-8">
-            <div class="flex">
-                <div class="mt-2 flex">
-                    <livewire:service-filter :services="$services"/>
-                    <livewire:segment-filter :services="$services"/>
+            <div class="flex items-center">
+                <livewire:service-filter :services="$services"/>
+                <x-select-filter placeholder="Segmento" id="selectedSegments">
+                    @foreach($services as $service)
+                        <optgroup label="{{ $service->name }}">
+                            @foreach($service->segments as $segment)
+                                <option value="{{ $segment->id }}">{{ $segment->name }}</option>
+                            @endforeach
+                        </optgroup>
+                    @endforeach
+                </x-select-filter>
 
-                    <x-select-filter placeholder="Ubicaciones" id="selectedLocations">
-                        @foreach($locations as $city)
-                            <option value="{{ $city->id }}">{{ $city->name }}</option>
-                        @endforeach
-                    </x-select-filter>
+                <x-select-filter placeholder="Ubicaciones" id="selectedLocations">
+                    @foreach($locations as $city)
+                        <option value="{{ $city->id }}">{{ $city->name }}</option>
+                    @endforeach
+                </x-select-filter>
 
-                    <livewire:coverage-filter/>
+                <livewire:coverage-filter/>
 
-                    <x-select-filter placeholder="Años en mercado" id="selectedExperiences">
-                        @foreach($experiences as $experience)
-                            <option value="{{ $experience->id }}">{{ $experience->detail }}</option>
-                        @endforeach
-                    </x-select-filter>
-                </div>
+                <x-select-filter placeholder="Años en mercado" id="selectedExperiences">
+                    @foreach($experiences as $experience)
+                        <option value="{{ $experience->id }}">{{ $experience->detail }}</option>
+                    @endforeach
+                </x-select-filter>
                 <button @click="otherFilters=!otherFilters" :class="{'ring-2' : otherFilters === true}"
-                        class="min-w-max bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 rounded inline-flex items-center mr-3 font-medium transition ease-in-out duration-150">
+                        class="min-w-max bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 rounded inline-flex items-center mr-3 font-medium text-xs uppercase transition ease-in-out duration-150 h-9">
                     <svg :class="{'hidden' : otherFilters === true}"
                          xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
                          class="fill-current w-6 h-6 mr-2">
@@ -52,7 +58,7 @@
                 </button>
                 <button
                     @click="$dispatch('clear-filters'); search=''; clearServices(); clearSegments(); clearLocations(); clearCoverages(); clearExperiences(); clearCompanyTypes(); clearMultinationals(); clearEmployees(); clearSales(); clearCertifications(); clearPayments();"
-                    class="bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 rounded inline-flex items-center font-medium transition ease-in-out duration-150">
+                    class="bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 rounded inline-flex items-center font-medium text-xs uppercase transition ease-in-out duration-150 h-9">
                     <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
                          class="fill-current w-6 h-6 mr-2"
                          id="Layer_1" viewBox="0 0 328.498 328.498" xml:space="preserve">

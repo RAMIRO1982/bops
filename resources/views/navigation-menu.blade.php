@@ -17,20 +17,92 @@
             <div class="hidden sm:flex sm:items-center sm:ml-4">
                 @auth
                     <!-- User Request -->
-                    <div class="flex items-center mr-4">
-                        <div class="flex-shrink-0">
-                            {{--                    <a href="{{ route('request.create') }}"--}}
-                            <a href="#"
-                               class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold relative inline-flex items-center px-4 py-2 border border-transparent text-sm leading-5 font-medium text-gray-500  border rounded-md focus:outline-none focus:shadow-outline-gray transition ease-in-out duration-150">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="#000000" viewBox="0 0 16 16"
-                                     class="h-7 w-7 mr-2"
-                                     id="request-send-16px">
-                                    <path id="Path_44" data-name="Path 44"
-                                          d="M-18,11a2,2,0,0,0,2-2,2,2,0,0,0-2-2,2,2,0,0,0-2,2A2,2,0,0,0-18,11Zm0-3a1,1,0,0,1,1,1,1,1,0,0,1-1,1,1,1,0,0,1-1-1A1,1,0,0,1-18,8Zm2.5,4h-5A2.5,2.5,0,0,0-23,14.5,1.5,1.5,0,0,0-21.5,16h7A1.5,1.5,0,0,0-13,14.5,2.5,2.5,0,0,0-15.5,12Zm1,3h-7a.5.5,0,0,1-.5-.5A1.5,1.5,0,0,1-20.5,13h5A1.5,1.5,0,0,1-14,14.5.5.5,0,0,1-14.5,15ZM-7,2.5v5A2.5,2.5,0,0,1-9.5,10h-2.793l-1.853,1.854A.5.5,0,0,1-14.5,12a.493.493,0,0,1-.191-.038A.5.5,0,0,1-15,11.5v-2a.5.5,0,0,1,.5-.5.5.5,0,0,1,.5.5v.793l1.146-1.147A.5.5,0,0,1-12.5,9h3A1.5,1.5,0,0,0-8,7.5v-5A1.5,1.5,0,0,0-9.5,1h-7A1.5,1.5,0,0,0-18,2.5v3a.5.5,0,0,1-.5.5.5.5,0,0,1-.5-.5v-3A2.5,2.5,0,0,1-16.5,0h7A2.5,2.5,0,0,1-7,2.5Zm-7.854,3.646L-12.707,4H-14.5a.5.5,0,0,1-.5-.5.5.5,0,0,1,.5-.5h3a.5.5,0,0,1,.191.038.506.506,0,0,1,.271.271A.5.5,0,0,1-11,3.5v3a.5.5,0,0,1-.5.5.5.5,0,0,1-.5-.5V4.707l-2.146,2.147A.5.5,0,0,1-14.5,7a.5.5,0,0,1-.354-.146A.5.5,0,0,1-14.854,6.146Z"
-                                          transform="translate(23)"/>
-                                </svg>
-                                <span>Solicitar Proveedor</span>
-                            </a>
+                    <button
+                        type="button"
+                        class="flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 px-4 pb-2 pt-2.5 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)] dark:shadow-[0_4px_9px_-4px_rgba(59,113,202,0.5)] dark:hover:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:focus:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)]"
+                        data-te-toggle="modal"
+                        data-te-target="#createSupplierRequestModal"
+                        data-te-ripple-init
+                        data-te-ripple-color="light" x-data="{ svgColor: '#000000' }"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" :fill="svgColor" viewBox="0 0 16 16"
+                             class="h-6 w-6 mr-2"
+                             id="request-send-16px">
+                            <path id="Path_44" data-name="Path 44"
+                                  d="M-18,11a2,2,0,0,0,2-2,2,2,0,0,0-2-2,2,2,0,0,0-2,2A2,2,0,0,0-18,11Zm0-3a1,1,0,0,1,1,1,1,1,0,0,1-1,1,1,1,0,0,1-1-1A1,1,0,0,1-18,8Zm2.5,4h-5A2.5,2.5,0,0,0-23,14.5,1.5,1.5,0,0,0-21.5,16h7A1.5,1.5,0,0,0-13,14.5,2.5,2.5,0,0,0-15.5,12Zm1,3h-7a.5.5,0,0,1-.5-.5A1.5,1.5,0,0,1-20.5,13h5A1.5,1.5,0,0,1-14,14.5.5.5,0,0,1-14.5,15ZM-7,2.5v5A2.5,2.5,0,0,1-9.5,10h-2.793l-1.853,1.854A.5.5,0,0,1-14.5,12a.493.493,0,0,1-.191-.038A.5.5,0,0,1-15,11.5v-2a.5.5,0,0,1,.5-.5.5.5,0,0,1,.5.5v.793l1.146-1.147A.5.5,0,0,1-12.5,9h3A1.5,1.5,0,0,0-8,7.5v-5A1.5,1.5,0,0,0-9.5,1h-7A1.5,1.5,0,0,0-18,2.5v3a.5.5,0,0,1-.5.5.5.5,0,0,1-.5-.5v-3A2.5,2.5,0,0,1-16.5,0h7A2.5,2.5,0,0,1-7,2.5Zm-7.854,3.646L-12.707,4H-14.5a.5.5,0,0,1-.5-.5.5.5,0,0,1,.5-.5h3a.5.5,0,0,1,.191.038.506.506,0,0,1,.271.271A.5.5,0,0,1-11,3.5v3a.5.5,0,0,1-.5.5.5.5,0,0,1-.5-.5V4.707l-2.146,2.147A.5.5,0,0,1-14.5,7a.5.5,0,0,1-.354-.146A.5.5,0,0,1-14.854,6.146Z"
+                                  transform="translate(23)"/>
+                        </svg>
+                        <span>Solicitar Proveedor</span>
+                    </button>
+
+                    <!-- Modal -->
+                    <div
+                        data-te-modal-init
+                        class="fixed left-0 top-0 z-[1055] hidden h-full w-full overflow-y-auto overflow-x-hidden outline-none"
+                        id="createSupplierRequestModal"
+                        tabindex="-1"
+                        aria-labelledby="createSupplierRequestModalLabel"
+                        aria-hidden="true">
+                        <div
+                            data-te-modal-dialog-ref
+                            class="pointer-events-none relative w-auto translate-y-[-50px] opacity-0 transition-all duration-300 ease-in-out min-[576px]:mx-auto min-[576px]:mt-7 min-[576px]:max-w-[500px]">
+                            <div
+                                class="min-[576px]:shadow-[0_0.5rem_1rem_rgba(#000, 0.15)] pointer-events-auto relative flex w-full flex-col rounded-md border-none bg-white bg-clip-padding text-current shadow-lg outline-none dark:bg-neutral-600">
+                                <div
+                                    class="flex flex-shrink-0 items-center justify-between rounded-t-md border-b-2 border-neutral-100 border-opacity-100 p-4 dark:border-opacity-50">
+                                    <!--Modal title-->
+                                    <h5
+                                        class="text-xl font-medium leading-normal text-neutral-800 dark:text-neutral-200"
+                                        id="createSupplierRequestModalLabel">
+                                        Solicitar Proveedor
+                                    </h5>
+                                    <!--Close button-->
+                                    <button
+                                        type="button"
+                                        class="box-content rounded-none border-none hover:no-underline hover:opacity-75 focus:opacity-100 focus:shadow-none focus:outline-none"
+                                        data-te-modal-dismiss
+                                        aria-label="Close">
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                            stroke-width="1.5"
+                                            stroke="currentColor"
+                                            class="h-6 w-6">
+                                            <path
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                d="M6 18L18 6M6 6l12 12"/>
+                                        </svg>
+                                    </button>
+                                </div>
+
+                                <!--Modal body-->
+                                <div class="relative flex-auto p-4" data-te-modal-body-ref>
+                                    <livewire:create-supplier-request/>
+                                </div>
+
+                                <!--Modal footer-->
+                                <div
+                                    class="flex flex-shrink-0 flex-wrap items-center justify-end rounded-b-md border-t-2 border-neutral-100 border-opacity-100 p-4 dark:border-opacity-50">
+                                    <button
+                                        type="button"
+                                        class="inline-block rounded bg-primary-100 px-6 pb-2 pt-2.5 text-xs font-medium uppercase leading-normal text-primary-700 transition duration-150 ease-in-out hover:bg-primary-accent-100 focus:bg-primary-accent-100 focus:outline-none focus:ring-0 active:bg-primary-accent-200"
+                                        data-te-modal-dismiss
+                                        data-te-ripple-init
+                                        data-te-ripple-color="light">
+                                        Cerrar
+                                    </button>
+                                    <button
+                                        type="button"
+                                        class="ml-1 inline-block rounded bg-primary px-6 pb-2 pt-2.5 text-xs font-medium uppercase leading-normal text-white shadow-[0_4px_9px_-4px_#3b71ca] transition duration-150 ease-in-out hover:bg-primary-600 hover:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)] focus:bg-primary-600 focus:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)] focus:outline-none focus:ring-0 active:bg-primary-700 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)] dark:shadow-[0_4px_9px_-4px_rgba(59,113,202,0.5)] dark:hover:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:focus:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)]"
+                                        id="send-supplier-request"
+                                        data-te-ripple-init
+                                        data-te-ripple-color="light">
+                                        Enviar Solicitud
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 @endauth
@@ -38,7 +110,10 @@
                 <div class="hidden sm:flex sm:items-center md:ml-4">
                     @auth
                         <!-- Request Notifications -->
-                        <button class="inline-block relative" title="Solicitudes Activas">
+                        <button class="inline-block relative" title="Solicitudes Activas" data-te-toggle="modal"
+                                data-te-target="#showSupplierRequestModal"
+                                data-te-ripple-init
+                                data-te-ripple-color="light" x-data="{ svgColor: '#000000' }">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-700" fill="none"
                                  viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -47,6 +122,153 @@
                             <span
                                 class="animate-ping absolute top-1 right-1.5 block h-1 w-1 rounded-full ring-2 ring-green-400 bg-green-600"></span>
                         </button>
+
+                        <!-- Modal -->
+                        <div
+                            data-te-modal-init
+                            class="fixed left-0 top-0 z-[1055] hidden h-full w-full overflow-y-auto overflow-x-hidden outline-none"
+                            id="showSupplierRequestModal"
+                            tabindex="-1"
+                            aria-labelledby="showSupplierRequestModalLabel"
+                            aria-modal="true"
+                            role="dialog">
+                            <div
+                                data-te-modal-dialog-ref
+                                class="pointer-events-none relative w-auto translate-y-[-50px] opacity-0 transition-all duration-300 ease-in-out min-[576px]:mx-auto min-[576px]:mt-7 min-[576px]:max-w-[500px] min-[992px]:max-w-[800px]">
+                                <div
+                                    class="pointer-events-auto relative flex w-full flex-col rounded-md border-none bg-white bg-clip-padding text-current shadow-lg outline-none dark:bg-neutral-600">
+                                    <div
+                                        class="text-right flex-shrink-0 items-center justify-between rounded-t-md border-b-2 border-neutral-100 border-opacity-100 p-4 dark:border-opacity-50">
+                                        <!--Close button-->
+                                        <button
+                                            type="button"
+                                            class="box-content rounded-none border-none hover:no-underline hover:opacity-75 focus:opacity-100 focus:shadow-none focus:outline-none"
+                                            data-te-modal-dismiss
+                                            aria-label="Close">
+                                            <svg
+                                                xmlns="http://www.w3.org/2000/svg"
+                                                fill="none"
+                                                viewBox="0 0 24 24"
+                                                stroke-width="1.5"
+                                                stroke="currentColor"
+                                                class="h-6 w-6">
+                                                <path
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    d="M6 18L18 6M6 6l12 12"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+
+                                    <!--Modal body-->
+                                    <div class="relative p-4">
+
+                                        <div class="relative border overflow-x-auto shadow-md sm:rounded-lg">
+                                            <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+                                                <caption
+                                                    class="p-5 text-lg font-semibold text-left text-gray-900 bg-white dark:text-white dark:bg-gray-800">
+                                                    Solicitudes Recibidas
+                                                </caption>
+                                                <thead
+                                                    class="text-xs text-gray-700 uppercase bg-gray-100 dark:bg-gray-700 dark:text-gray-400">
+                                                <tr>
+                                                    <th scope="col" class="px-6 py-3 text-center">
+                                                        Contacto
+                                                    </th>
+                                                    <th scope="col" class="px-6 py-3 text-center">
+                                                        Segmento
+                                                    </th>
+                                                    <th scope="col" class="px-6 py-3 text-center">
+                                                        Descripción
+                                                    </th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
+                                                    <td class="px-3 py-4">
+                                                        <div class="font-bold">John Doe</div>
+                                                        <div class="font-bold">Doe Company</div>
+                                                        <div class="font-bold">john.doe@doe.com</div>
+                                                        <div class="font-bold">+54 9 11 1234-5678</div>
+                                                    </td>
+                                                    <td class="text-center px-3 py-4">
+                                                        Web Development
+                                                    </td>
+                                                    <td class="px-3 py-4">
+                                                        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Cum
+                                                        deserunt dolor eaque eius impedit in ipsam iste iure laboriosam,
+                                                        modi natus nostrum obcaecati pariatur quo quod ratione suscipit
+                                                        vero voluptatum.
+                                                        <div
+                                                            class="font-bold">{{ now()->subDays(5)->format('d/m/Y H:i') }}</div>
+                                                    </td>
+                                                </tr>
+                                                @foreach(auth()->user()->receivedSupplierRequests() as $segment)
+                                                    <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
+                                                        <th scope="row"
+                                                            class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
+                                                            {{ $segment->pivot->user->name }}
+                                                        </th>
+                                                        <td class="px-6 py-4">
+                                                            {{ $segment->pivot->user->company }}
+                                                        </td>
+                                                        <td class="px-6 py-4">
+                                                            {{ $segment->pivot->user->email }}
+                                                        </td>
+                                                        <td class="px-6 py-4">
+                                                            {{ $segment->pivot->phone }}
+                                                        </td>
+                                                        <td class="px-6 py-4">
+                                                            {{ $segment->name }}
+                                                        </td>
+                                                        <td class="px-6 py-4">
+                                                            {{ $segment->pivot->description }}
+                                                            <div
+                                                                class="font-bold">{{ $segment->pivot->created_at->format('d/m/Y H:i') }}</div>
+                                                        </td>
+                                                    </tr>
+                                                @endforeach
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                        <div class="relative border mt-5 overflow-x-auto shadow-md sm:rounded-lg">
+                                            <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+                                                <caption
+                                                    class="p-5 text-lg font-semibold text-left text-gray-900 bg-white dark:text-white dark:bg-gray-800">
+                                                    Solicitudes Enviadas
+                                                </caption>
+                                                <thead
+                                                    class="text-xs text-gray-700 uppercase bg-gray-100 dark:bg-gray-700 dark:text-gray-400">
+                                                <tr>
+                                                    <th scope="col" class="px-6 py-3 text-center">
+                                                        Segmento
+                                                    </th>
+                                                    <th scope="col" class="px-6 py-3 text-center">
+                                                        Descripción
+                                                    </th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                @foreach(auth()->user()->sentSupplierRequests() as $segment)
+                                                    <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
+                                                        <td class="px-6 py-4 text-center">
+                                                            {{ $segment->name }}
+                                                        </td>
+                                                        <td class="px-6 py-4">
+                                                            {{ $segment->pivot->description }}
+                                                            <div
+                                                                class="font-bold">{{ $segment->pivot->created_at->format('d/m/Y H:i') }}</div>
+                                                        </td>
+                                                    </tr>
+                                                @endforeach
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
 
                         <!-- Settings Dropdown -->
                         <div class="relative">

@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Service;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +20,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        $services = Service::with('segments')
+            ->has('segments.companies')
+            ->orderBy('name')
+            ->get();
+
+        view()->share('services', $services);
     }
 }

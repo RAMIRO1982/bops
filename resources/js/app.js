@@ -1,8 +1,13 @@
 import './bootstrap';
 
-import {Select, initTE} from "tw-elements";
+import {
+    Select,
+    Modal,
+    Ripple,
+    initTE
+} from "tw-elements";
 
-initTE({Select});
+initTE({Select, Modal, Ripple});
 
 window.Select = Select;
 

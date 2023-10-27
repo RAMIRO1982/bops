@@ -12,6 +12,7 @@ use Illuminate\Notifications\Notifiable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Jetstream\HasProfilePhoto;
 use Laravel\Sanctum\HasApiTokens;
+use Ramsey\Collection\Collection;
 
 class User extends Authenticatable implements FilamentUser
 {
@@ -83,5 +84,27 @@ class User extends Authenticatable implements FilamentUser
         }
 
         return $userRating ?? null;
+    }
+
+    public function supplierRequests(): BelongsToMany
+    {
+        return $this->belongsToMany(Segment::class)->withPivot('phone', 'description', 'created_at', 'updated_at');
+    }
+
+    public function receivedSupplierRequests(): \Illuminate\Database\Eloquent\Collection
+    {
+        return User::with('supplierRequests')
+            ->whereHas('supplierRequests', function ($query) {
+                $query->whereNot('user_id', $this->id)
+                    ->where('segment_user.created_at', '>=', now()->subDays(7));
+            })
+            ->get();
+    }
+
+    public function sentSupplierRequests(): \Illuminate\Database\Eloquent\Collection
+    {
+        return $this->supplierRequests()
+            ->where('segment_user.created_at', '>=', now()->subDays(7))
+            ->get();
     }
 }
