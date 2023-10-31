@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Livewire\Forms\CreateSupplierRequestForm;
 use App\Models\Segment;
+use App\Models\Service;
 use Livewire\Component;
 
 class CreateSupplierRequest extends Component
@@ -19,7 +20,7 @@ class CreateSupplierRequest extends Component
         $this->form->segment_id = '';
     }
 
-    public function save()
+    public function save(): void
     {
         $this->validate();
 
@@ -36,6 +37,11 @@ class CreateSupplierRequest extends Component
 
     public function render()
     {
-        return view('livewire.create-supplier-request');
+        return view('livewire.create-supplier-request', [
+            'services' => Service::with('segments')
+                ->has('segments.companies')
+                ->orderBy('name')
+                ->get()
+        ]);
     }
 }
