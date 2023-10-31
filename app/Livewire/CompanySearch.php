@@ -89,10 +89,13 @@ class CompanySearch extends Component
                     fn($query) => $query->whereIn('city_id', $this->selectedLocations)))
                 ->when($this->selectedCoverages, function ($query) {
                     $coverageables = Coverageable::whereIn('id', $this->selectedCoverages)->get();
+
                     $cityCoverage = $coverageables->filter(fn($coverageable
                     ) => $coverageable->coverageable_type === City::class)->pluck('coverageable_id')->toArray();
+
                     $countryCoverage = $coverageables->filter(fn($coverageable
                     ) => $coverageable->coverageable_type === Country::class)->pluck('coverageable_id')->toArray();
+
                     $continentCoverage = $coverageables->filter(fn($coverageable
                     ) => $coverageable->coverageable_type === Continent::class)->pluck('coverageable_id')->toArray();
 

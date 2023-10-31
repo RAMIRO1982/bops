@@ -4,6 +4,7 @@ use App\Models\City;
 use App\Models\Segment;
 use App\Models\Service;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\HomeController;
 
 /*
 |--------------------------------------------------------------------------
@@ -40,16 +41,7 @@ use Illuminate\Support\Facades\Route;
 //    dd($response->body());
 //});
 
-Route::get('/', function () {
-    return view('home', [
-        'certifications' => \App\Models\Certification::all()
-            ->sortBy('name'),
-        'employees' => \App\Models\Employee::all(),
-        'locations' => City::has('locatedCompanies')->get()->sortBy('name'),
-        'payments' => \App\Models\Payment::has('companies')->get()->sortBy('detail'),
-        'experiences' => \App\Models\Experience::all()->sortBy('detail')
-    ]);
-})->name('home');
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::middleware([
     'auth:sanctum',
