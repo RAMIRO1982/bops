@@ -4,7 +4,7 @@
             <label
                 class="mb-2 font-semibold text-neutral-900 dark:text-neutral-200"
                 for="service">
-                Industria
+                Industria*
             </label>
             <select
                 class="rounded-md border-none bg-neutral-100 dark:bg-neutral-700 text-neutral-800 dark:text-neutral-200"
@@ -26,7 +26,7 @@
             <label
                 class="mb-2 font-semibold text-neutral-900 dark:text-neutral-200"
                 for="segment_id">
-                Segmento
+                Segmento*
             </label>
             <select
                 class="rounded-md border-none bg-neutral-100 dark:bg-neutral-700 text-neutral-800 dark:text-neutral-200"
@@ -69,7 +69,7 @@
                 wire:model="form.description"
                 rows="3"></textarea>
             <div>
-                @error('description') <span class="text-danger">{{ $message }}</span> @enderror
+                @error('form.description') <span class="text-danger">{{ $message }}</span> @enderror
             </div>
         </div>
     </form>

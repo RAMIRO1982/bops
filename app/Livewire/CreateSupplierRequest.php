@@ -5,6 +5,8 @@ namespace App\Livewire;
 use App\Livewire\Forms\CreateSupplierRequestForm;
 use App\Models\Segment;
 use App\Models\Service;
+use App\Models\SupplierRequest;
+use App\Notifications\SentSupplierRequest;
 use Livewire\Component;
 
 class CreateSupplierRequest extends Component
@@ -24,15 +26,17 @@ class CreateSupplierRequest extends Component
     {
         $this->validate();
 
-        \Auth::user()->supplierRequests()->attach($this->form->segment_id, [
+        $supplierRequest = SupplierRequest::create([
+            'user_id' => \Auth::id(),
+            'segment_id' => $this->form->segment_id,
             'phone' => $this->form->phone,
             'description' => $this->form->description,
-            'created_at' => now(),
-            'updated_at' => now(),
         ]);
 
         $this->successMessage = 'Su solicitud ha sido enviada con éxito.';
         $this->form->reset();
+
+        \Auth::user()->notify(new SentSupplierRequest($supplierRequest));
     }
 
     public function render()
