@@ -2,6 +2,12 @@
 
 namespace App\Providers;
 
+use App\Models\City;
+use App\Models\Continent;
+use App\Models\Country;
+use App\Observers\CityObserver;
+use App\Observers\ContinentObserver;
+use App\Observers\CountryObserver;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
@@ -25,7 +31,9 @@ class EventServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        City::observe(CityObserver::class);
+        Country::observe(CountryObserver::class);
+        Continent::observe(ContinentObserver::class);
     }
 
     /**

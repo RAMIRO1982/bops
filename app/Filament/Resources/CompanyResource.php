@@ -140,9 +140,6 @@ class CompanyResource extends Resource
     public static function getRelations(): array
     {
         return [
-            RelationManagers\ContinentsRelationManager::class,
-            RelationManagers\CountriesRelationManager::class,
-            RelationManagers\CitiesRelationManager::class,
             RelationManagers\CertificationsRelationManager::class,
             RelationManagers\PaymentsRelationManager::class,
             RelationManagers\SegmentsRelationManager::class,
