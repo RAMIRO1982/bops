@@ -31,4 +31,9 @@ class Country extends Model
         return $this->morphToMany(Company::class, 'coverageable');
     }
 
+    public function delete(): void
+    {
+        $this->companies()->detach();
+        parent::delete();
+    }
 }

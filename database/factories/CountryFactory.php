@@ -13,12 +13,9 @@ class CountryFactory extends Factory
 
     public function definition(): array
     {
-        $continents = Continent::all();
-        $continentsCount = $continents->count() -1;
-
         return [
-            'name' => $this->faker->unique()->randomElement(['Colombia', 'Estados Unidos', 'México', 'Costa Rica', 'Italia', 'Portugal']),
-            'continent_id' => $continents[random_int(0, $continentsCount)]->id,
+            'name' => $this->faker->country,
+            'continent_id' => Continent::factory()->create()->id,
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now()
         ];
