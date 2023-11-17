@@ -17,24 +17,17 @@ class CompanyFactory extends Factory
 
     public function definition(): array
     {
-        $employees = Employee::all();
-        $employeesCount = $employees->count() -1;
-        $sales = Sale::all();
-        $salesCount = $sales->count() -1;
-        $experiences = Experience::all();
-        $experiencesCount = $experiences->count() -1;
-
         return [
-            'name' => $this->faker->unique()->randomElement(['Gorilla Logic', 'Grupo Oruss', 'BairesDev', 'CENTRAL DE DOTACIONES S.A.S.', 'JSG dotaciones y uniformes', 'Juan Preciado', 'Promo select', 'CGP Creativos']),
+            'name' => $this->faker->company,
             'description' => $this->faker->text(),
             'public' => $this->faker->boolean(),
             'multinational' => $this->faker->boolean(),
+            'employee_id' => Employee::factory()->create()->id,
+            'sale_id' => Sale::factory()->create()->id,
+            'experience_id' => Experience::factory()->create()->id,
+            'email' => $this->faker->unique()->safeEmail(),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
-            'employee_id' => $employees[random_int(0, $employeesCount)]->id,
-            'sale_id' => $sales[random_int(0, $salesCount)]->id,
-            'experience_id' => $experiences[random_int(0, $experiencesCount)]->id,
-            'email' => $this->faker->unique()->safeEmail(),
         ];
     }
 }
