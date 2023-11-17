@@ -13,14 +13,11 @@ class CityFactory extends Factory
 
     public function definition(): array
     {
-        $countries = Country::all();
-        $countriesCount = $countries->count() -1;
-
         return [
-            'name' => $this->faker->unique()->randomElement(['Bogotá', 'Barranquilla', 'Medellín', 'Cali', 'Ciudad de México', 'Broomfield', 'San José', 'Lisboa', 'Milán', 'San Francisco', 'Duitama']),
+            'name' => $this->faker->city,
+            'country_id' => Country::factory()->create()->id,
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
-            'country_id' => $countries[random_int(0, $countriesCount)]->id,
         ];
     }
 }
