@@ -13,7 +13,7 @@ class PaymentFactory extends Factory
     public function definition(): array
     {
         return [
-            'detail' => $this->faker->unique()->randomElement(['Contado', 'Crédito 30 días', 'Crédito 60 días']),
+            'detail' => $this->faker->word,
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
         ];

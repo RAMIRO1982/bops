@@ -13,11 +13,7 @@ class ExperienceFactory extends Factory
     public function definition(): array
     {
         return [
-            'detail' => $this->faker->unique()->randomElement([
-                'Menos de 10 años',
-                '10 a 20 años',
-                'Más de 20 años'
-            ]),
+            'detail' => $this->faker->name,
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
         ];

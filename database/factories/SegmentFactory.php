@@ -13,14 +13,11 @@ class SegmentFactory extends Factory
 
     public function definition(): array
     {
-        $services = Service::all();
-        $servicesCount = $services->count() -1;
-
         return [
-            'name' => $this->faker->unique()->randomElement(['Big Data', 'Outsourcing', 'Software', 'Software Engineering', 'Web Development', 'Credenciales bancarias comprometidas', 'Ropa de trabajo', 'Calzado Industrial', 'Seguridad industrial', 'Uniformes para colegio', 'Sudaderas', 'Oficina', 'Textiles', 'Bolsas y maletas', 'Material POP', 'Impresión', 'Display', 'Empaque']),
+            'name' => $this->faker->unique()->word,
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
-            'service_id' => $services[random_int(0, $servicesCount)]->id,
+            'service_id' => Service::factory()->create()->id,
         ];
     }
 }

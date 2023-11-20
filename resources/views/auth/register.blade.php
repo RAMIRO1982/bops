@@ -8,27 +8,47 @@
 
         <form method="POST" action="{{ route('register') }}">
             @csrf
-            <div>
-                <x-label for="name" value="{{ __('Name') }}"/>
-                <x-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required
-                         autofocus autocomplete="name"/>
-            </div>
-            <div class="mt-4">
-                <x-label for="email" value="{{ __('Email') }}"/>
-                <x-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')"
-                         required
-                         autocomplete="username"/>
+            <div class="flex mt-4">
+                <div class="w-1/2 mr-4">
+                    <x-label for="name" value="{{ __('Name') }}"/>
+                    <x-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required
+                             autofocus autocomplete="name"/>
+                </div>
+                <div class="w-1/2">
+                    <x-label for="email" value="{{ __('Email') }}"/>
+                    <x-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')"
+                             required
+                             autocomplete="username"/>
+                </div>
             </div>
             <div class="flex mt-4">
                 <div class="w-1/2 mr-4">
                     <x-label for="company_name" value="{{ __('Company') }}"/>
-                    <x-input id="company_name" class="block mt-1 w-full" type="text" name="company_name"
-                             :value="old('company_name')" required autofocus autocomplete="company_name"/>
+                    <livewire:company-registration/>
                 </div>
                 <div class="w-1/2">
-                    <x-label for="company_position" value="{{ __('Position') }}"/>
-                    <x-input id="company_position" class="block mt-1 w-full" type="text" name="company_position"
-                             :value="old('company_position')" required autofocus autocomplete="company_position"/>
+                    <x-label for="city" value="{{ __('City') }}"/>
+                    <x-input id="city" class="block mt-1 w-full" type="text" name="city"
+                             :value="old('city')" required autofocus autocomplete="city"/>
+                </div>
+            </div>
+            <div class="flex mt-4">
+                <div class="w-1/2 mr-4">
+                    <x-label for="service" value="{{ __('Industry') }}"/>
+                    <x-input id="service" class="block mt-1 w-full" type="text" name="service"
+                             :value="old('service')" required autofocus autocomplete="service"/>
+                </div>
+                <div class="w-1/2">
+                    <x-label for="segment" value="{{ __('Segment') }}"/>
+                    <x-input id="segment" class="block mt-1 w-full" type="text" name="segment"
+                             :value="old('segment')" required autofocus autocomplete="segment"/>
+                </div>
+            </div>
+            <div class="flex mt-4">
+                <div class="w-full">
+                    <x-label for="segment" value="{{ __('How can BOPS help you?') }}"/>
+                    <x-input id="segment" class="block mt-1 w-full" type="text" name="segment"
+                             :value="old('segment')" required autofocus autocomplete="segment"/>
                 </div>
             </div>
 

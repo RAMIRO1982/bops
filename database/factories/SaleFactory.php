@@ -13,7 +13,7 @@ class SaleFactory extends Factory
     public function definition(): array
     {
         return [
-            'detail' => $this->faker->unique()->randomElement(['<10.000', '10.000 - 100.000', '100.000 - 500.000', '500.000 - 1.000.000', '1.000.000 - 5.000.000', '>5M']),
+            'detail' => $this->faker->name,
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
         ];

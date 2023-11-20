@@ -13,7 +13,7 @@ class CertificationFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => $this->faker->unique()->randomElement(['CEH', 'OSCP', 'SANS', 'GPEN']),
+            'name' => $this->faker->word,
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
         ];
