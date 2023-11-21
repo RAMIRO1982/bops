@@ -21,34 +21,12 @@
                              autocomplete="username"/>
                 </div>
             </div>
-            <div class="flex mt-4">
-                <div class="w-1/2 mr-4">
-                    <x-label for="company_name" value="{{ __('Company') }}"/>
-                    <livewire:company-registration/>
-                </div>
-                <div class="w-1/2">
-                    <x-label for="city" value="{{ __('City') }}"/>
-                    <x-input id="city" class="block mt-1 w-full" type="text" name="city"
-                             :value="old('city')" required autofocus autocomplete="city"/>
-                </div>
-            </div>
-            <div class="flex mt-4">
-                <div class="w-1/2 mr-4">
-                    <x-label for="service" value="{{ __('Industry') }}"/>
-                    <x-input id="service" class="block mt-1 w-full" type="text" name="service"
-                             :value="old('service')" required autofocus autocomplete="service"/>
-                </div>
-                <div class="w-1/2">
-                    <x-label for="segment" value="{{ __('Segment') }}"/>
-                    <x-input id="segment" class="block mt-1 w-full" type="text" name="segment"
-                             :value="old('segment')" required autofocus autocomplete="segment"/>
-                </div>
-            </div>
+            <livewire:company-registration/>
             <div class="flex mt-4">
                 <div class="w-full">
-                    <x-label for="segment" value="{{ __('How can BOPS help you?') }}"/>
-                    <x-input id="segment" class="block mt-1 w-full" type="text" name="segment"
-                             :value="old('segment')" required autofocus autocomplete="segment"/>
+                    <x-label for="asdf" value="{{ __('How can BOPS help you?') }}"/>
+                    <x-input id="asdf" class="block mt-1 w-full" type="text" name="asdf"
+                             :value="old('asdf')" required autofocus autocomplete="asdf"/>
                 </div>
             </div>
 

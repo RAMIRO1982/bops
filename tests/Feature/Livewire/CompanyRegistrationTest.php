@@ -19,8 +19,26 @@ it('can search companies', function () {
 
     livewire(CompanyRegistration::class)
         ->set('companyName', 'Bops')
-        ->call('search', 'Bops')
+        ->call('search')
         ->assertSee(['Bops 01', 'Bops 02'])
         ->assertDontSee('Lalal');
 });
 
+it('shows services and segments if the company does not exist', function () {
+
+    Company::factory()->create(['name' => 'Bops 01']);
+
+    livewire(CompanyRegistration::class)
+        ->set('companyName', 'Lala')
+        ->call('selectCompany', 123456, 'Lala')
+        ->assertSee(['Industries', 'Segments']);
+});
+
+it('hide services and segments if the company exists', function () {
+
+    $company = Company::factory()->create(['name' => 'Bops 01']);
+
+    livewire(CompanyRegistration::class)
+        ->call('selectCompany', $company->id, $company->name)
+        ->assertSet('showServiceAndSegment', false);
+});

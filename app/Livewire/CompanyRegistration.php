@@ -2,11 +2,7 @@
 
 namespace App\Livewire;
 
-use App\Models\City;
 use App\Models\Company;
-use App\Models\Continent;
-use App\Models\Country;
-use App\Models\Coverageable;
 use Livewire\Component;
 
 class CompanyRegistration extends Component
@@ -14,9 +10,13 @@ class CompanyRegistration extends Component
     public $companyId = '';
     public $companyName = '';
     public $companies = [];
+    public $showServiceAndSegment = true;
 
     public function search()
     {
+        $this->companyId = '';
+        $this->showServiceAndSegment = true;
+
         if ($this->companyName == '') {
             $this->companies = [];
             return;
@@ -27,11 +27,12 @@ class CompanyRegistration extends Component
             ->get();
     }
 
-    public function selectCompany($id, $name)
+    public function selectCompany($id, $name): void
     {
-        $this->companyId = $id;
         $this->companyName = $name;
+        $this->companyId = $id;
         $this->companies = [];
+        $this->showServiceAndSegment = false;
     }
 
     public function render()
