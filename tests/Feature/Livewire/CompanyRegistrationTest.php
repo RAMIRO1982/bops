@@ -1,6 +1,7 @@
 <?php
 
 use \App\Models\Company;
+use \App\Models\Segment;
 use \App\Livewire\CompanyRegistration;
 use function Pest\Laravel\get;
 use function Pest\Livewire\livewire;
@@ -41,4 +42,12 @@ it('hide services and segments if the company exists', function () {
     livewire(CompanyRegistration::class)
         ->call('selectCompany', $company->id, $company->name)
         ->assertSet('showServiceAndSegment', false);
+});
+
+it('show the the services dropdown', function () {
+
+    $segments = Segment::factory(3)->create();
+
+    livewire(CompanyRegistration::class)
+        ->assertSee([$segments[0]->service->name, $segments[1]->service->name, $segments[2]->service->name]);
 });

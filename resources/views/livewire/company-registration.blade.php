@@ -29,8 +29,13 @@
     <div class="flex mt-4" x-data x-show="$wire.showServiceAndSegment" x-transition.opacity.duration.500ms>
         <div class="w-1/2 mr-4">
             <x-label for="service" value="{{ __('Industries') }}"/>
-            <x-input id="service" class="block mt-1 w-full" type="text" name="service"
-                     :value="old('service')" required autofocus autocomplete="service"/>
+            <select id="service" name="service"
+                    class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1">
+                <option></option>
+                @foreach($services as $service)
+                    <option value="{{ $service->id }}">{{ $service->name }}</option>
+                @endforeach
+            </select>
         </div>
         <div class="w-1/2">
             <x-label for="segment" value="{{ __('Segments') }}"/>

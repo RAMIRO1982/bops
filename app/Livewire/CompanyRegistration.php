@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use App\Models\Company;
+use App\Models\Service;
 use Livewire\Component;
 
 class CompanyRegistration extends Component
@@ -37,6 +38,8 @@ class CompanyRegistration extends Component
 
     public function render()
     {
-        return view('livewire.company-registration');
+        $services = Service::orderBy('name')->get();
+        
+        return view('livewire.company-registration', compact('services'));
     }
 }
