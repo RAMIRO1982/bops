@@ -3,7 +3,6 @@
 namespace App\Livewire;
 
 use App\Models\Company;
-use App\Models\Service;
 use Livewire\Component;
 
 class CompanyRegistration extends Component
@@ -11,12 +10,10 @@ class CompanyRegistration extends Component
     public $companyId = '';
     public $companyName = '';
     public $companies = [];
-    public $showServiceAndSegment = true;
 
     public function search()
     {
-        $this->companyId = '';
-        $this->showServiceAndSegment = true;
+        $this->updateCompanyId();
 
         if ($this->companyName == '') {
             $this->companies = [];
@@ -31,15 +28,18 @@ class CompanyRegistration extends Component
     public function selectCompany($id, $name): void
     {
         $this->companyName = $name;
-        $this->companyId = $id;
+        $this->updateCompanyId($id);
         $this->companies = [];
-        $this->showServiceAndSegment = false;
+    }
+
+    public function updateCompanyId($id = ''): void
+    {
+        $this->companyId = $id;
+        $this->dispatch('company-id-updated', value: $id);
     }
 
     public function render()
     {
-        $services = Service::orderBy('name')->get();
-        
-        return view('livewire.company-registration', compact('services'));
+        return view('livewire.company-registration');
     }
 }
