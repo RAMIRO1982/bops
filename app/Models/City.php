@@ -30,4 +30,13 @@ class City extends Model
     {
         return $this->morphToMany(Company::class, 'coverageable');
     }
+
+    public function getNameWithCountry()
+    {
+        $cityWithCountry = $this->name;
+        if (isset($this->country)) {
+            $cityWithCountry .= " ({$this->country->name})";
+        }
+        return $cityWithCountry;
+    }
 }
