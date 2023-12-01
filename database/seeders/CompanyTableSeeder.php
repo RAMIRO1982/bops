@@ -10,6 +10,7 @@ use App\Models\Country;
 use App\Models\Employee;
 use App\Models\Experience;
 use App\Models\Keyword;
+use App\Models\Need;
 use App\Models\Payment;
 use App\Models\Rating;
 use App\Models\Sale;
@@ -60,7 +61,9 @@ class CompanyTableSeeder extends Seeder
             $company->keywords()->attach(Keyword::factory()->create());
         });
 
-        User::create([
+//        Need::factory()->count(3)->create();
+
+        User::factory()->create([
             'name' => 'Ramiro Rimoldi',
             'email' => 'ramirorimoldi@gmail.com',
             'password' => bcrypt('password'),
