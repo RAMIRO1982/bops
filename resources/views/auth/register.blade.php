@@ -98,15 +98,22 @@
                 <livewire:service-registration/>
                 <div class="w-1/2">
                     <x-label for="segments" value="{{ __('Segments') }}"/>
-                    <select x-ref="select" :multiple="multiple" id="segments" name="segments"
+                    <select x-ref="select" :multiple="multiple" id="segments" name="segments" class=""
                             x-on:new-segments.window="options = updateSegments($event.detail[0])"></select>
                 </div>
             </div>
             <div class="flex mt-4">
                 <div class="w-full">
-                    <x-label for="asdf" value="{{ __('How can BOPS help you?') }}"/>
-                    <x-input id="asdf" class="block mt-1 w-full" type="text" name="asdf"
-                             :value="old('asdf')" required autofocus autocomplete="asdf"/>
+                    <x-label for="need" value="{{ __('How can BOPS help you?') }}"/>
+                    <select id="need" name="need"
+                            class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1"
+                            required autofocus>
+                        @php $needs = \App\Models\Need::all(); @endphp
+                        <option value=""></option>
+                        @foreach($needs as $need)
+                            <option value="{{ $need->id }}">{{ $need->name }}</option>
+                        @endforeach
+                    </select>
                 </div>
             </div>
 
