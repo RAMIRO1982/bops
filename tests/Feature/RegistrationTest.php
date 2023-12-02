@@ -3,6 +3,9 @@
 namespace Tests\Feature;
 
 use App\Models\City;
+use App\Models\Company;
+use App\Models\Need;
+use App\Models\Segment;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Fortify\Features;
@@ -34,6 +37,12 @@ class RegistrationTest extends TestCase
             ->assertSee($city->name);
     }
 
+    public function test_registration_has_how_can_bops_help_you(): void
+    {
+        $this->get('/register')
+            ->assertSee('How can BOPS help you?');
+    }
+
     public function test_registration_screen_cannot_be_rendered_if_support_is_disabled(): void
     {
         if (Features::enabled(Features::registration())) {
@@ -47,7 +56,7 @@ class RegistrationTest extends TestCase
         $response->assertStatus(404);
     }
 
-    public function test_new_users_can_register(): void
+    public function test_new_users_without_a_registered_company_can_register(): void
     {
         if (!Features::enabled(Features::registration())) {
             $this->markTestSkipped('Registration support is not enabled.');
@@ -55,13 +64,46 @@ class RegistrationTest extends TestCase
             return;
         }
 
+        $segments = Segment::factory()->count(2)->create();
+
         $response = $this->post('/register', [
             'name' => 'Test User',
             'email' => 'test@example.com',
+            'company' => 'Test Company',
+            'company_id' => '',
+            'city_id' => City::factory()->create()->toArray(),
+            'service_id' => $segments[0]->service_id,
+            'segments' => [$segments[0]->id, $segments[1]->id],
+            'need_id' => Need::factory()->create()->id,
             'password' => 'password',
             'password_confirmation' => 'password',
-            'company_name' => 'Test Company',
-            'company_position' => 'Test Position',
+            'terms' => Jetstream::hasTermsAndPrivacyPolicyFeature(),
+        ]);
+
+        $this->assertAuthenticated();
+        $response->assertRedirect(RouteServiceProvider::HOME);
+    }
+
+    public function test_new_users_with_a_registered_company_can_register(): void
+    {
+        if (!Features::enabled(Features::registration())) {
+            $this->markTestSkipped('Registration support is not enabled.');
+
+            return;
+        }
+
+        $company = Company::factory()->create();
+
+        $response = $this->post('/register', [
+            'name' => 'Test User',
+            'email' => 'test@example.com',
+            'city_id' => City::factory()->create()->toArray(),
+            'company' => $company->name,
+            'company_id' => $company->id,
+            'segments' => null,
+            'need_id' => Need::factory()->create()->id,
+            'password' => 'password',
+            'password_confirmation' => 'password',
             'terms' => Jetstream::hasTermsAndPrivacyPolicyFeature(),
         ]);
 

@@ -23,10 +23,10 @@
             </div>
             <div class="flex mt-4">
                 <div class="w-1/2 mr-4">
-                    <x-label for="city" value="{{ __('City') }}"/>
+                    <x-label for="city_id" value="{{ __('City') }}"/>
                     <div x-data="cityDropdown"
                          class="max-w-xs w-full">
-                        <div x-combobox x-model="selected">
+                        <div x-combobox name="city_id" x-model="selected">
                             <div
                                 class="mt-1 relative rounded-md focus-within:ring-2 focus-within:ring-indigo-500 focus:ring-indigo-500 shadow-sm">
                                 <div
@@ -36,7 +36,7 @@
                                         :display-value="framework => framework.name"
                                         @change="query = $event.target.value;"
                                         class="border-none p-0 focus:outline-none focus:ring-0 w-[90%]"
-                                        placeholder="{{ old('city') ?? "Search..."}}"
+                                        placeholder="Search..."
                                         name="city"
                                         id="city"
                                         required autofocus
@@ -92,20 +92,21 @@
                 </div>
             </div>
             <div class="flex mt-4"
-                 @company-id-updated.window="($event.detail.value === '') ? $el.classList.remove('hidden') : $el.classList.add('hidden')"
-                 x-data="segmentsDropdown"
+                 @company-id-updated.window="serviceSegmentsBlock($event.detail.value)"
+                 x-data="segmentsDropdown" id="serviceSegmentBlock"
             >
                 <livewire:service-registration/>
                 <div class="w-1/2">
                     <x-label for="segments" value="{{ __('Segments') }}"/>
-                    <select x-ref="select" :multiple="multiple" id="segments" name="segments" class=""
-                            x-on:new-segments.window="options = updateSegments($event.detail[0])"></select>
+                    <select x-ref="segments" :multiple="multiple" name="segments[]"
+                            x-on:new-segments.window="options = updateSegments($event.detail[0])"
+                            autocomplete="segments"></select>
                 </div>
             </div>
             <div class="flex mt-4">
                 <div class="w-full">
-                    <x-label for="need" value="{{ __('How can BOPS help you?') }}"/>
-                    <select id="need" name="need"
+                    <x-label for="need_id" value="{{ __('How can BOPS help you?') }}"/>
+                    <select id="need_id" name="need_id"
                             class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1"
                             required autofocus>
                         @php $needs = \App\Models\Need::all(); @endphp
@@ -199,8 +200,7 @@
                 options: [],
                 init() {
                     this.$nextTick(() => {
-                        let choices = new Choices(this.$refs.select)
-
+                        let choices = new Choices(this.$refs.segments)
                         let refreshChoices = () => {
                             let selection = this.multiple ? this.value : [this.value]
 
@@ -214,15 +214,42 @@
 
                         refreshChoices()
 
-                        this.$refs.select.addEventListener('change', () => {
-                            this.value = choices.getValue(true)
+                        this.$refs.segments.addEventListener('change', () => {
+                            this.value = choices.getValue(true);
                         })
 
                         this.$watch('value', () => refreshChoices())
                         this.$watch('options', () => refreshChoices())
+                        let segmentHiddenInput = document.getElementsByName('search_terms')[0];
+                        segmentHiddenInput.required = 'required';
+                        segmentHiddenInput.classList.add('w-full', 'rounded-md');
+
                     })
-                }
+                },
             };
+
+            let segments = document.getElementsByName('segments[]')[0];
+            segments.addEventListener('change', () => {
+                if (segments.value) {
+                    document.getElementsByName('search_terms')[0].required = '';
+                } else {
+                    document.getElementsByName('search_terms')[0].required = 'required';
+                }
+            });
+
+            function serviceSegmentsBlock(companyId) {
+                let serviceSegmentBlock = document.getElementById('serviceSegmentBlock');
+                if ((companyId === '')) {
+                    serviceSegmentBlock.classList.remove('hidden');
+                    document.getElementsByName('service_id')[0].required = 'required';
+                    document.getElementsByName('search_terms')[0].required = 'required';
+                } else {
+                    serviceSegmentBlock.classList.add('hidden');
+                    document.getElementsByName('service_id')[0].required = '';
+                    document.getElementsByName('search_terms')[0].required = '';
+                }
+
+            }
         </script>
     @endpush
 </x-guest-layout>

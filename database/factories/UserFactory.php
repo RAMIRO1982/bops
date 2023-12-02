@@ -2,6 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\City;
+use App\Models\Company;
 use App\Models\Need;
 use App\Models\Team;
 use App\Models\User;
@@ -32,6 +34,8 @@ class UserFactory extends Factory
             'profile_photo_path' => null,
             'current_team_id' => null,
             'need_id' => Need::factory()->create()->id,
+            'company_id' => Company::factory()->create()->id,
+            'city_id' => City::factory()->create()->id,
         ];
     }
 

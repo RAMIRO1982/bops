@@ -1,10 +1,10 @@
 <div>
-    <x-label for="company_name" value="{{ __('Company') }}"/>
-    <x-input id="company_name" class="block mt-1 w-full" type="text" name="company_name"
+    <x-label for="company" value="{{ __('Company') }}"/>
+    <x-input id="company" class="block mt-1 w-full" type="text" name="company"
              wire:keyup.debounce="search" wire:model="companyName"
              :value="old('company')" required autofocus autocomplete="off"/>
 
-    <x-input id="company_id" type="hidden" name="company_id" :value="old('company_id')"
+    <x-input type="hidden" name="company_id" :value="old('company_id') ?? $companyId"
              wire:model="companyId"/>
 
     <div class="absolute z-50 bg-gray-500 text-xs rounded w-64 mt-2">
