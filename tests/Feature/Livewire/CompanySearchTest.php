@@ -105,7 +105,7 @@ it('see the company that has the service I searched it', function () {
         ->assertSee($fakeBops->name);
 });
 
-it('see the company that has the segment I searched it', function () {
+it('see the company that has the segment I chose in the dropdown it', function () {
     // Given 3 company
     Experience::factory()->count(3)->create();
     Sale::factory()->count(6)->create();
@@ -121,13 +121,28 @@ it('see the company that has the segment I searched it', function () {
         ->has(\App\Models\Segment::factory()->count(3))
         ->create();
 
-    // When I search a segment, I should see the company details that has the segment in the search results
+    // When I chose a segment, I should see the company details that has the segment in the search results
     Livewire::test(CompanySearch::class)
         ->set('selectedSegments', [$fakeBops->segments[0]->id])
         ->assertSet('selectedSegments', [$fakeBops->segments[0]->id])
         ->assertSee($fakeBops->name)
         ->assertDontSee($companies[0]->name)
         ->assertDontSee($companies[1]->name);
+});
+
+it('see the company that has the segment I searched', function () {
+    // Given 3 company
+    $companies = \App\Models\Company::factory()
+        ->count(3)
+        ->has(\App\Models\Segment::factory()->count(3))
+        ->create();
+
+    // When I search a segment, I should see the company details that has the segment in the search results
+    Livewire::test(CompanySearch::class)
+        ->set('search', $companies[0]->segments->first()->name)
+        ->assertSee($companies[0]->name)
+        ->assertDontSee($companies[1]->name)
+        ->assertDontSee($companies[2]->name);
 });
 
 it('see the company that has the location I searched it', function () {

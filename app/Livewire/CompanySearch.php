@@ -123,8 +123,12 @@ class CompanySearch extends Component
                 ->when($this->selectedPayments, fn($query) => $query->whereHas('payments',
                     fn($query) => $query->whereIn('payment_id', $this->selectedPayments)))
                 ->when($this->search, function ($query) {
-                    return $query->whereHas('keywords', fn($query) => $query->where('name', $this->search))
-                        ->orWhere('name', 'like', "%{$this->search}%");
+                    return $query->where('name', 'like', "%{$this->search}%")
+                        ->orWhere(function ($query) {
+                            $query->whereHas('keywords', fn($query) => $query->where('name', $this->search))
+                                ->orWhereHas('segments', fn($query) => $query->where('name', $this->search));
+                        });
+
                 })
                 ->paginate(5)
         ]);
