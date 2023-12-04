@@ -140,7 +140,7 @@
             </div>
             <div class="mt-8">
                 <div class="flex">
-                    <livewire:company-search/>
+                    <livewire:company-table/>
                 </div>
             </div>
         </div>

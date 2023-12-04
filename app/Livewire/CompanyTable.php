@@ -13,16 +13,16 @@ use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
 
-class CompanySearch extends Component
+class CompanyTable extends Component
 {
     use WithPagination;
 
-    public string $search = '';
+    public $companyId = null;
+    public $keywordId = null;
 
     #[Url(as: 'industrias')]
     public array $selectedServices = [];
 
-    #[Url(as: 'segmentos')]
     public array $selectedSegments = [];
 
     #[Url(as: 'ubicaciones')]
@@ -55,7 +55,6 @@ class CompanySearch extends Component
     #[On('clear-filters')]
     public function clearFilters(): void
     {
-        $this->search = '';
         $this->selectedServices = [];
         $this->selectedSegments = [];
         $this->selectedLocations = [];
@@ -69,16 +68,43 @@ class CompanySearch extends Component
         $this->selectedPayments = [];
     }
 
-    #[On('update-search')]
-    public function updateSearch($search): void
+    #[On('select-company')]
+    public function selectCompany($id): void
     {
-        $this->search = $search;
+        $this->companyId = $id;
+    }
+
+    #[On('select-keyword')]
+    public function selectKeyword($id): void
+    {
+        $this->keywordId = $id;
+    }
+
+    #[On('select-segment')]
+    public function selectSegment($id): void
+    {
+        if (is_null($id)) {
+            $this->selectedSegments = [];
+            return;
+        }
+
+        if (!in_array($id, $this->selectedSegments)) {
+            $this->selectedSegments[] = $id;
+        }
     }
 
     public function render()
     {
-        return view('livewire.company-search', [
+        return view('livewire.company-table', [
             'companies' => Company::with('ratings')
+                ->when($this->companyId, function ($query) {
+                    $query->where('id', $this->companyId);
+                })
+                ->when($this->keywordId, function ($query) {
+                    $query->whereHas('keywords', function ($query) {
+                        $query->where('keywords.id', $this->keywordId);
+                    });
+                })
                 ->when($this->selectedServices, function ($query) {
                     $query->whereHas('segments.service', fn($query) => $query->whereIn('id', $this->selectedServices));
                 })
@@ -122,14 +148,6 @@ class CompanySearch extends Component
                     fn($query) => $query->whereIn('certifications.id', $this->selectedCertifications)))
                 ->when($this->selectedPayments, fn($query) => $query->whereHas('payments',
                     fn($query) => $query->whereIn('payment_id', $this->selectedPayments)))
-                ->when($this->search, function ($query) {
-                    return $query->where('name', 'like', "%{$this->search}%")
-                        ->orWhere(function ($query) {
-                            $query->whereHas('keywords', fn($query) => $query->where('name', $this->search))
-                                ->orWhereHas('segments', fn($query) => $query->where('name', $this->search));
-                        });
-
-                })
                 ->paginate(5)
         ]);
     }

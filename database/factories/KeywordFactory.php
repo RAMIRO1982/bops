@@ -13,7 +13,7 @@ class KeywordFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => $this->faker->word,
+            'name' => $this->faker->sentence(2),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
         ];

@@ -14,7 +14,7 @@ class SegmentFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => $this->faker->unique()->word,
+            'name' => $this->faker->unique()->sentence(2),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
             'service_id' => Service::factory()->create()->id,
