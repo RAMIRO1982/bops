@@ -11,24 +11,22 @@ class CompanySearcher extends Component
 
     public function clearSuggestions(): void
     {
+        $this->inputSearch = '';
         $this->suggestions = [];
     }
 
-    public function setSuggestion($id = null, $name = '', $type = ''): void
+    public function setSuggestion($id = null, $type = ''): void
     {
-        $this->inputSearch = $name;
-        $this->suggestions = [];
+        $this->clearSuggestions();
         $companyId = null;
         $keywordId = null;
         $segmentId = null;
 
         if ($type == 'Company') {
             $companyId = $id;
-        }
-        if ($type == 'Keyword') {
+        } elseif ($type == 'Keyword') {
             $keywordId = $id;
-        }
-        if ($type == 'Segment') {
+        } elseif ($type == 'Segment') {
             $segmentId = $id;
         }
 
@@ -40,7 +38,7 @@ class CompanySearcher extends Component
     public function search()
     {
         if ($this->inputSearch == '') {
-            $this->setSuggestion();
+            $this->clearSuggestions();
             return;
         }
 

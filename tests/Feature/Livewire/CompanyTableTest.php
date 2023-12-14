@@ -199,7 +199,6 @@ it('see the company selected by id', function () {
     // When I set a company, I should see the company details in the search results
     Livewire::test(CompanyTable::class)
         ->call('selectCompany', $companies[0]->id)
-        ->assertSet('companyId', $companies[0]->id)
         ->assertSee($companies[0]->name)
         ->assertDontSee($companies[1]->name)
         ->assertDontSee($companies[2]->name);
@@ -238,4 +237,26 @@ it('see the company that has a segment which was selected by id', function () {
         ->assertSee($companies[0]->name)
         ->assertDontSee($companies[1]->name)
         ->assertDontSee($companies[2]->name);
+});
+
+it('if the user searched a company, we can see it under the filters', function () {
+    // Given 3 companies
+    $companies = \App\Models\Company::factory()->count(3)->create();
+
+    // When I search a company, I should see it under the filters
+    Livewire::test(CompanyTable::class)
+        ->set('company', $companies[0])
+        ->assertSee($companies[0]->name)
+        ->assertSee('Remove company');
+});
+
+it('when we click to remove a searched company, we will not see the remove company button', function () {
+    // Given 3 companies
+    $companies = \App\Models\Company::factory()->count(3)->create();
+
+    // When I click to remove the company, I should not see the remove company button
+    Livewire::test(CompanyTable::class)
+        ->set('company', $companies[0])
+        ->call('removeCompany')
+        ->assertDontSee('Remove company');
 });

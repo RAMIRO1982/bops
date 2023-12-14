@@ -59,28 +59,28 @@ it('we can select a segment from the list', function () {
     // Given 3 segments
     $segments = \App\Models\Segment::factory()->count(3)->create();
 
-    // When I click a segment from the list, I should see the segment in the search list
+    // When I click a segment from the list, then should be dispatched the segment to the CompanyTable component
     Livewire::test(\App\Livewire\CompanySearcher::class)
-        ->call('setSuggestion', $segments[0]->id, $segments[0]->name, 'Segment')
-        ->assertSet('inputSearch', $segments[0]->name);
+        ->call('setSuggestion', $segments[0]->id, 'Segment')
+        ->assertDispatched('select-segment', $segments[0]->id);
 });
 
 it('we can select a keyword from the list', function () {
     // Given 3 keywords
     $keywords = \App\Models\Keyword::factory()->count(3)->create();
 
-    // When I click a segment from the list, I should see the segment in the search list
+    // When I click a segment from the list, then should be dispatched the keyword to the CompanyTable component
     Livewire::test(\App\Livewire\CompanySearcher::class)
-        ->call('setSuggestion', $keywords[0]->id, $keywords[0]->name, 'Keyword')
-        ->assertSet('inputSearch', $keywords[0]->name);
+        ->call('setSuggestion', $keywords[0]->id, 'Keyword')
+        ->assertDispatched('select-keyword', $keywords[0]->id);
 });
 
 it('we can select a company from the list', function () {
     // Given 3 companies
     $companies = \App\Models\Company::factory()->count(3)->create();
 
-    // When I click a segment from the list, I should see the segment in the search list
+    // When I click a segment from the list, then should be dispatched the company to the CompanyTable component
     Livewire::test(\App\Livewire\CompanySearcher::class)
-        ->call('setSuggestion', $companies[0]->id, $companies[0]->name, 'Company')
-        ->assertSet('inputSearch', $companies[0]->name);
+        ->call('setSuggestion', $companies[0]->id, 'Company')
+        ->assertDispatched('select-company', $companies[0]->id);
 });

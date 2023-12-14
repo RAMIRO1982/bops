@@ -17,7 +17,7 @@ class CompanyTable extends Component
 {
     use WithPagination;
 
-    public $companyId = null;
+    public $company = null;
     public $keywordId = null;
 
     #[Url(as: 'industrias')]
@@ -71,7 +71,12 @@ class CompanyTable extends Component
     #[On('select-company')]
     public function selectCompany($id): void
     {
-        $this->companyId = $id;
+        $this->company = Company::find($id);
+    }
+
+    public function removeCompany(): void
+    {
+        $this->company = null;
     }
 
     #[On('select-keyword')]
@@ -97,8 +102,8 @@ class CompanyTable extends Component
     {
         return view('livewire.company-table', [
             'companies' => Company::with('ratings')
-                ->when($this->companyId, function ($query) {
-                    $query->where('id', $this->companyId);
+                ->when($this->company, function ($query) {
+                    $query->where('id', $this->company->id);
                 })
                 ->when($this->keywordId, function ($query) {
                     $query->whereHas('keywords', function ($query) {

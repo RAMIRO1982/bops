@@ -18,7 +18,7 @@
                     @foreach($suggestions as $suggestion)
                         <li class="border-b border-gray-700">
                             <a href="#"
-                               wire:click.prevent="setSuggestion({{ $suggestion->id }}, '{{ $suggestion->name }}', '{{ $suggestion->type }}')"
+                               wire:click.prevent="setSuggestion({{ $suggestion->id }}, '{{ $suggestion->type }}')"
                                class="block hover:bg-gray-700 flex items-center transition easy-in-out duration-100 px-3 py-1 text-white">{{ $suggestion->name }}</a>
                         </li>
                     @endforeach
