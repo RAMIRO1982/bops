@@ -8,17 +8,19 @@ use App\Models\Continent;
 use App\Models\Country;
 
 use App\Models\Coverageable;
+use App\Models\Keyword;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
+use phpDocumentor\Reflection\Types\Collection;
 
 class CompanyTable extends Component
 {
     use WithPagination;
 
     public $company = null;
-    public $keywordId = null;
+    public $keywords = [];
 
     #[Url(as: 'industrias')]
     public array $selectedServices = [];
@@ -82,7 +84,16 @@ class CompanyTable extends Component
     #[On('select-keyword')]
     public function selectKeyword($id): void
     {
-        $this->keywordId = $id;
+        $this->keywords[] = Keyword::find($id);
+    }
+
+    public function removeKeyword($id): void
+    {
+        foreach ($this->keywords as $key => $keyword) {
+            if ($keyword->id === $id) {
+                unset($this->keywords[$key]);
+            }
+        }
     }
 
     #[On('select-segment')]
@@ -105,9 +116,16 @@ class CompanyTable extends Component
                 ->when($this->company, function ($query) {
                     $query->where('id', $this->company->id);
                 })
-                ->when($this->keywordId, function ($query) {
+                ->when($this->keywords, function ($query) {
                     $query->whereHas('keywords', function ($query) {
-                        $query->where('keywords.id', $this->keywordId);
+                        $keywords = collect($this->keywords)->filter()
+                            ->map(function (Keyword $keyword) {
+                                return $keyword->id;
+                            });
+
+                        if ($keywords->count() > 0) {
+                            $query->whereIn('keywords.id', $keywords);
+                        }
                     });
                 })
                 ->when($this->selectedServices, function ($query) {

@@ -216,7 +216,6 @@ it('see the company that has a keyword which was selected by id', function () {
     // When I set a keyword, I should see the company that has that keyword in the search results
     Livewire::test(CompanyTable::class)
         ->call('selectKeyword', $keyword->id)
-        ->assertSet('keywordId', $keyword->id)
         ->assertSee($companies[0]->name)
         ->assertDontSee($companies[1]->name)
         ->assertDontSee($companies[2]->name);
@@ -259,4 +258,31 @@ it('when we click to remove a searched company, we will not see the remove compa
         ->set('company', $companies[0])
         ->call('removeCompany')
         ->assertDontSee('Remove company');
+});
+
+it('if the user searched a keyword, we can see it under the filters', function () {
+
+    // Given 3 companies and 1 keyword
+    $companies = \App\Models\Company::factory()->count(3)->create();
+    $keyword = \App\Models\Keyword::factory()->create();
+    $companies[0]->keywords()->attach($keyword);
+
+    // When I search a keyword, I should see it under the filters
+    Livewire::test(CompanyTable::class)
+        ->set('keywords', [$keyword])
+        ->assertSee($keyword->name)
+        ->assertSee('Remove keyword');
+});
+
+it('when we click to remove a selected keyword, we wont see the remove keyword button', function () {
+    // Given 3 companies and 1 keyword
+    $companies = \App\Models\Company::factory()->count(3)->create();
+    $keyword = \App\Models\Keyword::factory()->create();
+    $companies[0]->keywords()->attach($keyword);
+
+    // When I click to remove the company, I should not see the remove company button
+    Livewire::test(CompanyTable::class)
+        ->set('company', $companies[0])
+        ->call('removeKeyword', $keyword->id)
+        ->assertDontSee('Remove keyword');
 });

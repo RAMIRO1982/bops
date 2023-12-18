@@ -18,21 +18,14 @@ class CompanySearcher extends Component
     public function setSuggestion($id = null, $type = ''): void
     {
         $this->clearSuggestions();
-        $companyId = null;
-        $keywordId = null;
-        $segmentId = null;
 
         if ($type == 'Company') {
-            $companyId = $id;
+            $this->dispatch('select-company', $id)->to(CompanyTable::class);
         } elseif ($type == 'Keyword') {
-            $keywordId = $id;
+            $this->dispatch('select-keyword', $id)->to(CompanyTable::class);
         } elseif ($type == 'Segment') {
-            $segmentId = $id;
+            $this->dispatch('select-segment', $id)->to(CompanyTable::class);
         }
-
-        $this->dispatch('select-company', $companyId)->to(CompanyTable::class);
-        $this->dispatch('select-keyword', $keywordId)->to(CompanyTable::class);
-        $this->dispatch('select-segment', $segmentId)->to(CompanyTable::class);
     }
 
     public function search()
