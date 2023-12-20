@@ -9,6 +9,7 @@ use App\Models\Country;
 
 use App\Models\Coverageable;
 use App\Models\Keyword;
+use App\Models\Segment;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -99,14 +100,11 @@ class CompanyTable extends Component
     #[On('select-segment')]
     public function selectSegment($id): void
     {
-        if (is_null($id)) {
-            $this->selectedSegments = [];
-            return;
-        }
-
         if (!in_array($id, $this->selectedSegments)) {
             $this->selectedSegments[] = $id;
         }
+
+        $this->dispatch('segment-selected', $id);
     }
 
     public function render()
@@ -132,7 +130,9 @@ class CompanyTable extends Component
                     $query->whereHas('segments.service', fn($query) => $query->whereIn('id', $this->selectedServices));
                 })
                 ->when($this->selectedSegments, function ($query) {
-                    $query->whereHas('segments', fn($query) => $query->whereIn('segments.id', $this->selectedSegments));
+                    $query->whereHas('segments', function ($query) {
+                        $query->whereIn('segments.id', $this->selectedSegments);
+                    });
                 })
                 ->when($this->selectedLocations, fn($query) => $query->whereHas('locations',
                     fn($query) => $query->whereIn('city_id', $this->selectedLocations)))

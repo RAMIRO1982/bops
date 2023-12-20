@@ -15,6 +15,7 @@
                 </svg>
             </button>
         @endif
+
         @foreach($keywords as $keyword)
             @if($keyword)
                 <button type="button" wire:key="{{ $keyword->id }}"
@@ -178,6 +179,7 @@
                 @this.
                 set('selectedPayments', e.value);
             });
-        });
+        })
+        ;
     </script>
 @endpush

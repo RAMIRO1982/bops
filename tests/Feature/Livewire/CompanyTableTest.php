@@ -149,20 +149,20 @@ it('see the company that has the experience range I searched it', function () {
 
 it('set no filter after click Clean filters button', function () {
     // Given set search input, services, segments, locations, coverages and experiences, after click Clean filters button, all filters should be empty
+    $segment = \App\Models\Segment::factory()->create();
     Livewire::test(CompanyTable::class)
         ->set('selectedServices', [1])
-        ->set('selectedSegments', [1])
+        ->call('selectSegment', $segment->id)
         ->set('selectedLocations', [1])
         ->set('selectedCoverages', [1])
         ->set('selectedExperiences', [1])
         ->assertSet('selectedServices', [1])
-        ->assertSet('selectedSegments', [1])
         ->assertSet('selectedLocations', [1])
         ->assertSet('selectedCoverages', [1])
         ->assertSet('selectedExperiences', [1])
         ->dispatch('clear-filters')
         ->assertNotSet('selectedServices', [1])
-        ->assertNotSet('selectedSegments', [1])
+        ->assertSet('selectedSegments', [])
         ->assertNotSet('selectedLocations', [1])
         ->assertNotSet('selectedCoverages', [1])
         ->assertNotSet('selectedExperiences', [1]);
@@ -280,9 +280,23 @@ it('when we click to remove a selected keyword, we wont see the remove keyword b
     $keyword = \App\Models\Keyword::factory()->create();
     $companies[0]->keywords()->attach($keyword);
 
-    // When I click to remove the company, I should not see the remove company button
+    // When I click to remove the keyword, I should not see the remove keyword button
     Livewire::test(CompanyTable::class)
         ->set('company', $companies[0])
         ->call('removeKeyword', $keyword->id)
         ->assertDontSee('Remove keyword');
+});
+
+it('if the user searched a segment, we can see it under the filters', function () {
+
+    // Given 3 companies and 1 segment
+    $companies = \App\Models\Company::factory()->count(3)->create();
+    $segment = \App\Models\Segment::factory()->create();
+    $companies[0]->segments()->attach($segment);
+
+    // When I search a segment, I should see it under the filters
+    Livewire::test(CompanyTable::class)
+        ->call('selectSegment', $segment->id)
+        ->assertSee($segment->name)
+        ->assertDispatched('segment-selected', $segment->id);
 });

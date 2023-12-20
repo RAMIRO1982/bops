@@ -24,6 +24,12 @@ if (document.getElementById('selectedSegments') !== null) {
     window.clearSegments = function () {
         selectedSegments.setValue('');
     };
+
+    document.addEventListener('segment-selected', (e) => {
+        let values = selectedSegments.value;
+        values.push(e.detail[0].toString());
+        selectedSegments.setValue(values);
+    });
 }
 if (document.getElementById('selectedLocations') !== null) {
     const selectedLocations = new Select(document.getElementById('selectedLocations'));
