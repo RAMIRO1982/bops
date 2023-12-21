@@ -84,3 +84,16 @@ it('we can select a company from the list', function () {
         ->call('setSuggestion', $companies[0]->id, 'Company')
         ->assertDispatched('select-company', $companies[0]->id);
 });
+
+it('when we search something, then we always see a call to action to Supplier request', function () {
+    // Given 10 companies
+    $companies = \App\Models\Company::factory()->count(10)->create();
+
+    // When I search for a company, then I should see the call to action to Supplier request
+    Livewire::test(\App\Livewire\CompanySearcher::class)
+        ->set('inputSearch', 'a')
+        ->call('search')
+        ->assertSee('request-supplier-option');
+    // Then
+
+});

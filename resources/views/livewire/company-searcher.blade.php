@@ -22,6 +22,20 @@
                                class="block hover:bg-gray-700 flex items-center transition easy-in-out duration-100 px-3 py-1 text-white">{{ $suggestion->name }}</a>
                         </li>
                     @endforeach
+                    @if(!empty($inputSearch))
+                        <li class="border-b border-gray-700">
+                            <a type="button" href="@auth # @else {{ route('login') }} @endauth"
+                               data-te-toggle="modal"
+                               data-te-target="#createSupplierRequestModal"
+                               class="request-supplier-option block bg-blue-600 hover:bg-blue-500 flex items-center
+                            transition easy-in-out duration-100 px-3 py-1 text-white supplier-option text-center
+                            text-[14px] cursor-pointer">
+                                <div>Can't find what you need? Try <span class="underline font-bold">Request
+                                        Suppliers</span>
+                                </div>
+                            </a>
+                        </li>
+                    @endif
                 </ul>
             </div>
         </div>
