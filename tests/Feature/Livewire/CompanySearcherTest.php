@@ -62,7 +62,7 @@ it('we can select a segment from the list', function () {
     // When I click a segment from the list, then should be dispatched the segment to the CompanyTable component
     Livewire::test(\App\Livewire\CompanySearcher::class)
         ->call('setSuggestion', $segments[0]->id, 'Segment')
-        ->assertDispatched('select-segment', $segments[0]->id);
+        ->assertDispatched('add-selected-segment', $segments[0]->id);
 });
 
 it('we can select a keyword from the list', function () {
@@ -72,7 +72,7 @@ it('we can select a keyword from the list', function () {
     // When I click a segment from the list, then should be dispatched the keyword to the CompanyTable component
     Livewire::test(\App\Livewire\CompanySearcher::class)
         ->call('setSuggestion', $keywords[0]->id, 'Keyword')
-        ->assertDispatched('select-keyword', $keywords[0]->id);
+        ->assertDispatched('add-selected-keyword', $keywords[0]->id);
 });
 
 it('we can select a company from the list', function () {
@@ -82,7 +82,7 @@ it('we can select a company from the list', function () {
     // When I click a segment from the list, then should be dispatched the company to the CompanyTable component
     Livewire::test(\App\Livewire\CompanySearcher::class)
         ->call('setSuggestion', $companies[0]->id, 'Company')
-        ->assertDispatched('select-company', $companies[0]->id);
+        ->assertDispatched('add-selected-company', $companies[0]->id);
 });
 
 it('when we search something, then we always see a call to action to Supplier request', function () {

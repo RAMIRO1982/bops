@@ -78,8 +78,8 @@ it('see the company that has the segment I chose in the dropdown it', function (
 
     // When I chose a segment, I should see the company details that has the segment in the search results
     Livewire::test(CompanyTable::class)
-        ->set('selectedSegments', [$fakeBops->segments[0]->id])
-        ->assertSet('selectedSegments', [$fakeBops->segments[0]->id])
+        ->call('setSelectedSegments', [$fakeBops->segments[0]->id])
+        ->assertSet('segments', [$fakeBops->segments[0]->id])
         ->assertSee($fakeBops->name)
         ->assertDontSee($companies[0]->name)
         ->assertDontSee($companies[1]->name);
@@ -104,8 +104,8 @@ it('see the company that has the location I searched it', function () {
 
     // When I search a city, I should see the company details that has the city in the search results
     Livewire::test(CompanyTable::class)
-        ->set('selectedLocations', [$fakeBops->locations[0]->id])
-        ->assertSet('selectedLocations', [$fakeBops->locations[0]->id])
+        ->call('setSelectedLocations', [$fakeBops->locations[0]->id])
+        ->assertSet('locations', [$fakeBops->locations[0]->id])
         ->assertSee($fakeBops->name)
         ->assertDontSee($companies[0]->name)
         ->assertDontSee($companies[1]->name);
@@ -151,21 +151,21 @@ it('set no filter after click Clean filters button', function () {
     // Given set search input, services, segments, locations, coverages and experiences, after click Clean filters button, all filters should be empty
     $segment = \App\Models\Segment::factory()->create();
     Livewire::test(CompanyTable::class)
-        ->set('selectedServices', [1])
-        ->call('selectSegment', $segment->id)
-        ->set('selectedLocations', [1])
-        ->set('selectedCoverages', [1])
-        ->set('selectedExperiences', [1])
-        ->assertSet('selectedServices', [1])
-        ->assertSet('selectedLocations', [1])
-        ->assertSet('selectedCoverages', [1])
-        ->assertSet('selectedExperiences', [1])
+        ->set('industries', [1])
+        ->call('setSelectedSegments', [$segment->id])
+        ->set('locations', [1])
+        ->set('coverages', [1])
+        ->set('experiences', [1])
+        ->assertSet('industries', [1])
+        ->assertSet('locations', [1])
+        ->assertSet('coverages', [1])
+        ->assertSet('experiences', [1])
         ->dispatch('clear-filters')
-        ->assertNotSet('selectedServices', [1])
-        ->assertSet('selectedSegments', [])
-        ->assertNotSet('selectedLocations', [1])
-        ->assertNotSet('selectedCoverages', [1])
-        ->assertNotSet('selectedExperiences', [1]);
+        ->assertNotSet('industries', [1])
+        ->assertSet('segments', [])
+        ->assertNotSet('locations', [1])
+        ->assertNotSet('coverages', [1])
+        ->assertNotSet('experiences', [1]);
 });
 
 it('see the company that has the payment method I chose it', function () {
@@ -184,8 +184,8 @@ it('see the company that has the payment method I chose it', function () {
 
     // When I search an experience range, I should see the company details that has the experience range in the search results
     Livewire::test(CompanyTable::class)
-        ->set('selectedPayments', [$fakeBops->payments->first()->id])
-        ->assertSet('selectedPayments', [$fakeBops->payments->first()->id])
+        ->call('setSelectedPayments', [$fakeBops->payments->first()->id])
+        ->assertSet('payments', [$fakeBops->payments->first()->id])
         ->assertSee($fakeBops->name)
         ->assertDontSee($anotherCompany->name);
 });
@@ -198,7 +198,7 @@ it('see the company selected by id', function () {
 
     // When I set a company, I should see the company details in the search results
     Livewire::test(CompanyTable::class)
-        ->call('selectCompany', $companies[0]->id)
+        ->call('addSelectedCompany', $companies[0]->id)
         ->assertSee($companies[0]->name)
         ->assertDontSee($companies[1]->name)
         ->assertDontSee($companies[2]->name);
@@ -215,7 +215,7 @@ it('see the company that has a keyword which was selected by id', function () {
 
     // When I set a keyword, I should see the company that has that keyword in the search results
     Livewire::test(CompanyTable::class)
-        ->call('selectKeyword', $keyword->id)
+        ->call('addSelectedKeyword', $keyword->id)
         ->assertSee($companies[0]->name)
         ->assertDontSee($companies[1]->name)
         ->assertDontSee($companies[2]->name);
@@ -232,59 +232,10 @@ it('see the company that has a segment which was selected by id', function () {
 
     // When I set a keyword, I should see the company that has that keyword in the search results
     Livewire::test(CompanyTable::class)
-        ->call('selectSegment', $segment->id)
+        ->call('addSelectedSegment', $segment->id)
         ->assertSee($companies[0]->name)
         ->assertDontSee($companies[1]->name)
         ->assertDontSee($companies[2]->name);
-});
-
-it('if the user searched a company, we can see it under the filters', function () {
-    // Given 3 companies
-    $companies = \App\Models\Company::factory()->count(3)->create();
-
-    // When I search a company, I should see it under the filters
-    Livewire::test(CompanyTable::class)
-        ->set('company', $companies[0])
-        ->assertSee($companies[0]->name)
-        ->assertSee('Remove company');
-});
-
-it('when we click to remove a searched company, we will not see the remove company button', function () {
-    // Given 3 companies
-    $companies = \App\Models\Company::factory()->count(3)->create();
-
-    // When I click to remove the company, I should not see the remove company button
-    Livewire::test(CompanyTable::class)
-        ->set('company', $companies[0])
-        ->call('removeCompany')
-        ->assertDontSee('Remove company');
-});
-
-it('if the user searched a keyword, we can see it under the filters', function () {
-
-    // Given 3 companies and 1 keyword
-    $companies = \App\Models\Company::factory()->count(3)->create();
-    $keyword = \App\Models\Keyword::factory()->create();
-    $companies[0]->keywords()->attach($keyword);
-
-    // When I search a keyword, I should see it under the filters
-    Livewire::test(CompanyTable::class)
-        ->set('keywords', [$keyword])
-        ->assertSee($keyword->name)
-        ->assertSee('Remove keyword');
-});
-
-it('when we click to remove a selected keyword, we wont see the remove keyword button', function () {
-    // Given 3 companies and 1 keyword
-    $companies = \App\Models\Company::factory()->count(3)->create();
-    $keyword = \App\Models\Keyword::factory()->create();
-    $companies[0]->keywords()->attach($keyword);
-
-    // When I click to remove the keyword, I should not see the remove keyword button
-    Livewire::test(CompanyTable::class)
-        ->set('company', $companies[0])
-        ->call('removeKeyword', $keyword->id)
-        ->assertDontSee('Remove keyword');
 });
 
 it('if the user searched a segment, we can see it under the filters', function () {
@@ -296,7 +247,7 @@ it('if the user searched a segment, we can see it under the filters', function (
 
     // When I search a segment, I should see it under the filters
     Livewire::test(CompanyTable::class)
-        ->call('selectSegment', $segment->id)
-        ->assertSee($segment->name)
+        ->call('addSelectedSegment', $segment->id)
+        ->assertSet('segments', [$segment->id])
         ->assertDispatched('segment-selected', $segment->id);
 });

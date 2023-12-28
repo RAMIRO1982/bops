@@ -20,15 +20,15 @@ class CompanySearcher extends Component
         $this->clearSuggestions();
 
         if ($type == 'Company') {
-            $this->dispatch('select-company', $id)->to(CompanyTable::class);
+            $this->dispatch('add-selected-company', $id);
         } elseif ($type == 'Keyword') {
-            $this->dispatch('select-keyword', $id)->to(CompanyTable::class);
+            $this->dispatch('add-selected-keyword', $id);
         } elseif ($type == 'Segment') {
-            $this->dispatch('select-segment', $id)->to(CompanyTable::class);
+            $this->dispatch('add-selected-segment', $id);
         }
     }
 
-    public function search()
+    public function search(): void
     {
         if ($this->inputSearch == '') {
             $this->clearSuggestions();

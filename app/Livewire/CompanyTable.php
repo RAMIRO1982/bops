@@ -20,95 +20,174 @@ class CompanyTable extends Component
 {
     use WithPagination;
 
+    #[Url(as: 'industries')]
+    public array $industries = [];
+
+    #[Url(as: 'companies')]
     public array $selectedCompanies = [];
+
+    #[Url(as: 'keywords')]
     public array $keywords = [];
 
-    #[Url(as: 'industrias')]
-    public array $selectedServices = [];
+    #[Url(as: 'segments')]
+    public array $segments = [];
 
-    public array $selectedSegments = [];
+    #[Url(as: 'locations')]
+    public array $locations = [];
 
-    #[Url(as: 'ubicaciones')]
-    public array $selectedLocations = [];
+    #[Url(as: 'coverages')]
+    public array $coverages = [];
 
-    #[Url(as: 'coberturas')]
-    public array $selectedCoverages = [];
+    #[Url(as: 'experiences')]
+    public array $experiences = [];
 
-    #[Url(as: 'anios-de-experiencia')]
-    public array $selectedExperiences = [];
+    #[Url(as: 'company-types')]
+    public array $companyTypes = [];
 
-    #[Url(as: 'tipo-de-empresa')]
-    public array $selectedCompanyTypes = [];
+    #[Url(as: 'multinationals')]
+    public array $multinationals = [];
 
-    #[Url(as: 'multinacionales')]
-    public array $selectedMultinationals = [];
+    #[Url(as: 'employees')]
+    public array $employees = [];
 
-    #[Url(as: 'nro-de-empleados')]
-    public array $selectedEmployees = [];
+    #[Url(as: 'sales')]
+    public array $sales = [];
 
-    #[Url(as: 'facturacion-anual')]
-    public array $selectedSales = [];
+    #[Url(as: 'certifications')]
+    public array $certifications = [];
 
-    #[Url(as: 'certificaciones')]
-    public array $selectedCertifications = [];
+    #[Url(as: 'payments')]
+    public array $payments = [];
 
-    #[Url(as: 'metodos-de-pago')]
-    public array $selectedPayments = [];
+    #[On('set-selected-industries')]
+    public function setSelectedIndustries($industries): void
+    {
+        $this->industries = $industries;
+        $this->segments = [];
+    }
+
+    #[On('set-selected-segments')]
+    public function setSelectedSegments($segments): void
+    {
+        $this->segments = $segments;
+    }
+
+    #[On('set-selected-locations')]
+    public function setSelectedLocations($locations): void
+    {
+        $this->locations = $locations;
+    }
+
+    #[On('set-selected-coverages')]
+    public function setSelectedCoverages($coverages): void
+    {
+        $this->coverages = $coverages;
+    }
+
+    #[On('set-selected-experiences')]
+    public function setSelectedExperiences($experiences): void
+    {
+        $this->experiences = $experiences;
+    }
+
+    #[On('set-selected-company-types')]
+    public function setSelectedCompanyTypes($companyTypes): void
+    {
+        $this->companyTypes = $companyTypes;
+    }
+
+    #[On('set-selected-multinationals')]
+    public function setSelectedMultinationals($multinationals): void
+    {
+        $this->multinationals = $multinationals;
+    }
+
+    #[On('set-selected-employees')]
+    public function setSelectedEmployees($employees): void
+    {
+        $this->employees = $employees;
+    }
+
+    #[On('set-selected-sales')]
+    public function setSelectedSales($sales): void
+    {
+        $this->sales = $sales;
+    }
+
+    #[On('set-selected-certifications')]
+    public function setSelectedCertifications($certifications): void
+    {
+        $this->certifications = $certifications;
+    }
+
+    #[On('set-selected-payments')]
+    public function setSelectedPayments($payments): void
+    {
+        $this->payments = $payments;
+    }
+
+    #[On('add-selected-company')]
+    public function addSelectedCompany($id): void
+    {
+        if (!in_array($id, $this->selectedCompanies)) {
+            $this->selectedCompanies[] = $id;
+        }
+    }
+
+    #[On('remove-selected-company')]
+    public function removeSelectedCompany($id): void
+    {
+        $key = collect($this->selectedCompanies)->search($id);
+
+        if ($key !== false) {
+            unset($this->selectedCompanies[$key]);
+        }
+    }
+
+    #[On('add-selected-keyword')]
+    public function addSelectedKeyword($id): void
+    {
+        if (!in_array($id, $this->keywords)) {
+            $this->keywords[] = $id;
+        }
+    }
+
+    #[On('remove-selected-keyword')]
+    public function removeSelectedKeyword($id): void
+    {
+        $key = collect($this->keywords)->search($id);
+
+        if ($key !== false) {
+            unset($this->keywords[$key]);
+        }
+    }
+
+    #[On('add-selected-segment')]
+    public function addSelectedSegment($id): void
+    {
+        if (!in_array($id, $this->segments)) {
+            $this->segments[] = $id;
+        }
+
+        $this->dispatch('segment-selected', $id);
+    }
 
     #[On('clear-filters')]
     public function clearFilters(): void
     {
-        $this->selectedServices = [];
-        $this->selectedSegments = [];
-        $this->selectedLocations = [];
-        $this->selectedCoverages = [];
-        $this->selectedExperiences = [];
-        $this->selectedCompanyTypes = [];
-        $this->selectedMultinationals = [];
-        $this->selectedEmployees = [];
-        $this->selectedSales = [];
-        $this->selectedCertifications = [];
-        $this->selectedPayments = [];
-    }
-
-    #[On('select-company')]
-    public function selectCompany($id): void
-    {
-        $this->selectedCompanies[] = Company::find($id);
-    }
-
-    public function removeCompany($id): void
-    {
-        foreach ($this->selectedCompanies as $key => $company) {
-            if ($company->id === $id) {
-                unset($this->selectedCompanies[$key]);
-            }
-        }
-    }
-
-    #[On('select-keyword')]
-    public function selectKeyword($id): void
-    {
-        $this->keywords[] = Keyword::find($id);
-    }
-
-    public function removeKeyword($id): void
-    {
-        foreach ($this->keywords as $key => $keyword) {
-            if ($keyword->id === $id) {
-                unset($this->keywords[$key]);
-            }
-        }
-    }
-
-    #[On('select-segment')]
-    public function selectSegment($id): void
-    {
-        if (!in_array($id, $this->selectedSegments)) {
-            $this->selectedSegments[] = $id;
-        }
-
-        $this->dispatch('segment-selected', $id);
+        $this->selectedCompanies = [];
+        $this->keywords = [];
+        $this->industries = [];
+        $this->segments = [];
+        $this->locations = [];
+        $this->coverages = [];
+        $this->experiences = [];
+        $this->companyTypes = [];
+        $this->multinationals = [];
+        $this->employees = [];
+        $this->sales = [];
+        $this->certifications = [];
+        $this->payments = [];
     }
 
     public function render()
@@ -116,39 +195,25 @@ class CompanyTable extends Component
         return view('livewire.company-table', [
             'companies' => Company::with('ratings')
                 ->when($this->selectedCompanies, function ($query) {
-                    $companies = collect($this->selectedCompanies)->filter()
-                        ->map(function (Company $company) {
-                            return $company->id;
-                        });
-
-                    if ($companies->count() > 0) {
-                        $query->whereIn('id', $companies);
-                    }
+                    $query->whereIn('id', $this->selectedCompanies);
                 })
                 ->when($this->keywords, function ($query) {
                     $query->whereHas('keywords', function ($query) {
-                        $keywords = collect($this->keywords)->filter()
-                            ->map(function (Keyword $keyword) {
-                                return $keyword->id;
-                            });
-
-                        if ($keywords->count() > 0) {
-                            $query->whereIn('keywords.id', $keywords);
-                        }
+                        $query->whereIn('keywords.id', $this->keywords);
                     });
                 })
-                ->when($this->selectedServices, function ($query) {
-                    $query->whereHas('segments.service', fn($query) => $query->whereIn('id', $this->selectedServices));
+                ->when($this->industries, function ($query) {
+                    $query->whereHas('segments.service', fn($query) => $query->whereIn('id', $this->industries));
                 })
-                ->when($this->selectedSegments, function ($query) {
+                ->when($this->segments, function ($query) {
                     $query->whereHas('segments', function ($query) {
-                        $query->whereIn('segments.id', $this->selectedSegments);
+                        $query->whereIn('segments.id', $this->segments);
                     });
                 })
-                ->when($this->selectedLocations, fn($query) => $query->whereHas('locations',
-                    fn($query) => $query->whereIn('city_id', $this->selectedLocations)))
-                ->when($this->selectedCoverages, function ($query) {
-                    $coverageables = Coverageable::whereIn('id', $this->selectedCoverages)->get();
+                ->when($this->locations, fn($query) => $query->whereHas('locations',
+                    fn($query) => $query->whereIn('city_id', $this->locations)))
+                ->when($this->coverages, function ($query) {
+                    $coverageables = Coverageable::whereIn('id', $this->coverages)->get();
 
                     $cityCoverage = $coverageables->filter(fn($coverageable
                     ) => $coverageable->coverageable_type === City::class)->pluck('coverageable_id')->toArray();
@@ -170,18 +235,18 @@ class CompanyTable extends Component
                                 $continentCoverage)->where('coverageable_type', Continent::class));
                     });
                 })
-                ->when($this->selectedExperiences,
-                    fn($query) => $query->whereIn('experience_id', $this->selectedExperiences))
-                ->when($this->selectedCompanyTypes,
-                    fn($query) => $query->whereIn('public', $this->selectedCompanyTypes))
-                ->when($this->selectedMultinationals,
-                    fn($query) => $query->whereIn('multinational', $this->selectedMultinationals))
-                ->when($this->selectedEmployees, fn($query) => $query->whereIn('employee_id', $this->selectedEmployees))
-                ->when($this->selectedSales, fn($query) => $query->whereIn('sale_id', $this->selectedSales))
-                ->when($this->selectedCertifications, fn($query) => $query->whereHas('certifications',
-                    fn($query) => $query->whereIn('certifications.id', $this->selectedCertifications)))
-                ->when($this->selectedPayments, fn($query) => $query->whereHas('payments',
-                    fn($query) => $query->whereIn('payment_id', $this->selectedPayments)))
+                ->when($this->experiences,
+                    fn($query) => $query->whereIn('experience_id', $this->experiences))
+                ->when($this->companyTypes,
+                    fn($query) => $query->whereIn('public', $this->companyTypes))
+                ->when($this->multinationals,
+                    fn($query) => $query->whereIn('multinational', $this->multinationals))
+                ->when($this->employees, fn($query) => $query->whereIn('employee_id', $this->employees))
+                ->when($this->sales, fn($query) => $query->whereIn('sale_id', $this->sales))
+                ->when($this->certifications, fn($query) => $query->whereHas('certifications',
+                    fn($query) => $query->whereIn('certifications.id', $this->certifications)))
+                ->when($this->payments, fn($query) => $query->whereHas('payments',
+                    fn($query) => $query->whereIn('payment_id', $this->payments)))
                 ->paginate(5)
         ]);
     }
