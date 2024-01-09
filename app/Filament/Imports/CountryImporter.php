@@ -17,11 +17,13 @@ class CountryImporter extends Importer
             ImportColumn::make('continent')
                 ->relationship(resolveUsing: 'name')
                 ->rules(['required'])
-                ->label('Continent'),
+                ->label('Continent')
+                ->example('Europa'),
             ImportColumn::make('name')
                 ->requiredMapping()
                 ->rules(['required', 'max:255'])
-                ->label('Country Name'),
+                ->label('Country Name')
+                ->example('Italia'),
         ];
     }
 
