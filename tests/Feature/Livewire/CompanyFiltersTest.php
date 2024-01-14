@@ -26,7 +26,7 @@ it('if the user has selected an industry, he will see the segments related to th
 
     // When the user select an industry, then he sees the segments related to that industry
     Livewire::test(\App\Livewire\CompanyFilters::class)
-        ->call('setSelectedServices', [$services[0]->id])
+        ->call('setSelectedIndustries', [$services[0]->id])
         ->assertSee($services[0]->segments[0]->name)
         ->assertSee($services[0]->segments[1]->name)
         ->assertSee($services[0]->segments[2]->name)

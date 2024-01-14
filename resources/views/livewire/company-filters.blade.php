@@ -1,21 +1,21 @@
 <div>
     <div class="flex items-center">
         <span wire:ignore>
-            <x-select-filter placeholder="Industria" id="selectedServices">
+            <x-select-filter placeholder="Industria" id="industries">
                 @foreach($services as $service)
                     <option value="{{ $service->id }}">{{ $service->name }}</option>
                 @endforeach
             </x-select-filter>
         </span>
 
-        <x-select-filter placeholder="Segmento" id="selectedSegments">
+        <x-select-filter placeholder="Segmento" id="segments">
             @foreach($segments as $segment)
                 <option wire:key="{{ $segment->id }}" value="{{ $segment->id }}">{{ $segment->name }}</option>
             @endforeach
         </x-select-filter>
 
         <span wire:ignore>
-            <x-select-filter placeholder="Ubicaciones" id="selectedLocations">
+            <x-select-filter placeholder="Ubicaciones" id="locations">
                 @foreach($locations as $city)
                     <option value="{{ $city->id }}">{{ $city->name }}</option>
                 @endforeach
@@ -23,7 +23,7 @@
         </span>
 
         <span wire:ignore>
-            <x-select-filter placeholder="Cobertura" id="selectedCoverages">
+            <x-select-filter placeholder="Cobertura" id="coverages">
                 @foreach($coverages as $coverageable)
                     @if($coverageable->coverageable_type == 'App\Models\City' && isset($coverageable->coverageable->country))
                         <option value="{{ $coverageable->id }}">{{ $coverageable->coverageable->name }}
@@ -37,7 +37,7 @@
         </span>
 
         <span wire:ignore>
-            <x-select-filter placeholder="Años en mercado" id="selectedExperiences">
+            <x-select-filter placeholder="Años en mercado" id="experiences">
                 @foreach($experiences as $experience)
                     <option value="{{ $experience->id }}">{{ $experience->detail }}</option>
                 @endforeach
@@ -75,7 +75,7 @@
         </button>
 
         <button
-            @click="$dispatch('clear-filters'); search=''; clearServices(); clearSegments(); clearLocations(); clearCoverages(); clearExperiences(); clearCompanyTypes(); clearMultinationals(); clearEmployees(); clearSales(); clearCertifications(); clearPayments();"
+            @click="$dispatch('clear-filters'); search=''; $dispatch('clearFilters')"
             class="bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 rounded inline-flex items-center font-medium text-xs uppercase transition ease-in-out duration-150 h-9">
             <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
                  class="fill-current w-6 h-6 mr-2"
@@ -108,26 +108,26 @@
     </div>
     <div x-cloak x-show="otherFilters" class="mt-2 flex" x-transition.duration.500ms>
         <span wire:ignore>
-        <x-select-filter placeholder="Tipo de Empresa" id="selectedCompanyTypes">
+        <x-select-filter placeholder="Tipo de Empresa" id="companyTypes">
             <option value="1">Pública</option>
             <option value="0">Privada</option>
         </x-select-filter>
         </span>
         <span wire:ignore>
-        <x-select-filter placeholder="Multinacional" id="selectedMultinationals">
+        <x-select-filter placeholder="Multinacional" id="multinationals">
             <option value="1">Sí</option>
             <option value="0">No</option>
         </x-select-filter>
         </span>
         <span wire:ignore>
-        <x-select-filter placeholder="Nro de empleados" id="selectedEmployees">
+        <x-select-filter placeholder="Nro de empleados" id="employees">
             @foreach($employees as $employee)
                 <option value="{{ $employee->id }}">{{ $employee->detail }}</option>
             @endforeach
         </x-select-filter>
         </span>
         <span wire:ignore>
-        <x-select-filter placeholder="Ventas (USD)" id="selectedSales">
+        <x-select-filter placeholder="Ventas (USD)" id="sales">
             <option value="<10.000"><10.000</option>
             <option value="10.000 a 100.000">10.000 a 100.000</option>
             <option value="100.000 a 500.000">100.000 a 500.000</option>
@@ -137,14 +137,14 @@
         </x-select-filter>
         </span>
         <span wire:ignore>
-        <x-select-filter placeholder="Certificaciones" id="selectedCertifications">
+        <x-select-filter placeholder="Certificaciones" id="certifications">
             @foreach($certifications as $certification)
                 <option value="{{ $certification->id }}">{{ $certification->name }}</option>
             @endforeach
         </x-select-filter>
         </span>
         <span wire:ignore>
-        <x-select-filter placeholder="Término de pagos" id="selectedPayments">
+        <x-select-filter placeholder="Término de pagos" id="payments">
             @foreach($payments as $payment)
                 <option value="{{ $payment->id }}">{{ $payment->detail }}</option>
             @endforeach
@@ -155,63 +155,54 @@
 @push('js')
     <script>
         document.addEventListener('livewire:initialized', () => {
-
-            selectedServices.addEventListener('valueChange.te.select', (e) => {
-                Livewire.dispatchTo('CompanyTable', 'company-table', 'set-selected-industries', {industries: e.value});
-
-                @this.
-                call('setSelectedServices', e.value).then(function () {
-                    const selectedSegments = new Select(document.getElementById('selectedSegments'));
-
-                    window.clearSegments = function () {
-                        selectedSegments.setValue('');
-                    };
-
-                    document.getElementById('selectedSegments').addEventListener('valueChange.te.select', (e) => {
-                        Livewire.dispatchTo('CompanyTable', 'company-table', 'set-selected-segments', {segments: e.value})
-                    });
-                });
-            });
-
-            selectedSegments.addEventListener('valueChange.te.select', (e) => {
-                Livewire.dispatchTo('CompanyTable', 'company-table', 'set-selected-segments', {segments: e.value})
-            });
-
-            selectedLocations.addEventListener('valueChange.te.select', (e) => {
-                Livewire.dispatchTo('CompanyTable', 'company-table', 'set-selected-locations', {locations: e.value})
-            });
-
-            selectedCoverages.addEventListener('valueChange.te.select', (e) => {
-                Livewire.dispatchTo('CompanyTable', 'company-table', 'set-selected-coverages', {coverages: e.value})
-            });
-
-            selectedExperiences.addEventListener('valueChange.te.select', (e) => {
-                Livewire.dispatchTo('CompanyTable', 'company-table', 'set-selected-experiences', {experiences: e.value})
-            });
-
-            selectedCompanyTypes.addEventListener('valueChange.te.select', (e) => {
-                Livewire.dispatchTo('CompanyTable', 'company-table', 'set-selected-company-types', {companyTypes: e.value})
-            });
-
-            selectedMultinationals.addEventListener('valueChange.te.select', (e) => {
-                Livewire.dispatchTo('CompanyTable', 'company-table', 'set-selected-multinationals', {multinationals: e.value})
-            });
-
-            selectedEmployees.addEventListener('valueChange.te.select', (e) => {
-                Livewire.dispatchTo('CompanyTable', 'company-table', 'set-selected-employees', {employees: e.value})
-            });
-
-            selectedSales.addEventListener('valueChange.te.select', (e) => {
-                Livewire.dispatchTo('CompanyTable', 'company-table', 'set-selected-sales', {sales: e.value})
-            });
-
-            selectedCertifications.addEventListener('valueChange.te.select', (e) => {
-                Livewire.dispatchTo('CompanyTable', 'company-table', 'set-selected-certifications', {certifications: e.value})
-            });
-
-            selectedPayments.addEventListener('valueChange.te.select', (e) => {
-                Livewire.dispatchTo('CompanyTable', 'company-table', 'set-selected-payments', {payments: e.value})
-            });
+            initializeSelectFilter('companyTypes')
+            initializeSelectFilter('segments')
+            initializeSelectFilter('industries')
+            initializeSelectFilter('locations')
+            initializeSelectFilter('coverages')
+            initializeSelectFilter('experiences')
+            initializeSelectFilter('multinationals')
+            initializeSelectFilter('employees')
+            initializeSelectFilter('sales')
+            initializeSelectFilter('certifications')
+            initializeSelectFilter('payments')
         });
+
+        function initializeSelectFilter(dropdownId) {
+            const selected = new Select(document.getElementById(dropdownId));
+            addSearcherEventListenerToSegments(dropdownId, selected);
+
+            window.addEventListener('clear-filters', () => {
+                selected.setValue('');
+            });
+
+            document.getElementById(dropdownId).addEventListener('valueChange.te.select', (e) => {
+                let dynamicObject = {};
+                dynamicObject[dropdownId] = e.value;
+                Livewire.dispatchTo('company-table', 'set-selected-' + toKebabCase(dropdownId), dynamicObject)
+
+                updateSegmentsOnSelectedIndustry(dropdownId, e.value);
+            });
+        }
+
+        function updateSegmentsOnSelectedIndustry(dropdownId, selectedIndustries = null) {
+            if (dropdownId === 'industries') {
+                @this.
+                call('setSelectedIndustries', selectedIndustries).then(function () {
+                    initializeSelectFilter('segments')
+                });
+            }
+        }
+
+        function addSearcherEventListenerToSegments(dropdownId, selected) {
+            if (dropdownId === 'segments') {
+                window.addEventListener('segment-selected', (e) => {
+                    let values = selected.value;
+                    values.push(e.detail[0].toString());
+                    selected.setValue(values);
+                });
+            }
+        }
+
     </script>
 @endpush

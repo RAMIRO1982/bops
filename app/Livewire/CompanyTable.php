@@ -20,43 +20,18 @@ class CompanyTable extends Component
 {
     use WithPagination;
 
-    #[Url(as: 'industries')]
     public array $industries = [];
-
-    #[Url(as: 'companies')]
     public array $selectedCompanies = [];
-
-    #[Url(as: 'keywords')]
     public array $keywords = [];
-
-    #[Url(as: 'segments')]
     public array $segments = [];
-
-    #[Url(as: 'locations')]
     public array $locations = [];
-
-    #[Url(as: 'coverages')]
     public array $coverages = [];
-
-    #[Url(as: 'experiences')]
     public array $experiences = [];
-
-    #[Url(as: 'company-types')]
     public array $companyTypes = [];
-
-    #[Url(as: 'multinationals')]
     public array $multinationals = [];
-
-    #[Url(as: 'employees')]
     public array $employees = [];
-
-    #[Url(as: 'sales')]
     public array $sales = [];
-
-    #[Url(as: 'certifications')]
     public array $certifications = [];
-
-    #[Url(as: 'payments')]
     public array $payments = [];
 
     #[On('set-selected-industries')]

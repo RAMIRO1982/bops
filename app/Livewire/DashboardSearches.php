@@ -15,7 +15,7 @@ class DashboardSearches extends Component
     #[On('add-selected-company')]
     public function addSelectedCompany($id): void
     {
-        $key = collect($this->companies)->search(function (Keyword $company) use ($id) {
+        $key = collect($this->companies)->search(function (Company $company) use ($id) {
             return $company->id == $id;
         });
 

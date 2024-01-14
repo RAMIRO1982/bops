@@ -37,7 +37,7 @@ class CompanyFilters extends Component
     }
 
     #[On('set-selected-industries')]
-    public function setSelectedServices($industries): void
+    public function setSelectedIndustries($industries): void
     {
         $this->segments = Segment::when($industries, function ($query) use ($industries) {
             $query->whereIn('service_id', $industries);
