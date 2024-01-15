@@ -17,30 +17,6 @@ use App\Http\Controllers\HomeController;
 |
 */
 
-/*Route::get('/', function () {
-    return view('welcome');
-});*/
-
-//Route::get('/search-maps', function () {
-//    $response = $response = Http::get('https://maps.googleapis.com/maps/api/place/findplacefromtext/json', [
-//        'fields' => 'place_id',
-//        'input' => 'Racing club, Avellaneda, Buenos Aires, Argentina',
-//        'inputtype' => 'textquery',
-//        'key' => 'AIzaSyDVb2gGYgTT8XZO58z8ApQ6MEsmB1YSzsI'
-//    ]);
-//
-//    //jsontoarray
-//    $response = json_decode($response->body(), true);
-//    $place_id = $response['candidates'][0]['place_id'];
-//
-//    $response = $response = Http::get('https://maps.googleapis.com/maps/api/place/details/json', [
-//        'place_id' => $place_id,
-//        'key' => 'AIzaSyDVb2gGYgTT8XZO58z8ApQ6MEsmB1YSzsI'
-//    ]);
-//
-//    dd($response->body());
-//});
-
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::middleware([
