@@ -69,7 +69,7 @@ class User extends Authenticatable implements FilamentUser
     public function canAccessPanel(Panel $panel): bool
     {
 //        return str_ends_with($this->email, '@yourdomain.com') && $this->hasVerifiedEmail();
-        return $this->email == 'ramirorimoldi@gmail.com';
+        return in_array($this->email, ['ramirorimoldi@gmail.com', 'andresf.rojasl@gmail.com']);
     }
 
     public function getCompanyRating(Company $company): mixed
