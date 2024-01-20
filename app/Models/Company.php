@@ -21,7 +21,7 @@ class Company extends Model
         'experience_id',
         'employee_id',
         'sale_id',
-        'user_id'
+        'user_id',
     ];
 
     public function experience(): BelongsTo
@@ -81,9 +81,11 @@ class Company extends Model
 
     public function scopeSearch($query, $name)
     {
-        if ($name) {
-            return $query->where('name', 'LIKE', "%$name%");
+        if (!empty($name)) {
+            $query->where('name', 'LIKE', "%$name%");
         }
+
+        return $query;
     }
 
     public function keywords(): BelongsToMany
