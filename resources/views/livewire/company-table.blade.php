@@ -53,14 +53,14 @@
                     <td class="px-6 py-4 text-left">
                         <ul class="list-disc text-left">
                             @foreach($company->locations as $city)
-                                <li>{{ $city->name }} ({{ $city->country->name }})</li>
+                                <li>{{ $city->getNameWithCountry() }}</li>
                             @endforeach
                         </ul>
                     </td>
                     <td class="px-6 py-4 text-left">
                         <ul class="list-disc text-left">
                             @foreach($company->cities as $city)
-                                <li>{{ $city->name }} ({{ $city->country->name }})</li>
+                                <li>{{ $city->getNameWithCountry() }}</li>
                             @endforeach
                             @foreach($company->countries as $country)
                                 <li>{{ $country->name }}</li>

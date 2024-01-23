@@ -25,10 +25,9 @@
         <span wire:ignore>
             <x-select-filter placeholder="Cobertura" id="coverages">
                 @foreach($coverages as $coverageable)
-                    @if($coverageable->coverageable_type == 'App\Models\City' && isset($coverageable->coverageable->country))
-                        <option value="{{ $coverageable->id }}">{{ $coverageable->coverageable->name }}
-                            ({{ $coverageable->coverageable->country->name }})
-                        </option>
+                    @if($coverageable->coverageable_type == 'App\Models\City')
+                        <option
+                            value="{{ $coverageable->id }}">{{ $coverageable->coverageable->getNameWithCountry() }}</option>
                     @else
                         <option value="{{ $coverageable->id }}">{{ $coverageable->coverageable->name }}</option>
                     @endif
