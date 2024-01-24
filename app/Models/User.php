@@ -34,7 +34,7 @@ class User extends Authenticatable implements FilamentUser
         'password',
         'company_id',
         'need_id',
-        'city_id',
+        'city_id'
     ];
 
     /**

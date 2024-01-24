@@ -27,7 +27,7 @@ class CompanyFactory extends Factory
             'experience_id' => Experience::factory()->create()->id,
             'email' => $this->faker->unique()->safeEmail(),
             'created_at' => Carbon::now(),
-            'updated_at' => Carbon::now(),
+            'updated_at' => Carbon::now()
         ];
     }
 }

@@ -22,6 +22,11 @@ class Company extends Model
         'employee_id',
         'sale_id',
         'user_id',
+        'registration_reminder',
+    ];
+
+    protected $casts = [
+        'registration_reminder' => 'datetime:Y-m-d H:i:s',
     ];
 
     public function experience(): BelongsTo
@@ -114,5 +119,10 @@ class Company extends Model
         }
 
         return $companyRating ?? 0;
+    }
+
+    public function showRegistrationReminder(): bool
+    {
+        return $this->registration_reminder->diffInHours(now()) >= 24 && !is_null($this->active_registration_form);
     }
 }
