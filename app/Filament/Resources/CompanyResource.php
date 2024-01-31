@@ -105,7 +105,7 @@ class CompanyResource extends Resource
                     ->searchable()
                     ->preload(),
 
-                Forms\Components\RichEditor::make('description')
+                Forms\Components\Textarea::make('description')
                     ->required()
                     ->maxLength(255),
             ]);
