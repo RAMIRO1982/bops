@@ -24,8 +24,19 @@ class Segment extends Model
     public function scopeServices($query, $services)
     {
         if (count($services) > 0) {
-            return $query->whereIn('service_id', $services);
+            $query->whereIn('service_id', $services);
         }
+
+        return $query;
+    }
+
+    public function scopeService($query, $serviceId)
+    {
+        if (!empty($serviceId)) {
+            $query->where('service_id', $serviceId);
+        }
+
+        return $query;
     }
 
     public function companies(): BelongsToMany
@@ -36,7 +47,9 @@ class Segment extends Model
     public function scopeId($query, $id)
     {
         if ($id) {
-            return $query->where('id', $id);
+            $query->where('id', $id);
         }
+
+        return $query;
     }
 }

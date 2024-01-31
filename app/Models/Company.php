@@ -18,11 +18,16 @@ class Company extends Model
         'description',
         'public',
         'multinational',
-        'experience_id',
-        'employee_id',
-        'sale_id',
+        'email',
         'user_id',
+        'experience_id',
+        'sale_id',
+        'employee_id',
         'registration_reminder',
+        'active_registration_form',
+        'foundation',
+        'website',
+        'type_clients',
     ];
 
     protected $casts = [
