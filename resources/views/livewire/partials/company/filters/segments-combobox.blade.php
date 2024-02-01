@@ -87,4 +87,9 @@
         margin-top: 6px !important;
         margin-left: 10px !important;
     }
+
+    .select2-dropdown.select2-dropdown--below {
+        width: max-content !important;
+        min-width: 160px;
+    }
 </style>
