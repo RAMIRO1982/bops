@@ -41,12 +41,6 @@ class CompanyTable extends Component
         $this->segments = [];
     }
 
-    #[On('set-selected-segments')]
-    public function setSelectedSegments($segments): void
-    {
-        $this->segments = $segments;
-    }
-
     #[On('set-selected-locations')]
     public function setSelectedLocations($locations): void
     {
@@ -138,13 +132,21 @@ class CompanyTable extends Component
     }
 
     #[On('add-selected-segment')]
-    public function addSelectedSegment($id): void
+    public function addSelectedSegment($id, $notifyCombobox = false): void
     {
         if (!in_array($id, $this->segments)) {
             $this->segments[] = $id;
         }
 
-        $this->dispatch('segment-selected', $id);
+        if ($notifyCombobox) {
+            $this->dispatch('segment-selected', $id);
+        }
+    }
+
+    #[On('remove-selected-segments')]
+    public function removeSelectedSegments(): void
+    {
+        $this->segments = [];
     }
 
     #[On('clear-filters')]

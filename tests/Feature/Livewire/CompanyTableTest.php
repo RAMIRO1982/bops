@@ -78,7 +78,7 @@ it('see the company that has the segment I chose in the dropdown it', function (
 
     // When I chose a segment, I should see the company details that has the segment in the search results
     Livewire::test(CompanyTable::class)
-        ->call('setSelectedSegments', [$fakeBops->segments[0]->id])
+        ->call('addSelectedSegment', $fakeBops->segments[0]->id)
         ->assertSet('segments', [$fakeBops->segments[0]->id])
         ->assertSee($fakeBops->name)
         ->assertDontSee($companies[0]->name)
@@ -152,7 +152,7 @@ it('set no filter after click Clean filters button', function () {
     $segment = \App\Models\Segment::factory()->create();
     Livewire::test(CompanyTable::class)
         ->set('industries', [1])
-        ->call('setSelectedSegments', [$segment->id])
+        ->call('addSelectedSegment', $segment->id)
         ->set('locations', [1])
         ->set('coverages', [1])
         ->set('experiences', [1])
@@ -247,7 +247,7 @@ it('if the user searched a segment, we can see it under the filters', function (
 
     // When I search a segment, I should see it under the filters
     Livewire::test(CompanyTable::class)
-        ->call('addSelectedSegment', $segment->id)
+        ->call('addSelectedSegment', $segment->id, true)
         ->assertSet('segments', [$segment->id])
         ->assertDispatched('segment-selected', $segment->id);
 });

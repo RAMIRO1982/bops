@@ -1,7 +1,6 @@
-@props(['options' => [], 'selected' => [], 'model'])
-
 <div
     wire:ignore
+    x-cloak
     x-data="{
         multiple: true,
         value: [
@@ -10,8 +9,8 @@
         @endforeach
         ],
         options: [
-        @foreach($options as $option)
-            { value: {{ $option->id }}, label: '{{ $option->name }}' },
+        @foreach($segments as $segment)
+            { value: {{ $segment->id }}, label: '{{ $segment->name }}' },
         @endforeach
         ],
         init() {
@@ -20,6 +19,7 @@
 
                 $(this.$refs.select).select2({
                     multiple: this.multiple,
+                    placeholder: 'Segments',
                     data: this.options.map(i => ({
                         id: i.value,
                         text: i.label,
@@ -43,9 +43,9 @@
                     ? currentSelection.map(i => i.id)
                     : currentSelection[0].id
 
-                $dispatch('remove-company-segments');
+                $dispatch('remove-selected-segments');
                 this.value.forEach((item, index) => {
-                    $dispatch('add-company-segment', {id: item});
+                    $dispatch('add-selected-segment', {id: item})
                 });
             })
             this.$watch('value', () => refreshSelect2())
@@ -59,11 +59,19 @@
                 this.value = [];
                 refreshSelect2();
             });
+
+            window.addEventListener('segment-selected', (e) => {
+                this.value.push(e.detail[0].toString());
+            });
+
+            window.addEventListener('clear-filters', () => {
+                this.value = [];
+            });
         },
     }"
-    class="max-w-sm w-full h-11"
+    class="relative h-auto mr-5"
 >
-    <select x-ref="select" class="w-full h-11"></select>
+    <select x-ref="select" class="w-40"></select>
 </div>
 <style>
     .select2-container--default .select2-selection--multiple {
@@ -71,10 +79,12 @@
     }
 
     .select2-container--default .select2-selection--multiple {
-        min-height: 2.75rem !important;
+        min-height: 36px !important;
     }
 
-    .select2-container {
-        margin-top: 3px !important;
+    .select2-search__field {
+        min-height: 22px;
+        margin-top: 6px !important;
+        margin-left: 10px !important;
     }
 </style>

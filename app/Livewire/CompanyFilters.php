@@ -10,6 +10,7 @@ use App\Models\Experience;
 use App\Models\Payment;
 use App\Models\Segment;
 use App\Models\Service;
+use JetBrains\PhpStorm\NoReturn;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -37,13 +38,15 @@ class CompanyFilters extends Component
     }
 
     #[On('set-selected-industries')]
-    public function setSelectedIndustries($industries): void
+    public function setSelectedIndustries($industries = null): void
     {
         $this->segments = Segment::when($industries, function ($query) use ($industries) {
             $query->whereIn('service_id', $industries);
         })
             ->orderBy('name')
             ->get();
+
+        $this->dispatch('update-segments', $this->segments);
     }
 
     public function render()

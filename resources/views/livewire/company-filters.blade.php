@@ -8,11 +8,7 @@
             </x-select-filter>
         </span>
 
-        <x-select-filter placeholder="Segmento" id="segments">
-            @foreach($segments as $segment)
-                <option wire:key="{{ $segment->id }}" value="{{ $segment->id }}">{{ $segment->name }}</option>
-            @endforeach
-        </x-select-filter>
+        @include('livewire.partials.company.filters.segments-combobox', ['selected' => []])
 
         <span wire:ignore>
             <x-select-filter placeholder="Ubicaciones" id="locations">
@@ -155,7 +151,6 @@
     <script>
         document.addEventListener('livewire:initialized', () => {
             initializeSelectFilter('companyTypes')
-            initializeSelectFilter('segments')
             initializeSelectFilter('industries')
             initializeSelectFilter('locations')
             initializeSelectFilter('coverages')
@@ -169,10 +164,13 @@
 
         function initializeSelectFilter(dropdownId) {
             const selected = new Select(document.getElementById(dropdownId));
-            addSearcherEventListenerToSegments(dropdownId, selected);
 
             window.addEventListener('clear-filters', () => {
                 selected.setValue('');
+                if (dropdownId === 'industries') {
+                    @this.
+                    call('setSelectedIndustries');
+                }
             });
 
             document.getElementById(dropdownId).addEventListener('valueChange.te.select', (e) => {
@@ -187,21 +185,8 @@
         function updateSegmentsOnSelectedIndustry(dropdownId, selectedIndustries = null) {
             if (dropdownId === 'industries') {
                 @this.
-                call('setSelectedIndustries', selectedIndustries).then(function () {
-                    initializeSelectFilter('segments')
-                });
+                call('setSelectedIndustries', selectedIndustries);
             }
         }
-
-        function addSearcherEventListenerToSegments(dropdownId, selected) {
-            if (dropdownId === 'segments') {
-                window.addEventListener('segment-selected', (e) => {
-                    let values = selected.value;
-                    values.push(e.detail[0].toString());
-                    selected.setValue(values);
-                });
-            }
-        }
-
     </script>
 @endpush

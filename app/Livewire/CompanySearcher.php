@@ -24,7 +24,7 @@ class CompanySearcher extends Component
         } elseif ($type == 'Keyword') {
             $this->dispatch('add-selected-keyword', $id);
         } elseif ($type == 'Segment') {
-            $this->dispatch('add-selected-segment', $id);
+            $this->dispatch('add-selected-segment', $id, true);
         }
     }
 
