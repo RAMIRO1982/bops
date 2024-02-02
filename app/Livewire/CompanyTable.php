@@ -192,15 +192,16 @@ class CompanyTable extends Component
                 ->when($this->coverages, function ($query) {
                     $coverageables = Coverageable::whereIn('id', $this->coverages)->get();
 
-                    $continentCoverage = $coverageables
+                    $cityCoverage = $coverageables
                         ->filter(function ($coverageable) {
-                            return $coverageable->coverageable_type === Continent::class;
+                            return $coverageable->coverageable_type === City::class;
                         })
-                        ->pluck('coverageable_id')
-                        ->toArray();
+                        ->pluck('coverageable_id');
 
-                    $countriesInContinents = Country::whereIn('continent_id',
-                        $continentCoverage)->get()->pluck('id')->toArray();
+                    $countriesOfCityCoverage = Country::whereHas('cities', function ($query) use ($cityCoverage) {
+                        $query->whereIn('id', $cityCoverage);
+                    })->get()->pluck('id')->toArray();
+
 
                     $countryCoverage = $coverageables
                             ->filter(function ($coverageable) {
@@ -208,16 +209,20 @@ class CompanyTable extends Component
                             })
                             ->pluck('coverageable_id')
                             ->toArray()
-                        + $countriesInContinents;
+                        + $countriesOfCityCoverage;
 
-                    $citiesInCountries = City::whereIn('country_id', $countryCoverage)->get()->pluck('id')->toArray();
+                    $continentsOfCountryCoverage = Continent::whereHas('countries',
+                        function ($query) use ($countryCoverage) {
+                            $query->whereIn('id', $countryCoverage);
+                        })->get()->pluck('id')->toArray();
 
-                    $cityCoverage = $coverageables
+                    $continentCoverage = $coverageables
                             ->filter(function ($coverageable) {
-                                return $coverageable->coverageable_type === City::class;
+                                return $coverageable->coverageable_type === Continent::class;
                             })
                             ->pluck('coverageable_id')
-                            ->toArray() + $citiesInCountries;
+                            ->toArray()
+                        + $continentsOfCountryCoverage;
 
                     $query
                         ->where(function ($query) use ($cityCoverage, $countryCoverage, $continentCoverage) {
