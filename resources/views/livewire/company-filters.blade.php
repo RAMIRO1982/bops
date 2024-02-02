@@ -123,12 +123,9 @@
         </span>
         <span wire:ignore>
         <x-select-filter placeholder="Ventas (USD)" id="sales">
-            <option value="<10.000"><10.000</option>
-            <option value="10.000 a 100.000">10.000 a 100.000</option>
-            <option value="100.000 a 500.000">100.000 a 500.000</option>
-            <option value="500.000 a 1.000.000">500.000 a 1.000.000</option>
-            <option value="1.000.000 a 5.000.000">1.000.000 a 5.000.000</option>
-            <option value="Mayor a 5M">Mayor a 5M</option>
+            @foreach($sales as $sale)
+                <option value="{{ $sale->id }}">{{ $sale->detail }}</option>
+            @endforeach
         </x-select-filter>
         </span>
         <span wire:ignore>

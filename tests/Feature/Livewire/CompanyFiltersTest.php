@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\Sale;
+use App\Livewire\CompanyFilters;
 use Livewire\Livewire;
 
 use function Pest\Livewire\livewire;
@@ -36,6 +38,15 @@ it('if the user has selected an industry, he will see the segments related to th
         ->assertDontSee($services[2]->segments[0]->name)
         ->assertDontSee($services[2]->segments[1]->name)
         ->assertDontSee($services[2]->segments[2]->name);
-    // Then
+});
 
+it('show sails options filters correctly', function () {
+    // Given 3 sails options
+    $sales = Sale::factory()->count(3)->create();
+
+    // Then the user can see the whole list of sails options
+    livewire(\App\Livewire\CompanyFilters::class)
+        ->assertSee($sales[0]->detail)
+        ->assertSee($sales[1]->detail)
+        ->assertSee($sales[2]->detail);
 });

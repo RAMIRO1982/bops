@@ -8,9 +8,9 @@ use App\Models\Coverageable;
 use App\Models\Employee;
 use App\Models\Experience;
 use App\Models\Payment;
+use App\Models\Sale;
 use App\Models\Segment;
 use App\Models\Service;
-use JetBrains\PhpStorm\NoReturn;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -24,6 +24,7 @@ class CompanyFilters extends Component
     public $employees;
     public $certifications;
     public $payments;
+    public $sales;
 
     public function mount(): void
     {
@@ -35,6 +36,7 @@ class CompanyFilters extends Component
         $this->employees = Employee::all();
         $this->certifications = Certification::orderBy('name')->get();
         $this->payments = Payment::has('companies')->orderBy('detail')->get();
+        $this->sales = Sale::orderBy('detail')->get();
     }
 
     #[On('set-selected-industries')]
