@@ -35,13 +35,9 @@
                     </th>
                     <td class="px-6 py-4 ml-6 overflow-auto">{!! $company->description !!}</td>
                     <td class="px-6 py-4 text-left">
-                        <ul class="list-disc">
-                            @foreach($company->segments as $segment)
-                                @if(isset($segment->service))
-                                    <li>{{ $segment->service->name }}</li>
-                                @endif
-                            @endforeach
-                        </ul>
+                        @if($company->segments->count())
+                            {{ $company->segments->first()->service->name }}
+                        @endif
                     </td>
                     <td class="px-6 py-4 text-left">
                         <ul class="list-disc">
