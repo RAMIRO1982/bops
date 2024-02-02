@@ -32,7 +32,7 @@ class CompanyFilters extends Component
         $this->segments = Segment::orderBy('name')->get();
         $this->locations = City::has('locatedCompanies')->orderBy('name')->get();
         $this->coverages = Coverageable::getCoverages();
-        $this->experiences = Experience::orderBy('detail')->get();
+        $this->experiences = Experience::orderBy('order')->get();
         $this->employees = Employee::all();
         $this->certifications = Certification::orderBy('name')->get();
         $this->payments = Payment::has('companies')->orderBy('detail')->get();

@@ -25,8 +25,10 @@ class ExperienceResource extends Resource
             ->schema([
                 Forms\Components\TextInput::make('detail')
                     ->required()
-                    ->unique('experiences', 'detail')
                     ->maxLength(255),
+                Forms\Components\TextInput::make('order')
+                    ->type('number')
+                    ->required()
             ]);
     }
 
@@ -35,8 +37,18 @@ class ExperienceResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('detail')
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('order')
                     ->searchable()
                     ->sortable(),
+                Tables\Columns\TextColumn::make('created_at')
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+                Tables\Columns\TextColumn::make('updated_at')
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 //
