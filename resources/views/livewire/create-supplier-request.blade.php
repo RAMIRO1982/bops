@@ -14,8 +14,8 @@
                 required
             >
                 <option value="">- Selecciona una Industria -</option>
-                @foreach($services as $service)
-                    <option value="{{ $service->id }}">{{ $service->name }}</option>
+                @foreach($industries as $industry)
+                    <option value="{{ $industry->id }}">{{ $industry->name }}</option>
                 @endforeach
             </select>
             <div>
@@ -43,20 +43,38 @@
                 @error('form.segment_id') <span class="text-danger">{{ $message }}</span> @enderror
             </div>
         </div>
-        <div class="flex flex-col mb-4">
-            <label
-                class="mb-2 font-semibold text-neutral-900 dark:text-neutral-200"
-                for="phone">
-                Teléfono
-            </label>
-            <input
-                class="rounded-md border-none bg-neutral-100 dark:bg-neutral-700 text-neutral-800 dark:text-neutral-200"
-                type="tel"
-                id="phone"
-                wire:model="form.phone"
-                placeholder="Teléfono">
-            <div>
-                @error('form.phone') <span class="text-danger">{{ $message }}</span> @enderror
+        <div class="flex">
+            <div class="flex flex-col mb-4 w-1/2 mr-8">
+                <label
+                    class="mb-2 font-semibold text-neutral-900 dark:text-neutral-200"
+                    for="phone">
+                    Donde necesito el producto?*
+                </label>
+                <input
+                    class="rounded-md border-none bg-neutral-100 dark:bg-neutral-700 text-neutral-800 dark:text-neutral-200"
+                    type="tel"
+                    id="phone"
+                    wire:model="form.phone"
+                    placeholder="Ciudad">
+                <div>
+                    @error('form.phone') <span class="text-danger">{{ $message }}</span> @enderror
+                </div>
+            </div>
+            <div class="flex flex-col mb-4 w-1/2">
+                <label
+                    class="mb-2 font-semibold text-neutral-900 dark:text-neutral-200"
+                    for="phone">
+                    Teléfono
+                </label>
+                <input
+                    class="rounded-md border-none bg-neutral-100 dark:bg-neutral-700 text-neutral-800 dark:text-neutral-200"
+                    type="tel"
+                    id="phone"
+                    wire:model="form.phone"
+                    placeholder="Teléfono">
+                <div>
+                    @error('form.phone') <span class="text-danger">{{ $message }}</span> @enderror
+                </div>
             </div>
         </div>
         <div class="flex flex-col mb-4">

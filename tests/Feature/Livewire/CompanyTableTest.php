@@ -4,10 +4,10 @@ use App\Livewire\CompanyTable;
 use App\Models\Continent;
 use App\Models\Country;
 use App\Models\Employee;
-use App\Models\Experience;
+use App\Models\Foundation;
 use App\Models\Payment;
 use App\Models\Sale;
-use App\Models\Service;
+use App\Models\Industry;
 use Livewire\Livewire;
 
 use function Pest\Livewire\livewire;
@@ -27,7 +27,7 @@ it('has the component on the page', function () {
 
 it('see companies on the list', function () {
     // Given 3 companies
-    Experience::factory()->count(3)->create();
+    \App\Models\Foundation::factory()->count(3)->create();
     Sale::factory()->count(6)->create();
     Employee::factory()->count(7)->create();
 
@@ -42,30 +42,30 @@ it('see companies on the list', function () {
         ->assertSee($companies[2]->name);
 });
 
-it('see the company that has the service I searched it', function () {
+it('see the company that has the industry I searched it', function () {
     // Given 3 company
-    Experience::factory()->count(3)->create();
+    \App\Models\Foundation::factory()->count(3)->create();
     Sale::factory()->count(6)->create();
     Employee::factory()->count(7)->create();
-    Service::factory()->count(3)->create();
+    \App\Models\Industry::factory()->count(3)->create();
 
     $fakeBops = \App\Models\Company::factory()
         ->has(\App\Models\Segment::factory()->count(3))
         ->create();
 
-    // When I search a service, I should see the company details that has the service in the search results
+    // When I search an industry, I should see the company details that has the industry in the search results
     Livewire::test(CompanyTable::class)
-        ->set('selectedServices', [$fakeBops->segments[0]->service_id])
-        ->assertSet('selectedServices', [$fakeBops->segments[0]->service_id])
+        ->set('addFilter', $fakeBops->segments[0]->industry_id, 'industries')
+        ->assertSet('addFilter', $fakeBops->segments[0]->industry_id, 'industries')
         ->assertSee($fakeBops->name);
 });
 
 it('see the company that has the segment I chose in the dropdown it', function () {
     // Given 3 company
-    Experience::factory()->count(3)->create();
+    Foundation::factory()->count(3)->create();
     Sale::factory()->count(6)->create();
     Employee::factory()->count(7)->create();
-    Service::factory()->count(3)->create();
+    Industry::factory()->count(3)->create();
 
     $companies = \App\Models\Company::factory()
         ->count(2)
@@ -78,7 +78,7 @@ it('see the company that has the segment I chose in the dropdown it', function (
 
     // When I chose a segment, I should see the company details that has the segment in the search results
     Livewire::test(CompanyTable::class)
-        ->call('addSelectedSegment', $fakeBops->segments[0]->id)
+        ->call('addFilter', $fakeBops->segments[0]->id, 'segments')
         ->assertSet('segments', [$fakeBops->segments[0]->id])
         ->assertSee($fakeBops->name)
         ->assertDontSee($companies[0]->name)
@@ -87,7 +87,7 @@ it('see the company that has the segment I chose in the dropdown it', function (
 
 it('see the company that has the location I searched it', function () {
     // Given 3 company
-    Experience::factory()->count(3)->create();
+    Foundation::factory()->count(3)->create();
     Sale::factory()->count(6)->create();
     Employee::factory()->count(7)->create();
 
@@ -104,7 +104,7 @@ it('see the company that has the location I searched it', function () {
 
     // When I search a city, I should see the company details that has the city in the search results
     Livewire::test(CompanyTable::class)
-        ->call('setSelectedLocations', [$fakeBops->locations[0]->id])
+        ->call('addFilter', $fakeBops->locations[0]->id, 'locations')
         ->assertSet('locations', [$fakeBops->locations[0]->id])
         ->assertSee($fakeBops->name)
         ->assertDontSee($companies[0]->name)
@@ -113,7 +113,7 @@ it('see the company that has the location I searched it', function () {
 
 it('see the company that has the coverage I searched it', function () {
     // Given 3 company
-    Experience::factory()->count(3)->create();
+    Foundation::factory()->count(3)->create();
     Sale::factory()->count(6)->create();
     Employee::factory()->count(7)->create();
 
@@ -132,45 +132,45 @@ it('see the company that has the coverage I searched it', function () {
         ->assertSee($fakeBops->name);
 });
 
-it('see the company that has the experience range I searched it', function () {
+it('see the company that has the foundation range I searched it', function () {
     // Given 3 company
-    Experience::factory()->count(3)->create();
+    Foundation::factory()->count(3)->create();
     Sale::factory()->count(6)->create();
     Employee::factory()->count(7)->create();
 
     $fakeBops = \App\Models\Company::factory()->create();
 
-    // When I search a experience range, I should see the company details that has the experience range in the search results
+    // When I search a foundation range, I should see the company details that has the foundation range in the search results
     Livewire::test(CompanyTable::class)
-        ->set('selectedExperiences', [$fakeBops->experience->id])
-        ->assertSet('selectedExperiences', [$fakeBops->experience->id])
+        ->set('selectedExperiences', [$fakeBops->foundation->id])
+        ->assertSet('selectedExperiences', [$fakeBops->foundation->id])
         ->assertSee($fakeBops->name);
 });
 
 it('set no filter after click Clean filters button', function () {
-    // Given set search input, services, segments, locations, coverages and experiences, after click Clean filters button, all filters should be empty
+    // Given set search input, industries, segments, locations, coverages and experiences, after click Clean filters button, all filters should be empty
     $segment = \App\Models\Segment::factory()->create();
     Livewire::test(CompanyTable::class)
         ->set('industries', [1])
         ->call('addSelectedSegment', $segment->id)
         ->set('locations', [1])
         ->set('coverages', [1])
-        ->set('experiences', [1])
+        ->set('foundations', [1])
         ->assertSet('industries', [1])
         ->assertSet('locations', [1])
         ->assertSet('coverages', [1])
-        ->assertSet('experiences', [1])
+        ->assertSet('foundations', [1])
         ->dispatch('clear-filters')
         ->assertNotSet('industries', [1])
         ->assertSet('segments', [])
         ->assertNotSet('locations', [1])
         ->assertNotSet('coverages', [1])
-        ->assertNotSet('experiences', [1]);
+        ->assertNotSet('Foundations', [1]);
 });
 
 it('see the company that has the payment method I chose it', function () {
     // Given 3 company
-    Experience::factory()->count(3)->create();
+    Foundation::factory()->count(3)->create();
     Sale::factory()->count(6)->create();
     Employee::factory()->count(7)->create();
 
@@ -182,9 +182,9 @@ it('see the company that has the payment method I chose it', function () {
     $fakeBops->payments()->attach($payments[1]);
     $anotherCompany->payments()->attach($payments[2]);
 
-    // When I search an experience range, I should see the company details that has the experience range in the search results
+    // When I search an foundation range, I should see the company details that has the foundation range in the search results
     Livewire::test(CompanyTable::class)
-        ->call('setSelectedPayments', [$fakeBops->payments->first()->id])
+        ->call('addFilter', $fakeBops->payments->first()->id, 'payments')
         ->assertSet('payments', [$fakeBops->payments->first()->id])
         ->assertSee($fakeBops->name)
         ->assertDontSee($anotherCompany->name);
@@ -198,7 +198,7 @@ it('see the company selected by id', function () {
 
     // When I set a company, I should see the company details in the search results
     Livewire::test(CompanyTable::class)
-        ->call('addSelectedCompany', $companies[0]->id)
+        ->call('addFilter', $companies[0]->id, 'companies')
         ->assertSee($companies[0]->name)
         ->assertDontSee($companies[1]->name)
         ->assertDontSee($companies[2]->name);
@@ -215,7 +215,7 @@ it('see the company that has a keyword which was selected by id', function () {
 
     // When I set a keyword, I should see the company that has that keyword in the search results
     Livewire::test(CompanyTable::class)
-        ->call('addSelectedKeyword', $keyword->id)
+        ->call('addFilter', $keyword->id, 'keywords')
         ->assertSee($companies[0]->name)
         ->assertDontSee($companies[1]->name)
         ->assertDontSee($companies[2]->name);

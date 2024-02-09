@@ -72,7 +72,7 @@ class RegistrationTest extends TestCase
             'company' => 'Test Company',
             'company_id' => '',
             'city_id' => City::factory()->create()->toArray(),
-            'service_id' => $segments[0]->service_id,
+            'industry_id' => $segments[0]->industry_id,
             'segments' => [$segments[0]->id, $segments[1]->id],
             'need_id' => Need::factory()->create()->id,
             'password' => 'password',

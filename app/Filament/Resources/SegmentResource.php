@@ -27,9 +27,9 @@ class SegmentResource extends Resource
                     ->required()
                     ->maxLength(255),
 
-                Forms\Components\Select::make('service_id')
+                Forms\Components\Select::make('industry_id')
                     ->required()
-                    ->relationship('service', 'name')
+                    ->relationship('industry', 'name')
                     ->searchable()
                     ->preload(),
             ]);
@@ -42,7 +42,7 @@ class SegmentResource extends Resource
                 Tables\Columns\TextColumn::make('name')
                     ->searchable()
                     ->sortable(),
-                Tables\Columns\TextColumn::make('service.name')
+                Tables\Columns\TextColumn::make('industry.name')
                     ->searchable()
                     ->sortable(),
             ])

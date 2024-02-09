@@ -6,128 +6,47 @@ use App\Models\City;
 use App\Models\Company;
 use App\Models\Continent;
 use App\Models\Country;
-
 use App\Models\Coverageable;
-use App\Models\Keyword;
-use App\Models\Segment;
+use JetBrains\PhpStorm\NoReturn;
 use Livewire\Attributes\On;
-use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
-use phpDocumentor\Reflection\Types\Collection;
 
 class CompanyTable extends Component
 {
     use WithPagination;
 
     public array $industries = [];
-    public array $selectedCompanies = [];
+    public array $companies = [];
     public array $keywords = [];
     public array $segments = [];
     public array $locations = [];
     public array $coverages = [];
-    public array $experiences = [];
-    public array $companyTypes = [];
+    public array $foundations = [];
+    public array $company_types = [];
     public array $multinationals = [];
     public array $employees = [];
     public array $sales = [];
     public array $certifications = [];
     public array $payments = [];
 
-    #[On('set-selected-industries')]
-    public function setSelectedIndustries($industries): void
+    #[On('add-filter')]
+    public function addFilter($id, $filter): void
     {
-        $this->industries = $industries;
-        $this->segments = [];
-    }
+        $key = collect($this->$filter)->search($id);
 
-    #[On('set-selected-locations')]
-    public function setSelectedLocations($locations): void
-    {
-        $this->locations = $locations;
-    }
-
-    #[On('set-selected-coverages')]
-    public function setSelectedCoverages($coverages): void
-    {
-        $this->coverages = $coverages;
-    }
-
-    #[On('set-selected-experiences')]
-    public function setSelectedExperiences($experiences): void
-    {
-        $this->experiences = $experiences;
-    }
-
-    #[On('set-selected-company-types')]
-    public function setSelectedCompanyTypes($companyTypes): void
-    {
-        $this->companyTypes = $companyTypes;
-    }
-
-    #[On('set-selected-multinationals')]
-    public function setSelectedMultinationals($multinationals): void
-    {
-        $this->multinationals = $multinationals;
-    }
-
-    #[On('set-selected-employees')]
-    public function setSelectedEmployees($employees): void
-    {
-        $this->employees = $employees;
-    }
-
-    #[On('set-selected-sales')]
-    public function setSelectedSales($sales): void
-    {
-        $this->sales = $sales;
-    }
-
-    #[On('set-selected-certifications')]
-    public function setSelectedCertifications($certifications): void
-    {
-        $this->certifications = $certifications;
-    }
-
-    #[On('set-selected-payments')]
-    public function setSelectedPayments($payments): void
-    {
-        $this->payments = $payments;
-    }
-
-    #[On('add-selected-company')]
-    public function addSelectedCompany($id): void
-    {
-        if (!in_array($id, $this->selectedCompanies)) {
-            $this->selectedCompanies[] = $id;
+        if ($key === false) {
+            $this->$filter[] = $id;
         }
     }
 
-    #[On('remove-selected-company')]
-    public function removeSelectedCompany($id): void
+    #[On('remove-filter')]
+    public function removeFilter($id, $filter): void
     {
-        $key = collect($this->selectedCompanies)->search($id);
+        $key = collect($this->$filter)->search($id);
 
         if ($key !== false) {
-            unset($this->selectedCompanies[$key]);
-        }
-    }
-
-    #[On('add-selected-keyword')]
-    public function addSelectedKeyword($id): void
-    {
-        if (!in_array($id, $this->keywords)) {
-            $this->keywords[] = $id;
-        }
-    }
-
-    #[On('remove-selected-keyword')]
-    public function removeSelectedKeyword($id): void
-    {
-        $key = collect($this->keywords)->search($id);
-
-        if ($key !== false) {
-            unset($this->keywords[$key]);
+            unset($this->{$filter}[$key]);
         }
     }
 
@@ -152,14 +71,14 @@ class CompanyTable extends Component
     #[On('clear-filters')]
     public function clearFilters(): void
     {
-        $this->selectedCompanies = [];
+        $this->companies = [];
         $this->keywords = [];
         $this->industries = [];
         $this->segments = [];
         $this->locations = [];
         $this->coverages = [];
-        $this->experiences = [];
-        $this->companyTypes = [];
+        $this->foundations = [];
+        $this->company_types = [];
         $this->multinationals = [];
         $this->employees = [];
         $this->sales = [];
@@ -170,9 +89,9 @@ class CompanyTable extends Component
     public function render()
     {
         return view('livewire.company-table', [
-            'companies' => Company::with('ratings', 'segments.service')
-                ->when($this->selectedCompanies, function ($query) {
-                    $query->whereIn('id', $this->selectedCompanies);
+            'suppliers' => Company::with('ratings', 'segments.industry')
+                ->when($this->companies, function ($query) {
+                    $query->whereIn('id', $this->companies);
                 })
                 ->when($this->keywords, function ($query) {
                     $query->whereHas('keywords', function ($query) {
@@ -180,7 +99,7 @@ class CompanyTable extends Component
                     });
                 })
                 ->when($this->industries, function ($query) {
-                    $query->whereHas('segments.service', fn($query) => $query->whereIn('id', $this->industries));
+                    $query->whereHas('segments.industry', fn($query) => $query->whereIn('id', $this->industries));
                 })
                 ->when($this->segments, function ($query) {
                     $query->whereHas('segments', function ($query) {
@@ -246,10 +165,10 @@ class CompanyTable extends Component
                                 });
                         });
                 })
-                ->when($this->experiences,
-                    fn($query) => $query->whereIn('experience_id', $this->experiences))
-                ->when($this->companyTypes,
-                    fn($query) => $query->whereIn('public', $this->companyTypes))
+                ->when($this->foundations,
+                    fn($query) => $query->whereIn('foundation_id', $this->foundations))
+                ->when($this->company_types,
+                    fn($query) => $query->whereIn('public', $this->company_types))
                 ->when($this->multinationals,
                     fn($query) => $query->whereIn('multinational', $this->multinationals))
                 ->when($this->employees, fn($query) => $query->whereIn('employee_id', $this->employees))

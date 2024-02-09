@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Industry;
 use App\Models\Segment;
 use App\Models\Service;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -17,7 +18,7 @@ class SegmentFactory extends Factory
             'name' => $this->faker->unique()->sentence(2),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
-            'service_id' => Service::factory()->create()->id,
+            'industry_id' => Industry::factory()->create()->id,
         ];
     }
 }

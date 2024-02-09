@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use App\Livewire\Forms\CreateSupplierRequestForm;
+use App\Models\Industry;
 use App\Models\Segment;
 use App\Models\Service;
 use App\Models\SupplierRequest;
@@ -42,7 +43,7 @@ class CreateSupplierRequest extends Component
     public function render()
     {
         return view('livewire.create-supplier-request', [
-            'services' => Service::with('segments')
+            'industries' => Industry::with('segments')
                 ->has('segments.companies')
                 ->orderBy('name')
                 ->get()

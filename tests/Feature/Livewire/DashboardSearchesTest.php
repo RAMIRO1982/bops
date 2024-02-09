@@ -10,9 +10,9 @@ it('if the user searched a company, we can see it under the filters', function (
 
     // When I search a company, I should see it under the filters
     Livewire::test(\App\Livewire\DashboardSearches::class)
-        ->call('addSelectedCompany', $companies[0]->id)
+        ->call('addFilter', $companies[0]->id, 'companies', 'Company')
         ->assertSee($companies[0]->name)
-        ->assertSee("remove-selected-company");
+        ->assertSee("Remove companies");
 });
 
 it('when we click to remove a searched company, we will not see the remove company button', function () {
@@ -21,8 +21,8 @@ it('when we click to remove a searched company, we will not see the remove compa
 
     // When I click to remove the company, I should not see the remove company button
     Livewire::test(\App\Livewire\DashboardSearches::class)
-        ->call('addSelectedCompany', $companies[0]->id)
-        ->dispatch('remove-selected-company', $companies[0]->id)
+        ->call('addFilter', $companies[0]->id, 'companies', 'Company')
+        ->dispatch('remove-filter', $companies[0]->id, 'companies', 'Company')
         ->assertSet('companies', []);
 });
 
@@ -48,8 +48,8 @@ it('when we click to remove a selected keyword, we wont see the remove keyword b
 
     // When I click to remove the keyword, I should not see the remove keyword button
     Livewire::test(\App\Livewire\DashboardSearches::class)
-        ->call('addSelectedCompany', $companies[0]->id)
-        ->dispatch('remove-selected-keyword', $keyword->id)
+        ->call('addFilter', $companies[0]->id, 'companies', 'Company')
+        ->dispatch('remove-filter', $keyword->id, 'keywords', 'Keyword')
         ->assertSet('keywords', []);
 });
 

@@ -1,25 +1,31 @@
 <div>
     <div class="flex items-center">
         <span wire:ignore>
-            <x-select-filter placeholder="Industria" id="industries">
-                @foreach($services as $service)
-                    <option value="{{ $service->id }}">{{ $service->name }}</option>
+            <x-company-filter placeholder="Industry" filter="industries" class="Industry" autocomplete="true">
+                @foreach($industries as $industry)
+                    <option value="{{ $industry->id }}">{{ $industry->name }}</option>
                 @endforeach
-            </x-select-filter>
+            </x-company-filter>
         </span>
 
-        @include('livewire.partials.company.filters.segments-combobox', ['selected' => []])
+        <span wire:ignore>
+            <x-company-filter placeholder="Segment" filter="segments" class="Segment" autocomplete="true">
+                @foreach($this->segments as $segment)
+                    <option value="{{ $segment->id }}">{{ $segment->name }}</option>
+                @endforeach
+            </x-company-filter>
+        </span>
 
         <span wire:ignore>
-            <x-select-filter placeholder="Ubicaciones" id="locations">
+            <x-company-filter placeholder="Location" filter="locations" class="City" autocomplete="true">
                 @foreach($locations as $city)
                     <option value="{{ $city->id }}">{{ $city->name }}</option>
                 @endforeach
-            </x-select-filter>
+            </x-company-filter>
         </span>
 
         <span wire:ignore>
-            <x-select-filter placeholder="Cobertura" id="coverages">
+            <x-company-filter placeholder="Coverage" filter="coverages" class="Coverageable" autocomplete="true">
                 @foreach($coverages as $coverageable)
                     @if($coverageable->coverageable_type == 'App\Models\City')
                         <option
@@ -28,15 +34,15 @@
                         <option value="{{ $coverageable->id }}">{{ $coverageable->coverageable->name }}</option>
                     @endif
                 @endforeach
-            </x-select-filter>
+            </x-company-filter>
         </span>
 
         <span wire:ignore>
-            <x-select-filter placeholder="Años en mercado" id="experiences">
-                @foreach($experiences as $experience)
-                    <option value="{{ $experience->id }}">{{ $experience->detail }}</option>
+            <x-company-filter placeholder="Foundation" filter="foundations" class="Foundation" autocomplete="true">
+                @foreach($foundations as $foundation)
+                    <option value="{{ $foundation->id }}">{{ $foundation->description }}</option>
                 @endforeach
-            </x-select-filter>
+            </x-company-filter>
         </span>
 
         <button @click="otherFilters=!otherFilters" :class="{'ring-2' : otherFilters === true}"
@@ -103,60 +109,60 @@
     </div>
     <div x-cloak x-show="otherFilters" class="mt-2 flex" x-transition.duration.500ms>
         <span wire:ignore>
-        <x-select-filter placeholder="Tipo de Empresa" id="companyTypes">
-            <option value="1">Pública</option>
-            <option value="0">Privada</option>
-        </x-select-filter>
+        <x-company-filter placeholder="Company Type" filter="company_types">
+            <option value="1">Public</option>
+            <option value="0">Private</option>
+        </x-company-filter>
         </span>
         <span wire:ignore>
-        <x-select-filter placeholder="Multinacional" id="multinationals">
-            <option value="1">Sí</option>
+        <x-company-filter placeholder="Multinational" filter="multinationals">
+            <option value="1">Yes</option>
             <option value="0">No</option>
-        </x-select-filter>
+        </x-company-filter>
         </span>
         <span wire:ignore>
-        <x-select-filter placeholder="Nro de empleados" id="employees">
+        <x-company-filter placeholder="Employees" filter="employees" class="Employee" autocomplete="true">
             @foreach($employees as $employee)
                 <option value="{{ $employee->id }}">{{ $employee->detail }}</option>
             @endforeach
-        </x-select-filter>
+        </x-company-filter>
         </span>
         <span wire:ignore>
-        <x-select-filter placeholder="Ventas (USD)" id="sales">
+        <x-company-filter placeholder="Sales (USD)" filter="sales" class="Sale" autocomplete="true">
             @foreach($sales as $sale)
                 <option value="{{ $sale->id }}">{{ $sale->detail }}</option>
             @endforeach
-        </x-select-filter>
+        </x-company-filter>
         </span>
         <span wire:ignore>
-        <x-select-filter placeholder="Certificaciones" id="certifications">
+        <x-company-filter placeholder="Certification" filter="certifications" class="Certification" autocomplete="true">
             @foreach($certifications as $certification)
                 <option value="{{ $certification->id }}">{{ $certification->name }}</option>
             @endforeach
-        </x-select-filter>
+        </x-company-filter>
         </span>
         <span wire:ignore>
-        <x-select-filter placeholder="Término de pagos" id="payments">
+        <x-company-filter placeholder="Payment Terms" filter="payments" class="Payment" autocomplete="true">
             @foreach($payments as $payment)
                 <option value="{{ $payment->id }}">{{ $payment->detail }}</option>
             @endforeach
-        </x-select-filter>
+        </x-company-filter>
         </span>
     </div>
 </div>
 @push('js')
     <script>
         document.addEventListener('livewire:initialized', () => {
-            initializeSelectFilter('companyTypes')
-            initializeSelectFilter('industries')
-            initializeSelectFilter('locations')
-            initializeSelectFilter('coverages')
-            initializeSelectFilter('experiences')
-            initializeSelectFilter('multinationals')
-            initializeSelectFilter('employees')
-            initializeSelectFilter('sales')
-            initializeSelectFilter('certifications')
-            initializeSelectFilter('payments')
+            // initializeSelectFilter('companyTypes')
+            // initializeSelectFilter('industries')
+            // initializeSelectFilter('locations')
+            // initializeSelectFilter('coverages')
+            // initializeSelectFilter('experiences')
+            // initializeSelectFilter('multinationals')
+            // initializeSelectFilter('employees')
+            // initializeSelectFilter('sales')
+            // initializeSelectFilter('certifications')
+            // initializeSelectFilter('payments')
         });
 
         function initializeSelectFilter(dropdownId) {

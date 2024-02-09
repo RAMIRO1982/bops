@@ -25,7 +25,7 @@ class Company extends Model
         'employee_id',
         'registration_reminder',
         'active_registration_form',
-        'foundation',
+        'foundation_id',
         'website',
         'type_clients',
     ];
@@ -37,6 +37,11 @@ class Company extends Model
     public function experience(): BelongsTo
     {
         return $this->belongsTo(Experience::class);
+    }
+
+    public function foundation(): BelongsTo
+    {
+        return $this->belongsTo(Foundation::class);
     }
 
     public function locations(): BelongsToMany

@@ -26,48 +26,48 @@
             </tr>
             </thead>
             <tbody>
-            @forelse($companies as $i => $company)
+            @forelse($suppliers as $i => $supplier)
                 <tr class="border-b dark:bg-gray-800 dark:border-gray-700 {{ $i % 2 ? 'bg-white ' : 'bg-gray-50' }}"
-                    wire:key="{{ $company->id }}">
+                    wire:key="{{ $supplier->id }}">
                     <th scope="row"
                         class="px-6 py-4 mr-5 font-medium text-gray-900 whitespace-nowrap dark:text-white truncate capitalize"
-                        title="{{ $company->name }}">{{ $company->name }}
+                        title="{{ $supplier->name }}">{{ $supplier->name }}
                     </th>
-                    <td class="px-6 py-4 ml-6 overflow-auto">{!! $company->description !!}</td>
+                    <td class="px-6 py-4 ml-6 overflow-auto">{!! $supplier->description !!}</td>
                     <td class="px-6 py-4 text-left">
-                        @if($company->segments->count())
-                            {{ $company->segments->first()->service->name }}
+                        @if($supplier->segments->count())
+                            {{ $supplier->segments->first()->industry->name }}
                         @endif
                     </td>
                     <td class="px-6 py-4 text-left">
                         <ul class="list-disc">
-                            @foreach($company->segments as $segment)
+                            @foreach($supplier->segments as $segment)
                                 <li>{{ $segment->name }}</li>
                             @endforeach
                         </ul>
                     </td>
                     <td class="px-6 py-4 text-left">
                         <ul class="list-disc text-left">
-                            @foreach($company->locations as $city)
+                            @foreach($supplier->locations as $city)
                                 <li>{{ $city->getNameWithCountry() }}</li>
                             @endforeach
                         </ul>
                     </td>
                     <td class="px-6 py-4 text-left">
                         <ul class="list-disc text-left">
-                            @foreach($company->cities as $city)
+                            @foreach($supplier->cities as $city)
                                 <li>{{ $city->getNameWithCountry() }}</li>
                             @endforeach
-                            @foreach($company->countries as $country)
+                            @foreach($supplier->countries as $country)
                                 <li>{{ $country->name }}</li>
                             @endforeach
-                            @foreach($company->continents as $continent)
+                            @foreach($supplier->continents as $continent)
                                 <li>{{ $continent->name }}</li>
                             @endforeach
                         </ul>
                     </td>
                     <td class="items-center">
-                        <livewire:company-rating :company="$company" wire:key="{{ $company->id }}"/>
+                        <livewire:company-rating :company="$supplier" wire:key="{{ $supplier->id }}"/>
                     </td>
                 </tr>
             @empty
@@ -78,7 +78,7 @@
             </tbody>
         </table>
         <div class="px-6 py-5">
-            {{ $companies->links() }}
+            {{ $suppliers->links() }}
         </div>
     </div>
 </div>

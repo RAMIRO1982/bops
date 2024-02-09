@@ -2,8 +2,7 @@
 
 namespace App\Livewire;
 
-use App\Models\Company;
-use App\Models\Keyword;
+use Illuminate\Support\Facades\App;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -11,67 +10,73 @@ class DashboardSearches extends Component
 {
     public $companies = [];
     public $keywords = [];
+    public $industries = [];
+    public $locations = [];
+    public $coverages = [];
+    public $foundations = [];
+    public $sales = [];
+    public $certifications = [];
+    public $payments = [];
+    public $employees = [];
+    public $multinationals = [];
+    public $company_types = [];
+    public $segments = [];
 
-    #[On('add-selected-company')]
-    public function addSelectedCompany($id): void
+    #[On('add-filter')]
+    public function addFilter($id, $filter, $class): void
     {
-        $key = collect($this->companies)->search(function (Company $company) use ($id) {
-            return $company->id == $id;
-        });
+        $key = $this->getElementKey($class, $filter, $id);
 
         if ($key === false) {
-            $this->companies[] = Company::find($id);
+            $this->$filter[] = empty($class) ? $id : App::make("\App\Models\\$class")::find($id);
         }
     }
 
-    #[On('remove-selected-company')]
-    public function removeSelectedCompany($id): void
+    #[On('remove-filter')]
+    public function removeFilter($id, $filter, $class): void
     {
-        $key = collect($this->companies)->search(function (Company $company) use ($id) {
-            return $company->id == $id;
-        });
+        $key = $this->getElementKey($class, $filter, $id);
 
         if ($key !== false) {
-            unset($this->companies[$key]);
-            $this->dispatch('remove-selected-company', $id);
-        }
-    }
-
-    #[On('add-selected-keyword')]
-    public function addSelectedKeyword($id): void
-    {
-        $key = collect($this->keywords)->search(function (Keyword $keyword) use ($id) {
-            return $keyword->id == $id;
-        });
-
-        if ($key === false) {
-            $this->keywords[] = Keyword::find($id);
-        }
-
-    }
-
-    #[On('remove-selected-keyword')]
-    public function removeSelectedKeyword($id): void
-    {
-        $key = collect($this->keywords)->search(function (Keyword $keyword) use ($id) {
-            return $keyword->id == $id;
-        });
-
-        if ($key !== false) {
-            unset($this->keywords[$key]);
-            $this->dispatch('remove-selected-keyword', $id);
+            unset($this->{$filter}[$key]);
         }
     }
 
     #[On('clear-filters')]
     public function clearFilters(): void
     {
-        $this->keywords = [];
         $this->companies = [];
+        $this->keywords = [];
+        $this->industries = [];
+        $this->locations = [];
+        $this->coverages = [];
+        $this->foundations = [];
+        $this->sales = [];
+        $this->certifications = [];
+        $this->payments = [];
+        $this->employees = [];
+        $this->multinationals = [];
+        $this->segments = [];
     }
 
     public function render()
     {
         return view('livewire.dashboard-searches');
+    }
+
+    /**
+     * @param $class
+     * @param $filter
+     * @param $id
+     * @return false|int
+     */
+    private function getElementKey($class, $filter, $id): false|int
+    {
+        if (empty($class)) {
+            $key = collect($this->$filter)->search($id);
+        } else {
+            $key = collect($this->$filter)->search(fn($collectionElement) => $collectionElement->id == $id);
+        }
+        return $key;
     }
 }

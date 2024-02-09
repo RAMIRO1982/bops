@@ -6,6 +6,7 @@ use App\Models\Company;
 use App\Models\Country;
 use App\Models\Employee;
 use App\Models\Experience;
+use App\Models\Foundation;
 use App\Models\Sale;
 use App\Models\Service;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -24,7 +25,7 @@ class CompanyFactory extends Factory
             'multinational' => $this->faker->boolean(),
             'employee_id' => Employee::factory()->create()->id,
             'sale_id' => Sale::factory()->create()->id,
-            'experience_id' => Experience::factory()->create()->id,
+            'foundation_id' => Foundation::factory()->create()->id,
             'email' => $this->faker->unique()->safeEmail(),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now()

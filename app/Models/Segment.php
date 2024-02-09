@@ -13,7 +13,7 @@ class Segment extends Model
     use HasFactory;
 
     protected $fillable = [
-        'name', 'service_id'
+        'name', 'service_id', 'industry_id'
     ];
 
     public function service(): BelongsTo
@@ -21,19 +21,24 @@ class Segment extends Model
         return $this->belongsTo(Service::class);
     }
 
-    public function scopeServices($query, $services)
+    public function industry(): BelongsTo
     {
-        if (count($services) > 0) {
-            $query->whereIn('service_id', $services);
+        return $this->belongsTo(Industry::class);
+    }
+
+    public function scopeIndustries($query, $industries)
+    {
+        if (count($industries) > 0) {
+            $query->whereIn('industry_id', $industries);
         }
 
         return $query;
     }
 
-    public function scopeService($query, $serviceId)
+    public function scopeIndustry($query, $industryId)
     {
-        if (!empty($serviceId)) {
-            $query->where('service_id', $serviceId);
+        if (!empty($industryId)) {
+            $query->where('industry_id', $industryId);
         }
 
         return $query;

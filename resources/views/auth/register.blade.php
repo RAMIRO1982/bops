@@ -95,7 +95,7 @@
                  @company-id-updated.window="serviceSegmentsBlock($event.detail.value)"
                  x-data="segmentsDropdown" id="serviceSegmentBlock"
             >
-                <livewire:service-registration/>
+                <livewire:industry-registration/>
                 <div class="w-1/2">
                     <x-label for="segments" value="{{ __('Segments') }}"/>
                     <select x-ref="segments" :multiple="multiple" name="segments[]"

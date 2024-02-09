@@ -32,9 +32,9 @@ class Coverageable extends Model
 
     public static function getCoverages()
     {
-        $countries = Coverageable::countries()->get()->unique('coverageable_id');
-        $continents = Coverageable::continents()->get()->unique('coverageable_id');
-        $cities = Coverageable::cities()->get()->unique('coverageable_id');
+        $countries = Coverageable::with('coverageable')->countries()->get()->unique('coverageable_id');
+        $continents = Coverageable::with('coverageable')->continents()->get()->unique('coverageable_id');
+        $cities = Coverageable::with('coverageable')->cities()->get()->unique('coverageable_id');
 
         return $countries
             ->merge($continents)

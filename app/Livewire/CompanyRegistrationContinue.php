@@ -3,8 +3,9 @@
 namespace App\Livewire;
 
 use App\Livewire\Forms\CompanyForm;
+use App\Models\Foundation;
+use App\Models\Industry;
 use App\Models\Segment;
-use App\Models\Service;
 use JetBrains\PhpStorm\NoReturn;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -15,6 +16,7 @@ class CompanyRegistrationContinue extends Component
     public $showModal = false;
     public $industries;
     public $segments = [];
+    public $foundations;
 
     public function mount(): void
     {
@@ -32,7 +34,8 @@ class CompanyRegistrationContinue extends Component
     {
         $this->showModal = $this->form->company->active_registration_form;
         if ($this->showModal == 2) {
-            $this->industries = Service::orderBy('name')->get();
+            $this->industries = Industry::orderBy('name')->get();
+            $this->foundations = Foundation::orderBy('description')->get();
             $this->setSegments();
         }
     }
@@ -47,7 +50,7 @@ class CompanyRegistrationContinue extends Component
 
     public function setSegments(): void
     {
-        $this->segments = Segment::query()->service($this->form->industry)->orderBy('name')->get();
+        $this->segments = Segment::query()->industry($this->form->industry)->orderBy('name')->get();
     }
 
     #[NoReturn] #[On('remove-company-segments')]

@@ -39,7 +39,7 @@ class CompanyForm extends Form
     public $sale_id = '';
 
     #[Rule(['nullable', 'integer'])]
-    public $experience_id = '';
+    public $foundation_id = '';
 
     #[Rule(['nullable', 'integer'])]
     public $active_registration_form = '';
@@ -49,9 +49,6 @@ class CompanyForm extends Form
 
     #[Rule(['required'])]
     public $website = '';
-
-    #[Rule(['required', 'integer'])]
-    public $foundation = null;
 
     #[Rule(['required'])]
     public $type_clients = null;
@@ -73,13 +70,12 @@ class CompanyForm extends Form
         $this->user_id = $company->user_id;
         $this->employee_id = $company->employee_id;
         $this->sale_id = $company->sale_id;
-        $this->experience_id = $company->experience_id;
+        $this->foundation_id = $company->foundation_id;
         $this->active_registration_form = $company->active_registration_form;
         $this->registration_reminder = $company->registration_reminder;
         $this->setSegments();
-        $this->industry = $company->segments->first()->service_id ?? null;
+        $this->industry = $company->segments->first()->industry_id ?? null;
         $this->website = $company->website;
-        $this->foundation = $company->foundation;
         $this->type_clients = $company->type_clients;
     }
 
@@ -100,11 +96,10 @@ class CompanyForm extends Form
             'user_id' => $this->user_id,
             'employee_id' => $this->employee_id,
             'sale_id' => $this->sale_id,
-            'experience_id' => $this->experience_id,
+            'foundation_id' => $this->foundation_id,
             'active_registration_form' => $this->active_registration_form,
             'registration_reminder' => $this->registration_reminder,
             'website' => $this->website,
-            'foundation' => empty($this->foundation) ? null : $this->foundation,
             'type_clients' => empty($this->type_clients) ? null : $this->type_clients,
         ]);
     }

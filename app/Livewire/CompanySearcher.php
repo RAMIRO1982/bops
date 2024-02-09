@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use Illuminate\Support\Str;
 use Livewire\Component;
 
 class CompanySearcher extends Component
@@ -18,14 +19,7 @@ class CompanySearcher extends Component
     public function setSuggestion($id = null, $type = ''): void
     {
         $this->clearSuggestions();
-
-        if ($type == 'Company') {
-            $this->dispatch('add-selected-company', $id);
-        } elseif ($type == 'Keyword') {
-            $this->dispatch('add-selected-keyword', $id);
-        } elseif ($type == 'Segment') {
-            $this->dispatch('add-selected-segment', $id, true);
-        }
+        $this->dispatch('add-filter', $id, Str::plural(strtolower($type)), $type);
     }
 
     public function search(): void

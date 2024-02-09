@@ -118,6 +118,8 @@ it('when the user change company data in registration form 02, the company shoul
 
         $segment = Segment::factory()->create();
 
+        $foundations = \App\Models\Foundation::factory()->count(2)->create();
+
         // When the user change company data in registration form 02, the company should be updated
         actingAs($user);
 
@@ -127,8 +129,8 @@ it('when the user change company data in registration form 02, the company shoul
             ->assertSet('form.website', 'https://www.bops.com')
             ->set('form.public', 1)
             ->assertSet('form.public', 1)
-            ->set('form.foundation', 2024)
-            ->assertSet('form.foundation', 2024)
+            ->set('form.foundation_id', $foundations[1]->id)
+            ->assertSet('form.foundation_id', $foundations[1]->id)
             ->set('form.type_clients', 'B2C')
             ->assertSet('form.type_clients', 'B2C')
             ->set('form.industry', $segment->service_id)
@@ -138,13 +140,13 @@ it('when the user change company data in registration form 02, the company shoul
             ->dispatch('add-company-segment', $segment->id)
             ->set('form.description', 'This is a description')
             ->assertSet('form.description', 'This is a description')
-            ->call('nextRegistrationForm');
+            ->call('saveCompany');
 
         $this->assertDatabaseHas('companies', [
             'id' => $company->id,
             'website' => 'https://www.bops.com',
             'public' => 1,
-            'foundation' => 2024,
+            'foundation_id' => $foundations[1]->id,
             'type_clients' => 'B2C',
             'description' => 'This is a description',
         ]);

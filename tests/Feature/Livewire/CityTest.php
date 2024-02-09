@@ -7,6 +7,7 @@ use App\Models\City;
 use App\Models\Company;
 use App\Models\Employee;
 use App\Models\Experience;
+use App\Models\Foundation;
 use App\Models\Rating;
 use App\Models\Sale;
 use function Pest\Laravel\get;
@@ -16,7 +17,7 @@ it('shows company rating', function () {
     // Given a rated company
     Employee::factory()->create();
     Sale::factory()->create();
-    Experience::factory()->create();
+    Foundation::factory()->create();
     $company = Company::factory()->create();
 
     Rating::factory()->for($company)->count(3)->create();

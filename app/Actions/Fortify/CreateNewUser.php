@@ -28,7 +28,7 @@ class CreateNewUser implements CreatesNewUsers
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'city_id' => ['required', 'integer', 'exists:cities,id'],
             'company' => ['required', 'string', 'max:255'],
-            'service_id' => Rule::requiredIf(empty(request('company_id'))),
+            'industry_id' => Rule::requiredIf(empty(request('company_id'))),
             'segments' => Rule::requiredIf(empty(request('company_id'))),
             'need_id' => ['required', 'integer', 'exists:needs,id'],
             'password' => $this->passwordRules(),

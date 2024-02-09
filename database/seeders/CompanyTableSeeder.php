@@ -7,17 +7,11 @@ use App\Models\City;
 use App\Models\Company;
 use App\Models\Continent;
 use App\Models\Country;
-use App\Models\Employee;
-use App\Models\Experience;
 use App\Models\Keyword;
-use App\Models\Need;
 use App\Models\Payment;
 use App\Models\Rating;
-use App\Models\Sale;
 use App\Models\Segment;
-use App\Models\Service;
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class CompanyTableSeeder extends Seeder
@@ -27,7 +21,10 @@ class CompanyTableSeeder extends Seeder
      */
     public function run(): void
     {
-        $companies = Company::factory()->has(Rating::factory()->count(3))->count(8)->create();
+        $companies = Company::factory()
+            ->hasRatings(3)
+            ->count(8)
+            ->create();
 
         $companies->each(function ($company) {
             $company->certifications()->attach(Certification::factory()->create());

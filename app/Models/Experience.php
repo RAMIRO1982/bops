@@ -12,4 +12,9 @@ class Experience extends Model
     protected $fillable = [
         'detail', 'order'
     ];
+
+    public function companies()
+    {
+        return $this->hasMany(Company::class);
+    }
 }

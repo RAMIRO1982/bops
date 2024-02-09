@@ -2,24 +2,24 @@
 
 namespace App\Livewire;
 
+use App\Models\Industry;
 use App\Models\Segment;
-use App\Models\Service;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
 class ServiceRegistration extends Component
 {
-    #[On('service-id-updated')]
+    #[On('industry-id-updated')]
     public function getSegments($serviceId): void
     {
-        $segments = Segment::selectRaw("id as value, name as label")->where('service_id', $serviceId)->get();
+        $segments = Segment::selectRaw("id as value, name as label")->where('industry_id', $serviceId)->get();
         $this->dispatch('new-segments', $segments);
     }
 
     public function render()
     {
-        $services = Service::orderBy('name')->get();
+        $industries = Industry::orderBy('name')->get();
 
-        return view('livewire.service-registration', compact('services'));
+        return view('livewire.industry-registration', compact('industries'));
     }
 }
