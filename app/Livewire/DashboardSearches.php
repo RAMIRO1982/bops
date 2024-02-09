@@ -57,6 +57,7 @@ class DashboardSearches extends Component
         $this->employees = [];
         $this->multinationals = [];
         $this->segments = [];
+        $this->company_types = [];
     }
 
     public function render()
