@@ -25,9 +25,9 @@ class Company extends Model
         'employee_id',
         'registration_reminder',
         'active_registration_form',
-        'foundation_id',
         'website',
         'type_clients',
+        'foundation_year',
     ];
 
     protected $casts = [
@@ -37,11 +37,6 @@ class Company extends Model
     public function experience(): BelongsTo
     {
         return $this->belongsTo(Experience::class);
-    }
-
-    public function foundation(): BelongsTo
-    {
-        return $this->belongsTo(Foundation::class);
     }
 
     public function locations(): BelongsToMany

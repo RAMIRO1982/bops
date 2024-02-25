@@ -25,7 +25,7 @@ class CompanyFactory extends Factory
             'multinational' => $this->faker->boolean(),
             'employee_id' => Employee::factory()->create()->id,
             'sale_id' => Sale::factory()->create()->id,
-            'foundation_id' => Foundation::factory()->create()->id,
+            'foundation_year' => $this->faker->year(),
             'email' => $this->faker->unique()->safeEmail(),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now()

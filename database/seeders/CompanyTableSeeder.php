@@ -7,6 +7,7 @@ use App\Models\City;
 use App\Models\Company;
 use App\Models\Continent;
 use App\Models\Country;
+use App\Models\Foundation;
 use App\Models\Keyword;
 use App\Models\Payment;
 use App\Models\Rating;
@@ -57,6 +58,67 @@ class CompanyTableSeeder extends Seeder
         $companies->each(function ($company) {
             $company->keywords()->attach(Keyword::factory()->create());
         });
+
+        $foundationOne = Foundation::factory()->create([
+            'description' => '0 a 2 años',
+        ]);
+
+        $foundationOne->searchConditions()
+            ->create([
+                'condition' => '<= 2',
+            ]);
+
+        $foundationTwo = Foundation::factory()->create([
+            'description' => '3 a 5 años',
+        ]);
+
+        $foundationTwo->searchConditions()
+            ->create([
+                'condition' => '>= 3',
+            ]);
+
+        $foundationTwo->searchConditions()
+            ->create([
+                'condition' => '<= 5',
+            ]);
+
+        $foundationThree = Foundation::factory()->create([
+            'description' => '6 a 10 años',
+        ]);
+
+        $foundationThree->searchConditions()
+            ->create([
+                'condition' => '>= 6',
+            ]);
+
+        $foundationThree->searchConditions()
+            ->create([
+                'condition' => '<= 10',
+            ]);
+
+        $foundationFour = Foundation::factory()->create([
+            'description' => '11 a 20 años',
+        ]);
+
+        $foundationFour->searchConditions()
+            ->create([
+                'condition' => '>= 11',
+            ]);
+
+        $foundationFour->searchConditions()
+            ->create([
+                'condition' => '<= 20',
+            ]);
+
+        $foundationFive = Foundation::factory()->create([
+            'description' => 'Más de 20 años',
+        ]);
+
+        $foundationFive->searchConditions()
+            ->create([
+                'condition' => '> 20',
+            ]);
+
 
 //        Need::factory()->count(3)->create();
 

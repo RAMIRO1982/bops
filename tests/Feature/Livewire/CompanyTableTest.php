@@ -134,17 +134,28 @@ it('see the company that has the coverage I searched it', function () {
 
 it('see the company that has the foundation range I searched it', function () {
     // Given 3 company
-    Foundation::factory()->count(3)->create();
+    $foundation = Foundation::factory()->count(3)->create();
+
+    $foundation[0]->searchConditions()->create([
+        'condition' => '>= 10',
+    ]);
+    
     Sale::factory()->count(6)->create();
     Employee::factory()->count(7)->create();
 
-    $fakeBops = \App\Models\Company::factory()->create();
+    $fakeBops = \App\Models\Company::factory()->create([
+        'foundation_year' => 2000,
+    ]);
+
+    $fakeCompany2 = \App\Models\Company::factory()->create([
+        'foundation_year' => 2020,
+    ]);
 
     // When I search a foundation range, I should see the company details that has the foundation range in the search results
     Livewire::test(CompanyTable::class)
-        ->set('selectedExperiences', [$fakeBops->foundation->id])
-        ->assertSet('selectedExperiences', [$fakeBops->foundation->id])
-        ->assertSee($fakeBops->name);
+        ->call('addFilter', $foundation[0]->id, 'foundations')
+        ->assertSee($fakeBops->name)
+        ->assertDontSee($fakeCompany2->name);
 });
 
 it('set no filter after click Clean filters button', function () {

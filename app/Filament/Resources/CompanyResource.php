@@ -49,10 +49,8 @@ class CompanyResource extends Resource
                     ->searchable()
                     ->preload(),
 
-                Forms\Components\Select::make('foundation_id')
-                    ->relationship('foundation', 'description')
-                    ->searchable()
-                    ->preload(),
+                Forms\Components\TextInput::make('foundation_year')
+                    ->numeric(),
 
                 Forms\Components\Select::make('locations')
                     ->multiple()

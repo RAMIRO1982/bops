@@ -7,6 +7,7 @@ use App\Models\Company;
 use App\Models\Continent;
 use App\Models\Country;
 use App\Models\Coverageable;
+use App\Models\Foundation;
 use JetBrains\PhpStorm\NoReturn;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -165,8 +166,25 @@ class CompanyTable extends Component
                                 });
                         });
                 })
-                ->when($this->foundations,
-                    fn($query) => $query->whereIn('foundation_id', $this->foundations))
+                ->when($this->foundations, function ($query) {
+                    Foundation::with('searchConditions')
+                        ->whereIn('id', $this->foundations)
+                        ->get()
+                        ->each(function ($foundation) use ($query) {
+                            $rawConditions = '';
+
+                            $foundation->searchConditions
+                                ->each(function ($searchCondition) use (&$rawConditions) {
+                                    if (!empty($rawConditions)) {
+                                        $rawConditions .= ' AND ';
+                                    }
+
+                                    $rawConditions .= '('.date('Y').' - foundation_year '.$searchCondition->condition.')';
+                                });
+
+                            $query->orWhereRaw($rawConditions);
+                        });
+                })
                 ->when($this->company_types,
                     fn($query) => $query->whereIn('public', $this->company_types))
                 ->when($this->multinationals,

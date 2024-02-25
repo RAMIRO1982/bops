@@ -35,7 +35,6 @@ class CompanyRegistrationContinue extends Component
         $this->showModal = $this->form->company->active_registration_form;
         if ($this->showModal == 2) {
             $this->industries = Industry::orderBy('name')->get();
-            $this->foundations = Foundation::orderBy('description')->get();
             $this->setSegments();
         }
     }

@@ -38,20 +38,16 @@
 
         <div class="flex mt-4">
             <div class="w-1/2 mr-4">
-                <x-label for="foundation_id" value="{{ __('Foundation Year') }}" required="true"/>
-                <x-combo id="foundation_id" name="foundation_id" wire:model="form.foundation_id"
+                <x-label for="foundation_year" value="{{ __('Foundation Year') }}" required="true"/>
+                <x-input id="foundation_year" name="foundation_year" wire:model="form.foundation_year"
                          wire:change.debounce.500ms="saveCompany"
                     @class([
-                       'block mt-1 w-full border-red-500' => $errors->has('form.foundation_id'),
-                       'block mt-1 w-full' => !$errors->has('form.foundation_id'),
+                       'block mt-1 w-full border-red-500' => $errors->has('form.foundation_year'),
+                       'block mt-1 w-full' => !$errors->has('form.foundation_year'),
                     ])
                 >
                     <option value="">{{ __('- Please choose an option -') }}</option>
-                    @foreach($foundations as $foundation)
-                        <option
-                            value="{{ $foundation->id }}" {{ $foundation->id == $form->foundation_id  ? 'selected' : '' }}>{{ $foundation->description }}</option>
-                    @endforeach
-                </x-combo>
+                </x-input>
                 <div>
                     @error('form.foundation_id') <span class="text-red-500">{{ $message }}</span> @enderror
                 </div>
