@@ -21,6 +21,7 @@ class DashboardSearches extends Component
     public $multinationals = [];
     public $company_types = [];
     public $segments = [];
+    public $activities = [];
 
     #[On('add-filter')]
     public function addFilter($id, $filter, $class): void
@@ -58,6 +59,7 @@ class DashboardSearches extends Component
         $this->multinationals = [];
         $this->segments = [];
         $this->company_types = [];
+        $this->activities = [];
     }
 
     public function render()

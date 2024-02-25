@@ -32,6 +32,7 @@ class CompanyTable extends Component
     public array $sales = [];
     public array $certifications = [];
     public array $payments = [];
+    public array $activities = [];
 
     #[On('add-filter')]
     public function addFilter($id, $filter): void
@@ -87,6 +88,7 @@ class CompanyTable extends Component
         $this->sales = [];
         $this->certifications = [];
         $this->payments = [];
+        $this->activities = [];
     }
 
     public function render()
@@ -233,6 +235,8 @@ class CompanyTable extends Component
                     fn($query) => $query->whereIn('certifications.id', $this->certifications)))
                 ->when($this->payments, fn($query) => $query->whereHas('payments',
                     fn($query) => $query->whereIn('payment_id', $this->payments)))
+                ->when($this->activities, fn($query) => $query->whereHas('activities',
+                    fn($query) => $query->whereIn('activities.id', $this->activities)))
                 ->paginate(5)
         ]);
     }

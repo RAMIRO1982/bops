@@ -309,3 +309,20 @@ it('if the user searched a segment, we can see it under the filters', function (
         ->assertSet('segments', [$segment->id])
         ->assertDispatched('segment-selected', $segment->id);
 });
+
+it('see the company that has the activities selected', function () {
+    // Given 3 activities ranges and 2 companies
+    $activities = \App\Models\Activity::factory()->count(3)->create();
+
+    $fakeBops = \App\Models\Company::factory()->create();
+
+    $fakeBops->activities()->attach($activities[0]);
+
+    $fakeCompany2 = \App\Models\Company::factory()->create();
+
+    // When an activity is selected, the company details that has that activity is shown in the search results
+    Livewire::test(CompanyTable::class)
+        ->call('addFilter', $activities[0]->id, 'activities')
+        ->assertSee($fakeBops->name)
+        ->assertDontSee($fakeCompany2->name);
+});

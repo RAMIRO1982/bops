@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Models\Activity;
 use App\Models\Certification;
 use App\Models\City;
 use App\Models\Coverageable;
@@ -27,6 +28,7 @@ class CompanyFilters extends Component
     public $certifications;
     public $payments;
     public $sales;
+    public $activities;
 
     public function mount(): void
     {
@@ -39,6 +41,7 @@ class CompanyFilters extends Component
         $this->certifications = Certification::orderBy('name')->get();
         $this->payments = Payment::has('companies')->orderBy('detail')->get();
         $this->sales = Sale::orderBy('order')->get();
+        $this->activities = Activity::orderBy('order')->get();
     }
 
     #[On('add-filter')]

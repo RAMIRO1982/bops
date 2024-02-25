@@ -99,6 +99,13 @@ class CompanyResource extends Resource
                     ->searchable()
                     ->preload(),
 
+                Forms\Components\Select::make('activities')
+                    ->label('Activities')
+                    ->multiple()
+                    ->relationship('activities', 'description')
+                    ->searchable()
+                    ->preload(),
+
                 Forms\Components\Textarea::make('description')
                     ->required()
                     ->maxLength(255),
@@ -142,7 +149,8 @@ class CompanyResource extends Resource
             RelationManagers\CertificationsRelationManager::class,
             RelationManagers\PaymentsRelationManager::class,
             RelationManagers\SegmentsRelationManager::class,
-            RelationManagers\LocationsRelationManager::class
+            RelationManagers\LocationsRelationManager::class,
+            RelationManagers\ActivitiesRelationManager::class,
         ];
     }
 

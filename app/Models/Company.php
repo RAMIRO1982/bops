@@ -120,4 +120,9 @@ class Company extends Model
     {
         return $this->registration_reminder->diffInHours(now()) >= 24 && !is_null($this->active_registration_form);
     }
+
+    public function activities(): BelongsToMany
+    {
+        return $this->belongsToMany(Activity::class);
+    }
 }

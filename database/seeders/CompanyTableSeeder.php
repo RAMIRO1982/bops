@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Activity;
 use App\Models\Certification;
 use App\Models\City;
 use App\Models\Company;
@@ -275,12 +276,39 @@ class CompanyTableSeeder extends Seeder
                 'condition' => '> 1000',
             ]);
 
+        $activityFabricante = Activity::factory()->create([
+            'description' => 'Fabricante',
+            'order' => 0,
+        ]);
+
+        Activity::factory()->create([
+            'description' => 'Distribuidor',
+            'order' => 1,
+        ]);
+
+        Activity::factory()->create([
+            'description' => 'Mayorista',
+            'order' => 2,
+        ]);
+
+        Activity::factory()->create([
+            'description' => 'Minorista',
+            'order' => 3,
+        ]);
+
+        Activity::factory()->create([
+            'description' => 'Prestación de servicios',
+            'order' => 4,
+        ]);
+
         //        Need::factory()->count(3)->create();
 
-        User::factory()->create([
+        $user = User::factory()->create([
             'name' => 'Ramiro Rimoldi',
             'email' => 'ramirorimoldi@gmail.com',
             'password' => bcrypt('password'),
         ]);
+
+        $user->company->activities()->attach($activityFabricante);
     }
 }

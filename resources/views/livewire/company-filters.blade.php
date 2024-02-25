@@ -38,15 +38,15 @@
         </span>
 
         <span wire:ignore>
-            <x-company-filter placeholder="Foundation" filter="foundations" class="Foundation" autocomplete="true">
-                @foreach($foundations as $foundation)
-                    <option value="{{ $foundation->id }}">{{ $foundation->description }}</option>
+            <x-company-filter placeholder="Activity" filter="activities" class="Activity" autocomplete="true">
+                @foreach($activities as $activity)
+                    <option value="{{ $activity->id }}">{{ $activity->description }}</option>
                 @endforeach
             </x-company-filter>
         </span>
 
-        <button @click="otherFilters=!otherFilters" :class="{'ring-2' : otherFilters === true}"
-                class="min-w-max bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 rounded inline-flex items-center mr-3 font-medium text-xs uppercase transition ease-in-out duration-150 h-9">
+        <button @click="otherFilters=!otherFilters"
+                class="w-40 bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 rounded inline-flex items-center mr-4 font-medium text-xs uppercase transition ease-in-out duration-150 h-9">
             <svg :class="{'hidden' : otherFilters === true}"
                  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
                  class="fill-current w-6 h-6 mr-2">
@@ -77,7 +77,7 @@
 
         <button
             @click="$dispatch('clear-filters'); search=''; $dispatch('clearFilters')"
-            class="bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 rounded inline-flex items-center font-medium text-xs uppercase transition ease-in-out duration-150 h-9">
+            class="w-40 bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 rounded inline-flex items-center font-medium text-xs uppercase transition ease-in-out duration-150 h-9">
             <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
                  class="fill-current w-6 h-6 mr-2"
                  id="Layer_1" viewBox="0 0 328.498 328.498" xml:space="preserve">
@@ -114,12 +114,14 @@
             <option value="0">Private</option>
         </x-company-filter>
         </span>
+
         <span wire:ignore>
         <x-company-filter placeholder="Multinational" filter="multinationals">
             <option value="1">Yes</option>
             <option value="0">No</option>
         </x-company-filter>
         </span>
+
         <span wire:ignore>
         <x-company-filter placeholder="Employees" filter="employees" class="Employee" autocomplete="true">
             @foreach($employees as $employee)
@@ -127,6 +129,7 @@
             @endforeach
         </x-company-filter>
         </span>
+
         <span wire:ignore>
         <x-company-filter placeholder="Sales (USD)" filter="sales" class="Sale" autocomplete="true">
             @foreach($sales as $sale)
@@ -134,6 +137,7 @@
             @endforeach
         </x-company-filter>
         </span>
+
         <span wire:ignore>
         <x-company-filter placeholder="Certification" filter="certifications" class="Certification" autocomplete="true">
             @foreach($certifications as $certification)
@@ -141,12 +145,21 @@
             @endforeach
         </x-company-filter>
         </span>
+
         <span wire:ignore>
         <x-company-filter placeholder="Payment Terms" filter="payments" class="Payment" autocomplete="true">
             @foreach($payments as $payment)
                 <option value="{{ $payment->id }}">{{ $payment->detail }}</option>
             @endforeach
         </x-company-filter>
+        </span>
+
+        <span wire:ignore>
+            <x-company-filter placeholder="Foundation" filter="foundations" class="Foundation" autocomplete="true">
+                @foreach($foundations as $foundation)
+                    <option value="{{ $foundation->id }}">{{ $foundation->description }}</option>
+                @endforeach
+            </x-company-filter>
         </span>
     </div>
 </div>

@@ -65,5 +65,11 @@
             <x-remove-company-filter :element-id="$segment->id" :element-name="$segment->name" filter="segments"
                                      class="Segment"/>
         @endforeach
+
+        @foreach($activities as $activity)
+            <x-remove-company-filter :element-id="$activity->id" :element-name="$activity->description"
+                                     filter="activities"
+                                     class="Activity"/>
+        @endforeach
     </div>
 </div>
