@@ -13,7 +13,8 @@ class SaleFactory extends Factory
     public function definition(): array
     {
         return [
-            'detail' => $this->faker->name,
+            'description' => $this->faker->name,
+            'order' => $this->faker->numberBetween(0, 100),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
         ];

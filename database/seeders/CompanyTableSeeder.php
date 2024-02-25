@@ -10,7 +10,7 @@ use App\Models\Country;
 use App\Models\Foundation;
 use App\Models\Keyword;
 use App\Models\Payment;
-use App\Models\Rating;
+use App\Models\Sale;
 use App\Models\Segment;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -119,6 +119,75 @@ class CompanyTableSeeder extends Seeder
                 'condition' => '> 20',
             ]);
 
+        $saleOne = Sale::factory()->create([
+            'description' => '50 Mil a 500 Mil',
+            'order' => 0,
+        ]);
+
+        $saleOne->searchConditions()
+            ->create([
+                'condition' => '>= 50000',
+            ]);
+
+        $saleOne->searchConditions()
+            ->create([
+                'condition' => '<= 500000',
+            ]);
+
+        $saleTwo = Sale::factory()->create([
+            'description' => '500 Mil a 1 Millón',
+            'order' => 1,
+        ]);
+
+        $saleTwo->searchConditions()
+            ->create([
+                'condition' => '<= 1000000',
+            ]);
+
+        $saleTwo->searchConditions()
+            ->create([
+                'condition' => '>= 500000',
+            ]);
+
+        $saleThree = Sale::factory()->create([
+            'description' => '1 Millón a 5 Millones',
+            'order' => 2,
+        ]);
+
+        $saleThree->searchConditions()
+            ->create([
+                'condition' => '>= 1000000',
+            ]);
+
+        $saleThree->searchConditions()
+            ->create([
+                'condition' => '<= 5000000',
+            ]);
+
+        $saleFour = Sale::factory()->create([
+            'description' => '5 Millones a 10 Millones',
+            'order' => 3,
+        ]);
+
+        $saleFour->searchConditions()
+            ->create([
+                'condition' => '<= 10000000',
+            ]);
+
+        $saleFour->searchConditions()
+            ->create([
+                'condition' => '>= 5000000',
+            ]);
+
+        $saleFive = Sale::factory()->create([
+            'description' => 'Más de 10 Millones',
+            'order' => 4,
+        ]);
+
+        $saleFive->searchConditions()
+            ->create([
+                'condition' => '> 10000000',
+            ]);
 
 //        Need::factory()->count(3)->create();
 

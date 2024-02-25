@@ -8,6 +8,7 @@ use App\Models\Continent;
 use App\Models\Country;
 use App\Models\Coverageable;
 use App\Models\Foundation;
+use App\Models\Sale;
 use JetBrains\PhpStorm\NoReturn;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -190,7 +191,25 @@ class CompanyTable extends Component
                 ->when($this->multinationals,
                     fn($query) => $query->whereIn('multinational', $this->multinationals))
                 ->when($this->employees, fn($query) => $query->whereIn('employee_id', $this->employees))
-                ->when($this->sales, fn($query) => $query->whereIn('sale_id', $this->sales))
+                ->when($this->sales, function ($query) {
+                    Sale::with('searchConditions')
+                        ->whereIn('id', $this->sales)
+                        ->get()
+                        ->each(function ($sale) use ($query) {
+                            $rawConditions = '';
+
+                            $sale->searchConditions
+                                ->each(function ($searchCondition) use (&$rawConditions) {
+                                    if (!empty($rawConditions)) {
+                                        $rawConditions .= ' AND ';
+                                    }
+
+                                    $rawConditions .= '(sales '.$searchCondition->condition.')';
+                                });
+
+                            $query->orWhereRaw($rawConditions);
+                        });
+                })
                 ->when($this->certifications, fn($query) => $query->whereHas('certifications',
                     fn($query) => $query->whereIn('certifications.id', $this->certifications)))
                 ->when($this->payments, fn($query) => $query->whereHas('payments',

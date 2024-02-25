@@ -39,10 +39,8 @@ class CompanyResource extends Resource
                     ->searchable()
                     ->preload(),
 
-                Forms\Components\Select::make('sale_id')
-                    ->relationship('sale', 'detail')
-                    ->searchable()
-                    ->preload(),
+                Forms\Components\TextInput::make('sales')
+                    ->numeric(),
 
                 Forms\Components\Select::make('user_id')
                     ->relationship('user', 'name')

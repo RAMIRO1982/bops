@@ -23,9 +23,11 @@ class SaleResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\TextInput::make('detail')
+                Forms\Components\TextInput::make('order')
                     ->required()
-                    ->unique('sales', 'detail')
+                    ->numeric()
+                    ->default(0),
+                Forms\Components\TextInput::make('description')
                     ->maxLength(255),
             ]);
     }
@@ -34,9 +36,19 @@ class SaleResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('detail')
-                    ->searchable()
+                Tables\Columns\TextColumn::make('created_at')
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+                Tables\Columns\TextColumn::make('updated_at')
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+                Tables\Columns\TextColumn::make('order')
+                    ->numeric()
                     ->sortable(),
+                Tables\Columns\TextColumn::make('description')
+                    ->searchable(),
             ])
             ->filters([
                 //
@@ -54,7 +66,7 @@ class SaleResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            RelationManagers\SearchConditionsRelationManager::class,
         ];
     }
 

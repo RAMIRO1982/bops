@@ -130,7 +130,7 @@
         <span wire:ignore>
         <x-company-filter placeholder="Sales (USD)" filter="sales" class="Sale" autocomplete="true">
             @foreach($sales as $sale)
-                <option value="{{ $sale->id }}">{{ $sale->detail }}</option>
+                <option value="{{ $sale->id }}">{{ $sale->description }}</option>
             @endforeach
         </x-company-filter>
         </span>

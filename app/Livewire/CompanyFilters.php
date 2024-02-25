@@ -38,7 +38,7 @@ class CompanyFilters extends Component
         $this->employees = Employee::all();
         $this->certifications = Certification::orderBy('name')->get();
         $this->payments = Payment::has('companies')->orderBy('detail')->get();
-        $this->sales = Sale::orderBy('detail')->get();
+        $this->sales = Sale::orderBy('order')->get();
     }
 
     #[On('add-filter')]

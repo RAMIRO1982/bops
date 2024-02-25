@@ -36,7 +36,7 @@ class CompanyForm extends Form
     public $employee_id = '';
 
     #[Rule(['nullable', 'integer'])]
-    public $sale_id = '';
+    public $sales;
 
     #[Rule(['nullable', 'integer'])]
     public $foundation_year = '';
@@ -69,7 +69,7 @@ class CompanyForm extends Form
         $this->email = $company->email;
         $this->user_id = $company->user_id;
         $this->employee_id = $company->employee_id;
-        $this->sale_id = $company->sale_id;
+        $this->sales = $company->sales;
         $this->foundation_year = $company->foundation_year;
         $this->active_registration_form = $company->active_registration_form;
         $this->registration_reminder = $company->registration_reminder;
@@ -95,7 +95,7 @@ class CompanyForm extends Form
             'email' => $this->email,
             'user_id' => $this->user_id,
             'employee_id' => $this->employee_id,
-            'sale_id' => $this->sale_id,
+            'sales' => $this->sales,
             'foundation_year' => $this->foundation_year,
             'active_registration_form' => $this->active_registration_form,
             'registration_reminder' => $this->registration_reminder,

@@ -31,7 +31,8 @@
         @endforeach
 
         @foreach($sales as $sale)
-            <x-remove-company-filter :element-id="$sale->id" :element-name="$sale->detail" filter="sales" class="Sale"/>
+            <x-remove-company-filter :element-id="$sale->id" :element-name="$sale->description" filter="sales"
+                                     class="Sale"/>
         @endforeach
 
         @foreach($certifications as $certification)

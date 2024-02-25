@@ -21,7 +21,7 @@ class Company extends Model
         'email',
         'user_id',
         'experience_id',
-        'sale_id',
+        'sales',
         'employee_id',
         'registration_reminder',
         'active_registration_form',
@@ -68,12 +68,7 @@ class Company extends Model
     {
         return $this->belongsTo(Employee::class);
     }
-
-    public function sale(): BelongsTo
-    {
-        return $this->belongsTo(Sale::class);
-    }
-
+    
     public function certifications(): BelongsToMany
     {
         return $this->belongsToMany(Certification::class);

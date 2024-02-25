@@ -139,7 +139,7 @@ it('see the company that has the foundation range I searched it', function () {
     $foundation[0]->searchConditions()->create([
         'condition' => '>= 10',
     ]);
-    
+
     Sale::factory()->count(6)->create();
     Employee::factory()->count(7)->create();
 
@@ -154,6 +154,29 @@ it('see the company that has the foundation range I searched it', function () {
     // When I search a foundation range, I should see the company details that has the foundation range in the search results
     Livewire::test(CompanyTable::class)
         ->call('addFilter', $foundation[0]->id, 'foundations')
+        ->assertSee($fakeBops->name)
+        ->assertDontSee($fakeCompany2->name);
+});
+
+it('see the company that has the sales range I searched it', function () {
+    // Given 3 company
+    $sales = Sale::factory()->count(3)->create();
+
+    $sales[0]->searchConditions()->create([
+        'condition' => '<= 2000',
+    ]);
+
+    $fakeBops = \App\Models\Company::factory()->create([
+        'sales' => 2000,
+    ]);
+
+    $fakeCompany2 = \App\Models\Company::factory()->create([
+        'sales' => 2020,
+    ]);
+
+    // When I search a sales range, I should see the company details that has the sales range in the search results
+    Livewire::test(CompanyTable::class)
+        ->call('addFilter', $sales[0]->id, 'sales')
         ->assertSee($fakeBops->name)
         ->assertDontSee($fakeCompany2->name);
 });
