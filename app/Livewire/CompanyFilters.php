@@ -32,7 +32,7 @@ class CompanyFilters extends Component
     {
         $this->industries = Industry::orderBy('name')->get();
         $this->segments = Segment::orderBy('name')->get();
-        $this->locations = City::with('country')->has('locatedCompanies')->orderBy('name')->get();
+        $this->locations = City::with('country')->orderBy('name')->get();
         $this->coverages = Coverageable::getCoverages();
         $this->foundations = Foundation::orderBy('order')->get();
         $this->employees = Employee::all();
