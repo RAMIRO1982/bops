@@ -123,7 +123,7 @@
         <span wire:ignore>
         <x-company-filter placeholder="Employees" filter="employees" class="Employee" autocomplete="true">
             @foreach($employees as $employee)
-                <option value="{{ $employee->id }}">{{ $employee->detail }}</option>
+                <option value="{{ $employee->id }}">{{ $employee->description }}</option>
             @endforeach
         </x-company-filter>
         </span>

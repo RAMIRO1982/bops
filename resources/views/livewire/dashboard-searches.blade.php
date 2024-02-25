@@ -46,7 +46,8 @@
         @endforeach
 
         @foreach($employees as $employee)
-            <x-remove-company-filter :element-id="$employee->id" :element-name="$employee->detail" filter="employees"
+            <x-remove-company-filter :element-id="$employee->id" :element-name="$employee->description"
+                                     filter="employees"
                                      class="Employee"/>
         @endforeach
 

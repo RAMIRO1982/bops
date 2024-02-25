@@ -132,16 +132,13 @@ it('see the company that has the coverage I searched it', function () {
         ->assertSee($fakeBops->name);
 });
 
-it('see the company that has the foundation range I searched it', function () {
-    // Given 3 company
-    $foundation = Foundation::factory()->count(3)->create();
+it('see the company that has the foundations range selected', function () {
+    // Given 3 foundations ranges and 2 companies
+    $foundations = Foundation::factory()->count(3)->create();
 
-    $foundation[0]->searchConditions()->create([
+    $foundations[0]->searchConditions()->create([
         'condition' => '>= 10',
     ]);
-
-    Sale::factory()->count(6)->create();
-    Employee::factory()->count(7)->create();
 
     $fakeBops = \App\Models\Company::factory()->create([
         'foundation_year' => 2000,
@@ -151,15 +148,15 @@ it('see the company that has the foundation range I searched it', function () {
         'foundation_year' => 2020,
     ]);
 
-    // When I search a foundation range, I should see the company details that has the foundation range in the search results
+    // When a foundations range is selected, the company details that is in that foundations range is shown in the search results
     Livewire::test(CompanyTable::class)
-        ->call('addFilter', $foundation[0]->id, 'foundations')
+        ->call('addFilter', $foundations[0]->id, 'foundations')
         ->assertSee($fakeBops->name)
         ->assertDontSee($fakeCompany2->name);
 });
 
-it('see the company that has the sales range I searched it', function () {
-    // Given 3 company
+it('see the company that has the sales range selected', function () {
+    // Given 3 sales ranges and 2 companies
     $sales = Sale::factory()->count(3)->create();
 
     $sales[0]->searchConditions()->create([
@@ -174,9 +171,36 @@ it('see the company that has the sales range I searched it', function () {
         'sales' => 2020,
     ]);
 
-    // When I search a sales range, I should see the company details that has the sales range in the search results
+    // When a sales range is selected, the company details that is in that sales range is shown in the search results
     Livewire::test(CompanyTable::class)
         ->call('addFilter', $sales[0]->id, 'sales')
+        ->assertSee($fakeBops->name)
+        ->assertDontSee($fakeCompany2->name);
+});
+
+it('see the company that has the employees range selected', function () {
+    // Given 3 employees ranges and 2 companies
+    $employees = Employee::factory()->count(3)->create();
+
+    $employees[0]->searchConditions()->create([
+        'condition' => '> 50',
+    ]);
+
+    $employees[0]->searchConditions()->create([
+        'condition' => '<= 100',
+    ]);
+
+    $fakeBops = \App\Models\Company::factory()->create([
+        'employees' => 88,
+    ]);
+
+    $fakeCompany2 = \App\Models\Company::factory()->create([
+        'employees' => 2020,
+    ]);
+
+    // When an employee range is selected, the company details that is in that employee range is shown in the search results
+    Livewire::test(CompanyTable::class)
+        ->call('addFilter', $employees[0]->id, 'employees')
         ->assertSee($fakeBops->name)
         ->assertDontSee($fakeCompany2->name);
 });
@@ -216,7 +240,7 @@ it('see the company that has the payment method I chose it', function () {
     $fakeBops->payments()->attach($payments[1]);
     $anotherCompany->payments()->attach($payments[2]);
 
-    // When I search an foundation range, I should see the company details that has the foundation range in the search results
+    // When I search a foundation range, I should see the company details that has the foundation range in the search results
     Livewire::test(CompanyTable::class)
         ->call('addFilter', $fakeBops->payments->first()->id, 'payments')
         ->assertSet('payments', [$fakeBops->payments->first()->id])

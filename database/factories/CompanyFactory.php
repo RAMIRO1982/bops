@@ -18,7 +18,7 @@ class CompanyFactory extends Factory
             'description' => $this->faker->text(),
             'public' => $this->faker->boolean(),
             'multinational' => $this->faker->boolean(),
-            'employee_id' => Employee::factory()->create()->id,
+            'employees' => $this->faker->numberBetween(1, 1000),
             'sales' => $this->faker->numberBetween(50000, 10000000),
             'foundation_year' => $this->faker->year(),
             'email' => $this->faker->unique()->safeEmail(),

@@ -7,6 +7,7 @@ use App\Models\City;
 use App\Models\Company;
 use App\Models\Continent;
 use App\Models\Country;
+use App\Models\Employee;
 use App\Models\Foundation;
 use App\Models\Keyword;
 use App\Models\Payment;
@@ -61,6 +62,7 @@ class CompanyTableSeeder extends Seeder
 
         $foundationOne = Foundation::factory()->create([
             'description' => '0 a 2 años',
+            'order' => 0,
         ]);
 
         $foundationOne->searchConditions()
@@ -70,6 +72,7 @@ class CompanyTableSeeder extends Seeder
 
         $foundationTwo = Foundation::factory()->create([
             'description' => '3 a 5 años',
+            'order' => 1,
         ]);
 
         $foundationTwo->searchConditions()
@@ -84,6 +87,7 @@ class CompanyTableSeeder extends Seeder
 
         $foundationThree = Foundation::factory()->create([
             'description' => '6 a 10 años',
+            'order' => 2,
         ]);
 
         $foundationThree->searchConditions()
@@ -98,6 +102,7 @@ class CompanyTableSeeder extends Seeder
 
         $foundationFour = Foundation::factory()->create([
             'description' => '11 a 20 años',
+            'order' => 3,
         ]);
 
         $foundationFour->searchConditions()
@@ -112,6 +117,7 @@ class CompanyTableSeeder extends Seeder
 
         $foundationFive = Foundation::factory()->create([
             'description' => 'Más de 20 años',
+            'order' => 4,
         ]);
 
         $foundationFive->searchConditions()
@@ -189,7 +195,87 @@ class CompanyTableSeeder extends Seeder
                 'condition' => '> 10000000',
             ]);
 
-//        Need::factory()->count(3)->create();
+        $employeeOne = Employee::factory()->create([
+            'description' => '1 a 10',
+            'order' => 0,
+        ]);
+
+        $employeeOne->searchConditions()
+            ->create([
+                'condition' => '<= 10',
+            ]);
+
+        $employeeTwo = Employee::factory()->create([
+            'description' => '11 a 50',
+            'order' => 1,
+        ]);
+
+        $employeeTwo->searchConditions()
+            ->create([
+                'condition' => '> 10',
+            ]);
+
+        $employeeTwo->searchConditions()
+            ->create([
+                'condition' => '<= 50',
+            ]);
+
+        $employeeThree = Employee::factory()->create([
+            'description' => '51 a 100',
+            'order' => 2,
+        ]);
+
+        $employeeThree->searchConditions()
+            ->create([
+                'condition' => '> 50',
+            ]);
+
+        $employeeThree->searchConditions()
+            ->create([
+                'condition' => '<= 100',
+            ]);
+
+        $employeeFour = Employee::factory()->create([
+            'description' => '101 a 500',
+            'order' => 3,
+        ]);
+
+        $employeeFour->searchConditions()
+            ->create([
+                'condition' => '> 100',
+            ]);
+
+        $employeeFour->searchConditions()
+            ->create([
+                'condition' => '<= 500',
+            ]);
+
+        $employeeFive = Employee::factory()->create([
+            'description' => '501 a 1000',
+            'order' => 4,
+        ]);
+
+        $employeeFive->searchConditions()
+            ->create([
+                'condition' => '> 500',
+            ]);
+
+        $employeeFive->searchConditions()
+            ->create([
+                'condition' => '<= 1000',
+            ]);
+
+        $employeeSix = Employee::factory()->create([
+            'description' => 'Más de 1000',
+            'order' => 4,
+        ]);
+
+        $employeeSix->searchConditions()
+            ->create([
+                'condition' => '> 1000',
+            ]);
+
+        //        Need::factory()->count(3)->create();
 
         User::factory()->create([
             'name' => 'Ramiro Rimoldi',

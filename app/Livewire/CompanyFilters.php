@@ -35,7 +35,7 @@ class CompanyFilters extends Component
         $this->locations = City::with('country')->orderBy('name')->get();
         $this->coverages = Coverageable::getCoverages();
         $this->foundations = Foundation::orderBy('order')->get();
-        $this->employees = Employee::all();
+        $this->employees = Employee::orderBy('order')->get();
         $this->certifications = Certification::orderBy('name')->get();
         $this->payments = Payment::has('companies')->orderBy('detail')->get();
         $this->sales = Sale::orderBy('order')->get();

@@ -22,7 +22,7 @@ class Company extends Model
         'user_id',
         'experience_id',
         'sales',
-        'employee_id',
+        'employees',
         'registration_reminder',
         'active_registration_form',
         'website',
@@ -64,11 +64,6 @@ class Company extends Model
         return $this->belongsToMany(Segment::class);
     }
 
-    public function employee(): BelongsTo
-    {
-        return $this->belongsTo(Employee::class);
-    }
-    
     public function certifications(): BelongsToMany
     {
         return $this->belongsToMany(Certification::class);

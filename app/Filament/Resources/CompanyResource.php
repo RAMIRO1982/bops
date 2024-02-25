@@ -34,10 +34,8 @@ class CompanyResource extends Resource
 
                 Forms\Components\Checkbox::make('multinational'),
 
-                Forms\Components\Select::make('employee_id')
-                    ->relationship('employee', 'detail')
-                    ->searchable()
-                    ->preload(),
+                Forms\Components\TextInput::make('employees')
+                    ->numeric(),
 
                 Forms\Components\TextInput::make('sales')
                     ->numeric(),

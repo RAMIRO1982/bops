@@ -4,12 +4,18 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class Employee extends Model
 {
     use HasFactory;
 
     protected $fillable = [
-        'detail',
+        'description', 'order'
     ];
+
+    public function searchConditions(): MorphMany
+    {
+        return $this->morphMany(SearchCondition::class, 'conditionable');
+    }
 }

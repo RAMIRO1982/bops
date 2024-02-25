@@ -7,6 +7,7 @@ use App\Models\Company;
 use App\Models\Continent;
 use App\Models\Country;
 use App\Models\Coverageable;
+use App\Models\Employee;
 use App\Models\Foundation;
 use App\Models\Sale;
 use JetBrains\PhpStorm\NoReturn;
@@ -190,7 +191,25 @@ class CompanyTable extends Component
                     fn($query) => $query->whereIn('public', $this->company_types))
                 ->when($this->multinationals,
                     fn($query) => $query->whereIn('multinational', $this->multinationals))
-                ->when($this->employees, fn($query) => $query->whereIn('employee_id', $this->employees))
+                ->when($this->employees, function ($query) {
+                    Employee::with('searchConditions')
+                        ->whereIn('id', $this->employees)
+                        ->get()
+                        ->each(function ($employee) use ($query) {
+                            $rawConditions = '';
+
+                            $employee->searchConditions
+                                ->each(function ($searchCondition) use (&$rawConditions) {
+                                    if (!empty($rawConditions)) {
+                                        $rawConditions .= ' AND ';
+                                    }
+
+                                    $rawConditions .= '(employees '.$searchCondition->condition.')';
+                                });
+
+                            $query->orWhereRaw($rawConditions);
+                        });
+                })
                 ->when($this->sales, function ($query) {
                     Sale::with('searchConditions')
                         ->whereIn('id', $this->sales)
