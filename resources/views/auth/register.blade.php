@@ -112,7 +112,7 @@
                         @php $needs = \App\Models\Need::all(); @endphp
                         <option value=""></option>
                         @foreach($needs as $need)
-                            <option value="{{ $need->id }}">{{ $need->name }}</option>
+                            <option value="{{ $need->id }}">{{ $need->description }}</option>
                         @endforeach
                     </select>
                 </div>

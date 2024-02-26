@@ -12,6 +12,7 @@ use App\Models\Employee;
 use App\Models\Foundation;
 use App\Models\Industry;
 use App\Models\Keyword;
+use App\Models\Need;
 use App\Models\Payment;
 use App\Models\Sale;
 use App\Models\Segment;
@@ -28,9 +29,14 @@ class CompanyTableSeeder extends Seeder
         $companies = Company::factory()
             ->count(8)
             ->create();
+        
+        $needs = Need::factory()->count(3)->create();
+        $cities = City::factory()->count(2)->create();
 
         $users = User::factory()->count(3)->create([
             'company_id' => $companies[0]->id,
+            'need_id' => $needs[0]->id,
+            'city_id' => $cities[0]->id,
         ]);
 
         $users[0]->update([
@@ -39,7 +45,7 @@ class CompanyTableSeeder extends Seeder
             'password' => bcrypt('password'),
         ]);
 
-        $companies->each(function ($company) use ($users) {
+        $companies->each(function ($company) use ($users, $cities) {
 
             $users->each(function ($user) use ($company) {
                 $company->ratings()->attach($user->id, [
@@ -52,20 +58,11 @@ class CompanyTableSeeder extends Seeder
                 $company->certifications()->attach($certification);
             });
 
-            $continents = Continent::factory()->count(2)->create();
-            $continents->each(function ($continent) use ($company) {
-                $company->continents()->attach($continent);
-            });
-
-            $countries = Country::factory()->count(2)->create();
-            $countries->each(function ($country) use ($company) {
-                $company->countries()->attach($country);
-            });
-
-            $cities = City::factory()->count(2)->create();
             $cities->each(function ($city) use ($company) {
                 $company->cities()->attach($city);
                 $company->locations()->attach($city);
+                $company->countries()->attach($city->country);
+                $company->continents()->attach($city->country->continent);
             });
 
             $industry = Industry::factory()->create();
@@ -200,9 +197,5 @@ class CompanyTableSeeder extends Seeder
             ->create([
                 'condition' => '> 1000',
             ]);
-
-
-        //        Need::factory()->count(3)->create();
-
     }
 }
