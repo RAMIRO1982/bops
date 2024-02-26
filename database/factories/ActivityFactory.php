@@ -15,7 +15,7 @@ class ActivityFactory extends Factory
         return [
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
-            'description' => $this->faker->text(),
+            'description' => $this->faker->word,
             'order' => $this->faker->randomNumber(),
         ];
     }

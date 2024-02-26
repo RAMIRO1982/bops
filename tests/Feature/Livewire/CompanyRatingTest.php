@@ -14,28 +14,10 @@ use function Pest\Laravel\get;
 
 it('shows company rating', function () {
 
-    // Given a rated company
-    Employee::factory()->create();
-    Sale::factory()->create();
-    Foundation::factory()->create();
+    // Given a company
     $company = Company::factory()->create();
 
-    Rating::factory()->for($company)->count(3)->create();
-
-    // When I visit the home page, then I should see the company amount of ratings
-    get(route('home'))
-        ->assertSeeLivewire(CompanyRating::class);
-});
-
-it('shows company rating without rating', function () {
-
-    // Given a rated company
-    Employee::factory()->create();
-    Sale::factory()->create();
-    Foundation::factory()->create();
-    $company = Company::factory()->create();
-
-    // When I visit the home page, then I should see the company amount of ratings
+    // The company rating module is shown
     get(route('home'))
         ->assertSeeLivewire(CompanyRating::class);
 });

@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use App\Models\Rating;
+use App\Models\User;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -15,24 +16,17 @@ class CompanyRating extends Component
         $this->company = $company;
     }
 
-    public function rate($userId, $rating): void
+    public function rate($rating): void
     {
-        if (\Auth::check()) {
-            Rating::updateOrCreate(
-                [
-                    'company_id' => $this->company->id,
-                    'user_id' => $userId,
-                ],
-                [
-                    'rating' => $rating,
-                ]
-            );
-        }
+        $this->company->ratings()->detach(auth()->id());
+        $this->company->ratings()->attach(auth()->id(), [
+            'rating' => $rating,
+        ]);
     }
 
     public function render()
     {
-        $userRating = \Auth::check() ? \Auth::user()->getCompanyRating($this->company) : null;
+        $userRating = User::getCompanyRating($this->company);
         $stars = $userRating ?? $this->company->getRating();
         $starColor = isset($userRating) ? '#2684FC' : '#FFA41C';
         $starBorderColor = isset($userRating) ? 'blue' : '#E5944D';

@@ -99,7 +99,7 @@ class CompanyTable extends Component
                     $query->whereIn('id', $this->companies);
                 })
                 ->when($this->keywords, function ($query) {
-                    $query->whereHas('keywords', function ($query) {
+                    $query->whereHas('segments.keywords', function ($query) {
                         $query->whereIn('keywords.id', $this->keywords);
                     });
                 })

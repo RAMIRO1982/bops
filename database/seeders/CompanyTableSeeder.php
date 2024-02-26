@@ -10,6 +10,7 @@ use App\Models\Continent;
 use App\Models\Country;
 use App\Models\Employee;
 use App\Models\Foundation;
+use App\Models\Industry;
 use App\Models\Keyword;
 use App\Models\Payment;
 use App\Models\Sale;
@@ -25,40 +26,69 @@ class CompanyTableSeeder extends Seeder
     public function run(): void
     {
         $companies = Company::factory()
-            ->hasRatings(3)
             ->count(8)
             ->create();
 
-        $companies->each(function ($company) {
-            $company->certifications()->attach(Certification::factory()->create());
-        });
+        $users = User::factory()->count(3)->create([
+            'company_id' => $companies[0]->id,
+        ]);
 
-        $companies->each(function ($company) {
-            $company->continents()->attach(Continent::factory()->create());
-        });
+        $users[0]->update([
+            'name' => 'Ramiro Rimoldi',
+            'email' => 'ramirorimoldi@gmail.com',
+            'password' => bcrypt('password'),
+        ]);
 
-        $companies->each(function ($company) {
-            $company->countries()->attach(Country::factory()->create());
-        });
+        $companies->each(function ($company) use ($users) {
 
-        $companies->each(function ($company) {
-            $company->cities()->attach(City::factory()->create());
-        });
+            $users->each(function ($user) use ($company) {
+                $company->ratings()->attach($user->id, [
+                    'rating' => rand(1, 5),
+                ]);
+            });
 
-        $companies->each(function ($company) {
-            $company->locations()->attach(City::factory()->create());
-        });
+            $certifications = Certification::factory()->count(3)->create();
+            $certifications->each(function ($certification) use ($company) {
+                $company->certifications()->attach($certification);
+            });
 
-        $companies->each(function ($company) {
-            $company->segments()->attach(Segment::factory()->create());
-        });
+            $continents = Continent::factory()->count(2)->create();
+            $continents->each(function ($continent) use ($company) {
+                $company->continents()->attach($continent);
+            });
 
-        $companies->each(function ($company) {
-            $company->payments()->attach(Payment::factory()->create());
-        });
+            $countries = Country::factory()->count(2)->create();
+            $countries->each(function ($country) use ($company) {
+                $company->countries()->attach($country);
+            });
 
-        $companies->each(function ($company) {
-            $company->keywords()->attach(Keyword::factory()->create());
+            $cities = City::factory()->count(2)->create();
+            $cities->each(function ($city) use ($company) {
+                $company->cities()->attach($city);
+                $company->locations()->attach($city);
+            });
+
+            $industry = Industry::factory()->create();
+            $segments = Segment::factory()->count(3)->create([
+                'industry_id' => $industry->id,
+            ]);
+            $segments->each(function ($segment) use ($company) {
+                Keyword::factory()->count(3)->create([
+                    'segment_id' => $segment->id,
+                ]);
+
+                $company->segments()->attach($segment);
+            });
+
+            $payments = Payment::factory()->count(3)->create();
+            $payments->each(function ($payment) use ($company) {
+                $company->payments()->attach($payment);
+            });
+
+            $activities = Activity::factory()->count(2)->create();
+            $activities->each(function ($activity) use ($company) {
+                $company->activities()->attach($activity);
+            });
         });
 
         $foundationOne = Foundation::factory()->create([
@@ -87,41 +117,11 @@ class CompanyTableSeeder extends Seeder
             ]);
 
         $foundationThree = Foundation::factory()->create([
-            'description' => '6 a 10 años',
-            'order' => 2,
-        ]);
-
-        $foundationThree->searchConditions()
-            ->create([
-                'condition' => '>= 6',
-            ]);
-
-        $foundationThree->searchConditions()
-            ->create([
-                'condition' => '<= 10',
-            ]);
-
-        $foundationFour = Foundation::factory()->create([
-            'description' => '11 a 20 años',
-            'order' => 3,
-        ]);
-
-        $foundationFour->searchConditions()
-            ->create([
-                'condition' => '>= 11',
-            ]);
-
-        $foundationFour->searchConditions()
-            ->create([
-                'condition' => '<= 20',
-            ]);
-
-        $foundationFive = Foundation::factory()->create([
             'description' => 'Más de 20 años',
             'order' => 4,
         ]);
 
-        $foundationFive->searchConditions()
+        $foundationThree->searchConditions()
             ->create([
                 'condition' => '> 20',
             ]);
@@ -157,41 +157,11 @@ class CompanyTableSeeder extends Seeder
             ]);
 
         $saleThree = Sale::factory()->create([
-            'description' => '1 Millón a 5 Millones',
-            'order' => 2,
-        ]);
-
-        $saleThree->searchConditions()
-            ->create([
-                'condition' => '>= 1000000',
-            ]);
-
-        $saleThree->searchConditions()
-            ->create([
-                'condition' => '<= 5000000',
-            ]);
-
-        $saleFour = Sale::factory()->create([
-            'description' => '5 Millones a 10 Millones',
-            'order' => 3,
-        ]);
-
-        $saleFour->searchConditions()
-            ->create([
-                'condition' => '<= 10000000',
-            ]);
-
-        $saleFour->searchConditions()
-            ->create([
-                'condition' => '>= 5000000',
-            ]);
-
-        $saleFive = Sale::factory()->create([
             'description' => 'Más de 10 Millones',
             'order' => 4,
         ]);
 
-        $saleFive->searchConditions()
+        $saleThree->searchConditions()
             ->create([
                 'condition' => '> 10000000',
             ]);
@@ -222,93 +192,17 @@ class CompanyTableSeeder extends Seeder
             ]);
 
         $employeeThree = Employee::factory()->create([
-            'description' => '51 a 100',
-            'order' => 2,
-        ]);
-
-        $employeeThree->searchConditions()
-            ->create([
-                'condition' => '> 50',
-            ]);
-
-        $employeeThree->searchConditions()
-            ->create([
-                'condition' => '<= 100',
-            ]);
-
-        $employeeFour = Employee::factory()->create([
-            'description' => '101 a 500',
-            'order' => 3,
-        ]);
-
-        $employeeFour->searchConditions()
-            ->create([
-                'condition' => '> 100',
-            ]);
-
-        $employeeFour->searchConditions()
-            ->create([
-                'condition' => '<= 500',
-            ]);
-
-        $employeeFive = Employee::factory()->create([
-            'description' => '501 a 1000',
-            'order' => 4,
-        ]);
-
-        $employeeFive->searchConditions()
-            ->create([
-                'condition' => '> 500',
-            ]);
-
-        $employeeFive->searchConditions()
-            ->create([
-                'condition' => '<= 1000',
-            ]);
-
-        $employeeSix = Employee::factory()->create([
             'description' => 'Más de 1000',
             'order' => 4,
         ]);
 
-        $employeeSix->searchConditions()
+        $employeeThree->searchConditions()
             ->create([
                 'condition' => '> 1000',
             ]);
 
-        $activityFabricante = Activity::factory()->create([
-            'description' => 'Fabricante',
-            'order' => 0,
-        ]);
-
-        Activity::factory()->create([
-            'description' => 'Distribuidor',
-            'order' => 1,
-        ]);
-
-        Activity::factory()->create([
-            'description' => 'Mayorista',
-            'order' => 2,
-        ]);
-
-        Activity::factory()->create([
-            'description' => 'Minorista',
-            'order' => 3,
-        ]);
-
-        Activity::factory()->create([
-            'description' => 'Prestación de servicios',
-            'order' => 4,
-        ]);
 
         //        Need::factory()->count(3)->create();
 
-        $user = User::factory()->create([
-            'name' => 'Ramiro Rimoldi',
-            'email' => 'ramirorimoldi@gmail.com',
-            'password' => bcrypt('password'),
-        ]);
-
-        $user->company->activities()->attach($activityFabricante);
     }
 }

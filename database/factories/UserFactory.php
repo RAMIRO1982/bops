@@ -34,7 +34,6 @@ class UserFactory extends Factory
             'profile_photo_path' => null,
             'current_team_id' => null,
             'need_id' => Need::factory()->create()->id,
-            'company_id' => Company::factory()->create()->id,
             'city_id' => City::factory()->create()->id,
         ];
     }

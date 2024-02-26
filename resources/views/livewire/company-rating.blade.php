@@ -13,7 +13,7 @@
                     @php $rating++ @endphp
                 @endwhile
 
-                @if($rating <= 5 && ($stars - ($rating - 1)) > 0.5)
+                @if($rating <= 5 && ($stars - ($rating - 1)) >= 0.5)
                     <x-half-star :starColor="$starColor" :starBorderColor="$starBorderColor" :rating="$rating"
                                  :checked="true" :userRating="isset($userRating)"/>
                     @php $rating++ @endphp

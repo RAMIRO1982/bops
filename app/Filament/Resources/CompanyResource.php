@@ -72,12 +72,6 @@ class CompanyResource extends Resource
                     ->searchable()
                     ->preload(),
 
-                Forms\Components\Select::make('keywords')
-                    ->multiple()
-                    ->relationship('keywords', 'name')
-                    ->searchable()
-                    ->preload(),
-
                 Forms\Components\Select::make('cities')
                     ->label('Coverage - Cities')
                     ->multiple()

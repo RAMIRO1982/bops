@@ -5,7 +5,7 @@ namespace App\Livewire;
 use Illuminate\Support\Str;
 use Livewire\Component;
 
-class CompanySearcher extends Component
+class HomeSearcher extends Component
 {
     public $inputSearch;
     public $suggestions = [];
@@ -30,21 +30,19 @@ class CompanySearcher extends Component
         }
 
         $companies = \DB::table('companies')->select('id', 'name')
-            ->addSelect(\DB::raw("'Company' as type"))->where('name', 'like', "%{$this->inputSearch}%");
+            ->addSelect(\DB::raw("'Company' as type"))->where('name', 'like',
+                "%{$this->inputSearch}%");
 
-        $keywords = \DB::table('keywords')->select('id', 'name')
-            ->addSelect(\DB::raw("'Keyword' as type"))->where('name', 'like', "%{$this->inputSearch}%");
-
-        $this->suggestions = \DB::table('segments')->select('id', 'name')
-            ->addSelect(\DB::raw("'Segment' as type"))->where('name', 'like', "%{$this->inputSearch}%")
-            ->union($keywords)
+        $this->suggestions = \DB::table('keywords')->select('id', 'name')
+            ->addSelect(\DB::raw("'Keyword' as type"))->where('name', 'like', "%{$this->inputSearch}%")
             ->union($companies)
+            ->orderBy('name')
             ->limit(50)
             ->get();
     }
 
     public function render()
     {
-        return view('livewire.company-searcher');
+        return view('livewire.home-searcher');
     }
 }

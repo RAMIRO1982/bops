@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Company;
 use App\Models\User;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -15,7 +16,7 @@ class PasswordResetTest extends TestCase
 
     public function test_reset_password_link_screen_can_be_rendered(): void
     {
-        if (! Features::enabled(Features::resetPasswords())) {
+        if (!Features::enabled(Features::resetPasswords())) {
             $this->markTestSkipped('Password updates are not enabled.');
 
             return;
@@ -28,7 +29,7 @@ class PasswordResetTest extends TestCase
 
     public function test_reset_password_link_can_be_requested(): void
     {
-        if (! Features::enabled(Features::resetPasswords())) {
+        if (!Features::enabled(Features::resetPasswords())) {
             $this->markTestSkipped('Password updates are not enabled.');
 
             return;
@@ -36,7 +37,9 @@ class PasswordResetTest extends TestCase
 
         Notification::fake();
 
-        $user = User::factory()->create();
+        $user = User::factory()->create([
+            'company_id' => Company::factory()->create()->id,
+        ]);
 
         $response = $this->post('/forgot-password', [
             'email' => $user->email,
@@ -47,7 +50,7 @@ class PasswordResetTest extends TestCase
 
     public function test_reset_password_screen_can_be_rendered(): void
     {
-        if (! Features::enabled(Features::resetPasswords())) {
+        if (!Features::enabled(Features::resetPasswords())) {
             $this->markTestSkipped('Password updates are not enabled.');
 
             return;
@@ -55,7 +58,9 @@ class PasswordResetTest extends TestCase
 
         Notification::fake();
 
-        $user = User::factory()->create();
+        $user = User::factory()->create([
+            'company_id' => Company::factory()->create()->id,
+        ]);
 
         $response = $this->post('/forgot-password', [
             'email' => $user->email,
@@ -72,7 +77,7 @@ class PasswordResetTest extends TestCase
 
     public function test_password_can_be_reset_with_valid_token(): void
     {
-        if (! Features::enabled(Features::resetPasswords())) {
+        if (!Features::enabled(Features::resetPasswords())) {
             $this->markTestSkipped('Password updates are not enabled.');
 
             return;
@@ -80,7 +85,9 @@ class PasswordResetTest extends TestCase
 
         Notification::fake();
 
-        $user = User::factory()->create();
+        $user = User::factory()->create([
+            'company_id' => Company::factory()->create()->id,
+        ]);
 
         $response = $this->post('/forgot-password', [
             'email' => $user->email,

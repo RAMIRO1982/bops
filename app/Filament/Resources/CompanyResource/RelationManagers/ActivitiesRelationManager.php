@@ -18,18 +18,21 @@ class ActivitiesRelationManager extends RelationManager
     {
         return $form
             ->schema([
-                Forms\Components\TextInput::make('activity')
+                Forms\Components\TextInput::make('description')
                     ->required()
                     ->maxLength(255),
+                Forms\Components\TextInput::make('order')
+                    ->required()
+                    ->numeric(),
             ]);
     }
 
     public function table(Table $table): Table
     {
         return $table
-            ->recordTitleAttribute('activity')
+            ->recordTitleAttribute('Activity')
             ->columns([
-                Tables\Columns\TextColumn::make('activity'),
+                Tables\Columns\TextColumn::make('description'),
             ])
             ->filters([
                 //

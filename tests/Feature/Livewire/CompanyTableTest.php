@@ -1,10 +1,12 @@
 <?php
 
 use App\Livewire\CompanyTable;
+use App\Models\Company;
 use App\Models\Continent;
 use App\Models\Country;
 use App\Models\Employee;
 use App\Models\Foundation;
+use App\Models\Keyword;
 use App\Models\Payment;
 use App\Models\Sale;
 use App\Models\Industry;
@@ -264,15 +266,13 @@ it('see the company selected by id', function () {
 
 it('see the company that has a keyword which was selected by id', function () {
     // Given 3 company and 1 keyword
-    $companies = \App\Models\Company::factory()
-        ->count(3)
-        ->create();
+    $companies = Company::factory()->count(3)->create();
 
-    $keyword = \App\Models\Keyword::factory()->create();
-    $companies[0]->keywords()->attach($keyword);
+    $keyword = Keyword::factory()->create();
+    $companies[0]->segments()->attach($keyword->segment);
 
-    // When I set a keyword, I should see the company that has that keyword in the search results
-    Livewire::test(CompanyTable::class)
+    // When a keyword is selected in the searcher, the company that has a segment with that keyword should appear in the search results
+    livewire(CompanyTable::class)
         ->call('addFilter', $keyword->id, 'keywords')
         ->assertSee($companies[0]->name)
         ->assertDontSee($companies[1]->name)

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Company;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
@@ -15,7 +16,9 @@ class UpdatePasswordTest extends TestCase
 
     public function test_password_can_be_updated(): void
     {
-        $this->actingAs($user = User::factory()->create());
+        $this->actingAs($user = User::factory()->create([
+            'company_id' => Company::factory()->create()->id,
+        ]));
 
         Livewire::test(UpdatePasswordForm::class)
             ->set('state', [
@@ -30,7 +33,9 @@ class UpdatePasswordTest extends TestCase
 
     public function test_current_password_must_be_correct(): void
     {
-        $this->actingAs($user = User::factory()->create());
+        $this->actingAs($user = User::factory()->create([
+            'company_id' => Company::factory()->create()->id,
+        ]));
 
         Livewire::test(UpdatePasswordForm::class)
             ->set('state', [
@@ -46,7 +51,9 @@ class UpdatePasswordTest extends TestCase
 
     public function test_new_passwords_must_match(): void
     {
-        $this->actingAs($user = User::factory()->create());
+        $this->actingAs($user = User::factory()->create([
+            'company_id' => Company::factory()->create()->id,
+        ]));
 
         Livewire::test(UpdatePasswordForm::class)
             ->set('state', [

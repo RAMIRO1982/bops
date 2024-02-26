@@ -10,7 +10,7 @@
                     </a>
                 </div>
                 @if(request()->routeIs('home'))
-                    <livewire:company-searcher/>
+                    <livewire:home-searcher/>
                 @endif
             </div>
 

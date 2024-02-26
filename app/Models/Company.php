@@ -34,6 +34,11 @@ class Company extends Model
         'registration_reminder' => 'datetime:Y-m-d H:i:s',
     ];
 
+    public function activities(): BelongsToMany
+    {
+        return $this->belongsToMany(Activity::class);
+    }
+
     public function experience(): BelongsTo
     {
         return $this->belongsTo(Experience::class);
@@ -88,14 +93,9 @@ class Company extends Model
         return $query;
     }
 
-    public function keywords(): BelongsToMany
+    public function ratings(): BelongsToMany
     {
-        return $this->belongsToMany(Keyword::class);
-    }
-
-    public function ratings(): HasMany
-    {
-        return $this->hasMany(Rating::class);
+        return $this->belongsToMany(User::class, 'ratings')->withPivot('rating');
     }
 
     /**
@@ -103,26 +103,23 @@ class Company extends Model
      */
     public function getRating(): int|float
     {
-        if ($this->ratings->count() > 0) {
-            $totalRating = $this->ratings
-                ->map(function ($rating) {
-                    return $rating->rating;
-                })
-                ->sum();
+        $ratings = Rating::where('company_id', $this->id)
+            ->get();
 
-            $companyRating = $totalRating / $this->ratings->count();
+        $totalCompanyRating = 0;
+        $ratings->each(function ($rating) use (&$totalCompanyRating) {
+            $totalCompanyRating += $rating->rating;
+        });
+
+        if ($ratings->count() > 0) {
+            return $totalCompanyRating / $ratings->count();
         }
 
-        return $companyRating ?? 0;
+        return 0;
     }
 
     public function showRegistrationReminder(): bool
     {
         return $this->registration_reminder->diffInHours(now()) >= 24 && !is_null($this->active_registration_form);
-    }
-
-    public function activities(): BelongsToMany
-    {
-        return $this->belongsToMany(Activity::class);
     }
 }

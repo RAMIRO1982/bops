@@ -67,25 +67,26 @@ class User extends Authenticatable implements FilamentUser
         'profile_photo_url',
     ];
 
+    public function ratings(): BelongsToMany
+    {
+        return $this->belongsToMany(Company::class, 'ratings')->withPivot('rating');
+    }
+
     public function canAccessPanel(Panel $panel): bool
     {
 //        return str_ends_with($this->email, '@yourdomain.com') && $this->hasVerifiedEmail();
         return in_array($this->email, ['ramirorimoldi@gmail.com', 'andresf.rojasl@gmail.com']);
     }
 
-    public function getCompanyRating(Company $company): mixed
+    public static function getCompanyRating(Company $company): mixed
     {
-        if (\Auth::check()) {
+        if (auth()->check()) {
             $rating = Rating::where('company_id', $company->id)
-                ->where('user_id', \Auth::id())
+                ->where('user_id', auth()->id())
                 ->first();
-
-            if (isset($rating)) {
-                $userRating = $rating->rating;
-            }
         }
 
-        return $userRating ?? null;
+        return isset($rating) ? $rating->rating : null;
     }
 
     public function supplierRequests(): BelongsToMany

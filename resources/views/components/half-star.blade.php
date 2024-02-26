@@ -10,7 +10,7 @@
      fill="{{ $starColor }}" {{ $attributes->class(['w-5 h-5 cursor-pointer']) }} viewBox="0 0 36 36"
      preserveAspectRatio="xMidYMid meet" @mouseenter="hoverStars" @mouseleave="restoreStars" data-rating="{{ $rating }}"
      checked="{{ $checked }}" user-rating="{{ $userRating }}"
-     @if(auth()->user()) wire:click="rate({{ auth()->id() }}, {{ $rating }})"
+     @if(auth()->check()) wire:click="rate({{ $rating }})"
      @else onclick="location.href = '{{ route('login') }}'" @endif
 >
     <path class="clr-i-solid clr-i-solid-path-1"
