@@ -9,12 +9,12 @@ use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class NeedResource extends Resource
 {
     protected static ?string $model = Need::class;
+
+    protected static ?string $navigationLabel = 'How can BOPS help you?';
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
