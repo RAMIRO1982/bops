@@ -135,7 +135,7 @@ it('when the user change company data in registration form 02, the company shoul
             ->assertSet('form.industry', $segment->service_id)
             ->set('form.segments', [$segment->id])
             ->assertSet('form.segments', [$segment->id])
-            ->dispatch('add-company-segment', $segment->id)
+            ->call('addCompanySegments', $segment->id)
             ->set('form.description', 'This is a description')
             ->assertSet('form.description', 'This is a description')
             ->call('saveCompany');

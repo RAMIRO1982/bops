@@ -59,6 +59,9 @@ class CompanyForm extends Form
     #[Rule(['required'])]
     public $segments = [];
 
+    #[Rule(['required'])]
+    public $coverages = [];
+
     public function setCompany(Company $company): void
     {
         $this->company = $company;

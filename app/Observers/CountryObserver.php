@@ -3,6 +3,7 @@
 namespace App\Observers;
 
 use App\Models\Country;
+use App\Models\Coverage;
 
 class CountryObserver
 {
@@ -11,7 +12,10 @@ class CountryObserver
      */
     public function created(Country $country): void
     {
-        //
+        \App\Models\Coverage::create([
+            'coverageable_id' => $country->id,
+            'coverageable_type' => \App\Models\Country::class,
+        ]);
     }
 
     /**
@@ -24,7 +28,12 @@ class CountryObserver
 
     public function deleting(Country $country): void
     {
-        $country->companies()->detach();
+        $coverage = Coverage::where('coverageable_id', $country->id)
+            ->where('coverageable_type', Country::class)
+            ->first();
+
+        $coverage->companies()->detach();
+        $coverage->delete();
     }
 
     /**

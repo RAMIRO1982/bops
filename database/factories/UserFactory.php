@@ -33,7 +33,15 @@ class UserFactory extends Factory
             'remember_token' => Str::random(10),
             'profile_photo_path' => null,
             'current_team_id' => null,
-            'city_id' => City::factory()->create()->id,
+            'city_id' => function () {
+                return City::factory()->create()->id;
+            },
+            'company_id' => function () {
+                return Company::factory()->create()->id;
+            },
+            'need_id' => function () {
+                return Need::factory()->create()->id;
+            },
         ];
     }
 

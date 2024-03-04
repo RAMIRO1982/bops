@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use App\Livewire\Forms\CompanyForm;
+use App\Models\City;
 use App\Models\Foundation;
 use App\Models\Industry;
 use App\Models\Segment;
@@ -17,6 +18,7 @@ class CompanyRegistrationContinue extends Component
     public $industries;
     public $segments = [];
     public $foundations;
+    public $cities;
 
     public function mount(): void
     {
@@ -35,21 +37,18 @@ class CompanyRegistrationContinue extends Component
         $this->showModal = $this->form->company->active_registration_form;
         if ($this->showModal == 2) {
             $this->industries = Industry::orderBy('name')->get();
-            $this->setSegments();
+            $this->segments = Segment::query()->industry($this->form->industry)->orderBy('name')->get();
+        } elseif ($this->showModal == 3) {
+            $this->cities = City::orderBy('name')->get();
         }
     }
 
     #[NoReturn]
     public function updateSegments(): void
     {
-        $this->removeCompanySegments();
-        $this->setSegments();
-        $this->dispatch('update-segments', $this->segments);
-    }
-
-    public function setSegments(): void
-    {
+        $this->form->removeSegments();
         $this->segments = Segment::query()->industry($this->form->industry)->orderBy('name')->get();
+        $this->dispatch('update-segments', $this->segments);
     }
 
     #[NoReturn] #[On('remove-company-segments')]
@@ -58,8 +57,8 @@ class CompanyRegistrationContinue extends Component
         $this->form->removeSegments();
     }
 
-    #[NoReturn] #[On('add-company-segment')]
-    public function addCompanySegment($id): void
+    #[NoReturn] #[On('add-company-segments')]
+    public function addCompanySegments($id): void
     {
         $this->form->addSegment($id);
     }

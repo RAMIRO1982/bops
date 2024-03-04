@@ -8,6 +8,7 @@ use App\Models\City;
 use App\Models\Company;
 use App\Models\Continent;
 use App\Models\Country;
+use App\Models\Coverage;
 use App\Models\Employee;
 use App\Models\Foundation;
 use App\Models\Industry;
@@ -29,7 +30,7 @@ class CompanyTableSeeder extends Seeder
         $companies = Company::factory()
             ->count(8)
             ->create();
-        
+
         $needs = Need::factory()->count(3)->create();
         $cities = City::factory()->count(2)->create();
 
@@ -58,13 +59,6 @@ class CompanyTableSeeder extends Seeder
                 $company->certifications()->attach($certification);
             });
 
-            $cities->each(function ($city) use ($company) {
-                $company->cities()->attach($city);
-                $company->locations()->attach($city);
-                $company->countries()->attach($city->country);
-                $company->continents()->attach($city->country->continent);
-            });
-
             $industry = Industry::factory()->create();
             $segments = Segment::factory()->count(3)->create([
                 'industry_id' => $industry->id,
@@ -86,7 +80,36 @@ class CompanyTableSeeder extends Seeder
             $activities->each(function ($activity) use ($company) {
                 $company->activities()->attach($activity);
             });
+
         });
+
+        foreach ($companies as $company) {
+            if (!isset($cityIndex) || $cityIndex === 1) {
+                $cityIndex = 0;
+            } else {
+                $cityIndex = 1;
+            }
+
+            $company->locations()->attach($cities[$cityIndex]);
+
+            $cityCoverage = Coverage::where('coverageable_id', $cities[$cityIndex]->id)
+                ->where('coverageable_type', City::class)
+                ->first();
+
+            $company->coverages()->attach($cityCoverage);
+
+            $countryCoverage = Coverage::where('coverageable_id', $cities[$cityIndex]->country_id)
+                ->where('coverageable_type', Country::class)
+                ->first();
+
+            $company->coverages()->attach($countryCoverage);
+
+            $continentCoverage = Coverage::where('coverageable_id', $cities[$cityIndex]->country->continent_id)
+                ->where('coverageable_type', Continent::class)
+                ->first();
+
+            $company->coverages()->attach($continentCoverage);
+        }
 
         $foundationOne = Foundation::factory()->create([
             'description' => '0 a 2 años',

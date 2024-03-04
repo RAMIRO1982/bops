@@ -6,11 +6,10 @@ use App\Models\City;
 use App\Models\Company;
 use App\Models\Continent;
 use App\Models\Country;
-use App\Models\Coverageable;
+use App\Models\Coverage;
 use App\Models\Employee;
 use App\Models\Foundation;
 use App\Models\Sale;
-use JetBrains\PhpStorm\NoReturn;
 use Livewire\Attributes\On;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -94,7 +93,7 @@ class CompanyTable extends Component
     public function render()
     {
         return view('livewire.company-table', [
-            'suppliers' => Company::with('ratings', 'segments.industry')
+            'suppliers' => Company::with('ratings', 'segments.industry', 'coverages')
                 ->when($this->companies, function ($query) {
                     $query->whereIn('id', $this->companies);
                 })
@@ -114,61 +113,43 @@ class CompanyTable extends Component
                 ->when($this->locations, fn($query) => $query->whereHas('locations',
                     fn($query) => $query->whereIn('city_id', $this->locations)))
                 ->when($this->coverages, function ($query) {
-                    $coverageables = Coverageable::whereIn('id', $this->coverages)->get();
 
-                    $cityCoverage = $coverageables
-                        ->filter(function ($coverageable) {
-                            return $coverageable->coverageable_type === City::class;
-                        })
-                        ->pluck('coverageable_id');
-
-                    $countriesOfCityCoverage = Country::whereHas('cities', function ($query) use ($cityCoverage) {
-                        $query->whereIn('id', $cityCoverage);
-                    })->get()->pluck('id')->toArray();
-
-
-                    $countryCoverage = $coverageables
-                            ->filter(function ($coverageable) {
-                                return $coverageable->coverageable_type === Country::class;
-                            })
-                            ->pluck('coverageable_id')
-                            ->toArray()
-                        + $countriesOfCityCoverage;
-
-                    $continentsOfCountryCoverage = Continent::whereHas('countries',
-                        function ($query) use ($countryCoverage) {
-                            $query->whereIn('id', $countryCoverage);
-                        })->get()->pluck('id')->toArray();
-
-                    $continentCoverage = $coverageables
-                            ->filter(function ($coverageable) {
-                                return $coverageable->coverageable_type === Continent::class;
-                            })
-                            ->pluck('coverageable_id')
-                            ->toArray()
-                        + $continentsOfCountryCoverage;
-
-                    $query
-                        ->where(function ($query) use ($cityCoverage, $countryCoverage, $continentCoverage) {
-                            $query
-                                ->where(function ($query) use ($cityCoverage, $countryCoverage) {
-                                    $query
-                                        ->whereHas('cities', function ($query) use ($cityCoverage) {
-                                            $query
-                                                ->whereIn('coverageable_id', $cityCoverage)
-                                                ->where('coverageable_type', City::class);
-                                        })
-                                        ->orWhereHas('countries', function ($query) use ($countryCoverage) {
-                                            $query
-                                                ->whereIn('coverageable_id', $countryCoverage)
-                                                ->where('coverageable_type', Country::class);
-                                        });
-                                })
-                                ->orWhereHas('continents', function ($query) use ($continentCoverage) {
-                                    $query->whereIn('coverageable_id', $continentCoverage)
-                                        ->where('coverageable_type', Continent::class);
-                                });
+                    $countryIds = [];
+                    $continentIds = [];
+                    Coverage::whereIn('id', $this->coverages)
+                        ->get()
+                        ->each(function ($coverage) use (&$countryIds, &$continentIds) {
+                            if ($coverage->coverageable_type === Country::class) {
+                                $countryIds[] = $coverage->coverageable_id;
+                            } elseif ($coverage->coverageable_type === Continent::class) {
+                                $continentIds[] = $coverage->coverageable_id;
+                            }
                         });
+
+                    $cities = City::whereIn('country_id', $countryIds)
+                        ->orWhereHas('country', function ($query) use ($continentIds) {
+                            $query->whereIn('continent_id', $continentIds);
+                        })
+                        ->pluck('id');
+
+                    $coverageCities = Coverage::whereIn('coverageable_id', $cities)
+                        ->where('coverageable_type', City::class)
+                        ->pluck('id')
+                        ->toArray();
+
+                    $countries = Country::whereIn('continent_id', $continentIds)
+                        ->pluck('id');
+
+                    $coverageCountry = Coverage::whereIn('coverageable_id', $countries)
+                        ->where('coverageable_type', Country::class)
+                        ->pluck('id')
+                        ->toArray();
+
+                    $coverages = array_merge($this->coverages, $coverageCities, $coverageCountry);
+
+                    $query->whereHas('coverages', function ($query) use ($coverages) {
+                        $query->whereIn('coverages.id', $coverages);
+                    });
                 })
                 ->when($this->foundations, function ($query) {
                     Foundation::with('searchConditions')

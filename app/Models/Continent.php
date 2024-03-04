@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\MorphToMany;
+use Illuminate\Database\Eloquent\Relations\MorphOne;
 
 class Continent extends Model
 {
@@ -15,13 +15,13 @@ class Continent extends Model
         'name',
     ];
 
+    public function coverage(): MorphOne
+    {
+        return $this->morphOne(Coverage::class, 'coverageable');
+    }
+
     public function countries(): HasMany
     {
         return $this->hasMany(Country::class);
-    }
-
-    public function companies(): MorphToMany
-    {
-        return $this->morphToMany(Company::class, 'coverageable');
     }
 }

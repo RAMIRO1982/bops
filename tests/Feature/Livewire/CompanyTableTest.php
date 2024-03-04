@@ -113,25 +113,26 @@ it('see the company that has the location I searched it', function () {
         ->assertDontSee($companies[1]->name);
 });
 
-it('see the company that has the coverage I searched it', function () {
+it('should see the company that has the searched coverage', function () {
     // Given 3 company
-    Foundation::factory()->count(3)->create();
-    Sale::factory()->count(6)->create();
-    Employee::factory()->count(7)->create();
+    $companies = \App\Models\Company::factory()->count(3)->create();
+    $continents = \App\Models\Continent::factory()->count(3)->create();
 
-    $fakeBops = \App\Models\Company::factory()
-        ->has(\App\Models\Continent::factory()->count(3), 'continents')
-        ->create();
+    $this->assertDatabaseCount('coverages', 3);
 
-    $coverageable = \App\Models\Coverageable::where('coverageable_id', $fakeBops->continents[0]->id)
+    $coverage = \App\Models\Coverage::where('coverageable_id', $continents[0]->id)
         ->where('coverageable_type', Continent::class)
         ->first();
 
-    // When I search a coverage, I should see the company details that has the coverage in the search results
+    $companies[0]->coverages()->attach($coverage->id);
+
+    // When a coverage is searched, the companies details that has that coverage should appear in the search results
     Livewire::test(CompanyTable::class)
-        ->set('selectedCoverages', [$coverageable->id])
-        ->assertSet('selectedCoverages', [$coverageable->id])
-        ->assertSee($fakeBops->name);
+        ->call('addFilter', $coverage->id, 'coverages')
+        ->assertSet('coverages', [$coverage->id])
+        ->assertSee($companies[0]->name)
+        ->assertDontSee($companies[1]->name)
+        ->assertDontSee($companies[2]->name);
 });
 
 it('see the company that has the foundations range selected', function () {
@@ -210,6 +211,8 @@ it('see the company that has the employees range selected', function () {
 it('set no filter after click Clean filters button', function () {
     // Given set search input, industries, segments, locations, coverages and experiences, after click Clean filters button, all filters should be empty
     $segment = \App\Models\Segment::factory()->create();
+    Continent::factory()->create();
+
     Livewire::test(CompanyTable::class)
         ->set('industries', [1])
         ->call('addSelectedSegment', $segment->id)

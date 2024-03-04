@@ -25,13 +25,13 @@
         </span>
 
         <span wire:ignore>
-            <x-company-filter placeholder="Coverage" filter="coverages" class="Coverageable" autocomplete="true">
-                @foreach($coverages as $coverageable)
-                    @if($coverageable->coverageable_type == 'App\Models\City')
+            <x-company-filter placeholder="Coverage" filter="coverages" class="Coverage" autocomplete="true">
+                @foreach($this->coverages as $coverage)
+                    @if($coverage->coverageable_type == 'App\Models\\'.City::class)
                         <option
-                            value="{{ $coverageable->id }}">{{ $coverageable->coverageable->getNameWithCountry() }}</option>
+                            value="{{ $coverage->id }}">{{ $coverage->coverageable->getNameWithCountry() }}</option>
                     @else
-                        <option value="{{ $coverageable->id }}">{{ $coverageable->coverageable->name }}</option>
+                        <option value="{{ $coverage->id }}">{{ strtoupper($coverage->coverageable->name) }}</option>
                     @endif
                 @endforeach
             </x-company-filter>

@@ -94,9 +94,10 @@
             </div>
             <div class="w-1/2">
                 <x-label for="Segments" value="{{ __('Segments') }}" required="true"/>
-                @include('livewire.partials.company.registration.segments-combobox', [
+                @include('livewire.partials.company.registration.combobox-multiple', [
                     'options' => $segments,
-                    'selected' => $form->segments
+                    'selected' => $form->segments,
+                    'elementsName' => 'segments'
                 ])
                 <div>
                     @error('form.segments') <span class="text-red-500">{{ $message }}</span> @enderror

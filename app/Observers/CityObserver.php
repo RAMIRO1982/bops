@@ -3,6 +3,7 @@
 namespace App\Observers;
 
 use App\Models\City;
+use App\Models\Coverage;
 
 class CityObserver
 {
@@ -11,7 +12,10 @@ class CityObserver
      */
     public function created(City $city): void
     {
-        //
+        \App\Models\Coverage::create([
+            'coverageable_id' => $city->id,
+            'coverageable_type' => \App\Models\City::class,
+        ]);
     }
 
     /**
@@ -25,6 +29,13 @@ class CityObserver
     public function deleting(City $city): void
     {
         $city->companies()->detach();
+
+        $coverage = Coverage::where('coverageable_id', $city->id)
+            ->where('coverageable_type', City::class)
+            ->first();
+
+        $coverage->companies()->detach();
+        $coverage->delete();
     }
 
     /**

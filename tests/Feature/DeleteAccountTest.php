@@ -22,9 +22,7 @@ class DeleteAccountTest extends TestCase
             return;
         }
 
-        $this->actingAs($user = User::factory()->create([
-            'company_id' => Company::factory()->create()->id,
-        ]));
+        $this->actingAs($user = User::factory()->create());
 
         $component = Livewire::test(DeleteUserForm::class)
             ->set('password', 'password')
@@ -41,10 +39,7 @@ class DeleteAccountTest extends TestCase
             return;
         }
 
-        $this->actingAs($user = User::factory()->create([
-            'company_id' => Company::factory()->create()->id,
-        ])
-        );
+        $this->actingAs($user = User::factory()->create());
 
         Livewire::test(DeleteUserForm::class)
             ->set('password', 'wrong-password')

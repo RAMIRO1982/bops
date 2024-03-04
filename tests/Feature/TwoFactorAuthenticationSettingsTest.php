@@ -22,9 +22,7 @@ class TwoFactorAuthenticationSettingsTest extends TestCase
             return;
         }
 
-        $this->actingAs($user = User::factory()->create([
-            'company_id' => Company::factory()->create()->id,
-        ]));
+        $this->actingAs($user = User::factory()->create());
 
         $this->withSession(['auth.password_confirmed_at' => time()]);
 
@@ -45,9 +43,7 @@ class TwoFactorAuthenticationSettingsTest extends TestCase
             return;
         }
 
-        $this->actingAs($user = User::factory()->create([
-            'company_id' => Company::factory()->create()->id,
-        ]));
+        $this->actingAs($user = User::factory()->create());
 
         $this->withSession(['auth.password_confirmed_at' => time()]);
 
@@ -71,9 +67,7 @@ class TwoFactorAuthenticationSettingsTest extends TestCase
             return;
         }
 
-        $this->actingAs($user = User::factory()->create([
-            'company_id' => Company::factory()->create()->id,
-        ]));
+        $this->actingAs($user = User::factory()->create());
 
         $this->withSession(['auth.password_confirmed_at' => time()]);
 

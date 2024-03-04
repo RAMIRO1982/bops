@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\Relations\MorphToMany;
+use Illuminate\Database\Eloquent\Relations\MorphOne;
 
 class City extends Model
 {
@@ -21,14 +21,9 @@ class City extends Model
         return $this->belongsTo(Country::class);
     }
 
-    public function locatedCompanies(): BelongsToMany
+    public function companies(): BelongsToMany
     {
-        return $this->belongsToMany(Company::class, 'city_company');
-    }
-
-    public function companies(): MorphToMany
-    {
-        return $this->morphToMany(Company::class, 'coverageable');
+        return $this->belongsToMany(Company::class);
     }
 
     public function getNameWithCountry()

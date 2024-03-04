@@ -6,8 +6,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 class Company extends Model
 {
@@ -49,19 +47,9 @@ class Company extends Model
         return $this->belongsToMany(City::class);
     }
 
-    public function cities(): MorphToMany
+    public function coverages(): BelongsToMany
     {
-        return $this->morphedByMany(City::class, 'coverageable');
-    }
-
-    public function countries(): MorphToMany
-    {
-        return $this->morphedByMany(Country::class, 'coverageable');
-    }
-
-    public function continents(): MorphToMany
-    {
-        return $this->morphedByMany(Continent::class, 'coverageable');
+        return $this->belongsToMany(Coverage::class);
     }
 
     public function segments(): BelongsToMany

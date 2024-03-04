@@ -37,9 +37,7 @@ class PasswordResetTest extends TestCase
 
         Notification::fake();
 
-        $user = User::factory()->create([
-            'company_id' => Company::factory()->create()->id,
-        ]);
+        $user = User::factory()->create();
 
         $response = $this->post('/forgot-password', [
             'email' => $user->email,
@@ -58,9 +56,7 @@ class PasswordResetTest extends TestCase
 
         Notification::fake();
 
-        $user = User::factory()->create([
-            'company_id' => Company::factory()->create()->id,
-        ]);
+        $user = User::factory()->create();
 
         $response = $this->post('/forgot-password', [
             'email' => $user->email,
@@ -85,9 +81,7 @@ class PasswordResetTest extends TestCase
 
         Notification::fake();
 
-        $user = User::factory()->create([
-            'company_id' => Company::factory()->create()->id,
-        ]);
+        $user = User::factory()->create();
 
         $response = $this->post('/forgot-password', [
             'email' => $user->email,

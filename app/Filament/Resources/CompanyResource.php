@@ -5,12 +5,17 @@ namespace App\Filament\Resources;
 use App\Filament\Imports\CompanyImporter;
 use App\Filament\Resources\CompanyResource\Pages;
 use App\Filament\Resources\CompanyResource\RelationManagers;
+use App\Models\City;
 use App\Models\Company;
+use App\Models\Continent;
+use App\Models\Country;
+use App\Models\Coverage;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Filament\Forms\Components\MorphToSelect;
 
 class CompanyResource extends Resource
 {
@@ -72,24 +77,12 @@ class CompanyResource extends Resource
                     ->searchable()
                     ->preload(),
 
-                Forms\Components\Select::make('cities')
-                    ->label('Coverage - Cities')
+                Forms\Components\Select::make('coverages')
                     ->multiple()
-                    ->relationship('cities', 'name')
-                    ->searchable()
-                    ->preload(),
-
-                Forms\Components\Select::make('countries')
-                    ->label('Coverage - Countries')
-                    ->multiple()
-                    ->relationship('countries', 'name')
-                    ->searchable()
-                    ->preload(),
-
-                Forms\Components\Select::make('continents')
-                    ->label('Coverage - Continents')
-                    ->multiple()
-                    ->relationship('continents', 'name')
+                    ->relationship('coverages')
+                    ->options(
+                        Coverage::all()->pluck('coverageable.name', 'id')->toArray()
+                    )
                     ->searchable()
                     ->preload(),
 
@@ -145,6 +138,7 @@ class CompanyResource extends Resource
             RelationManagers\SegmentsRelationManager::class,
             RelationManagers\LocationsRelationManager::class,
             RelationManagers\ActivitiesRelationManager::class,
+//            RelationManagers\CoveragesRelationManager::class
         ];
     }
 
