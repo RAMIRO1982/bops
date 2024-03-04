@@ -31,7 +31,8 @@
                         <option
                             value="{{ $coverage->id }}">{{ $coverage->coverageable->getNameWithCountry() }}</option>
                     @else
-                        <option value="{{ $coverage->id }}">{{ strtoupper($coverage->coverageable->name) }}</option>
+                        <option
+                            value="{{ $coverage->id }}">{{ mb_strtoupper($coverage->coverageable->name, 'UTF-8') }}</option>
                     @endif
                 @endforeach
             </x-company-filter>
