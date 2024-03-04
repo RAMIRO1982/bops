@@ -93,7 +93,7 @@ class CompanyTable extends Component
     public function render()
     {
         return view('livewire.company-table', [
-            'suppliers' => Company::with('ratings', 'segments.industry', 'coverages')
+            'suppliers' => Company::with('ratings', 'segments.industry')
                 ->when($this->companies, function ($query) {
                     $query->whereIn('id', $this->companies);
                 })
