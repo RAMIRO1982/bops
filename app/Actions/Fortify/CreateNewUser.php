@@ -21,16 +21,17 @@ class CreateNewUser implements CreatesNewUsers
      */
     public function create(array $input): User
     {
-        $input['city_id'] = isset($input['city_id'], $input['city_id']['id']) ? $input['city_id']['id'] : '';
+        $input['city'] = isset($input['city'], $input['city']['id']) ? $input['city']['id'] : '';
+        $input['needs'] = isset($input['needs'], $input['needs']['id']) ? $input['needs']['id'] : '';
 
         Validator::make($input, [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-            'city_id' => ['required', 'integer', 'exists:cities,id'],
+            'city' => ['required', 'integer', 'exists:cities,id'],
             'company' => ['required', 'string', 'max:255'],
-            'industry_id' => Rule::requiredIf(empty(request('company_id'))),
+            'industry' => Rule::requiredIf(empty(request('company_id'))),
             'segments' => Rule::requiredIf(empty(request('company_id'))),
-            'need_id' => ['required', 'integer', 'exists:needs,id'],
+            'needs' => ['required', 'integer', 'exists:needs,id'],
             'password' => $this->passwordRules(),
             'terms' => Jetstream::hasTermsAndPrivacyPolicyFeature() ? ['accepted', 'required'] : '',
         ])->validate();
@@ -38,7 +39,8 @@ class CreateNewUser implements CreatesNewUsers
         $companyId = $input['company_id'];
         if (is_null($input['company_id'])) {
             $company = Company::create(['name' => $input['company']]);
-            foreach ($input['segments'] as $segment) {
+
+            foreach (explode(',', $input['segments'][0]) as $segment) {
                 $company->segments()->attach($segment);
             }
             $companyId = $company->id;
@@ -47,9 +49,9 @@ class CreateNewUser implements CreatesNewUsers
         return User::create([
             'name' => $input['name'],
             'email' => $input['email'],
-            'city_id' => $input['city_id'],
+            'city_id' => $input['city'],
             'company_id' => $companyId,
-            'need_id' => $input['need_id'],
+            'need_id' => $input['needs'],
             'password' => Hash::make($input['password']),
         ]);
     }

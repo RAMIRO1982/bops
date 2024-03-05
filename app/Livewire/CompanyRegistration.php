@@ -11,31 +11,44 @@ class CompanyRegistration extends Component
     public $companyName = '';
     public $companies = [];
 
-    public function search()
+    public function clearCompanies(): void
     {
-        $this->updateCompanyId();
+        $this->companies = [];
+    }
 
+    public function search(): void
+    {
+        $this->setCompanyId();
+        $this->setCompanies();
+    }
+
+    public function setCompany($id, $name): void
+    {
+        $this->companyName = $name;
+        $this->setCompanyId($id);
+        $this->clearCompanies();
+    }
+
+    public function setCompanyId($id = ''): void
+    {
+        $this->companyId = $id;
+        $this->dispatch('company-id-updated', value: $id);
+    }
+
+    /**
+     * @return void
+     */
+    public function setCompanies(): void
+    {
         if ($this->companyName == '') {
-            $this->companies = [];
+            $this->clearCompanies();
+
             return;
         }
 
         $this->companies = Company::where('name', 'like', "%{$this->companyName}%")
             ->limit(10)
             ->get();
-    }
-
-    public function selectCompany($id, $name): void
-    {
-        $this->companyName = $name;
-        $this->updateCompanyId($id);
-        $this->companies = [];
-    }
-
-    public function updateCompanyId($id = ''): void
-    {
-        $this->companyId = $id;
-        $this->dispatch('company-id-updated', value: $id);
     }
 
     public function render()
