@@ -75,4 +75,8 @@
     .select2-container {
         margin-top: 3px !important;
     }
+
+    .select2-container--default .select2-selection--multiple .select2-selection__choice {
+        font-size: 11px !important;
+    }
 </style>
