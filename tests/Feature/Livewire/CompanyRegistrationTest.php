@@ -34,7 +34,7 @@ it('when can select a company', function () {
         ->set('companyName', 'Bops')
         ->call('search')
         ->assertSee(['Bops 01', 'Bops 02'])
-        ->call('selectCompany', $selectedCompany->id, $selectedCompany->name)
+        ->call('setCompany', $selectedCompany->id, $selectedCompany->name)
         ->assertSet('companyId', $selectedCompany->id)
         ->assertSet('companyName', $selectedCompany->name);
 });
