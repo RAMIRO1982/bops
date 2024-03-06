@@ -1,4 +1,4 @@
-<div class="flex mt-4" @company-id-updated.window="serviceSegmentsBlock($event.detail.value)"
+<div class="flex mt-4"
      x-data="" id="serviceSegmentBlock">
     <div class="w-1/2 mr-4">
         <x-label for="industry" value="{{ __('Industry') }}" required="true"/>
@@ -34,13 +34,14 @@
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet"/>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script>
-        function serviceSegmentsBlock(companyId) {
-            let serviceSegmentBlock = document.getElementById('serviceSegmentBlock');
-            if ((companyId === '')) {
-                serviceSegmentBlock.classList.remove('hidden');
-            } else {
-                serviceSegmentBlock.classList.add('hidden');
-            }
-        }
+        $(document).ready(function () {
+            $('input[name=company]').change(function () {
+                if ($(this).val() === '') {
+                    $('#serviceSegmentBlock').slideDown(300);
+                } else {
+                    $('#serviceSegmentBlock').slideUp(150);
+                }
+            });
+        });
     </script>
 @endpush

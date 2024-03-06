@@ -1,5 +1,5 @@
 <a href="/">
-    <svg xmlns="http://www.w3.org/2000/svg" class="w-48 h-24 2xl:h-48" viewBox="0 0 236.000000 170.000000"
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-48 h-28" viewBox="0 0 236.000000 170.000000"
          preserveAspectRatio="xMidYMid meet">
         <g transform="translate(0.000000,170.000000) scale(0.100000,-0.100000)" fill="#000000" stroke="none">
             <path

@@ -4,8 +4,6 @@
             <x-authentication-card-logo/>
         </x-slot>
 
-        <x-validation-errors class="mb-4"/>
-
         <form method="POST" action="{{ route('register') }}" autocomplete="off">
             @csrf
             <div class="flex mt-4">
@@ -40,7 +38,11 @@
                 </div>
                 <div class="w-1/2">
                     <x-label for="company" value="{{ __('Company') }}" required="true"/>
-                    <livewire:company-registration/>
+                    <x-tw-combo-with-autocomple :placeholder="__('- Please choose an option -')" name="company">
+                        @foreach(\App\Models\Company::orderBy('name')->get() as $company)
+                            <option value="{{ $company->id }}">{{ $company->name }}</option>
+                        @endforeach
+                    </x-tw-combo-with-autocomple>
                     <div>
                         @error('company') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
