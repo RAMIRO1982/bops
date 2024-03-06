@@ -21,7 +21,6 @@ class CreateNewUser implements CreatesNewUsers
      */
     public function create(array $input): User
     {
-        $input['city'] = isset($input['city'], $input['city']['id']) ? $input['city']['id'] : '';
         $input['needs'] = isset($input['needs'], $input['needs']['id']) ? $input['needs']['id'] : '';
 
         Validator::make($input, [

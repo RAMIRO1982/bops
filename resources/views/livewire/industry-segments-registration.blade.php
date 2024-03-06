@@ -4,10 +4,7 @@
         <x-label for="industry" value="{{ __('Industry') }}" required="true"/>
         <x-combo id="industry" name="industry" wire:model="industry_id" wire:change="updateSegments"
                  :value="old('industry')"
-            @class([
-               'border-red-500 rounded-md shadow-sm w-full mt-1' => $errors->has('industry'),
-               'border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1 block' => !$errors->has('industry'),
-            ])>
+                 class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1 block">
             <option value="">{{ __('- Please choose an option -') }}</option>
             @foreach($industries as $industry)
                 <option value="{{ $industry->id }}">{{ $industry->name }}</option>

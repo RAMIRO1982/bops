@@ -12,10 +12,7 @@
                 <div class="w-1/2 mr-4">
                     <x-label for="name" value="{{ __('Name') }}" required="true"/>
                     <x-input id="name" type="text" name="name" :value="old('name')" autofocus
-                        @class([
-                           'border-red-500 rounded-md shadow-sm w-full mt-1' => $errors->has('name'),
-                           'border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1 block' => !$errors->has('name'),
-                        ]) />
+                             class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1 block"/>
                     <div>
                         @error('name') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
@@ -23,10 +20,7 @@
                 <div class="w-1/2">
                     <x-label for="email" value="{{ __('Email') }}" required="true"/>
                     <x-input id="email" type="email" name="email" :value="old('email')"
-                        @class([
-                           'border-red-500 rounded-md shadow-sm w-full mt-1' => $errors->has('email'),
-                           'border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1 block' => !$errors->has('email'),
-                        ]) />
+                             class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1 block"/>
                     <div>
                         @error('email') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
@@ -35,17 +29,11 @@
             <div class="flex mt-4">
                 <div class="w-1/2 mr-4">
                     <x-label for="city" value="{{ __('City') }}" required="true"/>
-                    @php
-                        $cities = \App\Models\City::with("country")
-                            ->get()
-                            ->map(function ($city) {
-                                return [
-                                    'id' => $city->id,
-                                    'name' => $city->getNameWithCountry(),
-                                ];
-                            });
-                    @endphp
-                    <x-basic-alpine-dropdown-with-searcher name='city' :options="$cities"/>
+                    <x-tw-combo-with-autocomple :placeholder="__('- Please choose an option -')" name="city">
+                        @foreach(\App\Models\City::with("country")->orderBy('name')->get() as $city)
+                            <option value="{{ $city->id }}">{{ $city->getNameWithCountry() }}</option>
+                        @endforeach
+                    </x-tw-combo-with-autocomple>
                     <div>
                         @error('city') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
@@ -83,10 +71,7 @@
                 <div class="w-1/2 mr-4">
                     <x-label for="password" value="{{ __('Password') }}"/>
                     <x-input id="password" type="password" name="password"
-                        @class([
-                            'border-red-500 rounded-md shadow-sm w-full mt-1' => $errors->has('password'),
-                            'border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1 block' => !$errors->has('password'),
-                        ]) />
+                             class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1 block"/>
                     <div>
                         @error('password') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
@@ -95,10 +80,7 @@
                 <div class="w-1/2">
                     <x-label for="password_confirmation" value="{{ __('Confirm Password') }}"/>
                     <x-input id="password_confirmation" type="password" name="password_confirmation"
-                        @class([
-                            'border-red-500 rounded-md shadow-sm w-full mt-1' => $errors->has('password_confirmation'),
-                            'border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1 block' => !$errors->has('password_confirmation'),
-                        ]) />
+                             class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1 block"/>
                     <div>
                         @error('password_confirmation') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
