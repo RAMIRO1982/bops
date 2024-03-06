@@ -41,19 +41,31 @@
                     ? currentSelection.map(i => i.id)
                     : currentSelection[0].id
 
-                $dispatch('remove-company-{{ $elementsName }}');
+                $('input[name={{$name}}]').val('');
+
                 this.value.forEach((item, index) => {
-                    $dispatch('add-company-{{ $elementsName }}', {id: item});
+                    let values = $('input[name={{$name}}]').val();
+
+                    if(index !== 0) {
+                        values += ',';
+                    }
+
+                    $('input[name={{$name}}]').val(values + item);
                 });
             })
+
             this.$watch('value', () => refreshSelect2())
             this.$watch('options', () => refreshSelect2())
 
-            document.addEventListener('update-{{ $elementsName }}', (event) => {
+            document.addEventListener('update-{{ $name }}', (event) => {
+
+                $('input[name={{$name}}]').val('');
+
                 this.options = [];
                 event.detail[0].forEach((item, index) => {
                     this.options.push({ value: item.id, label: item.name });
                 });
+
                 this.value = [];
                 refreshSelect2();
             });
@@ -61,6 +73,7 @@
     }"
     class="max-w-sm w-full h-11"
 >
+    <input type="hidden" name="{{ $name }}" id="{{ $name }}">
     <select x-ref="select" class="w-full h-11"></select>
 </div>
 <style>
