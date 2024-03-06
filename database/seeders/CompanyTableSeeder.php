@@ -31,7 +31,7 @@ class CompanyTableSeeder extends Seeder
             ->count(8)
             ->create();
 
-        $needs = Need::factory()->count(3)->create();
+        $needs = Need::factory()->count(2)->create();
         $cities = City::factory()->count(2)->create();
 
         $users = User::factory()->count(3)->create([

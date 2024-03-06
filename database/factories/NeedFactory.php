@@ -13,8 +13,8 @@ class NeedFactory extends Factory
     public function definition(): array
     {
         return [
-            'description' => $this->faker->sentence(),
-            'type' => $this->faker->randomElement(['purchase', 'sales', 'purchase-sales', 'other']),
+            'description' => $this->faker->randomElement(['Discover sales leads B2B', 'Search of suppliers B2B']),
+            'type' => $this->faker->randomElement(['buyer', 'seller']),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
         ];

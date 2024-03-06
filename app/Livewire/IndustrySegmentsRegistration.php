@@ -19,7 +19,6 @@ class IndustrySegmentsRegistration extends Component
         } else {
             $this->segmentOptions = Segment::query()->industry($industryId)->orderBy('name')->get();
         }
-
         $this->dispatch('update-segments', $this->segmentOptions);
     }
 

@@ -19,6 +19,8 @@
             $el.querySelector('[data-te-select-clear-btn-ref]').classList.add('right-3')
             $el.querySelector('[data-te-select-clear-btn-ref]').classList.add('h-10.5')
             $el.querySelector('[data-te-select-clear-btn-ref]').style.display = 'none'
+            $el.querySelector('[data-te-select-input-ref]').style.height = '41.6px'
+
             this.$refs.filter.addEventListener('valueChange.te.select', (e) => {
                 $('input[name={{$name}}]').val(e.value);
                 $('input[name={{$name}}]').trigger('change');

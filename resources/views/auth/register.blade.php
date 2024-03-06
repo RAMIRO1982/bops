@@ -38,11 +38,7 @@
                 </div>
                 <div class="w-1/2">
                     <x-label for="company" value="{{ __('Company') }}" required="true"/>
-                    <x-tw-combo-with-autocomple :placeholder="__('- Please choose an option -')" name="company">
-                        @foreach(\App\Models\Company::orderBy('name')->get() as $company)
-                            <option value="{{ $company->id }}">{{ $company->name }}</option>
-                        @endforeach
-                    </x-tw-combo-with-autocomple>
+                    <livewire:company-registration/>
                     <div>
                         @error('company') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
@@ -51,18 +47,14 @@
 
             <livewire:industry-segments-registration/>
             <div class="flex mt-4">
-                <div class="w-full">
+                <div class="w-1/2">
                     <x-label for="needs" value="{{ __('How can BOPS help you?') }}"/>
-                    @php
-                        $needs = \App\Models\Need::all()
-                            ->map(function ($need) {
-                                return [
-                                    'id' => $need->id,
-                                    'name' => $need->description,
-                                ];
-                            });
-                    @endphp
-                    <x-basic-alpine-dropdown-with-searcher name='needs' :options="$needs"/>
+                    <x-combo id="needs" name="needs" class="w-full">
+                        <option value="">{{ __('- Please choose an option -') }}</option>
+                        @foreach(\App\Models\Need::orderBy('description')->get() as $need)
+                            <option value="{{ $need->id }}">{{ $need->description }}</option>
+                        @endforeach
+                    </x-combo>
                     <div>
                         @error('needs') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>

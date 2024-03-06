@@ -27,6 +27,12 @@
 </div>
 @script
 <script>
+    $wire.on('hide-component', () => {
+        $('#serviceSegmentBlock').slideUp(150);
+    });
+    $wire.on('show-component', () => {
+        $('#serviceSegmentBlock').slideDown(300);
+    });
     $(document).ready(function () {
         $('input[name=industry]').change(function () {
             $wire.dispatch('change-industry', {industryId: $(this).val()});
@@ -41,15 +47,4 @@
             crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet"/>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-    <script>
-        $(document).ready(function () {
-            $('input[name=company]').change(function () {
-                if ($(this).val() === '') {
-                    $('#serviceSegmentBlock').slideDown(300);
-                } else {
-                    $('#serviceSegmentBlock').slideUp(150);
-                }
-            });
-        });
-    </script>
 @endpush
