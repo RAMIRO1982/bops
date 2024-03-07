@@ -122,4 +122,9 @@ class Company extends Model
             && $this->active_registration_form === $formNumber
             && $this->show_registration_form;
     }
+
+    function setFoundationYearAttribute($value): void
+    {
+        $this->attributes['foundation_year'] = empty($value) ? null : $value;
+    }
 }

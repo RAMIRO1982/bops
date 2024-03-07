@@ -23,6 +23,8 @@ class CompanyFactory extends Factory
             'foundation_year' => $this->faker->year(),
             'email' => $this->faker->unique()->safeEmail(),
             'tax_id' => $this->faker->unique()->randomNumber(8),
+            'website' => $this->faker->url,
+            'type_clients' => $this->faker->randomElement(['B2B', 'B2C', 'B2B+B2C']),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now()
         ];

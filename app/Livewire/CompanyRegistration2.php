@@ -16,7 +16,7 @@ class CompanyRegistration2 extends Component
     public $showModal = false;
     public $company;
     public $industries;
-    public $segments = [];
+    public $segments;
     public $activities;
 
     public function mount(): void
@@ -26,20 +26,20 @@ class CompanyRegistration2 extends Component
         $this->form2->setCompany($this->company);
         $this->industries = Industry::orderBy('name')->get();
         $this->segments = Segment::query()->industry($this->form2->industry)->orderBy('name')->get();
-        $this->activities = Activity::orderBy('description')
-            ->get()
-            ->map(fn($activity) => [
-                'id' => $activity->id, 'name' => $activity->description
-            ]);
+        $this->activities = Activity::orderBy('description')->get()->map(function ($activity) {
+            return [
+                'id' => $activity->id,
+                'name' => $activity->description,
+            ];
+        });
     }
 
-    #[NoReturn] #[On('add-company-segments')]
-    public function addCompanySegments($id): void
+    #[On('add-segments')]
+    public function addSegments($id): void
     {
         $this->form2->addSegment($id);
     }
 
-    #[NoReturn]
     public function updateSegments(): void
     {
         $this->form2->removeSegments();
@@ -47,10 +47,22 @@ class CompanyRegistration2 extends Component
         $this->dispatch('update-segments', $this->segments);
     }
 
-    #[NoReturn] #[On('remove-segments')]
-    public function removeCompanySegments(): void
+    #[On('remove-segments')]
+    public function removeSegments(): void
     {
         $this->form2->removeSegments();
+    }
+
+    #[On('add-activities')]
+    public function addActivities($id): void
+    {
+        $this->form2->addActivity($id);
+    }
+
+    #[On('remove-activities')]
+    public function removeActivities(): void
+    {
+        $this->form2->removeActivities();
     }
 
     public function storeField(): void

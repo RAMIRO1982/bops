@@ -30,7 +30,7 @@ class CompanyRegistrationForm2 extends Form
     #[Validate(['required'])]
     public $tax_id;
 
-    #[Validate(['nullable', 'integer', new FoundationYearRule()])]
+    #[Validate(['nullable', 'integer', 'max:2050', new FoundationYearRule()])]
     public $foundation_year;
 
     #[Validate(['required'])]
@@ -77,20 +77,27 @@ class CompanyRegistrationForm2 extends Form
         $this->saveCompany();
     }
 
+    public function addSegment($id): void
+    {
+        $this->company->segments()->attach($id);
+        $this->segments = $this->company->segments->pluck('id')->toArray();
+    }
+
+    public function addActivity($id): void
+    {
+        $this->company->activities()->attach($id);
+        $this->activities = $this->company->activities->pluck('id')->toArray();
+    }
+
     public function removeSegments(): void
     {
         $this->segments = [];
         $this->company->segments()->detach();
     }
 
-    public function addSegment($id): void
+    public function removeActivities(): void
     {
-        $this->company->segments()->attach($id);
-        $this->setSegments();
-    }
-
-    public function setSegments(): void
-    {
-        $this->segments = $this->company->segments->pluck('id')->toArray();
+        $this->activities = [];
+        $this->company->activities()->detach();
     }
 }

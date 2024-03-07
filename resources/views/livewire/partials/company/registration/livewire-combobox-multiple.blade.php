@@ -41,10 +41,10 @@
                     ? currentSelection.map(i => i.id)
                     : currentSelection[0].id
 
-                $dispatch('remove-segments')
+                $dispatch('remove-{{ $name }}')
 
                 this.value.forEach((item, index) => {
-                    $dispatch('add-company-segments', {id : item});
+                    $dispatch('add-{{ $name }}', {id : item});
                 });
             })
 
@@ -64,7 +64,6 @@
     }"
     class="max-w-sm w-full h-11"
 >
-    <input type="hidden" name="{{ $name }}" id="{{ $name }}">
     <select x-ref="select" class="w-full h-11"></select>
 </div>
 <style>
