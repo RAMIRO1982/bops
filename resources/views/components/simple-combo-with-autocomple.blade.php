@@ -1,6 +1,7 @@
 @props([
     'placeholder' => '',
     'name' => '',
+    'value' => '',
 ])
 
 <div
@@ -12,6 +13,8 @@
                 selectFilter: true,
                 selectClearButton: true,
             });
+
+            filter.setValue('{{ $value }}');
 
             $el.querySelector('[data-te-select-input-ref]').classList.add('leading-[1.9]')
             $el.querySelector('[data-te-select-input-ref]').classList.add('hover:border-0')

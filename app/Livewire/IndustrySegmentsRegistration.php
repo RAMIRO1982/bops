@@ -14,7 +14,7 @@ class IndustrySegmentsRegistration extends Component
     #[On('change-industry')]
     public function updateSegments($industryId): void
     {
-        if ($industryId === null) {
+        if ($industryId === '') {
             $this->segmentOptions = [];
         } else {
             $this->segmentOptions = Segment::query()->industry($industryId)->orderBy('name')->get();

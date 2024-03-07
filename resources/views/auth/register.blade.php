@@ -6,6 +6,7 @@
 
         <form method="POST" action="{{ route('register') }}" autocomplete="off">
             @csrf
+
             <div class="flex mt-4">
                 <div class="w-1/2 mr-4">
                     <x-label for="name" value="{{ __('Name') }}" required="true"/>
@@ -24,14 +25,15 @@
                     </div>
                 </div>
             </div>
+
             <div class="flex mt-4">
                 <div class="w-1/2 mr-4">
                     <x-label for="city" value="{{ __('City') }}" required="true"/>
-                    <x-tw-combo-with-autocomple :placeholder="__('- Please choose an option -')" name="city">
+                    <x-simple-combo-with-autocomple :placeholder="__('- Please choose an option -')" name="city">
                         @foreach(\App\Models\City::with("country")->orderBy('name')->get() as $city)
                             <option value="{{ $city->id }}">{{ $city->getNameWithCountry() }}</option>
                         @endforeach
-                    </x-tw-combo-with-autocomple>
+                    </x-simple-combo-with-autocomple>
                     <div>
                         @error('city') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
@@ -46,6 +48,7 @@
             </div>
 
             <livewire:industry-segments-registration/>
+
             <div class="flex mt-4">
                 <div class="w-1/2">
                     <x-label for="needs" value="{{ __('How can BOPS help you?') }}"/>
