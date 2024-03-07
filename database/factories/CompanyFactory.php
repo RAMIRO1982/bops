@@ -22,6 +22,7 @@ class CompanyFactory extends Factory
             'sales' => $this->faker->numberBetween(50000, 10000000),
             'foundation_year' => $this->faker->year(),
             'email' => $this->faker->unique()->safeEmail(),
+            'tax_id' => $this->faker->unique()->randomNumber(8),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now()
         ];

@@ -9,7 +9,7 @@
         ],
         options: [
         @foreach($options as $option)
-            { value: {{ $option->id }}, label: '{{ $option->name }}' },
+            { value: {{ $option['id'] }}, label: '{{ $option['name'] }}' },
         @endforeach
         ],
         init() {
@@ -41,16 +41,10 @@
                     ? currentSelection.map(i => i.id)
                     : currentSelection[0].id
 
-                $('input[name={{$name}}]').val('');
+                $dispatch('remove-segments')
 
                 this.value.forEach((item, index) => {
-                    let values = $('input[name={{$name}}]').val();
-
-                    if(index !== 0) {
-                        values += ',';
-                    }
-
-                    $('input[name={{$name}}]').val(values + item);
+                    $dispatch('add-company-segments', {id : item});
                 });
             })
 
@@ -58,9 +52,6 @@
             this.$watch('options', () => refreshSelect2())
 
             document.addEventListener('update-{{ $name }}', (event) => {
-
-                $('input[name={{$name}}]').val('');
-
                 this.options = [];
                 event.detail[0].forEach((item, index) => {
                     this.options.push({ value: item.id, label: item.name });

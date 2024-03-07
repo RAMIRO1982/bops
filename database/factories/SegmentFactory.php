@@ -18,7 +18,9 @@ class SegmentFactory extends Factory
             'name' => $this->faker->unique()->words(2, true),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
-            'industry_id' => Industry::factory()->create()->id,
+            'industry_id' => function () {
+                return Industry::factory()->create()->id;
+            }
         ];
     }
 }

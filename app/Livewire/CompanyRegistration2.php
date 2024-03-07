@@ -1,0 +1,71 @@
+<?php
+
+namespace App\Livewire;
+
+use App\Livewire\Forms\CompanyRegistrationForm2;
+use App\Models\Activity;
+use App\Models\Industry;
+use App\Models\Segment;
+use JetBrains\PhpStorm\NoReturn;
+use Livewire\Attributes\On;
+use Livewire\Component;
+
+class CompanyRegistration2 extends Component
+{
+    public CompanyRegistrationForm2 $form2;
+    public $showModal = false;
+    public $company;
+    public $industries;
+    public $segments = [];
+    public $activities;
+
+    public function mount(): void
+    {
+        $this->company = auth()->user()->company;
+        $this->showModal = $this->company->showRegistrationForm(2);
+        $this->form2->setCompany($this->company);
+        $this->industries = Industry::orderBy('name')->get();
+        $this->segments = Segment::query()->industry($this->form2->industry)->orderBy('name')->get();
+        $this->activities = Activity::orderBy('description')
+            ->get()
+            ->map(fn($activity) => [
+                'id' => $activity->id, 'name' => $activity->description
+            ]);
+    }
+
+    #[NoReturn] #[On('add-company-segments')]
+    public function addCompanySegments($id): void
+    {
+        $this->form2->addSegment($id);
+    }
+
+    #[NoReturn]
+    public function updateSegments(): void
+    {
+        $this->form2->removeSegments();
+        $this->segments = Segment::query()->industry($this->form2->industry)->orderBy('name')->get();
+        $this->dispatch('update-segments', $this->segments);
+    }
+
+    #[NoReturn] #[On('remove-segments')]
+    public function removeCompanySegments(): void
+    {
+        $this->form2->removeSegments();
+    }
+
+    public function storeField(): void
+    {
+        $this->form2->saveCompany();
+    }
+
+    public function save(): void
+    {
+        $this->form2->saveForm();
+        $this->dispatch('next-registration-form')->component(CompanyRegistrationReminder::class);
+    }
+
+    public function render()
+    {
+        return view('livewire.company-registration-2');
+    }
+}

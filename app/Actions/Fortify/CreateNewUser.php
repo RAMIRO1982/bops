@@ -24,11 +24,11 @@ class CreateNewUser implements CreatesNewUsers
         Validator::make($input, [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-            'city' => ['required', 'integer', 'exists:cities,id'],
+            'city' => ['required'],
             'company' => ['required', 'string', 'max:255'],
             'industry' => Rule::requiredIf(empty(request('company_id'))),
             'segments' => Rule::requiredIf(empty(request('company_id'))),
-            'needs' => ['required', 'integer', 'exists:needs,id'],
+            'needs' => ['required'],
             'password' => $this->passwordRules(),
             'terms' => Jetstream::hasTermsAndPrivacyPolicyFeature() ? ['accepted', 'required'] : '',
         ])->validate();
