@@ -6,18 +6,7 @@
 
         <x-slot name="content">
             <div class="flex mt-4">
-                <div class="w-1/2 mr-4">
-                    <x-label for="locations" value="{{ __('Location') }}" required="true"/>
-                    @include('livewire.partials.company.registration.livewire-combobox-multiple', [
-                        'options' => $locations,
-                        'selected' => $form3->locations,
-                        'name' => 'locations'
-                    ])
-                    <div>
-                        @error('form3.locations') <span class="text-red-500">{{ $message }}</span> @enderror
-                    </div>
-                </div>
-                <div class="w-1/2">
+                <div class="w-full">
                     <x-label for="address" value="{{ __('Address') }}"/>
                     <x-input id="address" name="address" wire:model.blur="form3.address" class="block mt-1 w-full"
                              wire:change.debounce.500ms="storeField"/>
@@ -28,18 +17,6 @@
             </div>
             <div class="flex mt-4">
                 <div class="w-1/2 mr-4">
-                    <x-label for="coverages" value="{{ __('Coverage') }}"
-                             :required="auth()->user()->need->type == 'seller'"/>
-                    @include('livewire.partials.company.registration.livewire-combobox-multiple', [
-                        'options' => $coverages,
-                        'selected' => $form3->coverages,
-                        'name' => 'coverages'
-                    ])
-                    <div>
-                        @error('form3.coverages') <span class="text-red-500">{{ $message }}</span> @enderror
-                    </div>
-                </div>
-                <div class="w-1/2">
                     @if(auth()->user()->need->type == 'buyer')
                         <x-label for="purchase_email1" value="{{ __('Purchase Email') }}" required="true"/>
                         <x-input type="email" id="purchase_email1" name="purchase_email1"
@@ -57,9 +34,7 @@
                         </div>
                     @endif
                 </div>
-            </div>
-            <div class="flex mt-4">
-                <div class="w-1/2 mr-4">
+                <div class="w-1/2">
                     @if(auth()->user()->need->type == 'buyer')
                         <x-label for="purchase_email2" value="{{ __('Alternative Purchase Email ') }}"/>
                         <x-input type="email" id="purchase_email2" name="purchase_email2"
@@ -77,7 +52,10 @@
                         </div>
                     @endif
                 </div>
-                <div class="w-1/2">
+            </div>
+
+            <div class="flex mt-4">
+                <div class="w-1/2 mr-4">
                     <x-label for="whatsapp1" value="{{ __('Whatsapp') }}"
                              :required="auth()->user()->need->type == 'seller'"/>
                     <x-input id="whatsapp1" name="whatsapp1" wire:model.blur="form3.whatsapp1" class="block mt-1 w-full"
@@ -86,15 +64,37 @@
                         @error('form3.whatsapp1') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
-            </div>
-
-            <div class="flex mt-4">
-                <div class="w-1/2 mr-4">
+                <div class="w-1/2">
                     <x-label for="whatsapp2" value="{{ __('Alternative Whatsapp') }}"/>
                     <x-input id="whatsapp2" name="whatsapp2" wire:model.blur="form3.whatsapp2" class="block mt-1 w-full"
                              wire:change.debounce.500ms="storeField"/>
                     <div>
                         @error('form3.whatsapp2') <span class="text-red-500">{{ $message }}</span> @enderror
+                    </div>
+                </div>
+            </div>
+            <div class="flex mt-4 h-[260px]">
+                <div class="w-1/2 mr-4">
+                    <x-label for="locations" value="{{ __('Location') }}" required="true"/>
+                    @include('livewire.partials.company.registration.livewire-combobox-multiple', [
+                        'options' => $locations,
+                        'selected' => $form3->locations,
+                        'name' => 'locations'
+                    ])
+                    <div>
+                        @error('form3.locations') <span class="text-red-500">{{ $message }}</span> @enderror
+                    </div>
+                </div>
+                <div class="w-1/2">
+                    <x-label for="coverages" value="{{ __('Coverage') }}"
+                             :required="auth()->user()->need->type == 'seller'"/>
+                    @include('livewire.partials.company.registration.livewire-combobox-multiple', [
+                        'options' => $coverages,
+                        'selected' => $form3->coverages,
+                        'name' => 'coverages'
+                    ])
+                    <div>
+                        @error('form3.coverages') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
             </div>

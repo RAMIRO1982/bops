@@ -35,6 +35,8 @@ class Company extends Model
         'purchase_email2',
         'whatsapp1',
         'whatsapp2',
+        'differential',
+        'video_link',
     ];
 
     protected $casts = [

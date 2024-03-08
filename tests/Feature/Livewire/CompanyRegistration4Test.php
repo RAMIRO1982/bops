@@ -1,0 +1,116 @@
+<?php
+
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use function Pest\Laravel\actingAs;
+use function Pest\Livewire\livewire;
+
+uses(RefreshDatabase::class);
+
+it('When the user is a buyer, the page title is "Demand for Products and Services"',
+    function () {
+        // Given a user and an incomplete company
+        $company = \App\Models\Company::factory()->create([
+            'active_registration_form' => 4,
+            'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
+            'show_registration_form' => true,
+        ]);
+
+        $needs = \App\Models\Need::factory()->create([
+            'type' => 'buyer',
+        ]);
+
+        $user = \App\Models\User::factory()->create([
+            'company_id' => $company->id,
+            'need_id' => $needs->id,
+        ]);
+
+
+        actingAs($user);
+
+        livewire(\App\Livewire\CompanyRegistration4::class)
+            ->assertSee('Demand for Products and Services');
+    });
+
+it('When the user is a seller, the page title is "Supply of products and services to suppliers"',
+    function () {
+        // Given a user and an incomplete company
+        $company = \App\Models\Company::factory()->create([
+            'active_registration_form' => 4,
+            'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
+            'show_registration_form' => true,
+        ]);
+
+        $needs = \App\Models\Need::factory()->create([
+            'type' => 'seller',
+        ]);
+
+        $user = \App\Models\User::factory()->create([
+            'company_id' => $company->id,
+            'need_id' => $needs->id,
+        ]);
+
+
+        actingAs($user);
+
+        livewire(\App\Livewire\CompanyRegistration4::class)
+            ->assertSee('Supply of products and services to suppliers');
+    });
+
+it('When the "Remind me Later" button is clicked, then the form is hidden', function () {
+    // Given a user and an incomplete company
+    $company = \App\Models\Company::factory()->create([
+        'active_registration_form' => 4,
+        'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
+        'show_registration_form' => true,
+    ]);
+
+    $user = \App\Models\User::factory()->create([
+        'company_id' => $company->id,
+    ]);
+
+
+    // When the "Remind me Later" button is clicked, then the form is hidden
+    actingAs($user);
+
+    livewire(\App\Livewire\CompanyRegistrationReminder::class)
+        ->dispatch('remind-me-later')
+        ->assertDontSee('Demand for Products and Services')
+        ->assertDontSee('Supply of products and services to suppliers');
+
+    $this->assertDatabaseHas('companies', [
+        'id' => $company->id,
+        'active_registration_form' => 4,
+        'show_registration_form' => false,
+    ]);
+});
+
+it('When the "Next" button is clicked and the form is completed, then the form 5 should be shown', function () {
+    // Given a user and an incomplete company with a segment
+    $company = \App\Models\Company::factory()->create([
+        'active_registration_form' => 4,
+        'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
+        'show_registration_form' => true,
+    ]);
+
+    $user = \App\Models\User::factory()->create([
+        'company_id' => $company->id,
+    ]);
+
+    // When the "Next" button is clicked and the form is completed, then the form 5 should be shown
+    actingAs($user);
+
+    livewire(\App\Livewire\CompanyRegistration4::class)
+        ->set('form4.differential', 'This is a differential')
+        ->assertSet('form4.differential', 'This is a differential')
+        ->set('form4.video_link', 'https://www.youtube.com/watch?v=123456')
+        ->assertSet('form4.video_link', 'https://www.youtube.com/watch?v=123456')
+        ->call('save')
+        ->assertHasNoErrors()
+        ->assertDispatched('next-registration-form');
+
+    $this->assertDatabaseHas('companies', [
+        'id' => $company->id,
+        'differential' => 'This is a differential',
+        'video_link' => 'https://www.youtube.com/watch?v=123456',
+    ]);
+});

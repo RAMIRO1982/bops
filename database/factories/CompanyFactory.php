@@ -32,6 +32,8 @@ class CompanyFactory extends Factory
             'purchase_email2' => $this->faker->unique()->safeEmail(),
             'whatsapp1' => $this->faker->phoneNumber(),
             'whatsapp2' => $this->faker->phoneNumber(),
+            'differential' => $this->faker->text(),
+            'video_link' => $this->faker->url,
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now()
         ];
