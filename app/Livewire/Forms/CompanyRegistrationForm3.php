@@ -3,7 +3,6 @@
 namespace App\Livewire\Forms;
 
 use App\Models\Company;
-use App\Rules\RequiredForBuyerRule;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Validate;
 use Livewire\Form;
@@ -13,31 +12,54 @@ class CompanyRegistrationForm3 extends Form
 {
     public Company $company;
 
-    #[Validate('required')]
-    public $locations;
+    #[Validate(['required'])]
+    public $locations = [];
     public $address;
 
     #[Validate(new RequiredForSellerRule())]
-    public $coverages;
+    public $coverages = [];
 
-    #[Validate(new RequiredForSellerRule())]
     public $sales_email1;
+
+    #[Validate(['email'])]
     public $sales_email2;
 
-    #[Validate(new RequiredForBuyerRule())]
+    #[Validate(['email'])]
     public $purchase_email1;
+
+    #[Validate(['email'])]
     public $purchase_email2;
 
-    #[Validate(new RequiredForSellerRule())]
     public $whatsapp1;
     public $whatsapp2;
+
+    public function boot(): void
+    {
+        $this->withValidator(function ($validator) {
+            $validator->after(function ($validator) {
+                if (auth()->user()->need->type === 'seller') {
+                    if (empty($this->sales_email1)) {
+                        $validator->errors()->add('sales_email1', 'The field is required.');
+                    }
+                    if (empty($this->whatsapp1)) {
+                        $validator->errors()->add('whatsapp1', 'The field is required.');
+                    }
+                }
+                if (auth()->user()->need->type === 'buyer') {
+                    if (empty($this->purchase_email1)) {
+                        $validator->errors()->add('purchase_email1', 'The field is required.');
+                    }
+                }
+            });
+        });
+    }
 
     public function setCompany(Company $company): void
     {
         $this->company = $company;
         $this->locations = $company->locations->pluck('id')->toArray();
         $this->address = $company->address;
-        $this->locations = $company->coverages->pluck('id')->toArray();
+        $this->coverages = $company->coverages->pluck('id')->toArray();
         $this->sales_email1 = $company->sales_email1;
         $this->sales_email2 = $company->sales_email2;
         $this->purchase_email1 = $company->purchase_email1;
@@ -89,7 +111,7 @@ class CompanyRegistrationForm3 extends Form
     public function addCoverage($id): void
     {
         $this->company->coverages()->attach($id);
-        $this->locations = $this->company->coverages->pluck('id')->toArray();
+        $this->coverages = $this->company->coverages->pluck('id')->toArray();
     }
 
     public function removeCoverages(): void

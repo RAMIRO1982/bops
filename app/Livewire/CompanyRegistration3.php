@@ -29,7 +29,6 @@ class CompanyRegistration3 extends Component
         });
         $this->coverages = Coverage::with('coverageable')
             ->get()
-            ->filter(fn($coverage) => isset($coverage->coverageable))
             ->map(function ($coverage) {
                 return [
                     'id' => $coverage->id,

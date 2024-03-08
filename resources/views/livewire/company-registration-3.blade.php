@@ -14,69 +14,87 @@
                         'name' => 'locations'
                     ])
                     <div>
-                        @error('form2.locations') <span class="text-red-500">{{ $message }}</span> @enderror
+                        @error('form3.locations') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="w-1/2">
-                    <x-label for="street" value="{{ __('Street') }}"/>
-                    <x-input id="street" name="street" wire:model.blur="form2.street" class="block mt-1 w-full"
+                    <x-label for="address" value="{{ __('Address') }}"/>
+                    <x-input id="address" name="address" wire:model.blur="form3.address" class="block mt-1 w-full"
                              wire:change.debounce.500ms="storeField"/>
                     <div>
-                        @error('form2.street') <span class="text-red-500">{{ $message }}</span> @enderror
+                        @error('form3.address') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
             </div>
             <div class="flex mt-4">
                 <div class="w-1/2 mr-4">
-                    <x-label for="type_clients" value="{{ __('Type of Clients') }}" required="true"/>
-                    <x-combo id="type_clients" name="type_clients" wire:model.blur="form2.type_clients"
-                             class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1"
-                             wire:change.debounce.500ms="storeField">
-                        <option value="">{{ __('- Please choose an option -') }}</option>
-                        <option value="B2C">B2C</option>
-                        <option value="B2B">B2B</option>
-                        <option value="B2B+B2C">B2B+B2C</option>
-                    </x-combo>
+                    <x-label for="coverages" value="{{ __('Coverage') }}"
+                             :required="auth()->user()->need->type == 'seller'"/>
+                    @include('livewire.partials.company.registration.livewire-combobox-multiple', [
+                        'options' => $coverages,
+                        'selected' => $form3->coverages,
+                        'name' => 'coverages'
+                    ])
                     <div>
-                        @error('form2.type_clients') <span class="text-red-500">{{ $message }}</span> @enderror
+                        @error('form3.coverages') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="w-1/2">
-                    <x-label for="foundation_year" value="{{ __('Foundation Year') }}"/>
-                    <x-input id="foundation_year" name="foundation_year" wire:model.blur="form2.foundation_year"
-                             class="block mt-1 w-full" type="number" wire:change.debounce.500ms="storeField"/>
-                    <div>
-                        @error('form2.foundation_year') <span class="text-red-500">{{ $message }}</span> @enderror
-                    </div>
+                    @if(auth()->user()->need->type == 'buyer')
+                        <x-label for="purchase_email1" value="{{ __('Purchase Email') }}" required="true"/>
+                        <x-input type="email" id="purchase_email1" name="purchase_email1"
+                                 wire:model.blur="form3.purchase_email1"
+                                 class="block mt-1 w-full" wire:change.debounce.500ms="storeField"/>
+                        <div>
+                            @error('form3.purchase_email1') <span class="text-red-500">{{ $message }}</span> @enderror
+                        </div>
+                    @else
+                        <x-label for="sales_email1" value="{{ __('Sales Email') }}" required="true"/>
+                        <x-input type="email" id="sales_email1" name="sales_email1" wire:model.blur="form3.sales_email1"
+                                 class="block mt-1 w-full" wire:change.debounce.500ms="storeField"/>
+                        <div>
+                            @error('form3.sales_email1') <span class="text-red-500">{{ $message }}</span> @enderror
+                        </div>
+                    @endif
                 </div>
             </div>
             <div class="flex mt-4">
                 <div class="w-1/2 mr-4">
-
+                    @if(auth()->user()->need->type == 'buyer')
+                        <x-label for="purchase_email2" value="{{ __('Alternative Purchase Email ') }}"/>
+                        <x-input type="email" id="purchase_email2" name="purchase_email2"
+                                 wire:model.blur="form3.purchase_email2"
+                                 class="block mt-1 w-full" wire:change.debounce.500ms="storeField"/>
+                        <div>
+                            @error('form3.purchase_email2') <span class="text-red-500">{{ $message }}</span> @enderror
+                        </div>
+                    @else
+                        <x-label for="sales_email2" value="{{ __('Alternative Sales Email ') }}"/>
+                        <x-input type="email" id="sales_email2" name="sales_email2" wire:model.blur="form3.sales_email2"
+                                 class="block mt-1 w-full" wire:change.debounce.500ms="storeField"/>
+                        <div>
+                            @error('form3.sales_email2') <span class="text-red-500">{{ $message }}</span> @enderror
+                        </div>
+                    @endif
                 </div>
                 <div class="w-1/2">
-                    
-                </div>
-            </div>
-
-            <div class="flex mt-4">
-                <div class="w-1/2 mr-4">
-                    <x-label for="tax_id" value="{{ __('Tax ID') }}" required="true"/>
-                    <x-input id="tax_id" name="tax_id" wire:model.blur="form2.tax_id" class="block mt-1 w-full"
+                    <x-label for="whatsapp1" value="{{ __('Whatsapp') }}"
+                             :required="auth()->user()->need->type == 'seller'"/>
+                    <x-input id="whatsapp1" name="whatsapp1" wire:model.blur="form3.whatsapp1" class="block mt-1 w-full"
                              wire:change.debounce.500ms="storeField"/>
                     <div>
-                        @error('form2.tax_id') <span class="text-red-500">{{ $message }}</span> @enderror
+                        @error('form3.whatsapp1') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
             </div>
+
             <div class="flex mt-4">
-                <div class="w-full">
-                    <x-label for="description" value="{{ __('Description') }}" required="true"/>
-                    <x-textarea id="description" class="block mt-1 w-full" name="description"
-                                wire:model.blur="form2.description"
-                                rows="4" class="block mt-1 w-full" wire:change.debounce.500ms="storeField"/>
+                <div class="w-1/2 mr-4">
+                    <x-label for="whatsapp2" value="{{ __('Alternative Whatsapp') }}"/>
+                    <x-input id="whatsapp2" name="whatsapp2" wire:model.blur="form3.whatsapp2" class="block mt-1 w-full"
+                             wire:change.debounce.500ms="storeField"/>
                     <div>
-                        @error('form2.description') <span class="text-red-500">{{ $message }}</span> @enderror
+                        @error('form3.whatsapp2') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
             </div>
