@@ -115,4 +115,9 @@ class User extends Authenticatable implements FilamentUser
     {
         return $this->belongsTo(Company::class);
     }
+
+    public function need(): BelongsTo
+    {
+        return $this->belongsTo(Need::class);
+    }
 }

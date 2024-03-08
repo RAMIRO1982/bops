@@ -310,6 +310,7 @@ it('When the client type combo is empty, when the "Next" button is clicked, then
             ->assertSet('form2.activities', [$activity->id])
             ->set('form2.foundation_year', 2024)
             ->assertSet('form2.foundation_year', 2024)
+            ->set('form2.type_clients', null)
             ->set('form2.tax_id', '123456789')
             ->assertSet('form2.tax_id', '123456789')
             ->set('form2.description', 'This is a description')

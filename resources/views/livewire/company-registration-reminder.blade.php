@@ -24,12 +24,12 @@
         @livewire('company-registration2')
     @endif
     @if($showModal === 3)
-        @include('livewire.partials.company.registration.form-3')
+        @livewire('company-registration3')
     @endif
     @if($showModal === 4)
-        @include('livewire.partials.company.registration.form-4')
+        @livewire('company-registration4')
     @endif
     @if($showModal === 5)
-        @include('livewire.partials.company.registration.form-5')
+        @livewire('company-registration5')
     @endif
 </div>

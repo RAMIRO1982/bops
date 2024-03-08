@@ -25,6 +25,13 @@ class CompanyFactory extends Factory
             'tax_id' => $this->faker->unique()->randomNumber(8),
             'website' => $this->faker->url,
             'type_clients' => $this->faker->randomElement(['B2B', 'B2C', 'B2B+B2C']),
+            'address' => $this->faker->address,
+            'sales_email1' => $this->faker->unique()->safeEmail(),
+            'sales_email2' => $this->faker->unique()->safeEmail(),
+            'purchase_email1' => $this->faker->unique()->safeEmail(),
+            'purchase_email2' => $this->faker->unique()->safeEmail(),
+            'whatsapp1' => $this->faker->phoneNumber(),
+            'whatsapp2' => $this->faker->phoneNumber(),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now()
         ];

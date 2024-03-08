@@ -28,6 +28,13 @@ class Company extends Model
         'foundation_year',
         'show_registration_form',
         'tax_id',
+        'address',
+        'sales_email1',
+        'sales_email2',
+        'purchase_email1',
+        'purchase_email2',
+        'whatsapp1',
+        'whatsapp2',
     ];
 
     protected $casts = [
