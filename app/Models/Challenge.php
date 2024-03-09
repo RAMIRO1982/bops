@@ -5,16 +5,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Experience extends Model
+class Challenge extends Model
 {
     use HasFactory;
 
     protected $fillable = [
-        'detail', 'order'
+        'description',
+        'type',
     ];
-
-    public function companies()
-    {
-        return $this->hasMany(Company::class);
-    }
 }

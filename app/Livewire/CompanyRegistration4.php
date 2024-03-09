@@ -20,7 +20,7 @@ class CompanyRegistration4 extends Component
 
     public function storeField(): void
     {
-        $this->form3->saveCompany();
+        $this->form4->saveCompany();
     }
 
     public function save(): void

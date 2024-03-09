@@ -17,7 +17,7 @@ return new class extends Migration {
             $table->foreignId('industry_id')->nullable()->constrained();
         });
 
-        \App\Models\Service::all()->each(function ($service) {
+        DB::table('services')->get()->each(function ($service) {
             $industry = \App\Models\Industry::create(['name' => $service->name]);
             $service->segments->each(function ($segment) use ($industry) {
                 $segment->update([
@@ -48,7 +48,7 @@ return new class extends Migration {
         });
 
         \App\Models\Industry::all()->each(function ($industry) {
-            $service = \App\Models\Service::create(['name' => $industry->name]);
+            $service = DB::table('services')->insert(['name' => $industry->name]);
             $industry->segments->each(function ($segment) use ($service) {
                 $segment->update([
                     'service_id' => $service->id,

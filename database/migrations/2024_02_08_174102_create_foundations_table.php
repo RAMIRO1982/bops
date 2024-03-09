@@ -18,7 +18,7 @@ return new class extends Migration {
             $table->foreignId('foundation_id')->nullable()->constrained();
         });
 
-        \App\Models\Experience::all()->each(function ($experience) {
+        DB::table('experiences')->get()->each(function ($experience) {
             $foundation = \App\Models\Foundation::create([
                 'description' => $experience->detail,
                 'order' => $experience->order,
@@ -51,7 +51,7 @@ return new class extends Migration {
         });
 
         \App\Models\Foundation::all()->each(function ($foundation) {
-            $experience = \App\Models\Experience::create([
+            $experience = DB::table('experiences')->insert([
                 'detail' => $foundation->description,
                 'order' => $foundation->order,
             ]);
@@ -65,7 +65,7 @@ return new class extends Migration {
             $table->dropForeign(['foundation_id']);
             $table->dropColumn('foundation_id');
         });
-        
+
         Schema::drop('foundations');
     }
 };

@@ -37,6 +37,7 @@ class Company extends Model
         'whatsapp2',
         'differential',
         'video_link',
+        'logo',
     ];
 
     protected $casts = [
@@ -81,6 +82,26 @@ class Company extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function challenges(): BelongsToMany
+    {
+        return $this->belongsToMany(Challenge::class);
+    }
+
+    public function businessChallenges(): BelongsToMany
+    {
+        return $this->belongsToMany(Challenge::class)->where('type', 'business');
+    }
+
+    public function purchasingChallenges(): BelongsToMany
+    {
+        return $this->belongsToMany(Challenge::class)->where('type', 'purchasing');
+    }
+
+    public function salesChallenges(): BelongsToMany
+    {
+        return $this->belongsToMany(Challenge::class)->where('type', 'sales');
     }
 
     public function scopeSearch($query, $name)
