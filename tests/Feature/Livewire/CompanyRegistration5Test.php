@@ -67,15 +67,12 @@ it('When the "Next" button is clicked and the form is completed, then the form 6
         ->assertSet('form5.purchasing_challenges', [$purchasingChallenges[0]->id])
         ->set('form5.sales_challenges', [$salesChallenges[0]->id])
         ->assertSet('form5.sales_challenges', [$salesChallenges[0]->id])
-        ->set('form5.logo', 'logo.png')
-        ->assertSet('form5.logo', 'logo.png')
         ->call('save')
         ->assertHasNoErrors()
         ->assertDispatched('next-registration-form');
 
     $this->assertDatabaseHas('companies', [
         'id' => $company->id,
-        'logo' => 'logo.png',
     ]);
 
     $this->assertDatabaseHas('challenge_company', [
@@ -123,51 +120,8 @@ it('When the business_challenges field is empty, and the "Next" button is clicke
             ->assertSet('form5.purchasing_challenges', [$purchasingChallenges[0]->id])
             ->set('form5.sales_challenges', [$salesChallenges[0]->id])
             ->assertSet('form5.sales_challenges', [$salesChallenges[0]->id])
-            ->set('form5.logo', 'logo.png')
-            ->assertSet('form5.logo', 'logo.png')
             ->call('save')
             ->assertHasErrors('form5.business_challenges');
-    });
-
-it('When the logo field is empty, and the "Next" button is clicked, then an error message should be shown',
-    function () {
-        // Given a user and an incomplete company with a segment
-        $company = \App\Models\Company::factory()->create([
-            'active_registration_form' => 5,
-            'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
-            'show_registration_form' => true,
-        ]);
-
-        $user = \App\Models\User::factory()->create([
-            'company_id' => $company->id,
-        ]);
-
-        $businessChallenges = \App\Models\Challenge::factory()->count(2)->create([
-            'type' => 'business',
-        ]);
-
-        $purchasingChallenges = \App\Models\Challenge::factory()->count(2)->create([
-            'type' => 'purchasing',
-        ]);
-
-        $salesChallenges = \App\Models\Challenge::factory()->count(2)->create([
-            'type' => 'sales',
-        ]);
-
-        // When the "Next" button is clicked and the form is completed, then an error message should be shown
-        actingAs($user);
-
-        livewire(\App\Livewire\CompanyRegistration5::class)
-            ->set('form5.business_challenges', [$businessChallenges[0]->id])
-            ->assertSet('form5.business_challenges', [$businessChallenges[0]->id])
-            ->set('form5.purchasing_challenges', [$purchasingChallenges[0]->id])
-            ->assertSet('form5.purchasing_challenges', [$purchasingChallenges[0]->id])
-            ->set('form5.sales_challenges', [$salesChallenges[0]->id])
-            ->assertSet('form5.sales_challenges', [$salesChallenges[0]->id])
-            ->set('form5.logo', null)
-            ->assertSet('form5.logo', null)
-            ->call('save')
-            ->assertHasErrors('form5.logo');
     });
 
 it('When the purchasing_challenges field is empty, the user is buyer and the "Next" button is clicked, then an error message should be shown',
@@ -204,8 +158,6 @@ it('When the purchasing_challenges field is empty, the user is buyer and the "Ne
             ->assertSet('form5.business_challenges', [$businessChallenges[0]->id])
             ->set('form5.sales_challenges', [$salesChallenges[0]->id])
             ->assertSet('form5.sales_challenges', [$salesChallenges[0]->id])
-            ->set('form5.logo', 'logo.png')
-            ->assertSet('form5.logo', 'logo.png')
             ->call('save')
             ->assertHasErrors('form5.purchasing_challenges');
     });
@@ -244,8 +196,6 @@ it('When the sales_challenges field is empty, the user is seller and the "Next" 
             ->assertSet('form5.business_challenges', [$businessChallenges[0]->id])
             ->set('form5.purchasing_challenges', [$purchasingChallenges[0]->id])
             ->assertSet('form5.purchasing_challenges', [$purchasingChallenges[0]->id])
-            ->set('form5.logo', 'logo.png')
-            ->assertSet('form5.logo', 'logo.png')
             ->call('save')
             ->assertHasErrors('form5.sales_challenges');
     });

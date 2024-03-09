@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Activity;
 use App\Models\Certification;
+use App\Models\Challenge;
 use App\Models\City;
 use App\Models\Company;
 use App\Models\Continent;
@@ -81,6 +82,20 @@ class CompanyTableSeeder extends Seeder
                 $company->activities()->attach($activity);
             });
 
+            $businessChallenges = Challenge::factory()->create([
+                'type' => 'business',
+            ]);
+            $company->challenges()->attach($businessChallenges);
+
+            $purchasingChallenges = Challenge::factory()->create([
+                'type' => 'purchasing',
+            ]);
+            $company->challenges()->attach($purchasingChallenges);
+
+            $salesChallenges = Challenge::factory()->create([
+                'type' => 'sales',
+            ]);
+            $company->challenges()->attach($salesChallenges);
         });
 
         foreach ($companies as $company) {

@@ -73,7 +73,7 @@
                     </div>
                 </div>
             </div>
-            <div class="flex mt-4 h-[260px]">
+            <div class="flex mt-4 h-[160px]">
                 <div class="w-1/2 mr-4">
                     <x-label for="locations" value="{{ __('Location') }}" required="true"/>
                     @include('livewire.partials.company.registration.livewire-combobox-multiple', [

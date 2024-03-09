@@ -15,7 +15,7 @@ class ChallengeFactory extends Factory
         return [
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
-            'description' => $this->faker->text(),
+            'description' => $this->faker->words(5, true),
             'type' => $this->faker->randomElement(['business', 'sales', 'purchasing']),
         ];
     }

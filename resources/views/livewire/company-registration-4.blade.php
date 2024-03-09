@@ -15,7 +15,7 @@
                         <x-label for="differential"
                                  value="{{ __('Differential between the company and its competitors ') }}"/>
                         <x-textarea id="differential" name="differential" wire:model.blur="form4.differential"
-                                    class="block mt-1 w-full" wire:change.debounce.500ms="storeField"/>
+                                    class="block mt-1 w-full" wire:change.debounce.500ms="storeField" rows="4"/>
                         <div>
                             @error('form4.differential') <span class="text-red-500">{{ $message }}</span> @enderror
                         </div>

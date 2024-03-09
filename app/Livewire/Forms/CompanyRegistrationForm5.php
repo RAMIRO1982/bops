@@ -3,6 +3,8 @@
 namespace App\Livewire\Forms;
 
 use App\Models\Company;
+use App\Rules\RequiredForBuyerRule;
+use App\Rules\RequiredForSellerRule;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Validate;
 use Livewire\Form;
@@ -14,46 +16,23 @@ class CompanyRegistrationForm5 extends Form
     #[Validate(['required'])]
     public $business_challenges;
 
-    #[Validate(['required'])]
-    public $logo;
-
+    #[Validate(new RequiredForBuyerRule())]
     public $purchasing_challenges;
-    public $sales_challenges;
 
-    public function boot(): void
-    {
-        $this->withValidator(function ($validator) {
-            $validator->after(function ($validator) {
-                if (auth()->user()->need->type === 'seller') {
-                    if (empty($this->sales_challenges)) {
-                        $validator->errors()->add('sales_challenges', 'The field is required.');
-                    }
-                }
-                if (auth()->user()->need->type === 'buyer') {
-                    if (empty($this->purchasing_challenges)) {
-                        $validator->errors()->add('purchasing_challenges', 'The field is required.');
-                    }
-                }
-            });
-        });
-    }
+    #[Validate(new RequiredForSellerRule())]
+    public $sales_challenges;
 
     public function setCompany(Company $company): void
     {
         $this->company = $company;
-        $this->business_challenges = $company->businessChallenges->toArray();
-        $this->purchasing_challenges = $company->purchasingChallenges->toArray();
-        $this->sales_challenges = $company->salesChallenges->toArray();
-        $this->logo = $company->logo;
+        $this->business_challenges = $company->businessChallenges->pluck('id')->toArray();
+        $this->purchasing_challenges = $company->purchasingChallenges->pluck('id')->toArray();
+        $this->sales_challenges = $company->salesChallenges->pluck('id')->toArray();
     }
 
     #[On('save-company-registration-form-5')]
     public function saveCompany(): void
     {
-        $this->company->update([
-            'logo' => $this->logo,
-        ]);
-
         foreach ($this->business_challenges as $challenge) {
             $this->company->challenges()->attach($challenge);
         }
@@ -70,37 +49,40 @@ class CompanyRegistrationForm5 extends Form
     public function addBusinessChallenge($id): void
     {
         $this->company->challenges()->attach($id);
-        $this->business_challenges = $this->company->businessChallenges()->pluck('id')->toArray();
+        $this->business_challenges = $this->company->businessChallenges()->pluck('challenges.id')->toArray();
     }
 
     public function removeBusinessChallenges(): void
     {
         $this->business_challenges = [];
-        $this->company->businessChallenges()->detach();
+        $challenges = $this->company->businessChallenges()->pluck('challenges.id')->toArray();
+        $this->company->challenges()->wherePivotIn('challenge_id', $challenges)->detach();
     }
 
     public function addPurchasingChallenge($id): void
     {
         $this->company->challenges()->attach($id);
-        $this->purchasing_challenges = $this->company->purchasingChallenges()->pluck('id')->toArray();
+        $this->purchasing_challenges = $this->company->purchasingChallenges()->pluck('challenges.id')->toArray();
     }
 
     public function removePurchasingChallenges(): void
     {
         $this->purchasing_challenges = [];
-        $this->company->purchasingChallenges()->detach();
+        $challenges = $this->company->purchasingChallenges()->pluck('challenges.id')->toArray();
+        $this->company->challenges()->wherePivotIn('challenge_id', $challenges)->detach();
     }
 
     public function addSalesChallenge($id): void
     {
         $this->company->challenges()->attach($id);
-        $this->sales_challenges = $this->company->salesChallenges()->pluck('id')->toArray();
+        $this->sales_challenges = $this->company->salesChallenges()->pluck('challenges.id')->toArray();
     }
 
     public function removeSalesChallenges(): void
     {
         $this->sales_challenges = [];
-        $this->company->salesChallenges()->detach();
+        $challenges = $this->company->salesChallenges()->pluck('challenges.id')->toArray();
+        $this->company->challenges()->wherePivotIn('challenge_id', $challenges)->detach();
     }
 
     public function saveForm(): void
