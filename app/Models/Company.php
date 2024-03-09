@@ -157,4 +157,24 @@ class Company extends Model
     {
         $this->attributes['foundation_year'] = empty($value) ? null : $value;
     }
+
+    public function setPublicAttribute($value): void
+    {
+        if ($value === '') {
+            $this->attributes['public'] = null;
+            return;
+        }
+
+        $this->attributes['public'] = empty($value) ? 0 : 1;
+    }
+
+    public function setSalesAttribute($value): void
+    {
+        $this->attributes['sales'] = empty($value) ? 0 : $value;
+    }
+
+    public function setEmployeesAttribute($value): void
+    {
+        $this->attributes['employees'] = empty($value) ? 0 : $value;
+    }
 }
