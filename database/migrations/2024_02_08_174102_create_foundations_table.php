@@ -51,13 +51,13 @@ return new class extends Migration {
         });
 
         \App\Models\Foundation::all()->each(function ($foundation) {
-            $experience = DB::table('experiences')->insert([
+            $experienceId = DB::table('experiences')->insertGetId([
                 'detail' => $foundation->description,
                 'order' => $foundation->order,
             ]);
 
-            $foundation->companies->each(function ($company) use ($experience) {
-                $company->update(['experience_id' => $experience->id]);
+            $foundation->companies->each(function ($company) use ($experienceId) {
+                $company->update(['experience_id' => $experienceId]);
             });
         });
 

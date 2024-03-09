@@ -48,10 +48,10 @@ return new class extends Migration {
         });
 
         \App\Models\Industry::all()->each(function ($industry) {
-            $service = DB::table('services')->insert(['name' => $industry->name]);
-            $industry->segments->each(function ($segment) use ($service) {
+            $serviceId = DB::table('services')->insertGetId(['name' => $industry->name]);
+            $industry->segments->each(function ($segment) use ($serviceId) {
                 $segment->update([
-                    'service_id' => $service->id,
+                    'service_id' => $serviceId,
                 ]);
             });
         });
