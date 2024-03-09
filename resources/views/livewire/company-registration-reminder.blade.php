@@ -32,4 +32,7 @@
     @if($showModal === 5)
         @livewire('company-registration5')
     @endif
+    @if($showModal === 6)
+        @livewire('company-registration6')
+    @endif
 </div>
