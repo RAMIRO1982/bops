@@ -5,6 +5,7 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\ChallengeResource\Pages;
 use App\Models\Challenge;
 use Filament\Forms\Components\Placeholder;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
@@ -38,7 +39,12 @@ class ChallengeResource extends Resource
                 TextInput::make('description')
                     ->required(),
 
-                TextInput::make('type')
+                Select::make('type')
+                    ->options([
+                        'business' => 'Business',
+                        'purchasing' => 'Purchasing',
+                        'sales' => 'Sales',
+                    ])
                     ->required(),
             ]);
     }
