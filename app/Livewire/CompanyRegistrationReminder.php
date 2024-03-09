@@ -35,7 +35,7 @@ class CompanyRegistrationReminder extends Component
     #[On('next-registration-form')]
     public function setNextActiveRegistrationForm(): void
     {
-        if ($this->company->active_registration_form < 6) {
+        if ($this->company->active_registration_form < 7) {
             $nextActiveForm = $this->company->active_registration_form + 1;
         }
 

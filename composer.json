@@ -17,6 +17,7 @@
         "laravel/sanctum": "^3.2",
         "laravel/tinker": "^2.8",
         "laravel/vapor-core": "^2.32",
+        "league/flysystem-read-only": "^3.0",
         "livewire/livewire": "^3.0"
     },
     "require-dev": {
