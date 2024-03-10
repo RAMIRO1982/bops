@@ -42,19 +42,25 @@ class CompanyRegistrationForm6 extends Form
             'public' => $this->public,
         ]);
 
-        foreach ($this->certifications as $certification) {
-            $this->company->certifications()->attach($certification);
+        foreach ($this->certifications as $certificationId) {
+            if (!$this->company->certifications()->where('certification_id', $certificationId)->exists()) {
+                $this->company->certifications()->attach($certificationId);
+            }
         }
 
-        foreach ($this->payments as $payment) {
-            $this->company->payments()->attach($payment);
+        foreach ($this->payments as $paymentId) {
+            if (!$this->company->payments()->where('payment_id', $paymentId)->exists()) {
+                $this->company->payments()->attach($paymentId);
+            }
         }
     }
 
     public function addCertification($id): void
     {
-        $this->company->certifications()->attach($id);
-        $this->certifications = $this->company->certifications()->pluck('certifications.id')->toArray();
+        if (!$this->company->certifications()->where('certification_id', $id)->exists()) {
+            $this->company->certifications()->attach($id);
+            $this->certifications = $this->company->certifications()->pluck('certifications.id')->toArray();
+        }
     }
 
     public function removeCertifications(): void
@@ -65,8 +71,10 @@ class CompanyRegistrationForm6 extends Form
 
     public function addPayment($id): void
     {
-        $this->company->payments()->attach($id);
-        $this->payments = $this->company->payments()->pluck('payments.id')->toArray();
+        if (!$this->company->payments()->where('payment_id', $id)->exists()) {
+            $this->company->payments()->attach($id);
+            $this->payments = $this->company->payments()->pluck('payments.id')->toArray();
+        }
     }
 
     public function removePayments(): void

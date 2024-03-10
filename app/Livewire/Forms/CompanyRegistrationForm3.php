@@ -81,12 +81,16 @@ class CompanyRegistrationForm3 extends Form
             'whatsapp2' => $this->whatsapp2,
         ]);
 
-        foreach ($this->locations as $location) {
-            $this->company->locations()->attach($location);
+        foreach ($this->locations as $cityId) {
+            if (!$this->company->locations()->where('city_id', $cityId)->exists()) {
+                $this->company->locations()->attach($cityId);
+            }
         }
 
-        foreach ($this->coverages as $coverage) {
-            $this->company->coverages()->attach($coverage);
+        foreach ($this->coverages as $coverageId) {
+            if (!$this->company->coverages()->where('coverage_id', $coverageId)->exists()) {
+                $this->company->coverages()->attach($coverageId);
+            }
         }
     }
 
@@ -98,8 +102,10 @@ class CompanyRegistrationForm3 extends Form
 
     public function addLocation($id): void
     {
-        $this->company->locations()->attach($id);
-        $this->locations = $this->company->locations->pluck('id')->toArray();
+        if (!$this->company->locations()->where('city_id', $id)->exists()) {
+            $this->company->locations()->attach($id);
+            $this->locations = $this->company->locations->pluck('id')->toArray();
+        }
     }
 
     public function removeLocations(): void
@@ -110,8 +116,10 @@ class CompanyRegistrationForm3 extends Form
 
     public function addCoverage($id): void
     {
-        $this->company->coverages()->attach($id);
-        $this->coverages = $this->company->coverages->pluck('id')->toArray();
+        if (!$this->company->coverages()->where('coverage_id', $id)->exists()) {
+            $this->company->coverages()->attach($id);
+            $this->coverages = $this->company->coverages->pluck('id')->toArray();
+        }
     }
 
     public function removeCoverages(): void

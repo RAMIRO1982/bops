@@ -62,12 +62,16 @@ class CompanyRegistrationForm2 extends Form
             'foundation_year' => $this->foundation_year
         ]);
 
-        foreach ($this->segments as $segment) {
-            $this->company->segments()->attach($segment);
+        foreach ($this->segments as $segmentId) {
+            if (!$this->company->segments()->where('segment_id', $segmentId)->exists()) {
+                $this->company->segments()->attach($segmentId);
+            }
         }
 
-        foreach ($this->activities as $activity) {
-            $this->company->activities()->attach($activity);
+        foreach ($this->activities as $activityId) {
+            if (!$this->company->activities()->where('activity_id', $activityId)->exists()) {
+                $this->company->activities()->attach($activityId);
+            }
         }
     }
 
@@ -79,14 +83,18 @@ class CompanyRegistrationForm2 extends Form
 
     public function addSegment($id): void
     {
-        $this->company->segments()->attach($id);
-        $this->segments = $this->company->segments->pluck('id')->toArray();
+        if (!$this->company->segments()->where('segment_id', $id)->exists()) {
+            $this->company->segments()->attach($id);
+            $this->segments = $this->company->segments->pluck('id')->toArray();
+        }
     }
 
     public function addActivity($id): void
     {
-        $this->company->activities()->attach($id);
-        $this->activities = $this->company->activities->pluck('id')->toArray();
+        if (!$this->company->activities()->where('activity_id', $id)->exists()) {
+            $this->company->activities()->attach($id);
+            $this->activities = $this->company->activities->pluck('id')->toArray();
+        }
     }
 
     public function removeSegments(): void

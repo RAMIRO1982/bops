@@ -33,23 +33,31 @@ class CompanyRegistrationForm5 extends Form
     #[On('save-company-registration-form-5')]
     public function saveCompany(): void
     {
-        foreach ($this->business_challenges as $challenge) {
-            $this->company->challenges()->attach($challenge);
+        foreach ($this->business_challenges as $challengeId) {
+            if (!$this->company->challenges()->where('challenge_id', $challengeId)->exists()) {
+                $this->company->challenges()->attach($challengeId);
+            }
         }
 
-        foreach ($this->purchasing_challenges as $challenge) {
-            $this->company->challenges()->attach($challenge);
+        foreach ($this->purchasing_challenges as $challengeId) {
+            if (!$this->company->challenges()->where('challenge_id', $challengeId)->exists()) {
+                $this->company->challenges()->attach($challengeId);
+            }
         }
 
-        foreach ($this->sales_challenges as $challenge) {
-            $this->company->challenges()->attach($challenge);
+        foreach ($this->sales_challenges as $challengeId) {
+            if (!$this->company->challenges()->where('challenge_id', $challengeId)->exists()) {
+                $this->company->challenges()->attach($challengeId);
+            }
         }
     }
 
     public function addBusinessChallenge($id): void
     {
-        $this->company->challenges()->attach($id);
-        $this->business_challenges = $this->company->businessChallenges()->pluck('challenges.id')->toArray();
+        if (!$this->company->challenges()->where('challenge_id', $id)->exists()) {
+            $this->company->challenges()->attach($id);
+            $this->business_challenges = $this->company->businessChallenges()->pluck('challenges.id')->toArray();
+        }
     }
 
     public function removeBusinessChallenges(): void
@@ -61,8 +69,10 @@ class CompanyRegistrationForm5 extends Form
 
     public function addPurchasingChallenge($id): void
     {
-        $this->company->challenges()->attach($id);
-        $this->purchasing_challenges = $this->company->purchasingChallenges()->pluck('challenges.id')->toArray();
+        if (!$this->company->challenges()->where('challenge_id', $id)->exists()) {
+            $this->company->challenges()->attach($id);
+            $this->purchasing_challenges = $this->company->purchasingChallenges()->pluck('challenges.id')->toArray();
+        }
     }
 
     public function removePurchasingChallenges(): void
@@ -74,8 +84,10 @@ class CompanyRegistrationForm5 extends Form
 
     public function addSalesChallenge($id): void
     {
-        $this->company->challenges()->attach($id);
-        $this->sales_challenges = $this->company->salesChallenges()->pluck('challenges.id')->toArray();
+        if (!$this->company->challenges()->where('challenge_id', $id)->exists()) {
+            $this->company->challenges()->attach($id);
+            $this->sales_challenges = $this->company->salesChallenges()->pluck('challenges.id')->toArray();
+        }
     }
 
     public function removeSalesChallenges(): void
