@@ -19,12 +19,13 @@ class CompanyRegistrationForm3 extends Form
     #[Validate(new RequiredForSellerRule())]
     public $coverages = [];
 
+    #[Validate('email', onUpdate: false)]
     public $sales_email1;
 
     #[Validate(['email'])]
     public $sales_email2;
 
-    #[Validate(['email'])]
+    #[Validate('email', onUpdate: false)]
     public $purchase_email1;
 
     #[Validate(['email'])]
@@ -32,27 +33,6 @@ class CompanyRegistrationForm3 extends Form
 
     public $whatsapp1;
     public $whatsapp2;
-
-    public function boot(): void
-    {
-        $this->withValidator(function ($validator) {
-            $validator->after(function ($validator) {
-                if (auth()->user()->need->type === 'seller') {
-                    if (empty($this->sales_email1)) {
-                        $validator->errors()->add('sales_email1', 'The field is required.');
-                    }
-                    if (empty($this->whatsapp1)) {
-                        $validator->errors()->add('whatsapp1', 'The field is required.');
-                    }
-                }
-                if (auth()->user()->need->type === 'buyer') {
-                    if (empty($this->purchase_email1)) {
-                        $validator->errors()->add('purchase_email1', 'The field is required.');
-                    }
-                }
-            });
-        });
-    }
 
     public function setCompany(Company $company): void
     {
@@ -96,7 +76,35 @@ class CompanyRegistrationForm3 extends Form
 
     public function saveForm(): void
     {
-        $this->validate();
+        $this->validate([
+            'purchase_email1' => [
+                function (string $attribute, mixed $value, \Closure $fail) {
+                    if (auth()->user()->need->type === 'buyer') {
+                        if (empty($this->purchase_email1)) {
+                            $fail("The field is required.");
+                        }
+                    }
+                },
+            ],
+            'sales_email1' => [
+                function (string $attribute, mixed $value, \Closure $fail) {
+                    if (auth()->user()->need->type === 'seller') {
+                        if (empty($this->sales_email1)) {
+                            $fail("The field is required.");
+                        }
+                    }
+                },
+            ],
+            'whatsapp1' => [
+                function (string $attribute, mixed $value, \Closure $fail) {
+                    if (auth()->user()->need->type === 'seller') {
+                        if (empty($this->whatsapp1)) {
+                            $fail("The field is required.");
+                        }
+                    }
+                },
+            ],
+        ]);
         $this->saveCompany();
     }
 
