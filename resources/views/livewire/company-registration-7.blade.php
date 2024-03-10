@@ -7,11 +7,11 @@
         <x-slot name="content">
             <div class="flex mt-4">
                 <div class="w-1/2 mr-4">
-                    {{--                    @if ($logo)--}}
-                    {{--                        <img src="{{ $logo->temporaryUrl() }}" alt="logo" class="w-72"/>--}}
-                    {{--                    @elseif($company->logo)--}}
-                    {{--                        <img src="{{ Storage::disk('s3')->url($company->logo)  }}" alt="logo" class="w-72"/>--}}
-                    {{--                    @endif--}}
+                    @if ($logo)
+                        <img src="{{ $logo->temporaryUrl() }}" alt="logo" class="w-72"/>
+                    @elseif($company->logo)
+                        <img src="{{ Storage::disk('s3')->url($company->logo)  }}" alt="logo" class="w-72"/>
+                    @endif
 
                     <input type="file" wire:model="logo"/>
                     <div wire:loading wire:target="logo">Uploading...</div>
