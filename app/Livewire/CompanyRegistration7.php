@@ -32,7 +32,7 @@ class CompanyRegistration7 extends Component
             'logo' => $logoName,
         ]);
 
-        $this->dispatch('next-registration-form')->component(CompanyRegistrationReminder::class);
+        $this->dispatch('next-registration-form');
     }
 
     public function render()
