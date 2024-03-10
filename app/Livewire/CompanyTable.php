@@ -155,7 +155,7 @@ class CompanyTable extends Component
                     Foundation::with('searchConditions')
                         ->whereIn('id', $this->foundations)
                         ->get()
-                        ->each(function ($foundation) use ($query) {
+                        ->each(function ($foundation, $i) use ($query) {
                             $rawConditions = '';
 
                             $foundation->searchConditions
@@ -167,7 +167,11 @@ class CompanyTable extends Component
                                     $rawConditions .= '('.date('Y').' - foundation_year '.$searchCondition->condition.')';
                                 });
 
-                            $query->orWhereRaw($rawConditions);
+                            if ($i === 0) {
+                                $query->whereRaw($rawConditions);
+                            } else {
+                                $query->orWhereRaw($rawConditions);
+                            }
                         });
                 })
                 ->when($this->company_types,
@@ -178,7 +182,7 @@ class CompanyTable extends Component
                     Employee::with('searchConditions')
                         ->whereIn('id', $this->employees)
                         ->get()
-                        ->each(function ($employee) use ($query) {
+                        ->each(function ($employee, $i) use ($query) {
                             $rawConditions = '';
 
                             $employee->searchConditions
@@ -190,14 +194,18 @@ class CompanyTable extends Component
                                     $rawConditions .= '(employees '.$searchCondition->condition.')';
                                 });
 
-                            $query->orWhereRaw($rawConditions);
+                            if ($i === 0) {
+                                $query->whereRaw($rawConditions);
+                            } else {
+                                $query->orWhereRaw($rawConditions);
+                            }
                         });
                 })
                 ->when($this->sales, function ($query) {
                     Sale::with('searchConditions')
                         ->whereIn('id', $this->sales)
                         ->get()
-                        ->each(function ($sale) use ($query) {
+                        ->each(function ($sale, $i) use ($query) {
                             $rawConditions = '';
 
                             $sale->searchConditions
@@ -209,7 +217,11 @@ class CompanyTable extends Component
                                     $rawConditions .= '(sales '.$searchCondition->condition.')';
                                 });
 
-                            $query->orWhereRaw($rawConditions);
+                            if ($i === 0) {
+                                $query->whereRaw($rawConditions);
+                            } else {
+                                $query->orWhereRaw($rawConditions);
+                            }
                         });
                 })
                 ->when($this->certifications, fn($query) => $query->whereHas('certifications',
