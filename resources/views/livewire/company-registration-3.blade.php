@@ -5,7 +5,6 @@
         </x-slot>
 
         <x-slot name="content">
-            <x-validation-errors :errors="$errors"/>
             <div class="flex mt-4">
                 <div class="w-full">
                     <x-label for="address" value="{{ __('Address') }}"/>
