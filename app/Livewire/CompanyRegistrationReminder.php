@@ -42,7 +42,7 @@ class CompanyRegistrationReminder extends Component
         $this->company->update(['active_registration_form' => $nextActiveForm ?? null]);
         $this->showRegistrationForm();
     }
-
+    
     public function render()
     {
         return view('livewire.company-registration-reminder');

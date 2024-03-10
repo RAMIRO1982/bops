@@ -2,6 +2,8 @@
 
 namespace App\Livewire;
 
+use Livewire\Attributes\Rule;
+use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
@@ -23,16 +25,22 @@ class CompanyRegistration7 extends Component
     public function save(): void
     {
         $this->validate([
-            'logo' => 'required|image|max:1024',
+            'logo' => \Illuminate\Validation\Rule::requiredIf($this->company->logo === null)
         ]);
 
-        $logoName = $this->logo->store('logos');
+        if (isset($this->logo)) {
+            $logoName = $this->logo->store('logos');
+
+            $this->company->update([
+                'logo' => $logoName,
+            ]);
+        }
 
         $this->company->update([
-            'logo' => $logoName,
+            'active_registration_form' => null,
+            'show_registration_form' => false
         ]);
-
-        $this->dispatch('next-registration-form');
+        $this->showModal = false;
     }
 
     public function render()
