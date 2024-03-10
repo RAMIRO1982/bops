@@ -8,14 +8,16 @@
             <div class="flex mt-4">
                 <div class="w-1/2 mr-4">
                     @if ($logo)
-                        <img src="{{ $logo->temporaryUrl() }}" alt="logo" class="h-16 w-16"/>
+                        <img src="{{ $logo->temporaryUrl() }}" alt="logo" class="w-72"/>
+                    @elseif($company->logo)
+                        <img src="{{ Storage::disk('s3')->url($company->logo)  }}" alt="logo" class="w-72"/>
                     @endif
 
-                    <input type="file" name="logo" wire:model="logo"/>
+                    <input type="file" wire:model="logo"/>
+                    <div wire:loading wire:target="logo">Uploading...</div>
                     <div>
                         @error('logo') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
-                    <div wire:loading wire:target="logo">Uploading...</div>
                 </div>
             </div>
         </x-slot>

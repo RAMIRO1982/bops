@@ -64,7 +64,7 @@ return [
     */
 
     'temporary_file_upload' => [
-        'disk' => env('FILESYSTEM_DISK'),        // Example: 'local', 's3'              | Default: 'default'
+        'disk' => 's3',        // Example: 'local', 's3'              | Default: 'default'
         'rules' => null,
         // Example: ['file', 'mimes:png,jpg']  | Default: ['required', 'file', 'max:12288'] (12MB)
         'directory' => null,   // Example: 'tmp'                      | Default: 'livewire-tmp'

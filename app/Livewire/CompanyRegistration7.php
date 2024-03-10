@@ -25,10 +25,13 @@ class CompanyRegistration7 extends Component
         $this->validate([
             'logo' => 'required|image|max:1024',
         ]);
-        $this->logo->store('logos', 'bopslogos');
+
+        $logoName = $this->logo->store('logos');
+
         $this->company->update([
-            'logo' => $this->logo->hashName(),
+            'logo' => $logoName,
         ]);
+
         $this->dispatch('next-registration-form')->component(CompanyRegistrationReminder::class);
     }
 
