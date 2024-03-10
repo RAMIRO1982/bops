@@ -12,11 +12,8 @@ class CompanyRegistrationForm3 extends Form
 {
     public Company $company;
 
-    #[Validate(['required'])]
     public $locations = [];
     public $address;
-
-    #[Validate(new RequiredForSellerRule())]
     public $coverages = [];
 
     #[Validate('email', onUpdate: false)]
@@ -99,6 +96,22 @@ class CompanyRegistrationForm3 extends Form
                 function (string $attribute, mixed $value, \Closure $fail) {
                     if (auth()->user()->need->type === 'seller') {
                         if (empty($this->whatsapp1)) {
+                            $fail("The field is required.");
+                        }
+                    }
+                },
+            ],
+            'locations' => [
+                function (string $attribute, mixed $value, \Closure $fail) {
+                    if (count($this->locations) === 0) {
+                        $fail("The field is required.");
+                    }
+                },
+            ],
+            'coverages' => [
+                function (string $attribute, mixed $value, \Closure $fail) {
+                    if (auth()->user()->need->type === 'seller') {
+                        if (count($this->coverages) === 0) {
                             $fail("The field is required.");
                         }
                     }
