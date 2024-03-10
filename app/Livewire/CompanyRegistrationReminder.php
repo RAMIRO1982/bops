@@ -35,14 +35,14 @@ class CompanyRegistrationReminder extends Component
     #[On('next-registration-form')]
     public function setNextActiveRegistrationForm(): void
     {
-        if ($this->company->active_registration_form < 7) {
+        if ($this->company->active_registration_form < 8) {
             $nextActiveForm = $this->company->active_registration_form + 1;
         }
 
         $this->company->update(['active_registration_form' => $nextActiveForm ?? null]);
         $this->showRegistrationForm();
     }
-    
+
     public function render()
     {
         return view('livewire.company-registration-reminder');

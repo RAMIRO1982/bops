@@ -36,11 +36,7 @@ class CompanyRegistration7 extends Component
             ]);
         }
 
-        $this->company->update([
-            'active_registration_form' => null,
-            'show_registration_form' => false
-        ]);
-        $this->showModal = false;
+        $this->dispatch('next-registration-form');
     }
 
     public function render()
