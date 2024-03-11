@@ -31,6 +31,12 @@ class SegmentResource extends Resource
                     ->relationship('industry', 'name')
                     ->searchable()
                     ->preload(),
+
+                Forms\Components\Select::make('Keywords')
+                    ->multiple()
+                    ->relationship('keywords', 'name')
+                    ->searchable()
+                    ->preload(),
             ]);
     }
 
@@ -64,9 +70,7 @@ class SegmentResource extends Resource
 
     public static function getRelations(): array
     {
-        return [
-            RelationManagers\KeywordsRelationManager::class,
-        ];
+        return [];
     }
 
     public static function getPages(): array

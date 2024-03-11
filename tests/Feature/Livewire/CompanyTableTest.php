@@ -272,7 +272,10 @@ it('see the company that has a keyword which was selected by id', function () {
     $companies = Company::factory()->count(3)->create();
 
     $keyword = Keyword::factory()->create();
-    $companies[0]->segments()->attach($keyword->segment);
+    $segment = \App\Models\Segment::factory()->create();
+    $keyword->segments()->attach($segment);
+
+    $companies[0]->segments()->attach($segment);
 
     // When a keyword is selected in the searcher, the company that has a segment with that keyword should appear in the search results
     livewire(CompanyTable::class)

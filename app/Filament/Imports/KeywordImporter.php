@@ -14,11 +14,6 @@ class KeywordImporter extends Importer
     public static function getColumns(): array
     {
         return [
-            ImportColumn::make('segment')
-                ->relationship(resolveUsing: 'name')
-                ->rules(['required'])
-                ->label('Segment')
-                ->example('Some segment'),
             ImportColumn::make('name')
                 ->requiredMapping()
                 ->rules(['required', 'max:255'])

@@ -21,8 +21,6 @@ class KeywordResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\Select::make('segment_id')
-                    ->relationship('segment', 'name'),
                 Forms\Components\TextInput::make('name')
                     ->required()
                     ->maxLength(255),
@@ -33,9 +31,6 @@ class KeywordResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('segment.name')
-                    ->numeric()
-                    ->sortable(),
                 Tables\Columns\TextColumn::make('name')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('created_at')

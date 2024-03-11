@@ -65,9 +65,9 @@ class CompanyTableSeeder extends Seeder
                 'industry_id' => $industry->id,
             ]);
             $segments->each(function ($segment) use ($company) {
-                Keyword::factory()->count(3)->create([
-                    'segment_id' => $segment->id,
-                ]);
+                $keywords = Keyword::factory()->count(2)->create();
+                $segment->keywords()->attach($keywords[0]);
+                $segment->keywords()->attach($keywords[1]);
 
                 $company->segments()->attach($segment);
             });

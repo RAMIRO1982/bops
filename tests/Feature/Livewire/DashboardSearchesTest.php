@@ -33,9 +33,9 @@ it('when we click to remove a searched company, we will not see the remove compa
 it('when a keyword is searched, it appeared on the filters', function () {
 
     // Given 3 companies and 1 keyword
-    $companies = Company::factory()->count(3)->create();
+//    $companies = Company::factory()->count(3)->create();
     $keyword = Keyword::factory()->create();
-    $companies[0]->segments()->attach($keyword->segment);
+//    $companies[0]->segments()->attach($keyword->segment);
 
     // When a keyword is searched, it appeared on the filters
     livewire(DashboardSearches::class)
@@ -46,9 +46,9 @@ it('when a keyword is searched, it appeared on the filters', function () {
 
 it('when the user click to remove a selected keyword, the remove keyword button disappeared', function () {
     // Given 3 companies and 1 keyword
-    $companies = Company::factory()->count(3)->create();
+//    $companies = Company::factory()->count(3)->create();
     $keyword = Keyword::factory()->create();
-    $companies[0]->segments()->attach($keyword->segment);
+//    $companies[0]->segments()->attach($keyword->segment);
 
     // When the user click to remove a selected keyword, the remove keyword button disappeared
     livewire(DashboardSearches::class)

@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Keyword extends Model
 {
@@ -14,8 +14,8 @@ class Keyword extends Model
         'name',
     ];
 
-    public function segment(): BelongsTo
+    public function segments(): BelongsToMany
     {
-        return $this->belongsTo(Segment::class);
+        return $this->belongsToMany(Segment::class);
     }
 }

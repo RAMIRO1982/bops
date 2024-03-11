@@ -15,7 +15,6 @@ class KeywordFactory extends Factory
     {
         return [
             'name' => $this->faker->sentence(2),
-            'segment_id' => Segment::factory()->create()->id,
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
         ];

@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Segment extends Model
 {
@@ -26,9 +25,9 @@ class Segment extends Model
         return $this->belongsToMany(Company::class);
     }
 
-    public function keywords(): HasMany
+    public function keywords() : BelongsToMany
     {
-        return $this->hasMany(Keyword::class);
+        return $this->belongsToMany(Keyword::class);
     }
 
     public function scopeIndustries($query, $industries)
