@@ -21,7 +21,6 @@ class CompanyFactory extends Factory
             'employees' => $this->faker->numberBetween(1, 1000),
             'sales' => $this->faker->numberBetween(50000, 10000000),
             'foundation_year' => $this->faker->year(),
-            'email' => $this->faker->unique()->safeEmail(),
             'tax_id' => $this->faker->unique()->randomNumber(8),
             'website' => $this->faker->url,
             'type_clients' => $this->faker->randomElement(['B2B', 'B2C', 'B2B+B2C']),

@@ -16,9 +16,7 @@ class Company extends Model
         'description',
         'public',
         'multinational',
-        'email',
         'user_id',
-        'experience_id',
         'sales',
         'employees',
         'registration_reminder',
@@ -47,11 +45,6 @@ class Company extends Model
     public function activities(): BelongsToMany
     {
         return $this->belongsToMany(Activity::class);
-    }
-
-    public function experience(): BelongsTo
-    {
-        return $this->belongsTo(Experience::class);
     }
 
     public function locations(): BelongsToMany

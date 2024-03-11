@@ -31,8 +31,29 @@ class CompanyResource extends Resource
                     ->required()
                     ->maxLength(255),
 
-                Forms\Components\TextInput::make('email')
-                    ->required()
+                Forms\Components\TextInput::make('website')
+                    ->maxLength(255),
+
+                Forms\Components\TextInput::make('sales_email1')
+                    ->email()
+                    ->maxLength(255),
+
+                Forms\Components\TextInput::make('sales_email2')
+                    ->email()
+                    ->maxLength(255),
+
+                Forms\Components\TextInput::make('purchase_email1')
+                    ->email()
+                    ->maxLength(255),
+
+                Forms\Components\TextInput::make('purchase_email2')
+                    ->email()
+                    ->maxLength(255),
+
+                Forms\Components\TextInput::make('whatsapp1')
+                    ->maxLength(255),
+
+                Forms\Components\TextInput::make('whatsapp2')
                     ->maxLength(255),
 
                 Forms\Components\Checkbox::make('public'),
@@ -52,6 +73,21 @@ class CompanyResource extends Resource
 
                 Forms\Components\TextInput::make('foundation_year')
                     ->numeric(),
+
+                Forms\Components\Select::make('type_clients')
+                    ->options([
+                        'B2B' => 'B2B',
+                        'B2C' => 'B2C',
+                        'B2B+B2C' => 'B2B+B2C',
+                    ])
+                    ->required(),
+
+                Forms\Components\TextInput::make('tax_id')
+                    ->required()
+                    ->maxLength(255),
+
+                Forms\Components\TextInput::make('address')
+                    ->maxLength(255),
 
                 Forms\Components\Select::make('locations')
                     ->multiple()
@@ -96,6 +132,11 @@ class CompanyResource extends Resource
                 Forms\Components\Textarea::make('description')
                     ->required()
                     ->maxLength(255),
+
+                Forms\Components\Textarea::make('differential')
+                    ->maxLength(255),
+
+                Forms\Components\TextInput::make('video_link'),
             ]);
     }
 
@@ -106,6 +147,10 @@ class CompanyResource extends Resource
                 Tables\Columns\TextColumn::make('name')
                     ->searchable()
                     ->sortable(),
+
+                Tables\Columns\ImageColumn::make('logo')
+                    ->disk('s3'),
+
                 Tables\Columns\TextColumn::make('created_at')
                     ->sortable()
                     ->date('Y-m-d H:i:s'),

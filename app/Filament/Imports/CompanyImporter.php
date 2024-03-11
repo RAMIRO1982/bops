@@ -4,9 +4,7 @@ namespace App\Filament\Imports;
 
 use App\Models\Company;
 use App\Models\Employee;
-use App\Models\Experience;
 use App\Models\Sale;
-use App\Models\User;
 use Filament\Actions\Imports\ImportColumn;
 use Filament\Actions\Imports\Importer;
 use Filament\Actions\Imports\Models\Import;
@@ -41,15 +39,6 @@ class CompanyImporter extends Importer
                 ->rules(['required'])
                 ->label('Company Revenues')
                 ->example('> 1.000.000'),
-            ImportColumn::make('experience')
-                ->relationship(resolveUsing: function (string $state): ?Experience {
-                    return Experience::query()
-                        ->where('detail', $state)
-                        ->first();
-                })
-                ->rules(['required'])
-                ->label('Company Years')
-                ->example('> 10'),
             ImportColumn::make('name')
                 ->requiredMapping()
                 ->rules(['required', 'max:255', 'unique:companies,name'])

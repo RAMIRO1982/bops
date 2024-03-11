@@ -4,11 +4,6 @@ namespace Tests\Feature\Livewire;
 
 use App\Livewire\CompanyRating;
 use App\Models\Company;
-use App\Models\Employee;
-use App\Models\Experience;
-use App\Models\Foundation;
-use App\Models\Rating;
-use App\Models\Sale;
 
 use function Pest\Laravel\get;
 
