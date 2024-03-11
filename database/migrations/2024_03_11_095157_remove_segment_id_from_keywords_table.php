@@ -13,7 +13,12 @@ return new class extends Migration {
                 if(! DB::table('keyword_segment')
                     ->where('keyword_id', $keyword->id)
                     ->where('segment_id', $keyword->segment_id)
-                    ->exists()) {
+                    ->exists()
+                    &&
+                    DB::table('segments')
+                        ->where('id', $keyword->segment_id)
+                        ->exists())
+                {
                     DB::table('keyword_segment')
                         ->insert([
                             'keyword_id' => $keyword->id,
