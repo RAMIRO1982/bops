@@ -25,9 +25,12 @@ class NeedResource extends Resource
                 Forms\Components\TextInput::make('description')
                     ->required()
                     ->maxLength(255),
-                Forms\Components\TextInput::make('type')
-                    ->required()
-                    ->maxLength(255),
+                Forms\Components\Select::make('type')
+                    ->options([
+                        'buyer' => 'Buyer',
+                        'seller' => 'Seller',
+                    ])
+                    ->required(),
             ]);
     }
 
