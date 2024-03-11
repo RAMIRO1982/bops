@@ -32,6 +32,18 @@ class UserResource extends Resource
                     ->required()
                     ->unique('users', 'email')
                     ->maxLength(255),
+
+                Forms\Components\Select::make('company')
+                    ->relationship('company', 'name')
+                    ->required(),
+
+                Forms\Components\Select::make('city')
+                    ->relationship('city', 'name')
+                    ->required(),
+
+                Forms\Components\Select::make('need')
+                    ->relationship('need', 'description')
+                    ->required(),
             ]);
     }
 
@@ -43,7 +55,15 @@ class UserResource extends Resource
                     ->searchable()
                     ->sortable(),
 
-                Tables\Columns\TextColumn::make('email')
+                Tables\Columns\TextColumn::make('company.name')
+                    ->searchable()
+                    ->sortable(),
+
+                Tables\Columns\TextColumn::make('need.type')
+                    ->searchable()
+                    ->sortable(),
+
+                Tables\Columns\TextColumn::make('city.name')
                     ->searchable()
                     ->sortable(),
             ])
