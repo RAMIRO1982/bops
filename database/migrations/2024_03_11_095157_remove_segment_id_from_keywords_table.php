@@ -38,15 +38,22 @@ return new class extends Migration {
     public function down()
     {
         Schema::table('keywords', function (Blueprint $table) {
-            $table->foreignId('segment_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('segment_id')->nullable()->constrained()->cascadeOnDelete();
         });
 
         DB::table('keyword_segment')
             ->get()
             ->each(function ($keywordSegment) {
-                DB::table('keywords')
-                    ->where('id', $keywordSegment->keyword_id)
-                    ->update(['segment_id' => $keywordSegment->segment_id]);
+                if(DB::table('segments')
+                        ->where('id', $keywordSegment->segment_id)
+                        ->exists()) {
+                    DB::table('keywords')
+                        ->where('id', $keywordSegment->keyword_id)
+                        ->update(['segment_id' => $keywordSegment->segment_id]);
+                }
+
             });
+
+        Schema::dropIfExists('keyword_segment');
     }
 };

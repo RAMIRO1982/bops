@@ -73,6 +73,24 @@
                     </div>
                 </div>
             </div>
+            <div class="flex mt-4">
+                <div class="w-1/2 mr-4">
+                    <x-label for="phone1" value="{{ __('Phone') }}" required="true"/>
+                    <x-input id="phone1" name="phone1" wire:model.blur="form3.phone1" class="block mt-1 w-full"
+                             wire:change.debounce.500ms="storeField"/>
+                    <div>
+                        @error('form3.phone1') <span class="text-red-500">{{ $message }}</span> @enderror
+                    </div>
+                </div>
+                <div class="w-1/2">
+                    <x-label for="phone2" value="{{ __('Alternative Phone') }}"/>
+                    <x-input id="phone2" name="phone2" wire:model.blur="form3.phone2" class="block mt-1 w-full"
+                             wire:change.debounce.500ms="storeField"/>
+                    <div>
+                        @error('form3.phone2') <span class="text-red-500">{{ $message }}</span> @enderror
+                    </div>
+                </div>
+            </div>
             <div class="flex mt-4 h-[160px]">
                 <div class="w-1/2 mr-4">
                     <x-label for="locations" value="{{ __('Location') }}" required="true"/>

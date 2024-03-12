@@ -3,6 +3,8 @@
 namespace App\Livewire\Forms;
 
 use App\Models\Company;
+use App\Rules\RequiredForBuyerRule;
+use Illuminate\Validation\Rule;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Validate;
 use Livewire\Form;
@@ -15,21 +17,28 @@ class CompanyRegistrationForm3 extends Form
     public $locations = [];
     public $address;
     public $coverages = [];
-
-    #[Validate('email', onUpdate: false)]
     public $sales_email1;
-
-    #[Validate(['email'])]
     public $sales_email2;
-
-    #[Validate('email', onUpdate: false)]
     public $purchase_email1;
-
-    #[Validate(['email'])]
     public $purchase_email2;
-
     public $whatsapp1;
     public $whatsapp2;
+    public $phone1;
+    public $phone2;
+
+    public function rules(): array
+    {
+        return [
+            'sales_email1' => Rule::when(auth()->user()->need->type === 'seller', ['required', 'email']),
+            'sales_email2' => 'email',
+            'purchase_email1' => Rule::when(auth()->user()->need->type === 'buyer', ['required', 'email']),
+            'purchase_email2' => 'email',
+            'whatsapp1' => Rule::when(auth()->user()->need->type === 'seller', ['required']),
+            'phone1' => 'required',
+            'locations' => 'required',
+            'coverages' => new RequiredForSellerRule(),
+        ];
+    }
 
     public function setCompany(Company $company): void
     {
@@ -43,6 +52,8 @@ class CompanyRegistrationForm3 extends Form
         $this->purchase_email2 = $company->purchase_email2;
         $this->whatsapp1 = $company->whatsapp1;
         $this->whatsapp2 = $company->whatsapp2;
+        $this->phone1 = $company->phone1;
+        $this->phone2 = $company->phone2;
     }
 
     #[On('save-company-registration-form-3')]
@@ -56,6 +67,8 @@ class CompanyRegistrationForm3 extends Form
             'purchase_email2' => $this->purchase_email2,
             'whatsapp1' => $this->whatsapp1,
             'whatsapp2' => $this->whatsapp2,
+            'phone1' => $this->phone1,
+            'phone2' => $this->phone2,
         ]);
 
         foreach ($this->locations as $cityId) {
@@ -73,51 +86,7 @@ class CompanyRegistrationForm3 extends Form
 
     public function saveForm(): void
     {
-        $this->validate([
-            'purchase_email1' => [
-                function (string $attribute, mixed $value, \Closure $fail) {
-                    if (auth()->user()->need->type === 'buyer') {
-                        if (empty($this->purchase_email1)) {
-                            $fail("The field is required.");
-                        }
-                    }
-                },
-            ],
-            'sales_email1' => [
-                function (string $attribute, mixed $value, \Closure $fail) {
-                    if (auth()->user()->need->type === 'seller') {
-                        if (empty($this->sales_email1)) {
-                            $fail("The field is required.");
-                        }
-                    }
-                },
-            ],
-            'whatsapp1' => [
-                function (string $attribute, mixed $value, \Closure $fail) {
-                    if (auth()->user()->need->type === 'seller') {
-                        if (empty($this->whatsapp1)) {
-                            $fail("The field is required.");
-                        }
-                    }
-                },
-            ],
-            'locations' => [
-                function (string $attribute, mixed $value, \Closure $fail) {
-                    if (count($this->locations) === 0) {
-                        $fail("The field is required.");
-                    }
-                },
-            ],
-            'coverages' => [
-                function (string $attribute, mixed $value, \Closure $fail) {
-                    if (auth()->user()->need->type === 'seller') {
-                        if (count($this->coverages) === 0) {
-                            $fail("The field is required.");
-                        }
-                    }
-                },
-            ],
-        ]);
+        $this->validate();
         $this->saveCompany();
     }
 

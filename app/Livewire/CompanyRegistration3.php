@@ -21,12 +21,14 @@ class CompanyRegistration3 extends Component
         $this->company = auth()->user()->company;
         $this->showModal = $this->company->showRegistrationForm(3);
         $this->form3->setCompany($this->company);
-        $this->locations = City::orderBy('name')->get()->map(function ($city) {
-            return [
-                'id' => $city->id,
-                'name' => $city->getNameWithCountry(),
-            ];
-        });
+        $this->locations = City::orderBy('name')
+            ->get()
+            ->map(function ($city) {
+                return [
+                    'id' => $city->id,
+                    'name' => $city->getNameWithCountry(),
+                ];
+            });
         $this->coverages = Coverage::with('coverageable')
             ->get()
             ->map(function ($coverage) {

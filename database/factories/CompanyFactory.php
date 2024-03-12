@@ -33,6 +33,8 @@ class CompanyFactory extends Factory
             'whatsapp2' => $this->faker->phoneNumber(),
             'differential' => $this->faker->text(),
             'video_link' => $this->faker->url,
+            'phone1' => $this->faker->phoneNumber(),
+            'phone2' => $this->faker->phoneNumber(),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now()
         ];
