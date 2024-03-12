@@ -35,6 +35,7 @@ class CompanyFactory extends Factory
             'video_link' => $this->faker->url,
             'phone1' => $this->faker->phoneNumber(),
             'phone2' => $this->faker->phoneNumber(),
+            'catalog' => $this->faker->url,
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now()
         ];

@@ -12,6 +12,19 @@
             <div class="flex mt-4">
                 <div class="w-full">
                     @if(auth()->user()->need->type == 'seller')
+                        <x-label for="catalog" value="{{ __('Catalog URL') }}"/>
+                        <x-input id="catalog" name="catalog" wire:model.blur="form4.catalog"
+                                 class="block mt-1 w-full"
+                                 wire:change.debounce.500ms="storeField"/>
+                        <div>
+                            @error('form4.catalog') <span class="text-red-500">{{ $message }}</span> @enderror
+                        </div>
+                    @endif
+                </div>
+            </div>
+            <div class="flex mt-4">
+                <div class="w-full">
+                    @if(auth()->user()->need->type == 'seller')
                         <x-label for="differential"
                                  value="{{ __('Differential between the company and its competitors ') }}"/>
                         <x-textarea id="differential" name="differential" wire:model.blur="form4.differential"

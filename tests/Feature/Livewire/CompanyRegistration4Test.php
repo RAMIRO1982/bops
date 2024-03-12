@@ -104,6 +104,8 @@ it('When the "Next" button is clicked and the form is completed, then the form 5
         ->assertSet('form4.differential', 'This is a differential')
         ->set('form4.video_link', 'https://www.youtube.com/watch?v=123456')
         ->assertSet('form4.video_link', 'https://www.youtube.com/watch?v=123456')
+        ->set('form4.catalog', 'https://www.catalog.com')
+        ->assertSet('form4.catalog', 'https://www.catalog.com')
         ->call('save')
         ->assertHasNoErrors()
         ->assertDispatched('next-registration-form');
@@ -112,5 +114,6 @@ it('When the "Next" button is clicked and the form is completed, then the form 5
         'id' => $company->id,
         'differential' => 'This is a differential',
         'video_link' => 'https://www.youtube.com/watch?v=123456',
+        'catalog' => 'https://www.catalog.com',
     ]);
 });

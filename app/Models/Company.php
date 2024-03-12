@@ -38,6 +38,7 @@ class Company extends Model
         'logo',
         'phone1',
         'phone2',
+        'catalog',
     ];
 
     protected $casts = [
