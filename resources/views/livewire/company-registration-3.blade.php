@@ -6,16 +6,6 @@
 
         <x-slot name="content">
             <div class="flex mt-4">
-                <div class="w-full">
-                    <x-label for="address" value="{{ __('Address') }}"/>
-                    <x-input id="address" name="address" wire:model.blur="form3.address" class="block mt-1 w-full"
-                             wire:change.debounce.500ms="storeField"/>
-                    <div>
-                        @error('form3.address') <span class="text-red-500">{{ $message }}</span> @enderror
-                    </div>
-                </div>
-            </div>
-            <div class="flex mt-4">
                 <div class="w-1/2 mr-4">
                     @if(auth()->user()->need->type == 'buyer')
                         <x-label for="purchase_email1" value="{{ __('Purchase Email') }}" required="true"/>
@@ -88,6 +78,16 @@
                              wire:change.debounce.500ms="storeField"/>
                     <div>
                         @error('form3.phone2') <span class="text-red-500">{{ $message }}</span> @enderror
+                    </div>
+                </div>
+            </div>
+            <div class="flex mt-4">
+                <div class="w-full">
+                    <x-label for="address" value="{{ __('Address') }}"/>
+                    <x-input id="address" name="address" wire:model.blur="form3.address" class="block mt-1 w-full"
+                             wire:change.debounce.500ms="storeField"/>
+                    <div>
+                        @error('form3.address') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
             </div>
