@@ -22,6 +22,9 @@ class CompanyRegistrationForm4 extends Form
     #[Validate(new RequiredForSellerRule())]
     public $products;
 
+    #[Validate(new RequiredForSellerRule())]
+    public $clients;
+
     public function setCompany(Company $company): void
     {
         $this->company = $company;
@@ -29,6 +32,7 @@ class CompanyRegistrationForm4 extends Form
         $this->video_link = $company->video_link;
         $this->catalog = $company->catalog;
         $this->products = $company->products->pluck('id')->toArray();
+        $this->clients = $company->clients->pluck('id')->toArray();
     }
 
     #[On('save-company-registration-form-4')]
@@ -45,12 +49,32 @@ class CompanyRegistrationForm4 extends Form
                 $this->company->products()->attach($productId);
             }
         }
+
+        foreach ($this->clients as $clientId) {
+            if (!$this->company->clients()->where('client_id', $clientId)->exists()) {
+                $this->company->clients()->attach($clientId);
+            }
+        }
     }
 
     public function saveForm(): void
     {
         $this->validate();
         $this->saveCompany();
+    }
+
+    public function addClient($id): void
+    {
+        if (!$this->company->clients()->where('client_id', $id)->exists()) {
+            $this->company->clients()->attach($id);
+            $this->clients = $this->company->clients->pluck('id')->toArray();
+        }
+    }
+
+    public function removeClients(): void
+    {
+        $this->clients = [];
+        $this->company->clients()->detach();
     }
 
     public function addProduct($id): void

@@ -105,6 +105,11 @@ class Company extends Model
         return $this->belongsToMany(Product::class);
     }
 
+    public function clients(): BelongsToMany
+    {
+        return $this->belongsToMany(Client::class);
+    }
+
     public function scopeSearch($query, $name)
     {
         if (!empty($name)) {

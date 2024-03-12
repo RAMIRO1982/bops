@@ -13,6 +13,7 @@ class CompanyRegistration4 extends Component
     public $showModal = false;
     public $company;
     public $products;
+    public $clients;
 
     public function mount(): void
     {
@@ -27,6 +28,19 @@ class CompanyRegistration4 extends Component
                     'name' => $product->description,
                 ];
             });
+        $this->clients = $this->company->clients;
+    }
+
+    #[On('add-clients')]
+    public function addClients($id): void
+    {
+        $this->form4->addClient($id);
+    }
+
+    #[On('remove-clients')]
+    public function removeClients(): void
+    {
+        $this->form4->removeClients();
     }
 
     #[On('add-products')]

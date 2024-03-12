@@ -137,6 +137,20 @@ class CompanyResource extends Resource
                     ->maxLength(255),
 
                 Forms\Components\TextInput::make('video_link'),
+
+                Forms\Components\TextInput::make('catalog'),
+
+                Forms\Components\Select::make('products')
+                    ->multiple()
+                    ->relationship('products', 'description')
+                    ->searchable()
+                    ->preload(),
+
+                Forms\Components\Select::make('clients')
+                    ->multiple()
+                    ->relationship('clients', 'name')
+                    ->searchable()
+                    ->preload(),
             ]);
     }
 

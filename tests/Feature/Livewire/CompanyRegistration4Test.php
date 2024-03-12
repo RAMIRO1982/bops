@@ -99,6 +99,9 @@ it('When the "Next" button is clicked and the form is completed, then the form 5
     $products = \App\Models\Product::factory()->count(2)->create();
     $company->products()->attach($products[0]->id);
 
+    $clients = \App\Models\Client::factory()->count(2)->create();
+    $company->products()->attach($clients[0]->id);
+
     // When the "Next" button is clicked and the form is completed, then the form 5 should be shown
     actingAs($user);
 
@@ -107,6 +110,8 @@ it('When the "Next" button is clicked and the form is completed, then the form 5
         ->assertSet('form4.catalog', 'https://www.catalog.com')
         ->set('form4.products', [$products[0]->id])
         ->assertSet('form4.products', [$products[0]->id])
+        ->set('form4.clients', [$clients[0]->id])
+        ->assertSet('form4.clients', [$clients[0]->id])
         ->set('form4.differential', 'This is a differential')
         ->assertSet('form4.differential', 'This is a differential')
         ->set('form4.video_link', 'https://www.youtube.com/watch?v=123456')
@@ -144,6 +149,8 @@ it('When the products field is empty, the user is a seller and the "Next" button
         $products = \App\Models\Product::factory()->count(2)->create();
         $company->products()->attach($products[0]->id);
 
+        $clients = \App\Models\Client::factory()->count(2)->create();
+        $company->products()->attach($clients[0]->id);
 
         // When the "Next" button is clicked and the form is completed, then the error message should be shown
         actingAs($user);
@@ -153,10 +160,54 @@ it('When the products field is empty, the user is a seller and the "Next" button
             ->assertSet('form4.catalog', 'https://www.catalog.com')
             ->set('form4.products', [])
             ->assertSet('form4.products', [])
+            ->set('form4.clients', [$clients[0]->id])
+            ->assertSet('form4.clients', [$clients[0]->id])
             ->set('form4.differential', 'This is a differential')
             ->assertSet('form4.differential', 'This is a differential')
             ->set('form4.video_link', 'https://www.youtube.com/watch?v=123456')
             ->assertSet('form4.video_link', 'https://www.youtube.com/watch?v=123456')
             ->call('save')
             ->assertHasErrors('form4.products');
+    });
+
+it('When the clients field is empty, the user is a seller and the "Next" button is clicked, then the error message should be shown',
+    function () {
+        // Given a user and an incomplete company with a segment
+        $company = \App\Models\Company::factory()->create([
+            'active_registration_form' => 3,
+            'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
+            'show_registration_form' => true,
+        ]);
+
+        $needs = \App\Models\Need::factory()->create([
+            'type' => 'seller',
+        ]);
+
+        $user = \App\Models\User::factory()->create([
+            'company_id' => $company->id,
+            'need_id' => $needs->id,
+        ]);
+
+        $products = \App\Models\Product::factory()->count(2)->create();
+        $company->products()->attach($products[0]->id);
+
+        $clients = \App\Models\Client::factory()->count(2)->create();
+        $company->products()->attach($clients[0]->id);
+
+        // When the "Next" button is clicked and the form is completed, then the error message should be shown
+        actingAs($user);
+
+        livewire(\App\Livewire\CompanyRegistration4::class)
+            ->set('form4.catalog', 'https://www.catalog.com')
+            ->assertSet('form4.catalog', 'https://www.catalog.com')
+            ->set('form4.products', [$products[0]->id])
+            ->assertSet('form4.products', [$products[0]->id])
+            ->set('form4.clients', [])
+            ->assertSet('form4.clients', [])
+            ->set('form4.differential', 'This is a differential')
+            ->assertSet('form4.differential', 'This is a differential')
+            ->set('form4.video_link', 'https://www.youtube.com/watch?v=123456')
+            ->assertSet('form4.video_link', 'https://www.youtube.com/watch?v=123456')
+            ->call('save')
+            ->assertHasErrors('form4.clients');
     });

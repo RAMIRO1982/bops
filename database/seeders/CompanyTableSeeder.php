@@ -6,6 +6,7 @@ use App\Models\Activity;
 use App\Models\Certification;
 use App\Models\Challenge;
 use App\Models\City;
+use App\Models\Client;
 use App\Models\Company;
 use App\Models\Continent;
 use App\Models\Country;
@@ -64,6 +65,11 @@ class CompanyTableSeeder extends Seeder
             $products = Product::factory()->count(2)->create();
             $products->each(function ($product) use ($company) {
                 $company->products()->attach($product);
+            });
+
+            $clients = Client::factory()->count(2)->create();
+            $clients->each(function ($client) use ($company) {
+                $company->clients()->attach($client);
             });
 
             $industry = Industry::factory()->create();
