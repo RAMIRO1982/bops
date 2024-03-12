@@ -3,6 +3,7 @@
 namespace App\Livewire\Forms;
 
 use App\Models\Company;
+use App\Rules\RequiredForSellerRule;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Validate;
 use Livewire\Form;
@@ -18,12 +19,16 @@ class CompanyRegistrationForm4 extends Form
     public $video_link;
     public $catalog;
 
+    #[Validate(new RequiredForSellerRule())]
+    public $products;
+
     public function setCompany(Company $company): void
     {
         $this->company = $company;
         $this->differential = $company->differential;
         $this->video_link = $company->video_link;
         $this->catalog = $company->catalog;
+        $this->products = $company->products->pluck('id')->toArray();
     }
 
     #[On('save-company-registration-form-4')]
@@ -34,11 +39,31 @@ class CompanyRegistrationForm4 extends Form
             'video_link' => $this->video_link,
             'catalog' => $this->catalog,
         ]);
+
+        foreach ($this->products as $productId) {
+            if (!$this->company->products()->where('product_id', $productId)->exists()) {
+                $this->company->products()->attach($productId);
+            }
+        }
     }
 
     public function saveForm(): void
     {
         $this->validate();
         $this->saveCompany();
+    }
+
+    public function addProduct($id): void
+    {
+        if (!$this->company->products()->where('product_id', $id)->exists()) {
+            $this->company->products()->attach($id);
+            $this->products = $this->company->products->pluck('id')->toArray();
+        }
+    }
+
+    public function removeProducts(): void
+    {
+        $this->products = [];
+        $this->company->products()->detach();
     }
 }

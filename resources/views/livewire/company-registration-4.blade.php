@@ -48,6 +48,19 @@
                     @endif
                 </div>
             </div>
+            <div class="flex mt-4 h-[160px]">
+                <div class="w-1/2 mr-4">
+                    <x-label for="products" value="{{ __('Products and Services') }}" required="true"/>
+                    @include('livewire.partials.company.registration.livewire-combobox-multiple', [
+                        'options' => $products,
+                        'selected' => $form4->products,
+                        'name' => 'products'
+                    ])
+                    <div>
+                        @error('form4.products') <span class="text-red-500">{{ $message }}</span> @enderror
+                    </div>
+                </div>
+            </div>
         </x-slot>
 
         <x-slot name="footer">

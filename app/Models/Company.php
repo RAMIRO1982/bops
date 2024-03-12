@@ -100,6 +100,11 @@ class Company extends Model
         return $this->belongsToMany(Challenge::class)->where('type', 'sales');
     }
 
+    public function products(): BelongsToMany
+    {
+        return $this->belongsToMany(Product::class);
+    }
+
     public function scopeSearch($query, $name)
     {
         if (!empty($name)) {

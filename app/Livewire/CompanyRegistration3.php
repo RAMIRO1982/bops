@@ -50,7 +50,6 @@ class CompanyRegistration3 extends Component
     {
         $this->form3->removeLocations();
     }
-
     #[On('add-coverages')]
     public function addCoverages($id): void
     {

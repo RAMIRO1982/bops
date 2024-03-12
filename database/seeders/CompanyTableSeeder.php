@@ -16,6 +16,7 @@ use App\Models\Industry;
 use App\Models\Keyword;
 use App\Models\Need;
 use App\Models\Payment;
+use App\Models\Product;
 use App\Models\Sale;
 use App\Models\Segment;
 use App\Models\User;
@@ -58,6 +59,11 @@ class CompanyTableSeeder extends Seeder
             $certifications = Certification::factory()->count(3)->create();
             $certifications->each(function ($certification) use ($company) {
                 $company->certifications()->attach($certification);
+            });
+
+            $products = Product::factory()->count(2)->create();
+            $products->each(function ($product) use ($company) {
+                $company->products()->attach($product);
             });
 
             $industry = Industry::factory()->create();
