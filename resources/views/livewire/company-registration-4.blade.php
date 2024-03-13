@@ -9,9 +9,9 @@
         </x-slot>
 
         <x-slot name="content">
-            <div class="flex mt-4">
-                <div class="w-full">
-                    @if(auth()->user()->need->type == 'seller')
+            @if(auth()->user()->need->type == 'seller')
+                <div class="flex">
+                    <div class="w-full">
                         <x-label for="catalog" value="{{ __('Catalog URL') }}"/>
                         <x-input id="catalog" name="catalog" wire:model.blur="form4.catalog"
                                  class="block mt-1 w-full"
@@ -19,37 +19,11 @@
                         <div>
                             @error('form4.catalog') <span class="text-red-500">{{ $message }}</span> @enderror
                         </div>
-                    @endif
+                    </div>
                 </div>
-            </div>
-            <div class="flex mt-4">
-                <div class="w-full">
-                    @if(auth()->user()->need->type == 'seller')
-                        <x-label for="differential"
-                                 value="{{ __('Differential between the company and its competitors ') }}"/>
-                        <x-textarea id="differential" name="differential" wire:model.blur="form4.differential"
-                                    class="block mt-1 w-full" wire:change.debounce.500ms="storeField" rows="4"/>
-                        <div>
-                            @error('form4.differential') <span class="text-red-500">{{ $message }}</span> @enderror
-                        </div>
-                    @endif
-                </div>
-            </div>
-            <div class="flex mt-4">
-                <div class="w-full">
-                    @if(auth()->user()->need->type == 'seller')
-                        <x-label for="video_link" value="{{ __('Video URL') }}"/>
-                        <x-input id="video_link" name="video_link" wire:model.blur="form4.video_link"
-                                 class="block mt-1 w-full"
-                                 wire:change.debounce.500ms="storeField"/>
-                        <div>
-                            @error('form4.video_link') <span class="text-red-500">{{ $message }}</span> @enderror
-                        </div>
-                    @endif
-                </div>
-            </div>
+            @endif
             @if(auth()->user()->need->type == 'seller')
-                <div class="flex mt-4 h-[160px]">
+                <div class="flex mt-6">
                     <div class="w-1/2 mr-4">
                         <x-label for="products" value="{{ __('Products and Services') }}" required="true"/>
                         <x-livewire-combobox-multiple :options="$products" :selected="$form4->products"
@@ -63,6 +37,32 @@
                         <x-livewire-combobox-multiple :options="$clients" :selected="$form4->clients" name="clients"/>
                         <div>
                             @error('form4.clients') <span class="text-red-500">{{ $message }}</span> @enderror
+                        </div>
+                    </div>
+                </div>
+            @endif
+            @if(auth()->user()->need->type == 'seller')
+                <div class="flex mt-8">
+                    <div class="w-full">
+                        <x-label for="differential"
+                                 value="{{ __('Differential between the company and its competitors ') }}"/>
+                        <x-textarea id="differential" name="differential" wire:model.blur="form4.differential"
+                                    class="block mt-1 w-full" wire:change.debounce.500ms="storeField" rows="4"/>
+                        <div>
+                            @error('form4.differential') <span class="text-red-500">{{ $message }}</span> @enderror
+                        </div>
+                    </div>
+                </div>
+            @endif
+            @if(auth()->user()->need->type == 'seller')
+                <div class="flex mt-6">
+                    <div class="w-full">
+                        <x-label for="video_link" value="{{ __('Video URL') }}"/>
+                        <x-input id="video_link" name="video_link" wire:model.blur="form4.video_link"
+                                 class="block mt-1 w-full"
+                                 wire:change.debounce.500ms="storeField"/>
+                        <div>
+                            @error('form4.video_link') <span class="text-red-500">{{ $message }}</span> @enderror
                         </div>
                     </div>
                 </div>

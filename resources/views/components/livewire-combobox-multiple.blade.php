@@ -88,8 +88,7 @@
     }
 
     .select2-selection.select2-selection--multiple {
-        height: 55px !important;
-        max-height: 55px !important;
+        max-height: 60px !important;
         overflow-y: scroll;
     }
 </style>

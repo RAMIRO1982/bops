@@ -1,16 +1,14 @@
 <div>
     <x-dialog-modal wire:model.live="showModal">
-        <x-slot name="title">
-            {{ __('Company Logo') }}
-        </x-slot>
+        <x-slot name="title">{{ __('Company Logo') }}</x-slot>
 
         <x-slot name="content">
-            <div class="flex mt-4">
-                <div class="w-1/2 mr-4">
+            <div class="flex">
+                <div class="w-1/2">
                     @if ($logo)
-                        <img src="{{ $logo->temporaryUrl() }}" alt="logo" class="h-24 w-24"/>
+                        <img src="{{ $logo->temporaryUrl() }}" alt="logo" class="h-24 w-24 mb-4"/>
                     @elseif($company->logo)
-                        <img src="{{ Storage::disk('s3')->url($company->logo)  }}" alt="logo" class="h-24 w-24"/>
+                        <img src="{{ Storage::disk('s3')->url($company->logo)  }}" alt="logo" class="h-24 w-24 mb-4"/>
                     @endif
 
                     <input type="file" wire:model="logo"/>

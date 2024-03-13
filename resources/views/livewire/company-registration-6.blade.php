@@ -1,22 +1,16 @@
 <div>
     <x-dialog-modal wire:model.live="showModal">
-        <x-slot name="title">
-            {{ __('Business needs') }}
-        </x-slot>
+        <x-slot name="title">{{ __('Documentation and administrative information') }}</x-slot>
 
         <x-slot name="content">
-            <div class="flex mt-4">
+            <div class="flex">
                 <div class="w-1/2 mr-4">
-                    <x-label for="public" value="{{ __('Company type') }}"/>
-                    <x-combo id="public" name="public" wire:model.blur="form6.public"
-                             class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1"
-                             wire:change.debounce.500ms="storeField">
-                        <option value="">{{ __('- Please choose an option -') }}</option>
-                        <option value="1">Public</option>
-                        <option value="0">Private</option>
-                    </x-combo>
+                    <x-label for="certifications" value="{{ __('Certifications') }}"
+                             required="true"/>
+                    <x-livewire-combobox-multiple :options="$certifications" :selected="$form6->certifications"
+                                                  name="certifications"/>
                     <div>
-                        @error('form6.public') <span class="text-red-500">{{ $message }}</span> @enderror
+                        @error('form6.certifications') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="w-1/2">
@@ -28,7 +22,7 @@
                     </div>
                 </div>
             </div>
-            <div class="flex mt-4">
+            <div class="flex mt-8">
                 <div class="w-1/2 mr-4">
                     <x-label for="employees" value="{{ __('Number of employees') }}"/>
                     <x-input id="employees" name="employees" wire:model.blur="form6.employees"
@@ -38,22 +32,26 @@
                     </div>
                 </div>
                 <div class="w-1/2">
-                    <x-label for="certifications" value="{{ __('Certifications') }}"
-                             required="true"/>
-                    <x-livewire-combobox-multiple :options="$certifications" :selected="$form6->certifications"
-                                                  name="certifications"/>
-                    <div>
-                        @error('form6.certifications') <span class="text-red-500">{{ $message }}</span> @enderror
-                    </div>
-                </div>
-            </div>
-            <div class="flex mt-4">
-                <div class="w-1/2 mr-4">
                     <x-label for="payments" value="{{ __('Payment terms') }}"/>
                     <x-livewire-combobox-multiple :options="$payments" :selected="$form6->payments"
                                                   name="payments"/>
                     <div>
                         @error('form6.payments') <span class="text-red-500">{{ $message }}</span> @enderror
+                    </div>
+                </div>
+            </div>
+            <div class="flex mt-8">
+                <div class="w-1/2">
+                    <x-label for="public" value="{{ __('Company type') }}"/>
+                    <x-combo id="public" name="public" wire:model.blur="form6.public"
+                             class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1"
+                             wire:change.debounce.500ms="storeField">
+                        <option value="">{{ __('- Please choose an option -') }}</option>
+                        <option value="1">Public</option>
+                        <option value="0">Private</option>
+                    </x-combo>
+                    <div>
+                        @error('form6.public') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
             </div>

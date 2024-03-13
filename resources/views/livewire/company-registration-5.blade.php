@@ -1,11 +1,9 @@
 <div>
     <x-dialog-modal wire:model.live="showModal">
-        <x-slot name="title">
-            {{ __('Business needs') }}
-        </x-slot>
+        <x-slot name="title">{{ __('Business needs') }}</x-slot>
 
         <x-slot name="content">
-            <div class="flex mt-4 h-[100px]">
+            <div class="flex">
                 <div class="w-1/2 mr-4">
                     <x-label for="business_challenges" value="{{ __('Business challenges and opportunities') }}"
                              required="true"/>
