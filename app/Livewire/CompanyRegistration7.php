@@ -37,6 +37,7 @@ class CompanyRegistration7 extends Component
         }
 
         $this->dispatch('next-registration-form');
+        $this->dispatch('notify', content: 'You have successfully completed the registration.', type: 'success');
     }
 
     public function render()

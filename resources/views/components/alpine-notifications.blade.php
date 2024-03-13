@@ -41,17 +41,17 @@
             <div class="flex items-start">
                 <!-- Icons -->
                 <div x-show="notification.type === 'info'" class="flex-shrink-0">
-                    <span aria-hidden="true" class="inline-flex h-6 w-6 items-center justify-center rounded-full border-2 border-gray-400 text-xl font-bold text-gray-400">!</span>
+                    <span aria-hidden="true" class="inline-flex h-6 w-6 items-center justify-center rounded-full border-2 border-gray-400 text-xl font-bold text-white bg-gray-400">!</span>
                     <span class="sr-only">Information:</span>
                 </div>
 
                 <div x-show="notification.type === 'success'" class="flex-shrink-0">
-                    <span aria-hidden="true" class="inline-flex h-6 w-6 items-center justify-center rounded-full border-2 border-green-600 text-lg font-bold text-green-600">&check;</span>
+                    <span aria-hidden="true" class="inline-flex h-6 w-6 items-center justify-center rounded-full border-2 border-green-600 text-lg font-bold text-white bg-green-600">&check;</span>
                     <span class="sr-only">Success:</span>
                 </div>
 
                 <div x-show="notification.type === 'error'" class="flex-shrink-0">
-                    <span aria-hidden="true" class="inline-flex h-6 w-6 items-center justify-center rounded-full border-2 border-red-600 text-lg font-bold text-red-600">&times;</span>
+                    <span aria-hidden="true" class="inline-flex h-6 w-6 items-center justify-center rounded-full border-2 border-red-600 text-lg font-bold text-white bg-red-600">&times;</span>
                     <span class="sr-only">Error:</span>
                 </div>
 

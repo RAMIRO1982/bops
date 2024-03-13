@@ -72,7 +72,7 @@ class SupplierRequest extends Component
     {
         $this->form->save();
         $this->showModal = false;
-        $this->dispatch('notify', content: 'Su solicitud ha sido enviada con éxito.', type: 'success');
+        $this->dispatch('notify', content: 'Your request has been sent successfully.', type: 'success');
     }
 
     #[On('show-supplier-request-modal')]
