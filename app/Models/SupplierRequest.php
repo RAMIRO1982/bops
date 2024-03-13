@@ -4,27 +4,41 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class SupplierRequest extends Model
 {
     use HasFactory;
 
-    protected $table = 'segment_user';
+    protected $table = 'supplier_requests';
 
     protected $fillable = [
         'user_id',
         'segment_id',
-        'phone',
         'description',
+        'required_product',
+        'purchase_email',
+        'request_type',
     ];
 
-    public function segment()
+    public function segment(): BelongsTo
     {
         return $this->belongsTo(Segment::class);
     }
 
-    public function user()
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function coverages(): BelongsToMany
+    {
+        return $this->belongsToMany(Coverage::class, 'coverage_supplier_request');
+    }
+
+    public function activities(): BelongsToMany
+    {
+        return $this->belongsToMany(Activity::class, 'activity_supplier_request');
     }
 }

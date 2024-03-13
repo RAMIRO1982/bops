@@ -50,13 +50,3 @@
         </div>
     @endif
 </div>
-@push('js')
-    <script>
-        document.addEventListener('livewire:initialized', () => {
-            document.getElementById('send-supplier-request').addEventListener('click', (event) => {
-                @this.
-                updateSentNotifications();
-            });
-        });
-    </script>
-@endpush

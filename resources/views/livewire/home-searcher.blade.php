@@ -1,5 +1,5 @@
 <div>
-    <form class="flex-1 w-52 mt-5 ml-3" autocomplete="off" x-data>
+    <form class="flex-1 w-52 mt-5 ml-3" autocomplete="off" x-data="{}">
         <label for="default-search"
                class="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white">Search</label>
         <div class="relative">
@@ -14,8 +14,7 @@
                    class="block w-full p-3 pl-10 text-sm text-gray-900 border border-gray-300 rounded-full bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                    placeholder="Search any company">
             <div class="absolute z-50 bg-gray-500 text-xs rounded w-64 mt-2">
-                <ul class="max-h-96 overflow-y-auto">
-                    {{--                    <ul class="max-h-96 overflow-y-auto" x-on:click.away="$wire.clearSuggestions()">--}}
+                <ul class="max-h-96 overflow-y-auto" wire:click.away="clearSuggestions()" wire:click>
                     @foreach($suggestions as $suggestion)
                         <li class="border-b border-gray-700">
                             <a href="#"
@@ -26,8 +25,7 @@
                     @if(!empty($inputSearch))
                         <li class="border-b border-gray-700">
                             <a type="button" href="@auth # @else {{ route('login') }} @endauth"
-                               data-te-toggle="modal"
-                               data-te-target="#createSupplierRequestModal"
+                               wire:click="clearSuggestions(); $dispatch('show-supplier-request-modal')"
                                class="request-supplier-option block bg-blue-600 hover:bg-blue-500 flex items-center
                             transition easy-in-out duration-100 px-3 py-1 text-white supplier-option text-center
                             text-[14px] cursor-pointer">

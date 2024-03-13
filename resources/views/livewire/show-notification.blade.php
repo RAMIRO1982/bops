@@ -94,33 +94,33 @@
                                         class="font-bold">{{ now()->subDays(5)->format('d/m/Y H:i') }}</div>
                                 </td>
                             </tr>
-                            @if(auth()->check())
-                                @foreach(auth()->user()->receivedSupplierRequests() as $segment)
-                                    <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
-                                        <th scope="row"
-                                            class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                                            {{ $segment->pivot->user->name }}
-                                        </th>
-                                        <td class="px-6 py-4">
-                                            {{ $segment->pivot->user->company }}
-                                        </td>
-                                        <td class="px-6 py-4">
-                                            {{ $segment->pivot->user->email }}
-                                        </td>
-                                        <td class="px-6 py-4">
-                                            {{ $segment->pivot->phone }}
-                                        </td>
-                                        <td class="px-6 py-4">
-                                            {{ $segment->name }}
-                                        </td>
-                                        <td class="px-6 py-4">
-                                            {{ $segment->pivot->description }}
-                                            <div
-                                                class="font-bold">{{ $segment->pivot->created_at->format('d/m/Y H:i') }}</div>
-                                        </td>
-                                    </tr>
-                                @endforeach
-                            @endif
+                            {{--                            @if(auth()->check())--}}
+                            {{--                                @foreach(auth()->user()->receivedSupplierRequests() as $segment)--}}
+                            {{--                                    <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">--}}
+                            {{--                                        <th scope="row"--}}
+                            {{--                                            class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">--}}
+                            {{--                                            {{ $segment->pivot->user->name }}--}}
+                            {{--                                        </th>--}}
+                            {{--                                        <td class="px-6 py-4">--}}
+                            {{--                                            {{ $segment->pivot->user->company }}--}}
+                            {{--                                        </td>--}}
+                            {{--                                        <td class="px-6 py-4">--}}
+                            {{--                                            {{ $segment->pivot->user->email }}--}}
+                            {{--                                        </td>--}}
+                            {{--                                        <td class="px-6 py-4">--}}
+                            {{--                                            {{ $segment->pivot->phone }}--}}
+                            {{--                                        </td>--}}
+                            {{--                                        <td class="px-6 py-4">--}}
+                            {{--                                            {{ $segment->name }}--}}
+                            {{--                                        </td>--}}
+                            {{--                                        <td class="px-6 py-4">--}}
+                            {{--                                            {{ $segment->pivot->description }}--}}
+                            {{--                                            <div--}}
+                            {{--                                                class="font-bold">{{ $segment->pivot->created_at->format('d/m/Y H:i') }}</div>--}}
+                            {{--                                        </td>--}}
+                            {{--                                    </tr>--}}
+                            {{--                                @endforeach--}}
+                            {{--                            @endif--}}
                             </tbody>
                         </table>
                     </div>
@@ -130,18 +130,3 @@
         </div>
     </div>
 </div>
-@push('js')
-    <script>
-        document.addEventListener('livewire:initialized', () => {
-            document.getElementById('send-supplier-request').addEventListener('click', (event) => {
-                @this.
-                updateUnreadNotifications();
-            });
-
-            document.getElementById('showSupplierRequestModal').addEventListener('hide.te.modal', (e) => {
-                @this.
-                markAsRead();
-            });
-        });
-    </script>
-@endpush

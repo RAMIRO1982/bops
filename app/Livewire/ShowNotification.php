@@ -17,13 +17,21 @@ class ShowNotification extends Component
 
     public function updateUnreadNotifications(): void
     {
-        $this->unreadNotifications = \Auth::user()->unreadNotifications()->where('type',
-            SentSupplierRequest::class)->count();
+        $this->unreadNotifications = 0;
+        
+        if (\Auth::check()) {
+            $this->unreadNotifications = \Auth::user()->unreadNotifications()->where('type',
+                SentSupplierRequest::class)->count();
+        }
     }
 
     public function markAsRead(): void
     {
-        \Auth::user()->unreadNotifications()->where('type', SentSupplierRequest::class)->update(['read_at' => now()]);
+        if (\Auth::check()) {
+            \Auth::user()->unreadNotifications()->where('type',
+                SentSupplierRequest::class)->update(['read_at' => now()]);
+        }
+
         $this->unreadNotifications = 0;
     }
 

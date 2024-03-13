@@ -91,7 +91,7 @@ class User extends Authenticatable implements FilamentUser
 
     public function supplierRequests(): BelongsToMany
     {
-        return $this->belongsToMany(Segment::class)->withPivot('phone', 'description', 'created_at', 'updated_at');
+        return $this->belongsToMany(SupplierRequest::class);
     }
 
     public function receivedSupplierRequests(): \Illuminate\Database\Eloquent\Collection
