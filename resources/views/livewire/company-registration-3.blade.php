@@ -94,11 +94,7 @@
             <div class="flex mt-4 h-[160px]">
                 <div class="w-1/2 mr-4">
                     <x-label for="locations" value="{{ __('Location') }}" required="true"/>
-                    @include('livewire.partials.company.registration.livewire-combobox-multiple', [
-                        'options' => $locations,
-                        'selected' => $form3->locations,
-                        'name' => 'locations'
-                    ])
+                    <x-livewire-combobox-multiple :options="$locations" :selected="$form3->locations" name="locations"/>
                     <div>
                         @error('form3.locations') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
@@ -106,11 +102,7 @@
                 <div class="w-1/2">
                     <x-label for="coverages" value="{{ __('Coverage') }}"
                              :required="auth()->user()->need->type == 'seller'"/>
-                    @include('livewire.partials.company.registration.livewire-combobox-multiple', [
-                        'options' => $coverages,
-                        'selected' => $form3->coverages,
-                        'name' => 'coverages'
-                    ])
+                    <x-livewire-combobox-multiple :options="$coverages" :selected="$form3->coverages" name="coverages"/>
                     <div>
                         @error('form3.coverages') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>

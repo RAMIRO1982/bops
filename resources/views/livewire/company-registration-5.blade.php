@@ -9,11 +9,8 @@
                 <div class="w-1/2 mr-4">
                     <x-label for="business_challenges" value="{{ __('Business challenges and opportunities') }}"
                              required="true"/>
-                    @include('livewire.partials.company.registration.livewire-combobox-multiple', [
-                        'options' => $businessChallenges,
-                        'selected' => $form5->business_challenges,
-                        'name' => 'business_challenges'
-                    ])
+                    <x-livewire-combobox-multiple :options="$businessChallenges" :selected="$form5->business_challenges"
+                                                  name="business_challenges"/>
                     <div>
                         @error('form5.business_challenges') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
@@ -23,11 +20,8 @@
                         <x-label for="purchasing_challenges"
                                  value="{{ __('Purchasing team challenges and opportunities') }}"
                                  required="true"/>
-                        @include('livewire.partials.company.registration.livewire-combobox-multiple', [
-                            'options' => $purchasingChallenges,
-                            'selected' => $form5->purchasing_challenges,
-                            'name' => 'purchasing_challenges'
-                        ])
+                        <x-livewire-combobox-multiple :options="$purchasingChallenges" :selected="$form5->purchasing_challenges"
+                                                      name="purchasing_challenges"/>
                         <div>
                             @error('form5.purchasing_challenges') <span
                                 class="text-red-500">{{ $message }}</span> @enderror
@@ -35,11 +29,8 @@
                     @else
                         <x-label for="sales_challenges"
                                  value="{{ __('Sales team challenges and opportunities') }}" required="true"/>
-                        @include('livewire.partials.company.registration.livewire-combobox-multiple', [
-                            'options' => $salesChallenges,
-                            'selected' => $form5->sales_challenges,
-                            'name' => 'sales_challenges'
-                        ])
+                        <x-livewire-combobox-multiple :options="$salesChallenges" :selected="$form5->sales_challenges"
+                                                      name="sales_challenges"/>
                         <div>
                             @error('form5.sales_challenges') <span class="text-red-500">{{ $message }}</span> @enderror
                         </div>

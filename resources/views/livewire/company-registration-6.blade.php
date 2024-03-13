@@ -40,11 +40,8 @@
                 <div class="w-1/2">
                     <x-label for="certifications" value="{{ __('Certifications') }}"
                              required="true"/>
-                    @include('livewire.partials.company.registration.livewire-combobox-multiple', [
-                        'options' => $certifications,
-                        'selected' => $form6->certifications,
-                        'name' => 'certifications'
-                    ])
+                    <x-livewire-combobox-multiple :options="$certifications" :selected="$form6->certifications"
+                                                  name="certifications"/>
                     <div>
                         @error('form6.certifications') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
@@ -53,11 +50,8 @@
             <div class="flex mt-4">
                 <div class="w-1/2 mr-4">
                     <x-label for="payments" value="{{ __('Payment terms') }}"/>
-                    @include('livewire.partials.company.registration.livewire-combobox-multiple', [
-                        'options' => $payments,
-                        'selected' => $form6->payments,
-                        'name' => 'payments'
-                    ])
+                    <x-livewire-combobox-multiple :options="$payments" :selected="$form6->payments"
+                                                  name="payments"/>
                     <div>
                         @error('form6.payments') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>

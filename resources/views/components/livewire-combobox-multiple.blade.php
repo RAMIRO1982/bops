@@ -82,4 +82,14 @@
     .select2-container--default .select2-selection--multiple .select2-selection__choice {
         font-size: 11px !important;
     }
+
+    .select2.select2-container.select2-container--default {
+        width: 304px !important;
+    }
+
+    .select2-selection.select2-selection--multiple {
+        height: 55px !important;
+        max-height: 55px !important;
+        overflow-y: scroll;
+    }
 </style>

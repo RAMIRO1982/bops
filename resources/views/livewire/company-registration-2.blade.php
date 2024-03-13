@@ -16,11 +16,7 @@
                 </div>
                 <div class="w-1/2">
                     <x-label for="activity" value="{{ __('Activity') }}" required="true"/>
-                    @include('livewire.partials.company.registration.livewire-combobox-multiple', [
-                        'options' => $activities,
-                        'selected' => $form2->activities,
-                        'name' => 'activities'
-                    ])
+                    <x-livewire-combobox-multiple :options="$activities" :selected="$form2->activities" name="activities"/>
                     <div>
                         @error('form2.activities') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
@@ -67,11 +63,7 @@
                 </div>
                 <div class="w-1/2">
                     <x-label for="Segments" value="{{ __('Segments') }}" required="true"/>
-                    @include('livewire.partials.company.registration.livewire-combobox-multiple', [
-                        'options' => $segments,
-                        'selected' => $form2->segments,
-                        'name' => 'segments'
-                    ])
+                    <x-livewire-combobox-multiple :options="$segments" :selected="$form2->segments" name="segments"/>
                     <div>
                         @error('form2.segments') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
