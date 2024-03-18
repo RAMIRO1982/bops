@@ -87,14 +87,6 @@
             @endif
         </div>
 
-        <!-- Company Name -->
-        <div class="col-span-6 sm:col-span-4">
-            <x-label for="company_name" value="{{ __('Company') }}"/>
-            <x-input id="company_name" type="text" class="mt-1 block w-full" wire:model="state.company_name" required
-                     autocomplete="company_name"/>
-            <x-input-error for="company_name" class="mt-2"/>
-        </div>
-
         <!-- Company Position -->
         <div class="col-span-6 sm:col-span-4">
             <x-label for="company_position" value="{{ __('Position') }}"/>
@@ -108,7 +100,7 @@
 
     <x-slot name="actions">
         <x-action-message class="mr-3" on="saved">
-            {{ __('Saved.') }}
+            {{ __('Profile stored successfully!') }}
         </x-action-message>
 
         <x-button wire:loading.attr="disabled" wire:target="photo">

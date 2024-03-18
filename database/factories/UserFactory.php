@@ -42,6 +42,7 @@ class UserFactory extends Factory
             'need_id' => function () {
                 return Need::factory()->create()->id;
             },
+            'company_position' => $this->faker->jobTitle,
         ];
     }
 
