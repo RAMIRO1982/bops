@@ -5,13 +5,15 @@
     'class' => '',
 ])
 
-<button type="button" wire:key="{{ $elementId }}"
-    {{ $attributes->class(['border border-gray-600  rounded-lg text-sm p-1 text-center inline-flex items-center mb-2 bg-gray-300 mr-2']) }}>
+<button type="button" x-data="{ show: true }" x-show="show" wire:key="{{ $elementId }}"
+    {{ $attributes->class(['border border-gray-600  rounded-lg text-sm p-1 text-center inline-flex items-center mb-2 bg-gray-300 mr-2']) }}
+    class=""
+    >
     <span class="font-extralight pr-1">{{ $filter }}: </span><span
         class="font-bold">{{ $elementName }}</span>
     <svg xmlns="http://www.w3.org/2000/svg" x-data="{fill: '#000000'}" :fill="fill"
          @mouseenter="fill = 'red'" @mouseleave="fill = '#000000'"
-         @click="$dispatch('remove-filter', { id: {{ $elementId }}, filter: '{{ $filter }}', class: '{{ $class }}' })"
+         @click="show= false; $dispatch('remove-filter', { id: {{ $elementId }}, filter: '{{ $filter }}', class: '{{ $class }}' })"
          viewBox="-1.7 0 20.4 20.4" class="cf-icon-svg h-5 w-5 ml-1 focus:bg-red-600">
         <title>Remove {{ $filter }}</title>
         <path
