@@ -72,7 +72,7 @@
                                      class="Activity"/>
         @endforeach
         <div wire:loading>
-            <div class="text-center">
+            <div class="text-center w-40 mb-1">
                 <div role="status">
                     <svg aria-hidden="true"
                          class="inline w-8 h-8 text-gray-200 animate-spin dark:text-gray-600 fill-blue-600"
