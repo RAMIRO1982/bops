@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class SupplierRequest extends Model
 {
@@ -40,5 +41,10 @@ class SupplierRequest extends Model
     public function activities(): BelongsToMany
     {
         return $this->belongsToMany(Activity::class, 'activity_supplier_request');
+    }
+
+    public function suggestions(): HasMany
+    {
+        return $this->hasMany(RequestSuggestion::class);
     }
 }

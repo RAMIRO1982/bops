@@ -3,6 +3,7 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\SupplierRequestResource\Pages;
+use App\Models\Coverage;
 use App\Models\SupplierRequest;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -11,6 +12,7 @@ use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use App\Filament\Resources\SupplierRequestResource\RelationManagers;
 
 class SupplierRequestResource extends Resource
 {
@@ -25,16 +27,28 @@ class SupplierRequestResource extends Resource
                 Forms\Components\Select::make('user_id')
                     ->relationship('user', 'name')
                     ->required(),
-                Forms\Components\Select::make('segment_id')
-                    ->relationship('segment', 'name')
-                    ->required(),
                 Forms\Components\TextInput::make('required_product')
                     ->required()
                     ->maxLength(255),
+                Forms\Components\Select::make('coverages')
+                    ->multiple()
+                    ->relationship('coverages')
+                    ->options(
+                        Coverage::all()->pluck('coverageable.name', 'id')->toArray()
+                    )
+                    ->searchable()
+                    ->required()
+                    ->preload(),
                 Forms\Components\TextInput::make('purchase_email')
                     ->email()
                     ->required()
                     ->maxLength(255),
+                Forms\Components\Select::make('segment_id')
+                    ->relationship('segment', 'name')
+                    ->required(),
+                Forms\Components\Select::make('activities')
+                    ->multiple()
+                    ->relationship('activities', 'description'),
                 Forms\Components\Select::make('request_type')
                     ->options([
                         'urgent_purchase' => 'Urgent purchase',
@@ -55,25 +69,16 @@ class SupplierRequestResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('user.name')
-                    ->numeric()
+                    ->searchable()
                     ->sortable(),
                 Tables\Columns\TextColumn::make('segment.name')
                     ->numeric()
                     ->sortable(),
-                Tables\Columns\TextColumn::make('required_product')
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('purchase_email')
-                    ->searchable(),
                 Tables\Columns\TextColumn::make('request_type')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                Tables\Columns\TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+                    ->sortable(),
             ])
             ->filters([
                 //
@@ -91,7 +96,7 @@ class SupplierRequestResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            RelationManagers\SuggestionsRelationManager::class,
         ];
     }
 
