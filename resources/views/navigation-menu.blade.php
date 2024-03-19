@@ -16,7 +16,7 @@
 
             <div class="hidden sm:flex sm:items-center sm:ml-4" x-data="{}">
                 @auth
-                    @if(@auth()->user()->need->type === 'buyer')
+                    @if(auth()->user()->need->type === 'buyer')
                         <!-- Buyer community -->
                         <button
                             type="button"
