@@ -281,7 +281,7 @@
                                                 <path
                                                     d="M53.57,57,58,52.56l-8-8,4.55-2.91a.38.38,0,0,0-.12-.7L39.14,37.37a.39.39,0,0,0-.46.46L42,53.41a.39.39,0,0,0,.71.13L45.57,49Z"/>
                                             </svg>
-                                            <span class="ml-4">{{ $company->website }}</span>
+                                            <span class="ml-4">{{ __('Website') }}</span>
                                         </a>
                                     </li>
                                 @endif
@@ -298,7 +298,7 @@
                                                 <path
                                                     d="M10.7134 8.01444C9.91064 7.95655 9.10506 8.0732 8.35137 8.35632C7.59775 8.63941 6.91382 9.08232 6.34597 9.65431L3.5831 12.4365L3.57097 12.449C2.5508 13.5126 1.98748 14.9358 2.00021 16.4117C2.01295 17.8875 2.60076 19.3007 3.6392 20.3464C4.67787 21.3924 6.08439 21.9869 7.55623 21.9998C9.02807 22.0127 10.4447 21.4428 11.5014 20.4151L11.5137 20.4029L12.3012 19.6099C12.6903 19.218 12.6881 18.5849 12.2962 18.1957C11.9043 17.8066 11.2712 17.8088 10.882 18.2007L10.1011 18.9871C9.42133 19.6452 8.51402 20.0081 7.57373 19.9999C6.63074 19.9916 5.72728 19.6108 5.05834 18.9371C4.38918 18.2633 4.00839 17.3503 4.00014 16.3944C3.99191 15.4412 4.35479 14.5242 5.00874 13.8393L7.76537 11.0633C8.13118 10.6948 8.57097 10.4103 9.05467 10.2286C9.53836 10.0469 10.0549 9.97215 10.5695 10.0093C11.0841 10.0464 11.585 10.1945 12.0383 10.4439C12.4917 10.6933 12.887 11.0383 13.1972 11.4559C13.5266 11.8993 14.1529 11.9917 14.5963 11.6624C15.0397 11.3331 15.1321 10.7067 14.8028 10.2633C14.3219 9.61599 13.708 9.07982 13.0024 8.69161C12.2968 8.30338 11.5161 8.07233 10.7134 8.01444Z"/>
                                             </svg>
-                                            <span class="ml-4">{{ $company->catalog }}</span>
+                                            <span class="ml-4">{{ __('Catalog') }}</span>
                                         </a>
                                     </li>
                                 @endif
@@ -323,7 +323,7 @@
 
                                                 </path>
                                             </svg>
-                                            <span class="ml-4">{{ $company->video_link }}</span>
+                                            <span class="ml-4">{{ __('Video') }}</span>
                                         </a>
                                     </li>
                                 @endif
@@ -331,7 +331,7 @@
                                     <li class="mt-4 flex">
                                         <a
                                             class="group flex text-sm font-medium text-zinc-800 transition hover:text-teal-500 dark:text-zinc-200 dark:hover:text-teal-500"
-                                            href="mailto:{{ $company->sales_email1 }}">
+                                            href="mailto:{{ $company->sales_email1 }}" title="{{ __('Sales email') }}">
                                             <svg viewBox="0 0 24 24" aria-hidden="true"
                                                  class="h-6 w-6 flex-none fill-zinc-500 transition group-hover:fill-teal-500">
                                                 <path fill-rule="evenodd"
@@ -345,7 +345,7 @@
                                     <li class="mt-4 flex">
                                         <a
                                             class="group flex text-sm font-medium text-zinc-800 transition hover:text-teal-500 dark:text-zinc-200 dark:hover:text-teal-500"
-                                            href="mailto:{{ $company->sales_email2 }}">
+                                            href="mailto:{{ $company->sales_email2 }}" title="{{ __('Sales email') }}">
                                             <svg viewBox="0 0 24 24" aria-hidden="true"
                                                  class="h-6 w-6 flex-none fill-zinc-500 transition group-hover:fill-teal-500">
                                                 <path fill-rule="evenodd"
@@ -359,7 +359,7 @@
                                     <li class="mt-4 flex">
                                         <a
                                             class="group flex text-sm font-medium text-zinc-800 transition hover:text-teal-500 dark:text-zinc-200 dark:hover:text-teal-500"
-                                            href="mailto:{{ $company->purchase_email1 }}">
+                                            href="mailto:{{ $company->purchase_email1 }}" title="{{ __('Purchase email') }}">
                                             <svg viewBox="0 0 24 24" aria-hidden="true"
                                                  class="h-6 w-6 flex-none fill-zinc-500 transition group-hover:fill-teal-500">
                                                 <path fill-rule="evenodd"
@@ -373,7 +373,7 @@
                                     <li class="mt-4 flex">
                                         <a
                                             class="group flex text-sm font-medium text-zinc-800 transition hover:text-teal-500 dark:text-zinc-200 dark:hover:text-teal-500"
-                                            href="mailto:{{ $company->purchase_email2 }}">
+                                            href="mailto:{{ $company->purchase_email2 }}" title="{{ __('Purchase email') }}">
                                             <svg viewBox="0 0 24 24" aria-hidden="true"
                                                  class="h-6 w-6 flex-none fill-zinc-500 transition group-hover:fill-teal-500">
                                                 <path fill-rule="evenodd"
