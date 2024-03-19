@@ -16,6 +16,31 @@
 
             <div class="hidden sm:flex sm:items-center sm:ml-4" x-data="{}">
                 @auth
+                    @if(@auth()->user()->need->type === 'buyer')
+                        <!-- Buyer community -->
+                        <button
+                            type="button"
+                            class="flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 px-4 mr-4 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)] dark:shadow-[0_4px_9px_-4px_rgba(59,113,202,0.5)] dark:hover:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:focus:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)]"
+                            @click="$dispatch('show-supplier-request-modal')"
+                        >
+                            <svg fill="#000000" class="w-10 mr-2" viewBox="0 0 100 100">
+                                <g>
+                                    <circle cx="58.7" cy="76.7" r="2.2"/>
+                                    <circle cx="69.5" cy="76.7" r="2.2"/>
+                                    <path
+                                        d="M37.3,43.1c-1.5-2.4-2.4-5.2-2.4-8.3c0-5.2,2.2-9.6,5.7-12.2c-1.3-2.2-3.5-3.6-6.6-3.6   c-5.1,0-7.9,4.1-7.9,8.8c0,2.6,0.9,4.7,2.6,6.3c1,0.9,1.8,2,1.8,3.3c0,1.2-0.4,2.3-3.3,3.5c-4.1,1.9-7.9,4.2-8,8.1   c0,2.6,1.7,4.4,4.1,4.4h3.8c0.6,0,1.2-0.4,1.5-0.9c1.9-3.3,5.3-5.5,8.2-6.9C37.5,45.1,37.9,43.9,37.3,43.1z"/>
+                                    <path
+                                        d="M58.4,66.4h13.3c0.4,0,0.8-0.3,0.8-0.7l2.4-8.6c0.2-0.6-0.3-1.1-0.8-1.1H60h-6.4l-0.3-1.3   c-0.2-0.6-0.7-1-1.3-1h-2.2c-0.7,0-1.4,0.6-1.4,1.3c-0.1,0.8,0.6,1.4,1.3,1.4H51l1.2,4l0,0l3,10.3c0.2,0.6,0.7,1,1.3,1h15.6   c0.7,0,1.4-0.6,1.4-1.3c0.1-0.8-0.6-1.4-1.3-1.4H58.4c-0.6,0-1.1-0.4-1.3-0.9V68C56.9,67.2,57.5,66.4,58.4,66.4z"/>
+                                    <path
+                                        d="M48.4,61.6l-0.4-1.5c-0.9-0.3-1.6-0.8-2.2-1.5c-0.9-1.1-1.4-2.4-1.3-3.8c0.1-2.8,2.6-5,5.4-5H52   c1.8,0,3.4,0.9,4.4,2.3H60h2.1c-1.6-1.1-3.5-2-5.4-2.8c-3.2-1.3-3.6-2.6-3.6-3.9c0-1.3,0.9-2.6,1.9-3.6c1.9-1.7,2.9-4.1,2.9-7   c0-5.2-3.2-9.7-8.8-9.7s-8.8,4.5-8.8,9.7c0,2.8,1.1,5.2,2.9,7c1.1,1,1.9,2.3,1.9,3.6c0,1.3-0.5,2.6-3.6,3.9   c-4.8,1.9-9.2,4.2-9.3,8.5c0,2.8,2,5.3,4.7,5.3h11.8L48.4,61.6z"/>
+                                    <path
+                                        d="M63.1,34.8c0,3.1-0.8,5.9-2.4,8.3c-0.6,0.9-0.3,2,0.7,2.6c2.8,1.3,6,3.3,7.9,6.4h4.8c1,0,1.9,0.3,2.7,0.9   c1.3-0.7,2.1-2.1,2.1-3.9c-0.1-3.9-3.9-6.3-8-8.2c-2.9-1.2-3.3-2.4-3.3-3.5c0-1.2,0.8-2.4,1.8-3.3c1.7-1.6,2.6-3.7,2.6-6.3   c0-4.8-2.8-8.8-7.9-8.8c-3.1,0-5.3,1.4-6.6,3.6C60.9,25.2,63.1,29.5,63.1,34.8z"/>
+                                </g>
+                            </svg>
+                            <span>{{ __('Buyer community') }}</span>
+                        </button>
+                    @endif
+
                     <!-- User Request -->
                     <button
                         type="button"
@@ -35,24 +60,24 @@
                     <livewire:supplier-request/>
                 @endauth
 
-            <div class="hidden sm:flex sm:items-center md:ml-4">
-                @auth
-                    <!-- Request Notifications -->
-                    <livewire:show-notification/>
+                <div class="hidden sm:flex sm:items-center md:ml-4">
+                    @auth
+                        <!-- Request Notifications -->
+                        <livewire:show-notification/>
 
-                    <!-- Settings Dropdown -->
-                    <div class="relative">
-                        <x-dropdown align="right" width="48">
-                            <x-slot name="trigger">
-                                @if (Laravel\Jetstream\Jetstream::managesProfilePhotos())
-                                    <button
-                                        class="flex text-sm border-2 border-transparent rounded-full focus:outline-none focus:border-gray-300 transition">
-                                        <img class="h-8 w-8 rounded-full object-cover"
-                                             src="{{ Auth::user()->profile_photo_url }}"
-                                             alt="{{ Auth::user()->name }}"/>
-                                    </button>
-                                @else
-                                    <span class="inline-flex rounded-md">
+                        <!-- Settings Dropdown -->
+                        <div class="relative">
+                            <x-dropdown align="right" width="48">
+                                <x-slot name="trigger">
+                                    @if (Laravel\Jetstream\Jetstream::managesProfilePhotos())
+                                        <button
+                                            class="flex text-sm border-2 border-transparent rounded-full focus:outline-none focus:border-gray-300 transition">
+                                            <img class="h-8 w-8 rounded-full object-cover"
+                                                 src="{{ Auth::user()->profile_photo_url }}"
+                                                 alt="{{ Auth::user()->name }}"/>
+                                        </button>
+                                    @else
+                                        <span class="inline-flex rounded-md">
                                     <button type="button"
                                             class="inline-flex items-center px-2 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 bg-white hover:text-gray-700 focus:outline-none focus:bg-gray-50 active:bg-gray-50 transition ease-in-out duration-150">
                                         {{ Auth::user()->name }}
@@ -64,94 +89,94 @@
                                         </svg>
                                     </button>
                                 </span>
-                                @endif
-                            </x-slot>
+                                    @endif
+                                </x-slot>
 
-                            <x-slot name="content">
-                                <x-dropdown-link href="{{ route('profile.show') }}">
-                                    {{ __('Profile') }}
-                                </x-dropdown-link>
-
-                                <div class="border-t border-gray-200"></div>
-
-                                <!-- Authentication -->
-                                <form method="POST" action="{{ route('logout') }}" x-data>
-                                    @csrf
-
-                                    <x-dropdown-link href="{{ route('logout') }}"
-                                                     @click.prevent="$root.submit();">
-                                        {{ __('Log Out') }}
+                                <x-slot name="content">
+                                    <x-dropdown-link href="{{ route('profile.show') }}">
+                                        {{ __('Profile') }}
                                     </x-dropdown-link>
-                                </form>
-                            </x-slot>
-                        </x-dropdown>
-                    </div>
-                    <!-- Hamburger -->
-                    <div class="-mr-2 flex items-center sm:hidden">
-                        <button @click="open = ! open"
-                                class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500 transition duration-150 ease-in-out">
-                            <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
-                                <path :class="{'hidden': open, 'inline-flex': ! open }" class="inline-flex"
-                                      stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                      d="M4 6h16M4 12h16M4 18h16"/>
-                                <path :class="{'hidden': ! open, 'inline-flex': open }" class="hidden"
-                                      stroke-linecap="round"
-                                      stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                            </svg>
-                        </button>
-                    </div>
-                    <!-- Responsive Navigation Menu -->
-                    <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
-                        <!-- Responsive Settings Options -->
-                        <div class="pt-4 pb-1 border-t border-gray-200">
-                            <div class="flex items-center px-4">
-                                @if (Laravel\Jetstream\Jetstream::managesProfilePhotos())
-                                    <div class="shrink-0 mr-3">
-                                        <img class="h-10 w-10 rounded-full object-cover"
-                                             src="{{ Auth::user()->profile_photo_url }}"
-                                             alt="{{ Auth::user()->name }}"/>
-                                    </div>
-                                @endif
 
-                                <div>
-                                    <div
-                                        class="font-medium text-base text-gray-800">{{ Auth::user()->name }}</div>
-                                    <div
-                                        class="font-medium text-sm text-gray-500">{{ Auth::user()->email }}</div>
+                                    <div class="border-t border-gray-200"></div>
+
+                                    <!-- Authentication -->
+                                    <form method="POST" action="{{ route('logout') }}" x-data>
+                                        @csrf
+
+                                        <x-dropdown-link href="{{ route('logout') }}"
+                                                         @click.prevent="$root.submit();">
+                                            {{ __('Log Out') }}
+                                        </x-dropdown-link>
+                                    </form>
+                                </x-slot>
+                            </x-dropdown>
+                        </div>
+                        <!-- Hamburger -->
+                        <div class="-mr-2 flex items-center sm:hidden">
+                            <button @click="open = ! open"
+                                    class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500 transition duration-150 ease-in-out">
+                                <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+                                    <path :class="{'hidden': open, 'inline-flex': ! open }" class="inline-flex"
+                                          stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                          d="M4 6h16M4 12h16M4 18h16"/>
+                                    <path :class="{'hidden': ! open, 'inline-flex': open }" class="hidden"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <!-- Responsive Navigation Menu -->
+                        <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
+                            <!-- Responsive Settings Options -->
+                            <div class="pt-4 pb-1 border-t border-gray-200">
+                                <div class="flex items-center px-4">
+                                    @if (Laravel\Jetstream\Jetstream::managesProfilePhotos())
+                                        <div class="shrink-0 mr-3">
+                                            <img class="h-10 w-10 rounded-full object-cover"
+                                                 src="{{ Auth::user()->profile_photo_url }}"
+                                                 alt="{{ Auth::user()->name }}"/>
+                                        </div>
+                                    @endif
+
+                                    <div>
+                                        <div
+                                            class="font-medium text-base text-gray-800">{{ Auth::user()->name }}</div>
+                                        <div
+                                            class="font-medium text-sm text-gray-500">{{ Auth::user()->email }}</div>
+                                    </div>
+                                </div>
+
+                                <div class="mt-3 space-y-1">
+                                    <!-- Account Management -->
+                                    <x-responsive-nav-link href="{{ route('profile.show') }}"
+                                                           :active="request()->routeIs('profile.show')">
+                                        {{ __('Profile') }}
+                                    </x-responsive-nav-link>
+
+                                    <!-- Authentication -->
+                                    <form method="POST" action="{{ route('logout') }}" x-data>
+                                        @csrf
+
+                                        <x-responsive-nav-link href="{{ route('logout') }}"
+                                                               @click.prevent="$root.submit();">
+                                            {{ __('Log Out') }}
+                                        </x-responsive-nav-link>
+                                    </form>
                                 </div>
                             </div>
-
-                            <div class="mt-3 space-y-1">
-                                <!-- Account Management -->
-                                <x-responsive-nav-link href="{{ route('profile.show') }}"
-                                                       :active="request()->routeIs('profile.show')">
-                                    {{ __('Profile') }}
-                                </x-responsive-nav-link>
-
-                                <!-- Authentication -->
-                                <form method="POST" action="{{ route('logout') }}" x-data>
-                                    @csrf
-
-                                    <x-responsive-nav-link href="{{ route('logout') }}"
-                                                           @click.prevent="$root.submit();">
-                                        {{ __('Log Out') }}
-                                    </x-responsive-nav-link>
-                                </form>
-                            </div>
                         </div>
-                    </div>
-                @else
-                    <a href="{{ route('login') }}"
-                       class="ml-4 text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Log
-                        in</a>
+                    @else
+                        <a href="{{ route('login') }}"
+                           class="ml-4 text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Log
+                            in</a>
 
-                    @if (Route::has('register'))
-                        <a href="{{ route('register') }}"
-                           class="ml-4 text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Register</a>
-                    @endif
-                @endauth
+                        @if (Route::has('register'))
+                            <a href="{{ route('register') }}"
+                               class="ml-4 text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Register</a>
+                        @endif
+                    @endauth
+                </div>
             </div>
         </div>
-    </div>
     </div>
 </nav>
