@@ -54,7 +54,7 @@
         @endif
 
         <!-- Name -->
-        <div class="col-span-6 sm:col-span-4">
+        <div class="col-span-3">
             <x-label for="name" value="{{ __('Name') }}"/>
             <x-input id="name" type="text" class="mt-1 block w-full" wire:model="state.name" required
                      autocomplete="name"/>
@@ -62,7 +62,7 @@
         </div>
 
         <!-- Email -->
-        <div class="col-span-6 sm:col-span-4">
+        <div class="col-span-3">
             <x-label for="email" value="{{ __('Email') }}"/>
             <x-input id="email" type="email" class="mt-1 block w-full" wire:model="state.email" required
                      autocomplete="username"/>
@@ -87,8 +87,22 @@
             @endif
         </div>
 
+        <!-- Company -->
+        <div class="col-span-3">
+            <x-label for="company_id" value="{{ __('Company') }}"/>
+            <x-combo id="company_id" type="text" class="mt-1 block w-full" wire:model="state.company_id"
+                     required
+                     autocomplete="company_id">
+                <option value="">Select a company</option>
+                @foreach(\App\Models\Company::orderBy('name')->get() as $company)
+                    <option value="{{ $company->id }}">{{ $company->name }}</option>
+                @endforeach
+            </x-combo>
+            <x-input-error for="company_id" class="mt-2"/>
+        </div>
+
         <!-- Company Position -->
-        <div class="col-span-6 sm:col-span-4">
+        <div class="col-span-3">
             <x-label for="company_position" value="{{ __('Position') }}"/>
             <x-input id="company_position" type="text" class="mt-1 block w-full" wire:model="state.company_position"
                      required

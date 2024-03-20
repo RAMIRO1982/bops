@@ -183,4 +183,14 @@ class Company extends Model
     {
         $this->attributes['employees'] = empty($value) ? 0 : $value;
     }
+
+    public function setMultinationalAttribute($value): void
+    {
+        if (empty($value)) {
+            $this->attributes['multinational'] = 0;
+            return;
+        }
+
+        $this->attributes['multinational'] = $value;
+    }
 }

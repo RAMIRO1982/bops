@@ -64,7 +64,7 @@
     }"
     class="max-w-sm w-full h-11"
 >
-    <select x-ref="select" class="w-full h-11"></select>
+    <select x-ref="select" class="w-full h-11" @disabled($disabled ?? false)></select>
 </div>
 <style>
     .select2-container--default .select2-selection--multiple {
