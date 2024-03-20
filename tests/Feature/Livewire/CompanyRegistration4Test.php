@@ -85,7 +85,7 @@ it('When the "Remind me Later" button is clicked, then the form is hidden', func
 });
 
 it('When the "Next" button is clicked and the form is completed, then the form 5 should be shown', function () {
-    // Given a user and an incomplete company with a segment
+    // Given a user and an incomplete company
     $company = \App\Models\Company::factory()->create([
         'active_registration_form' => 4,
         'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
@@ -130,9 +130,9 @@ it('When the "Next" button is clicked and the form is completed, then the form 5
 
 it('When the products field is empty, the user is a seller and the "Next" button is clicked, then the error message should be shown',
     function () {
-        // Given a user and an incomplete company with a segment
+        // Given a user and an incomplete company
         $company = \App\Models\Company::factory()->create([
-            'active_registration_form' => 3,
+            'active_registration_form' => 4,
             'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
             'show_registration_form' => true,
         ]);
@@ -172,9 +172,9 @@ it('When the products field is empty, the user is a seller and the "Next" button
 
 it('When the clients field is empty, the user is a seller and the "Next" button is clicked, then the error message should be shown',
     function () {
-        // Given a user and an incomplete company with a segment
+        // Given a user and an incomplete company
         $company = \App\Models\Company::factory()->create([
-            'active_registration_form' => 3,
+            'active_registration_form' => 4,
             'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
             'show_registration_form' => true,
         ]);

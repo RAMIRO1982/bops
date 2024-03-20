@@ -3,7 +3,9 @@
 namespace App\Livewire;
 
 use App\Livewire\Forms\CompanyRegistrationForm4;
+use App\Models\Client;
 use App\Models\Product;
+use App\Models\Segment;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -14,12 +16,15 @@ class CompanyRegistration4 extends Component
     public $company;
     public $products;
     public $clients;
+    public $segments;
+    public $purchasingSegments;
 
     public function mount(): void
     {
         $this->company = auth()->user()->company;
         $this->showModal = $this->company->showRegistrationForm(4);
         $this->form4->setCompany($this->company);
+
         $this->products = Product::orderBy('description')
             ->get()
             ->map(function ($product) {
@@ -28,7 +33,17 @@ class CompanyRegistration4 extends Component
                     'name' => $product->description,
                 ];
             });
-        $this->clients = $this->company->clients;
+
+        $this->clients = Client::orderBy('name')
+            ->get()
+            ->map(function ($client) {
+                return [
+                    'id' => $client->id,
+                    'name' => addslashes($client->name),
+                ];
+            });
+
+        $this->purchasingSegments = Segment::orderBy('name')->get();
     }
 
     #[On('add-clients')]
@@ -53,6 +68,18 @@ class CompanyRegistration4 extends Component
     public function removeProducts(): void
     {
         $this->form4->removeProducts();
+    }
+
+    #[On('add-purchasing-segments')]
+    public function addPurchasingSegments($id): void
+    {
+        $this->form4->addPurchasingSegment($id);
+    }
+
+    #[On('remove-purchasing-segments')]
+    public function removePurchasingSegments(): void
+    {
+        $this->form4->removePurchasingSegments();
     }
 
     public function storeField(): void

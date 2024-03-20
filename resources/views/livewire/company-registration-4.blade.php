@@ -21,7 +21,19 @@
                         </div>
                     </div>
                 </div>
+            @else
+                <div class="flex">
+                    <div class="w-1/2 mr-4">
+                        <x-label for="purchasing_segments" value="{{ __('Purchasing Segments') }}" required="true"/>
+                        <x-livewire-combobox-multiple :options="$purchasingSegments" name="purchasing-segments"
+                                                      :selected="$form4->purchasing_segments" />
+                        <div>
+                            @error('form4.purchasing_segments') <span class="text-red-500">{{ $message }}</span> @enderror
+                        </div>
+                    </div>
+                </div>
             @endif
+
             @if(auth()->user()->need->type == 'seller')
                 <div class="flex mt-6">
                     <div class="w-1/2 mr-4">

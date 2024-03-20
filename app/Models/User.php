@@ -126,4 +126,9 @@ class User extends Authenticatable implements FilamentUser
     {
         return $this->belongsTo(City::class);
     }
+
+    public function purchasingSegments(): BelongsToMany
+    {
+        return $this->belongsToMany(Segment::class, 'segment_user');
+    }
 }
