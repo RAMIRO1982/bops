@@ -33,7 +33,6 @@ class SupplierRequestForm extends Form
     {
         $this->company = $company;
         $this->purchase_email = $company->purchase_email1;
-        $this->activities = $company->activities->pluck('id')->toArray();
     }
 
     public function save(): void
