@@ -109,7 +109,6 @@
                      autocomplete="company_position"/>
             <x-input-error for="company_position" class="mt-2"/>
         </div>
-
     </x-slot>
 
     <x-slot name="actions">
@@ -117,6 +116,7 @@
             {{ __('Profile stored successfully!') }}
         </x-action-message>
 
+        <span x-data="{}" x-init="@this.on('saved', () => { setTimeout(() => { window.location.reload() }, 2000); })">  </span>
         <x-button wire:loading.attr="disabled" wire:target="photo">
             {{ __('Save') }}
         </x-button>

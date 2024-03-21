@@ -63,6 +63,7 @@ class ProfileCompanyForm extends Form
     public $sales_challenges = [];
     public $certifications = [];
     public $payments = [];
+    public $purchasing_segments = [];
 
     public function setCompany($company): void
     {
@@ -92,6 +93,7 @@ class ProfileCompanyForm extends Form
         $this->sales_challenges = $company->salesChallenges->pluck('id')->toArray();
         $this->certifications = $company->certifications->pluck('id')->toArray();
         $this->payments = $company->payments->pluck('id')->toArray();
+        $this->purchasing_segments = auth()->user()->purchasingSegments->pluck('id')->toArray();
     }
 
     public function updateCompany(): void
@@ -183,6 +185,12 @@ class ProfileCompanyForm extends Form
         foreach ($this->payments as $paymentId) {
             if (!$this->company->payments()->where('payment_id', $paymentId)->exists()) {
                 $this->company->payments()->attach($paymentId);
+            }
+        }
+
+        foreach ($this->purchasing_segments as $segmentId) {
+            if (!auth()->user()->purchasingSegments()->where('segment_id', $segmentId)->exists()) {
+                auth()->user()->purchasingSegments()->attach($segmentId);
             }
         }
     }
@@ -336,6 +344,20 @@ class ProfileCompanyForm extends Form
             $this->company->payments()->attach($id);
             $this->payments = $this->company->payments()->pluck('payments.id')->toArray();
         }
+    }
+
+    public function addPurchasingSegment($id): void
+    {
+        if (!auth()->user()->purchasingSegments()->where('segment_id', $id)->exists()) {
+            auth()->user()->purchasingSegments()->attach($id);
+            $this->purchasing_segments = auth()->user()->purchasingSegments->pluck('id')->toArray();
+        }
+    }
+
+    public function removePurchasingSegments(): void
+    {
+        $this->purchasing_segments = [];
+        auth()->user()->purchasingSegments()->detach();
     }
 
     public function removePayments(): void

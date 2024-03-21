@@ -34,6 +34,7 @@ class ProfileCompany extends Component
     public $salesChallenges;
     public $certifications;
     public $payments;
+    public $purchasingSegments;
 
     public function mount(): void
     {   $this->form->setCompany(auth()->user()->company);
@@ -120,6 +121,8 @@ class ProfileCompany extends Component
                     'name' => $payment->detail,
                 ];
             });
+
+        $this->purchasingSegments = Segment::orderBy('name')->get();
     }
 
     #[On('add-segments')]
@@ -258,6 +261,18 @@ class ProfileCompany extends Component
     public function removePayments(): void
     {
         $this->form->removePayments();
+    }
+
+    #[On('add-purchasing-segments')]
+    public function addPurchasingSegments($id): void
+    {
+        $this->form->addPurchasingSegment($id);
+    }
+
+    #[On('remove-purchasing-segments')]
+    public function removePurchasingSegments(): void
+    {
+        $this->form->removePurchasingSegments();
     }
 
     public function save(): void
