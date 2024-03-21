@@ -48,7 +48,7 @@
                     </div>
                 </div>
             </div>
-            <div class="flex mt-8">
+            <div class="flex mt-6">
                 <div class="w-1/2 mr-4">
                     <x-label for="activities" value="{!! __('The supplier\'s activity') !!}"/>
                     <x-livewire-combobox-multiple :options="$activities" :selected="$form->activities"
@@ -81,6 +81,27 @@
                                 class="block mt-1 w-full" rows="3"/>
                     <div>
                         @error('form.description') <span class="text-danger">{{ $message }}</span> @enderror
+                    </div>
+                </div>
+            </div>
+            <div class="mt-6">
+                <div class="w-full">
+                    <x-label value="{{ __('Tell us who will be able to see the request') }}"/>
+                    <div class="grid gap-6 md:grid-cols-2 mt-1">
+                        <div class="flex items-center ps-4 border border-gray-200 rounded dark:border-gray-700">
+                            <input wire:model.blur="form.network_buyers" id="network_buyers" type="checkbox"
+                                   class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                            <label for="network_buyers"
+                                   class="w-full py-4 ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Network
+                                buyers</label>
+                        </div>
+                        <div class="flex items-center ps-4 border border-gray-200 rounded dark:border-gray-700">
+                            <input wire:model.blur="form.related_suppliers" id="related_suppliers" type="checkbox"
+                                   class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                            <label for="related_suppliers"
+                                   class="w-full py-4 ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Suppliers
+                                that may match the search</label>
+                        </div>
                     </div>
                 </div>
             </div>

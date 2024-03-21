@@ -61,6 +61,9 @@ class SupplierRequestResource extends Resource
                 Forms\Components\Textarea::make('description')
                     ->required()
                     ->columnSpanFull(),
+
+                Forms\Components\Checkbox::make('network_buyers'),
+                Forms\Components\Checkbox::make('related_suppliers'),
             ]);
     }
 

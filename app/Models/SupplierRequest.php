@@ -21,6 +21,8 @@ class SupplierRequest extends Model
         'required_product',
         'purchase_email',
         'request_type',
+        'network_buyers',
+        'related_suppliers',
     ];
 
     public function segment(): BelongsTo

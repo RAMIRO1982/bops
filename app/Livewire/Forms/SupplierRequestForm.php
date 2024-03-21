@@ -29,6 +29,9 @@ class SupplierRequestForm extends Form
     #[Rule('required')]
     public $description;
 
+    public $network_buyers = true;
+    public $related_suppliers = false;
+
     public function setCompany(Company $company): void
     {
         $this->company = $company;
@@ -46,6 +49,8 @@ class SupplierRequestForm extends Form
             'purchase_email' => $this->purchase_email,
             'request_type' => $this->request_type,
             'description' => $this->description,
+            'network_buyers' => $this->network_buyers,
+            'related_suppliers' => $this->related_suppliers,
         ]);
 
         foreach ($this->coverages as $coverageId) {
@@ -56,7 +61,9 @@ class SupplierRequestForm extends Form
             $supplierRequest->activities()->attach($activityId);
         }
 
-        $this->reset();
+        $this->required_product = '';
+        $this->request_type = '';
+        $this->description = '';
 
 //        \Auth::user()->notify(new SentSupplierRequest($supplierRequest));
     }

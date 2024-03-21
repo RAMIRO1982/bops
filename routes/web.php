@@ -14,8 +14,15 @@ use App\Http\Controllers\HomeController;
 |
 */
 
-Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('companies/{company}', [\App\Http\Controllers\CompanyController::class, 'show'])->name('company.show');
+Route::get('/', [HomeController::class, 'index'])
+    ->name('home');
+
+Route::get('companies/{company}', [\App\Http\Controllers\CompanyController::class, 'show'])
+    ->name('company.show');
+
+Route::get('supplier-requests', function () {
+    return 'supplier-requests.index';
+})->name('supplier-requests.index');
 
 Route::middleware([
     'auth:sanctum',

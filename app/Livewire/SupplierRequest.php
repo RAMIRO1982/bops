@@ -78,6 +78,7 @@ class SupplierRequest extends Component
     #[On('show-supplier-request-modal')]
     public function showModal(): void
     {
+        $this->render();
         $this->showModal = true;
     }
 
