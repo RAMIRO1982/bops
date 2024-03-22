@@ -7,7 +7,6 @@ use App\Models\Continent;
 use App\Models\Country;
 use App\Models\Coverage;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Carbon;
 
 class CoverageFactory extends Factory
@@ -23,8 +22,8 @@ class CoverageFactory extends Factory
         ]);
 
         return [
-            'coverageable_type' => array_search($coverageable, Relation::$morphMap),
-            'coverageable_id' => $coverageable::factory(),
+            'coverageable_type' => $coverageable,
+            'coverageable_id' => $coverageable::factory()->create()->id,
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
         ];

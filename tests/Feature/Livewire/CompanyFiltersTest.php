@@ -32,11 +32,11 @@ it('if the user has selected an industry, will appear the segments related to th
         ->assertDispatched('segments-updated');
 });
 
-it('show sails options filters correctly', function () {
-    // Given 3 sails options
+it('show sales options filters correctly', function () {
+    // Given 3 sales options
     $sales = Sale::factory()->count(3)->create();
 
-    // Then the user can see the whole list of sails options
+    // Then the user can see the whole list of sales options
     livewire(\App\Livewire\CompanyFilters::class)
         ->assertSee($sales[0]->detail)
         ->assertSee($sales[1]->detail)
