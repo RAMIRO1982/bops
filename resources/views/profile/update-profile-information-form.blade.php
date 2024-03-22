@@ -89,7 +89,7 @@
 
         <!-- Company -->
         <div class="col-span-3">
-            <x-label for="company_id" value="{{ __('Company') }}"/>
+            <x-label for="company_id" value="{{ __('Company') }}" required="true" />
             <x-combo id="company_id" type="text" class="mt-1 block w-full" wire:model="state.company_id"
                      required
                      autocomplete="company_id">
@@ -105,7 +105,6 @@
         <div class="col-span-3">
             <x-label for="company_position" value="{{ __('Position') }}"/>
             <x-input id="company_position" type="text" class="mt-1 block w-full" wire:model="state.company_position"
-                     required
                      autocomplete="company_position"/>
             <x-input-error for="company_position" class="mt-2"/>
         </div>

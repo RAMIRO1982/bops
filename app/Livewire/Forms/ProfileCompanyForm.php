@@ -81,7 +81,7 @@ class ProfileCompanyForm extends Form
         $this->address = $company->address;
         $this->differential = $company->differential;
         $this->video_link = $company->video_link;
-        $this->industry = $company->segments->first()->industry_id;
+        $this->industry = ($company->segments->count() > 0 ) ? $company->segments->first()->industry_id : null;
         $this->segments = $company->segments->pluck('id')->toArray();
         $this->activities = $company->activities->pluck('id')->toArray();
         $this->locations = $company->locations->pluck('id')->toArray();
