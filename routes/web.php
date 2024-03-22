@@ -20,9 +20,8 @@ Route::get('/', [HomeController::class, 'index'])
 Route::get('companies/{company}', [\App\Http\Controllers\CompanyController::class, 'show'])
     ->name('company.show');
 
-Route::get('supplier-requests', function () {
-    return 'supplier-requests.index';
-})->name('supplier-requests.index');
+Route::get('supplier-requests', [\App\Http\Controllers\SupplierRequestController::class, 'index'])
+    ->name('supplier-requests.index');
 
 Route::middleware([
     'auth:sanctum',
