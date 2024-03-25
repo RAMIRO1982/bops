@@ -21,8 +21,9 @@ class SupplierRequestForm extends Form
     #[Rule(['required', 'email'])]
     public $purchase_email;
 
-    #[Rule('required')]
-    public $segment_id;
+    #[Rule(['required', 'array'])]
+    #[Rule('max:3', as: ' ')]
+    public $segments = [];
     public $activities = [];
     public $request_type;
 
@@ -44,7 +45,6 @@ class SupplierRequestForm extends Form
 
         $supplierRequest = SupplierRequest::create([
             'user_id' => \Auth::id(),
-            'segment_id' => $this->segment_id,
             'required_product' => $this->required_product,
             'purchase_email' => $this->purchase_email,
             'request_type' => $this->request_type,
@@ -59,6 +59,10 @@ class SupplierRequestForm extends Form
 
         foreach ($this->activities as $activityId) {
             $supplierRequest->activities()->attach($activityId);
+        }
+
+        foreach ($this->segments as $segmentId) {
+            $supplierRequest->segments()->attach($segmentId);
         }
 
         $this->required_product = '';
@@ -86,5 +90,15 @@ class SupplierRequestForm extends Form
     public function removeActivities(): void
     {
         $this->activities = [];
+    }
+
+    public function addSegment($id): void
+    {
+        $this->segments[] = $id;
+    }
+
+    public function removeSegments(): void
+    {
+        $this->segments = [];
     }
 }

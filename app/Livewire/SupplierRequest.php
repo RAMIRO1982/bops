@@ -34,7 +34,7 @@ class SupplierRequest extends Component
                 ];
             });
 
-        $this->segments = Segment::orderBy('name')->get();
+        $this->segments = Segment::all();
 
         $this->activities = Activity::orderBy('description')->get()->map(function ($activity) {
             return [
@@ -66,6 +66,18 @@ class SupplierRequest extends Component
     public function removeActivities(): void
     {
         $this->form->removeActivities();
+    }
+
+    #[On('add-segments')]
+    public function addSegments($id): void
+    {
+        $this->form->addSegment($id);
+    }
+
+    #[On('remove-segments')]
+    public function removeSegments(): void
+    {
+        $this->form->removeSegments();
     }
 
     public function save(): void

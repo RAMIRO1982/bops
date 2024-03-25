@@ -36,16 +36,11 @@
                 </div>
                 <div class="w-1/2">
                     <x-label for="segment_id" value="{{ __('Supplier segment') }}" required="true"/>
-                    <x-combo id="segment_id" name="segment_id" wire:model.blur="form.segment_id"
-                             class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1">
-                        <option value="">{{ __('- Please choose an option -') }}</option>
-                        @foreach($segments as $segment)
-                            <option value="{{ $segment->id }}">{{ $segment->name }}</option>
-                        @endforeach
-                    </x-combo>
                     <div>
-                        @error('form.segment_id') <span class="text-red-500">{{ $message }}</span> @enderror
+                        @error('form.segments') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
+                    <x-livewire-combobox-multiple :options="$segments" :selected="$form->segments"
+                                                  name="segments"/>
                 </div>
             </div>
             <div class="flex mt-6">
@@ -78,7 +73,7 @@
                 <div class="w-full">
                     <x-label for="description" value="{{ __('Description') }}" required="true"/>
                     <x-textarea id="description" name="description" wire:model.blur="form.description"
-                                class="block mt-1 w-full" rows="3"/>
+                                class="block mt-1 w-full" rows="2"/>
                     <div>
                         @error('form.description') <span class="text-danger">{{ $message }}</span> @enderror
                     </div>

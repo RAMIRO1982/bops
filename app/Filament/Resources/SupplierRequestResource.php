@@ -44,6 +44,7 @@ class SupplierRequestResource extends Resource
                     ->required()
                     ->maxLength(255),
                 Forms\Components\Select::make('segments')
+                    ->multiple()
                     ->relationship('segments', 'name')
                     ->required(),
                 Forms\Components\Select::make('activities')
@@ -73,9 +74,6 @@ class SupplierRequestResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('user.name')
                     ->searchable()
-                    ->sortable(),
-                Tables\Columns\TextColumn::make('segment.name')
-                    ->numeric()
                     ->sortable(),
                 Tables\Columns\TextColumn::make('request_type')
                     ->searchable(),

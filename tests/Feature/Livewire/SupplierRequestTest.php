@@ -39,8 +39,8 @@ it('When the required_product field is empty, and the "Send request" button is c
             ->assertSet('form.coverages', [$coverages[0]->id])
             ->set('form.purchase_email', 'purchase@email.com')
             ->assertSet('form.purchase_email', 'purchase@email.com')
-            ->set('form.segment_id', $segment->id)
-            ->assertSet('form.segment_id', $segment->id)
+            ->set('form.segments', [$segment->id])
+            ->assertSet('form.segments', [$segment->id])
             ->set('form.activities', [$activities[0]->id])
             ->assertSet('form.activities', [$activities[0]->id])
             ->set('form.request_type', 'regular_purchase')
@@ -71,8 +71,8 @@ it('When the coverage field is empty, and the "Send request" button is clicked, 
             ->assertSet('form.coverages', [])
             ->set('form.purchase_email', 'purchase@email.com')
             ->assertSet('form.purchase_email', 'purchase@email.com')
-            ->set('form.segment_id', $segment->id)
-            ->assertSet('form.segment_id', $segment->id)
+            ->set('form.segments', [$segment->id])
+            ->assertSet('form.segments', [$segment->id])
             ->set('form.activities', [$activities[0]->id])
             ->assertSet('form.activities', [$activities[0]->id])
             ->set('form.request_type', 'regular_purchase')
@@ -103,8 +103,8 @@ it('When the purchase_email field is empty, and the "Send request" button is cli
             ->assertSet('form.coverages', [$coverages[0]->id])
             ->set('form.purchase_email', '')
             ->assertSet('form.purchase_email', '')
-            ->set('form.segment_id', $segment->id)
-            ->assertSet('form.segment_id', $segment->id)
+            ->set('form.segments', [$segment->id])
+            ->assertSet('form.segments', [$segment->id])
             ->set('form.activities', [$activities[0]->id])
             ->assertSet('form.activities', [$activities[0]->id])
             ->set('form.request_type', 'regular_purchase')
@@ -115,7 +115,7 @@ it('When the purchase_email field is empty, and the "Send request" button is cli
             ->assertHasErrors('form.purchase_email');
     });
 
-it('When the segment field is empty, and the "Send request" button is clicked, then an error message should be shown',
+it('When the segments field is empty, and the "Send request" button is clicked, then an error message should be shown',
     function () {
         // Given a user, coverages, and activities
         $user = \App\Models\User::factory()->create();
@@ -135,8 +135,8 @@ it('When the segment field is empty, and the "Send request" button is clicked, t
             ->assertSet('form.coverages', [$coverages[0]->id])
             ->set('form.purchase_email', 'purchase@email.com')
             ->assertSet('form.purchase_email', 'purchase@email.com')
-            ->set('form.segment_id', null)
-            ->assertSet('form.segment_id', null)
+            ->set('form.segments', [])
+            ->assertSet('form.segments', [])
             ->set('form.activities', [$activities[0]->id])
             ->assertSet('form.activities', [$activities[0]->id])
             ->set('form.request_type', 'regular_purchase')
@@ -144,7 +144,7 @@ it('When the segment field is empty, and the "Send request" button is clicked, t
             ->set('form.description', 'Some description')
             ->assertSet('form.description', 'Some description')
             ->call('save')
-            ->assertHasErrors('form.segment_id');
+            ->assertHasErrors('form.segments');
     });
 
 it('When the description field is empty, and the "Send request" button is clicked, then an error message should be shown',
@@ -167,8 +167,8 @@ it('When the description field is empty, and the "Send request" button is clicke
             ->assertSet('form.coverages', [$coverages[0]->id])
             ->set('form.purchase_email', 'purchase@email.com')
             ->assertSet('form.purchase_email', 'purchase@email.com')
-            ->set('form.segment_id', $segment->id)
-            ->assertSet('form.segment_id', $segment->id)
+            ->set('form.segments', [$segment->id])
+            ->assertSet('form.segments', [$segment->id])
             ->set('form.activities', [$activities[0]->id])
             ->assertSet('form.activities', [$activities[0]->id])
             ->set('form.request_type', 'regular_purchase')
@@ -199,8 +199,8 @@ it('When the form is fully fill and the "Send request" button is clicked, then n
             ->assertSet('form.coverages', [$coverages[0]->id])
             ->set('form.purchase_email', 'purchase@email.com')
             ->assertSet('form.purchase_email', 'purchase@email.com')
-            ->set('form.segment_id', $segment->id)
-            ->assertSet('form.segment_id', $segment->id)
+            ->set('form.segments', [$segment->id])
+            ->assertSet('form.segments', [$segment->id])
             ->set('form.activities', [$activities[0]->id])
             ->assertSet('form.activities', [$activities[0]->id])
             ->set('form.request_type', 'regular_purchase')
