@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Models\Segment;
 use App\Models\SupplierRequest;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Carbon;
 
@@ -14,9 +15,8 @@ class SupplierRequestFactory extends Factory
     public function definition(): array
     {
         return [
-            'user_id' => $this->faker->randomNumber(),
-            'segment_id' => function () {
-                return Segment::factory()->create()->id;
+            'user_id' => function () {
+                return User::factory()->create()->id;
             },
             'description' => $this->faker->text(),
             'created_at' => Carbon::now(),

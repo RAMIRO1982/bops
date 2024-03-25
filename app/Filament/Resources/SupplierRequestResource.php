@@ -43,8 +43,8 @@ class SupplierRequestResource extends Resource
                     ->email()
                     ->required()
                     ->maxLength(255),
-                Forms\Components\Select::make('segment_id')
-                    ->relationship('segment', 'name')
+                Forms\Components\Select::make('segments')
+                    ->relationship('segments', 'name')
                     ->required(),
                 Forms\Components\Select::make('activities')
                     ->multiple()

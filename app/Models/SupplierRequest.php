@@ -16,7 +16,6 @@ class SupplierRequest extends Model
 
     protected $fillable = [
         'user_id',
-        'segment_id',
         'description',
         'required_product',
         'purchase_email',
@@ -25,9 +24,9 @@ class SupplierRequest extends Model
         'related_suppliers',
     ];
 
-    public function segment(): BelongsTo
+    public function segments(): BelongsToMany
     {
-        return $this->belongsTo(Segment::class);
+        return $this->belongsToMany(Segment::class);
     }
 
     public function user(): BelongsTo
