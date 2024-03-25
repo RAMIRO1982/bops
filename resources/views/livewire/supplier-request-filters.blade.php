@@ -1,6 +1,12 @@
 <div>
     <div class="flex items-center">
-        <x-input wire:model.debounce.500ms="request_number" class="w-40 mr-4 h-9" placeholder="Request Number"/>
+        <span wire:ignore>
+            <x-company-filter placeholder="Request Number" filter="request_numbers" autocomplete="true">
+                @foreach($this->supplierRequests as $supplierRequest)
+                    <option value="{{ $supplierRequest->id }}">{{ $supplierRequest->id }}</option>
+                @endforeach
+            </x-company-filter>
+        </span>
 
         <span wire:ignore>
             <div class="w-60 mr-4">
@@ -30,7 +36,13 @@
             </x-company-filter>
         </span>
 
-        <x-input wire:model.debounce.500ms="required_product" class="w-40 mr-4 h-9"  placeholder="Product/Service"/>
+        <span wire:ignore>
+            <x-company-filter placeholder="Product/Service" filter="required_products" autocomplete="true">
+                @foreach($this->supplierRequests as $supplierRequest)
+                    <option value="{{ $supplierRequest->required_product }}">{{ $supplierRequest->required_product }}</option>
+                @endforeach
+            </x-company-filter>
+        </span>
 
         <button
             @click="$dispatch('clear-filters')"

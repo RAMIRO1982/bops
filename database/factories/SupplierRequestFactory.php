@@ -2,7 +2,6 @@
 
 namespace Database\Factories;
 
-use App\Models\Segment;
 use App\Models\SupplierRequest;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -21,7 +20,7 @@ class SupplierRequestFactory extends Factory
             'description' => $this->faker->text(),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
-            'required_product' => $this->faker->word(),
+            'required_product' => $this->faker->words(3, true),
             'purchase_email' => $this->faker->safeEmail(),
             'request_type' => $this->faker->randomElement(['urgent_purchase', 'priority_purchase', 'regular_purchase', 'supplier_prospecting', 'market_quotation', 'bidding_process']),
             'network_buyers' => $this->faker->boolean(),

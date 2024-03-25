@@ -12,14 +12,13 @@ use Livewire\Component;
 
 class SupplierRequestFilters extends Component
 {
-    public $request_number = '';
-    public $date_range = '';
+    public $supplierRequests = [];
     public $segments = [];
     public $coverages = [];
-    public $required_product = '';
 
     public function mount(): void
     {
+        $this->supplierRequests = \App\Models\SupplierRequest::where('user_id', auth()->id())->get();
         $this->segments = Segment::orderBy('name')->get();
         $this->coverages = $this->orderCoverage();
     }

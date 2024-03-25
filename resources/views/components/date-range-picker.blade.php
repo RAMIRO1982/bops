@@ -25,6 +25,7 @@
             this.$watch('value', () => {
                 $(this.$refs.picker).data('daterangepicker').setStartDate(this.value[0])
                 $(this.$refs.picker).data('daterangepicker').setEndDate(this.value[1])
+                $dispatch('add-filter', {id: this.value[0] + ' - ' + this.value[1], filter: 'date_ranges', class: ''});
             })
         },
     }"

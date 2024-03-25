@@ -15,7 +15,7 @@ class SupplierRequestTable extends Component
     use WithPagination;
 
     public $request_numbers = [];
-    public $date_range = '';
+    public $date_ranges = [];
     public $segments = [];
     public $coverages = [];
     public $required_products = [];
@@ -44,7 +44,7 @@ class SupplierRequestTable extends Component
     public function clearFilters(): void
     {
         $this->request_numbers = [];
-        $this->date_range = '';
+        $this->date_ranges = [];
         $this->segments = [];
         $this->coverages = [];
         $this->required_products = [];
@@ -56,15 +56,23 @@ class SupplierRequestTable extends Component
             'supplierRequests' => \App\Models\SupplierRequest::with('segments', 'coverages')
                 ->where('user_id', auth()->id())
                 ->when($this->request_numbers, function ($query) {
-                    $query->where('id', $this->request_numbers);
+                    $query->whereIn('id', $this->request_numbers);
                 })
-                ->when($this->date_range, function ($query) {
-                    $dates = explode(' - ', $this->date_range);
-                    $dateRanges = [
-                        \Carbon\Carbon::createFromFormat('d/m/Y', $dates[0])->startOfDay(),
-                        \Carbon\Carbon::createFromFormat('d/m/Y', $dates[1])->endOfDay()
-                    ];
-                    $query->whereBetween('created_at', $dateRanges);
+                ->when($this->date_ranges, function ($query) {
+                    $query->where(function ($query) {
+                        collect($this->date_ranges)->each(function ($dateRange, $i) use ($query) {
+                            $dates = explode(' - ', $dateRange);
+                            $dateRanges = [
+                                \Carbon\Carbon::createFromFormat('d/m/Y', $dates[0])->startOfDay(),
+                                \Carbon\Carbon::createFromFormat('d/m/Y', $dates[1])->endOfDay()
+                            ];
+                            if($i === 0) {
+                                $query->whereBetween('created_at', $dateRanges);
+                            } else {
+                                $query->orWhereBetween('created_at', $dateRanges);
+                            }
+                        });
+                    });
                 })
                 ->when($this->segments, function ($query) {
                     $query->whereHas('segments', function ($query) {
@@ -111,7 +119,15 @@ class SupplierRequestTable extends Component
                     });
                 })
                 ->when($this->required_products, function ($query) {
-                    $query->whereIn('required_product', $this->required_products);
+                    $query->where(function ($query) {
+                        collect($this->required_products)->each(function ($required_product, $i) use ($query) {
+                            if ($i === 0) {
+                                $query->where('required_product', 'LIKE', '%'.$required_product.'%');
+                            } else {
+                                $query->orWhere('required_product', 'LIKE', '%'.$required_product.'%');
+                            }
+                        });
+                    });
                 })
                 ->paginate(5)
         ]);

@@ -16,7 +16,7 @@ return new class extends Migration {
     public function down(): void
     {
         Schema::table('supplier_requests', function (Blueprint $table) {
-            $table->foreignId('segment_id')->constrained();
+            $table->foreignId('segment_id')->nullable()->constrained();
         });
     }
 };

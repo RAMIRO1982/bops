@@ -13,7 +13,7 @@
         class="font-bold">{{ $elementName }}</span>
     <svg xmlns="http://www.w3.org/2000/svg" x-data="{fill: '#000000'}" :fill="fill"
          @mouseenter="fill = 'red'" @mouseleave="fill = '#000000'"
-         @click="show= false; $dispatch('remove-filter', { id: {{ $elementId }}, filter: '{{ $filter }}', class: '{{ $class }}' })"
+         @click="show= false; $dispatch('remove-filter', { id: '{{ $elementId }}', filter: '{{ $filter }}', class: '{{ $class }}' })"
          viewBox="-1.7 0 20.4 20.4" class="cf-icon-svg h-5 w-5 ml-1 focus:bg-red-600">
         <title>Remove {{ $filter }}</title>
         <path

@@ -20,6 +20,7 @@ use App\Models\Payment;
 use App\Models\Product;
 use App\Models\Sale;
 use App\Models\Segment;
+use App\Models\SupplierRequest;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -43,13 +44,21 @@ class CompanyTableSeeder extends Seeder
             'city_id' => $cities[0]->id,
         ]);
 
+        SupplierRequest::factory()->count(3)->create([
+            'user_id' => $users[1]->id,
+        ]);
+
         $users[0]->update([
             'name' => 'Ramiro Rimoldi',
             'email' => 'ramirorimoldi@gmail.com',
             'password' => bcrypt('password'),
         ]);
 
-        $companies->each(function ($company) use ($users, $cities) {
+        $supplierRequests = SupplierRequest::factory()->count(8)->create([
+            'user_id' => $users[0]->id,
+        ]);
+
+        $companies->each(function ($company, $i) use ($users, $cities, $supplierRequests) {
 
             $users->each(function ($user) use ($company) {
                 $company->ratings()->attach($user->id, [
@@ -76,12 +85,13 @@ class CompanyTableSeeder extends Seeder
             $segments = Segment::factory()->count(3)->create([
                 'industry_id' => $industry->id,
             ]);
-            $segments->each(function ($segment) use ($company) {
+            $segments->each(function ($segment) use ($company, $supplierRequests, $i) {
                 $keywords = Keyword::factory()->count(2)->create();
                 $segment->keywords()->attach($keywords[0]);
                 $segment->keywords()->attach($keywords[1]);
 
                 $company->segments()->attach($segment);
+                $supplierRequests[$i]->segments()->attach($segment);
             });
 
             $payments = Payment::factory()->count(3)->create();
@@ -110,7 +120,7 @@ class CompanyTableSeeder extends Seeder
             $company->challenges()->attach($salesChallenges);
         });
 
-        foreach ($companies as $company) {
+        foreach ($companies as $i => $company) {
             if (!isset($cityIndex) || $cityIndex === 1) {
                 $cityIndex = 0;
             } else {
@@ -118,24 +128,26 @@ class CompanyTableSeeder extends Seeder
             }
 
             $company->locations()->attach($cities[$cityIndex]);
-
             $cityCoverage = Coverage::where('coverageable_id', $cities[$cityIndex]->id)
                 ->where('coverageable_type', City::class)
                 ->first();
 
             $company->coverages()->attach($cityCoverage);
+            $supplierRequests[$i]->coverages()->attach($cityCoverage);
 
             $countryCoverage = Coverage::where('coverageable_id', $cities[$cityIndex]->country_id)
                 ->where('coverageable_type', Country::class)
                 ->first();
 
             $company->coverages()->attach($countryCoverage);
+            $supplierRequests[$i]->coverages()->attach($countryCoverage);
 
             $continentCoverage = Coverage::where('coverageable_id', $cities[$cityIndex]->country->continent_id)
                 ->where('coverageable_type', Continent::class)
                 ->first();
 
             $company->coverages()->attach($continentCoverage);
+            $supplierRequests[$i]->coverages()->attach($continentCoverage);
         }
 
         $foundationOne = Foundation::factory()->create([
