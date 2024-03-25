@@ -4,7 +4,6 @@ use function Pest\Livewire\livewire;
 
 it('should have Request Number filter', function () {
 
-
     livewire(\App\Livewire\SupplierRequestFilters::class)
         ->assertSee('request_number');
 });
