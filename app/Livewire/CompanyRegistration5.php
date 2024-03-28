@@ -3,46 +3,30 @@
 namespace App\Livewire;
 
 use App\Livewire\Forms\CompanyRegistrationForm5;
-use App\Models\Challenge;
+use App\Models\Certification;
+use App\Models\Payment;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
 class CompanyRegistration5 extends Component
 {
-    public CompanyRegistrationform5 $form5;
+    public CompanyRegistrationForm5 $form5;
     public $showModal = false;
     public $company;
-    public $businessChallenges;
-    public $purchasingChallenges;
-    public $salesChallenges;
+    public $certifications;
+    public $payments;
 
     public function mount(): void
     {
         $this->company = auth()->user()->company;
         $this->showModal = $this->company->showRegistrationForm(5);
         $this->form5->setCompany($this->company);
-        $this->businessChallenges = Challenge::where('type', 'business')
-            ->get()
-            ->map(function ($challenge) {
+        $this->certifications = Certification::all();
+        $this->payments = Payment::all()
+            ->map(function ($payment) {
                 return [
-                    'id' => $challenge->id,
-                    'name' => $challenge->description,
-                ];
-            });
-        $this->purchasingChallenges = Challenge::where('type', 'purchasing')
-            ->get()
-            ->map(function ($challenge) {
-                return [
-                    'id' => $challenge->id,
-                    'name' => $challenge->description,
-                ];
-            });
-        $this->salesChallenges = Challenge::where('type', 'sales')
-            ->get()
-            ->map(function ($challenge) {
-                return [
-                    'id' => $challenge->id,
-                    'name' => $challenge->description,
+                    'id' => $payment->id,
+                    'name' => $payment->detail,
                 ];
             });
     }
@@ -58,40 +42,28 @@ class CompanyRegistration5 extends Component
         $this->dispatch('next-registration-form')->component(CompanyRegistrationReminder::class);
     }
 
-    #[On('add-business_challenges')]
-    public function addBusinessChallenges($id): void
+    #[On('add-certifications')]
+    public function addCertifications($id): void
     {
-        $this->form5->addBusinessChallenge($id);
+        $this->form5->addCertification($id);
     }
 
-    #[On('remove-business_challenges')]
-    public function removeBusinessChallenges(): void
+    #[On('remove-certifications')]
+    public function removeCertifications(): void
     {
-        $this->form5->removeBusinessChallenges();
+        $this->form5->removeCertifications();
     }
 
-    #[On('add-purchasing_challenges')]
-    public function addPurchasingChallenges($id): void
+    #[On('add-payments')]
+    public function addPayments($id): void
     {
-        $this->form5->addPurchasingChallenge($id);
+        $this->form5->addPayment($id);
     }
 
-    #[On('remove-purchasing_challenges')]
-    public function removePurchasingChallenges(): void
+    #[On('remove-payments')]
+    public function removePayments(): void
     {
-        $this->form5->removePurchasingChallenges();
-    }
-
-    #[On('add-sales_challenges')]
-    public function addSalesChallenges($id): void
-    {
-        $this->form5->addSalesChallenge($id);
-    }
-
-    #[On('remove-sales_challenges')]
-    public function removeSalesChallenges(): void
-    {
-        $this->form5->removeSalesChallenges();
+        $this->form5->removePayments();
     }
 
     public function render()

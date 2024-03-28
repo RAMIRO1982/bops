@@ -1,38 +1,58 @@
 <div>
     <x-dialog-modal wire:model.live="showModal">
-        <x-slot name="title">{{ __('Business needs') }}</x-slot>
+        <x-slot name="title">{{ __('Documentation and administrative information') }}</x-slot>
 
         <x-slot name="content">
             <div class="flex">
                 <div class="w-1/2 mr-4">
-                    <x-label for="business_challenges" value="{{ __('Business challenges and opportunities') }}"
+                    <x-label for="certifications" value="{{ __('Certifications') }}"
                              required="true"/>
-                    <x-livewire-combobox-multiple :options="$businessChallenges" :selected="$form5->business_challenges"
-                                                  name="business_challenges"/>
+                    <x-livewire-combobox-multiple :options="$certifications" :selected="$form5->certifications"
+                                                  name="certifications"/>
                     <div>
-                        @error('form5.business_challenges') <span class="text-red-500">{{ $message }}</span> @enderror
+                        @error('form5.certifications') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="w-1/2">
-                    @if(auth()->user()->need->type == 'buyer')
-                        <x-label for="purchasing_challenges"
-                                 value="{{ __('Purchasing team challenges and opportunities') }}"
-                                 required="true"/>
-                        <x-livewire-combobox-multiple :options="$purchasingChallenges" :selected="$form5->purchasing_challenges"
-                                                      name="purchasing_challenges"/>
-                        <div>
-                            @error('form5.purchasing_challenges') <span
-                                class="text-red-500">{{ $message }}</span> @enderror
-                        </div>
-                    @else
-                        <x-label for="sales_challenges"
-                                 value="{{ __('Sales team challenges and opportunities') }}" required="true"/>
-                        <x-livewire-combobox-multiple :options="$salesChallenges" :selected="$form5->sales_challenges"
-                                                      name="sales_challenges"/>
-                        <div>
-                            @error('form5.sales_challenges') <span class="text-red-500">{{ $message }}</span> @enderror
-                        </div>
-                    @endif
+                    <x-label for="sales" value="{{ __('Last year sales (USD)') }}"/>
+                    <x-input id="sales" name="sales" wire:model.blur="form5.sales"
+                             class="block mt-1 w-full" type="number" wire:change.debounce.500ms="storeField"/>
+                    <div>
+                        @error('form5.sales') <span class="text-red-500">{{ $message }}</span> @enderror
+                    </div>
+                </div>
+            </div>
+            <div class="flex mt-8">
+                <div class="w-1/2 mr-4">
+                    <x-label for="employees" value="{{ __('Number of employees') }}"/>
+                    <x-input id="employees" name="employees" wire:model.blur="form5.employees"
+                             class="block mt-1 w-full" type="number" wire:change.debounce.500ms="storeField"/>
+                    <div>
+                        @error('form5.employees') <span class="text-red-500">{{ $message }}</span> @enderror
+                    </div>
+                </div>
+                <div class="w-1/2">
+                    <x-label for="payments" value="{{ __('Payment terms') }}"/>
+                    <x-livewire-combobox-multiple :options="$payments" :selected="$form5->payments"
+                                                  name="payments"/>
+                    <div>
+                        @error('form5.payments') <span class="text-red-500">{{ $message }}</span> @enderror
+                    </div>
+                </div>
+            </div>
+            <div class="flex mt-8">
+                <div class="w-1/2">
+                    <x-label for="public" value="{{ __('Company type') }}"/>
+                    <x-combo id="public" name="public" wire:model.blur="form5.public"
+                             class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1"
+                             wire:change.debounce.500ms="storeField">
+                        <option value="">{{ __('- Please choose an option -') }}</option>
+                        <option value="1">Public</option>
+                        <option value="0">Private</option>
+                    </x-combo>
+                    <div>
+                        @error('form5.public') <span class="text-red-500">{{ $message }}</span> @enderror
+                    </div>
                 </div>
             </div>
         </x-slot>

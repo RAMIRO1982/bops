@@ -71,7 +71,7 @@
                     </div>
                 </div>
                 <div class="w-1/2">
-                    <x-label for="tax_id" value="{{ __('Tax ID') }}" required="true"/>
+                    <x-label for="tax_id" value="{{ __('Tax ID') }}"/>
                     <x-input id="tax_id" name="tax_id" wire:model.blur="form2.tax_id" class="block mt-1 w-full"
                              wire:change.debounce.500ms="storeField"/>
                     <div>
