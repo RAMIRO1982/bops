@@ -51,13 +51,6 @@
                 <x-input-error for="form.segments" class="mt-2"/>
             </div>
 
-            @if(auth()->user()->need->type === 'buyer')
-                <div class="col-span-3">
-                    <x-label for="purchasing_segments" value="{{ __('Purchasing Segments') }}"/>
-                    <x-livewire-combobox-multiple :options="$purchasingSegments" name="purchasing-segments"
-                                                  :selected="$form->purchasing_segments" />
-                </div>
-            @endif
             <div class="col-span-3">
                 <x-label for="activities" value="{{ __('Activities') }}" />
                 <x-livewire-combobox-multiple :options="$activities" :selected="$form->activities" name="activities" :disabled="auth()->id() !== auth()->user()->company->user_id" />
@@ -86,26 +79,6 @@
                 <x-label for="clients" value="{{ __('Clients') }}" />
                 <x-livewire-combobox-multiple :options="$clients" :selected="$form->clients" name="clients" :disabled="auth()->id() !== auth()->user()->company->user_id" />
                 <x-input-error for="form.clients" class="mt-2"/>
-            </div>
-
-            <div class="col-span-3">
-                <x-label for="business_challenges" value="{{ __('Business challenges and opportunities') }}"/>
-                <x-livewire-combobox-multiple :options="$businessChallenges" :selected="$form->business_challenges" name="business_challenges" :disabled="auth()->id() !== auth()->user()->company->user_id" />
-                <x-input-error for="form.business_challenges" class="mt-2"/>
-            </div>
-
-            <div class="col-span-3">
-                <x-label for="purchasing_challenges"
-                         value="{{ __('Purchasing team challenges and opportunities') }}"/>
-                <x-livewire-combobox-multiple :options="$purchasingChallenges" :selected="$form->purchasing_challenges" name="purchasing_challenges" :disabled="auth()->id() !== auth()->user()->company->user_id" />
-                <x-input-error for="form.purchasing_challenges" class="mt-2"/>
-            </div>
-
-            <div class="col-span-3">
-                <x-label for="sales_challenges"
-                         value="{{ __('Sales team challenges and opportunities') }}"/>
-                <x-livewire-combobox-multiple :options="$salesChallenges" :selected="$form->sales_challenges" name="sales_challenges" :disabled="auth()->id() !== auth()->user()->company->user_id" />
-                <x-input-error for="form.sales_challenges" class="mt-2"/>
             </div>
 
             <div class="col-span-3">

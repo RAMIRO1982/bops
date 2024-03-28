@@ -128,6 +128,18 @@
             </x-combo>
             <x-input-error for="department_id" class="mt-2"/>
         </div>
+
+        @if(auth()->user()->need->type === 'buyer')
+            <div class="col-span-3">
+                <x-label for="purchasing_segments" value="{{ __('Purchasing Segments') }}"/>
+                @php
+                    $segments = \App\Models\Segment::orderBy('name')->get();
+                    $purchasingSegments = auth()->user()->purchasingSegments->pluck('id')->toArray();
+                @endphp
+                <x-livewire-combobox-multiple :options="$segments" name="purchasing-segments"
+                                              :selected="$purchasingSegments" />
+            </div>
+        @endif
     </x-slot>
 
     <x-slot name="actions">

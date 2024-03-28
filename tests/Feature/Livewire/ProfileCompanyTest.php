@@ -39,29 +39,6 @@ it('When the user is not the company owner, then he should not be able to change
         ->assertSee('input disabled');
 });
 
-it('When the user is a buyer, then he should be able to see the purchasing segments', function () {
-    // Given a buyer user and a company
-
-    $needs = \App\Models\Need::factory()->create([
-        'type' => 'buyer',
-    ]);
-
-    $user = \App\Models\User::factory()->create([
-        'need_id' => $needs->id,
-    ]);
-
-    $company = \App\Models\Company::factory()->create();
-
-    $user->company_id = $company->id;
-
-    actingAs($user);
-
-    // Then the user can see the purchasing segments
-    livewire(\App\Livewire\ProfileCompany::class)
-        ->assertSee('purchasing_segments');
-});
-
-
 //
 //it('When the required_product field is empty, and the "Send request" button is clicked, then an error message should be shown',
 //    function () {
