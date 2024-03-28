@@ -35,7 +35,8 @@ class User extends Authenticatable implements FilamentUser
         'company_id',
         'need_id',
         'city_id',
-        'company_position',
+        'position_id',
+        'department_id',
     ];
 
     /**
@@ -73,43 +74,9 @@ class User extends Authenticatable implements FilamentUser
         return $this->belongsToMany(Company::class, 'ratings')->withPivot('rating');
     }
 
-    public function canAccessPanel(Panel $panel): bool
-    {
-//        return str_ends_with($this->email, '@yourdomain.com') && $this->hasVerifiedEmail();
-        return in_array($this->email, ['ramirorimoldi@gmail.com', 'andresf.rojasl@gmail.com']);
-    }
-
-    public static function getCompanyRating(Company $company): mixed
-    {
-        if (auth()->check()) {
-            $rating = Rating::where('company_id', $company->id)
-                ->where('user_id', auth()->id())
-                ->first();
-        }
-
-        return isset($rating) ? $rating->rating : null;
-    }
-
     public function supplierRequests(): BelongsToMany
     {
         return $this->belongsToMany(SupplierRequest::class);
-    }
-
-    public function receivedSupplierRequests(): \Illuminate\Database\Eloquent\Collection
-    {
-        return User::with('supplierRequests')
-            ->whereHas('supplierRequests', function ($query) {
-                $query->whereNot('user_id', $this->id)
-                    ->where('segment_user.created_at', '>=', now()->subDays(7));
-            })
-            ->get();
-    }
-
-    public function sentSupplierRequests(): \Illuminate\Database\Eloquent\Collection
-    {
-        return $this->supplierRequests()
-            ->where('segment_user.created_at', '>=', now()->subDays(7))
-            ->get();
     }
 
     public function company(): BelongsTo
@@ -130,5 +97,49 @@ class User extends Authenticatable implements FilamentUser
     public function purchasingSegments(): BelongsToMany
     {
         return $this->belongsToMany(Segment::class, 'segment_user');
+    }
+
+    public function department(): BelongsTo
+    {
+        return $this->belongsTo(Department::class);
+    }
+
+    public function position(): BelongsTo
+    {
+        return $this->belongsTo(Position::class);
+    }
+
+    public function canAccessPanel(Panel $panel): bool
+    {
+//        return str_ends_with($this->email, '@yourdomain.com') && $this->hasVerifiedEmail();
+        return in_array($this->email, ['ramirorimoldi@gmail.com', 'andresf.rojasl@gmail.com']);
+    }
+
+    public static function getCompanyRating(Company $company): mixed
+    {
+        if (auth()->check()) {
+            $rating = Rating::where('company_id', $company->id)
+                ->where('user_id', auth()->id())
+                ->first();
+        }
+
+        return isset($rating) ? $rating->rating : null;
+    }
+
+    public function receivedSupplierRequests(): \Illuminate\Database\Eloquent\Collection
+    {
+        return User::with('supplierRequests')
+            ->whereHas('supplierRequests', function ($query) {
+                $query->whereNot('user_id', $this->id)
+                    ->where('segment_user.created_at', '>=', now()->subDays(7));
+            })
+            ->get();
+    }
+
+    public function sentSupplierRequests(): \Illuminate\Database\Eloquent\Collection
+    {
+        return $this->supplierRequests()
+            ->where('segment_user.created_at', '>=', now()->subDays(7))
+            ->get();
     }
 }

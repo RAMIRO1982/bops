@@ -103,10 +103,30 @@
 
         <!-- Company Position -->
         <div class="col-span-3">
-            <x-label for="company_position" value="{{ __('Position') }}"/>
-            <x-input id="company_position" type="text" class="mt-1 block w-full" wire:model="state.company_position"
-                     autocomplete="company_position"/>
-            <x-input-error for="company_position" class="mt-2"/>
+            <x-label for="position_id" value="{{ __('Company Position') }}"/>
+            <x-combo id="position_id" type="text" class="mt-1 block w-full" wire:model="state.position_id"
+                     required
+                     autocomplete="position_id">
+                <option value="">Select a position</option>
+                @foreach(\App\Models\Position::orderBy('name')->get() as $position)
+                    <option value="{{ $position->id }}">{{ $position->name }}</option>
+                @endforeach
+            </x-combo>
+            <x-input-error for="position_id" class="mt-2"/>
+        </div>
+
+        <!-- Company Department -->
+        <div class="col-span-3">
+            <x-label for="department_id" value="{{ __('Company Department') }}"/>
+            <x-combo id="department_id" type="text" class="mt-1 block w-full" wire:model="state.department_id"
+                     required
+                     autocomplete="department_id">
+                <option value="">Select a department</option>
+                @foreach(\App\Models\Department::orderBy('name')->get() as $department)
+                    <option value="{{ $department->id }}">{{ $department->name }}</option>
+                @endforeach
+            </x-combo>
+            <x-input-error for="department_id" class="mt-2"/>
         </div>
     </x-slot>
 

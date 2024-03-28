@@ -20,7 +20,6 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
         Validator::make($input, [
             'name' => ['required', 'string', 'max:255'],
             'company_id' => ['required'],
-            'company_position' => ['string', 'max:255'],
             'email' => ['required', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
             'photo' => ['nullable', 'mimes:jpg,jpeg,png', 'max:1024'],
         ])->validateWithBag('updateProfileInformation');
@@ -36,8 +35,9 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
             $user->forceFill([
                 'name' => $input['name'],
                 'email' => $input['email'],
-                'company_position' => $input['company_position'],
                 'company_id' => $input['company_id'],
+                'position_id' => $input['position_id'],
+                'department_id' => $input['department_id'],
             ])->save();
         }
     }
@@ -53,8 +53,9 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
             'name' => $input['name'],
             'email' => $input['email'],
             'email_verified_at' => null,
-            'company_position' => $input['company_position'],
             'company_id' => $input['company_id'],
+            'position_id' => $input['position_id'],
+            'department_id' => $input['department_id'],
         ])->save();
 
         $user->sendEmailVerificationNotification();

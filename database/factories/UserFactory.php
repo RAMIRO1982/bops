@@ -4,7 +4,9 @@ namespace Database\Factories;
 
 use App\Models\City;
 use App\Models\Company;
+use App\Models\Department;
 use App\Models\Need;
+use App\Models\Position;
 use App\Models\Team;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -42,7 +44,12 @@ class UserFactory extends Factory
             'need_id' => function () {
                 return Need::factory()->create()->id;
             },
-            'company_position' => $this->faker->jobTitle,
+            'position_id' => function () {
+                return Position::factory()->create()->id;
+            },
+            'department_id' => function () {
+                return Department::factory()->create()->id;
+            }
         ];
     }
 
