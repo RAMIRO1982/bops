@@ -89,6 +89,7 @@
                             <label for="network_buyers"
                                    class="w-full py-4 ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Network
                                 buyers</label>
+                            @error('form.network_buyers')<div><span class="text-danger">{{ $message }}</span></div> @enderror
                         </div>
                         <div class="flex items-center ps-4 border border-gray-200 rounded dark:border-gray-700">
                             <input wire:model.blur="form.related_suppliers" id="related_suppliers" type="checkbox"
@@ -96,6 +97,7 @@
                             <label for="related_suppliers"
                                    class="w-full py-4 ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Suppliers
                                 that may match the search</label>
+                            @error('form.related_suppliers')<div><span class="text-danger">{{ $message }}</span></div>@enderror
                         </div>
                     </div>
                 </div>

@@ -33,6 +33,18 @@ class SupplierRequestForm extends Form
     public $network_buyers = true;
     public $related_suppliers = false;
 
+    public function boot(): void
+    {
+        $this->withValidator(function ($validator) {
+            $validator->after(function ($validator) {
+                if (!$this->network_buyers && !$this->related_suppliers) {
+                    $validator->errors()->add('network_buyers', 'Choose at least one option.');
+                    $validator->errors()->add('related_suppliers', 'Choose at least one option.');
+                }
+            });
+        });
+    }
+
     public function setCompany(Company $company): void
     {
         $this->company = $company;
