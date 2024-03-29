@@ -10,6 +10,7 @@ use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use phpDocumentor\Reflection\DocBlock\Tags\Author;
 
 class SuggestionsRelationManager extends RelationManager
 {
@@ -37,6 +38,8 @@ class SuggestionsRelationManager extends RelationManager
                     ->options(['' => '- Please choose an option -'] + RequestSuggestion::getKnowTypes()),
 
                 Forms\Components\Textarea::make('description'),
+
+                Forms\Components\Hidden::make('user_id')->default(auth()->id()),
             ]);
     }
 
