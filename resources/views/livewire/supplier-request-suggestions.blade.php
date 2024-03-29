@@ -13,11 +13,11 @@
         </x-slot>
 
         <x-slot name="content">
-            <div class="grid grid-cols-2 gap-4">
-                <div class="border-r pr-2 text-left overflow-y-auto h-96">
+            <div class="grid grid-cols-2 gap-2">
+                <div>
                     <p class="text-lg text-gray-600 font-bold text-center mb-3 bg-gray-300">{{ __('Request Details') }}</p>
-                    <div>
-                        <p class="text-base text-gray-600 font-bold text-center">{{ auth()->user()->name }}
+                    <div class="border-r pr-2 text-left overflow-y-auto h-96">
+                        <p class="text-base text-gray-600 font-bold text-center mt-2">{{ auth()->user()->name }}
                             - {{ auth()->user()->company->name }}</p>
                         <ul class="list-disc mt-3 space-y-3 pl-5">
                             @if(!empty($supplierRequest->required_product))
@@ -51,8 +51,8 @@
                     </div>
                 </div>
                 <div class="text-left">
+                    <p class="text-lg text-gray-600 font-bold text-center mb-3 bg-gray-300">{{ __('Supplier information') }}</p>
                     <div class="overflow-y-auto h-96 overflow-x-clip">
-                        <p class="text-lg text-gray-600 font-bold text-center mb-3 bg-gray-300">{{ __('Supplier information') }}</p>
                         @foreach($suggestions as $suggestion)
                             <ul class="list-disc mt-3 space-y-3 pl-5">
                                 @if(!empty($suggestion->company))
@@ -98,13 +98,11 @@
                             </ul>
                         @endforeach
                     </div>
-                    <div class="bottom-0 mt-3">
-                        {{ $suggestions->links() }}
-                    </div>
-
                 </div>
             </div>
         </x-slot>
-        <x-slot name="footer"></x-slot>
+        <x-slot name="footer">
+            <div class="w-80">{{ $suggestions->links() }}</div>
+        </x-slot>
     </x-dialog-modal>
 </div>

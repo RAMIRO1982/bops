@@ -63,8 +63,7 @@
 
                 <div class="hidden sm:flex sm:items-center md:ml-4">
                     @auth
-                        <!-- Request Notifications -->
-                        <livewire:show-notification/>
+                        <livewire:show-notifications/>
 
                         <!-- Settings Dropdown -->
                         <div class="relative">

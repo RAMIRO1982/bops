@@ -80,8 +80,6 @@ class SupplierRequestForm extends Form
         $this->required_product = '';
         $this->request_type = '';
         $this->description = '';
-
-//        \Auth::user()->notify(new SentSupplierRequest($supplierRequest));
     }
 
     public function addCoverage($id): void

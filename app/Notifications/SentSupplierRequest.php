@@ -30,8 +30,8 @@ class SentSupplierRequest extends Notification
      */
     public function via(object $notifiable): array
     {
-        return ['mail', 'database'];
-//        return ['database'];
+//        return ['mail', 'database'];
+        return ['database'];
     }
 
     /**
@@ -56,8 +56,10 @@ class SentSupplierRequest extends Notification
     {
         return [
             'supplier_request_id' => $this->supplierRequest->id,
-            'segment' => $this->supplierRequest->segment->name,
-            'description' => $this->supplierRequest->description,
+            'user' => $this->supplierRequest->user->name,
+            'company' => $this->supplierRequest->user->company->name,
+            'required_product' => $this->supplierRequest->required_product,
+            'request_type' => $this->supplierRequest->request_type,
         ];
     }
 }
