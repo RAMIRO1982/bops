@@ -46,8 +46,9 @@
                                 </td>
                             </tr>
                         @empty
-                            <p class="text-base text-gray-600 font-bold text-center mt-2">### {{ __('No Requests') }}
-                                ###</p>
+                            <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 text-center space-x-2">
+                                <td colspan="5" class="text-center">{{ __('No Notifications') }}</td>
+                            </tr>
                         @endforelse
                         </tbody>
                     </table>
