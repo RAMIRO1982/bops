@@ -18,6 +18,7 @@ use App\Models\Keyword;
 use App\Models\Need;
 use App\Models\Payment;
 use App\Models\Product;
+use App\Models\RequestSuggestion;
 use App\Models\Sale;
 use App\Models\Segment;
 use App\Models\SupplierRequest;
@@ -57,6 +58,13 @@ class CompanyTableSeeder extends Seeder
         $supplierRequests = SupplierRequest::factory()->count(8)->create([
             'user_id' => $users[0]->id,
         ]);
+
+        $supplierRequests->each(function ($supplierRequest) use ($users) {
+            RequestSuggestion::factory()->count(3)->create([
+                'supplier_request_id' => $supplierRequest->id,
+                'user_id' => $users[1]->id,
+            ]);
+        });
 
         $companies->each(function ($company, $i) use ($users, $cities, $supplierRequests) {
 
@@ -100,8 +108,9 @@ class CompanyTableSeeder extends Seeder
             });
 
             $activities = Activity::factory()->count(2)->create();
-            $activities->each(function ($activity) use ($company) {
+            $activities->each(function ($activity) use ($company, $supplierRequests, $i) {
                 $company->activities()->attach($activity);
+                $supplierRequests[$i]->activities()->attach($activity);
             });
 
             $businessChallenges = Challenge::factory()->create([

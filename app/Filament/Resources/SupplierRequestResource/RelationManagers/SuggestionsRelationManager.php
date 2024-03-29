@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\SupplierRequestResource\RelationManagers;
 
+use App\Models\RequestSuggestion;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\RelationManagers\RelationManager;
@@ -33,12 +34,7 @@ class SuggestionsRelationManager extends RelationManager
                     ->maxLength(255),
 
                 Forms\Components\Select::make('known')
-                    ->options([
-                        '' => '- Please choose an option -',
-                        'supplier' => 'I have had it as a supplier',
-                        'colleagues' => 'Colleagues recommended it to me',
-                        'ads' => 'Advertising, social networks or business fairs',
-                    ]),
+                    ->options(['' => '- Please choose an option -'] + RequestSuggestion::getKnowTypes()),
 
                 Forms\Components\Textarea::make('description'),
             ]);

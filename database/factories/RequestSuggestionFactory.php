@@ -13,15 +13,20 @@ class RequestSuggestionFactory extends Factory
     public function definition(): array
     {
         return [
-            'created_at' => Carbon::now(),
-            'updated_at' => Carbon::now(),
-            'supplier_request_id' => $this->faker->randomNumber(),
+            'supplier_request_id' => function () {
+                return \App\Models\SupplierRequest::factory()->create()->id;
+            },
+            'user_id' => function () {
+                return \App\Models\User::factory()->create()->id;
+            },
             'company' => $this->faker->company(),
             'phone' => $this->faker->phoneNumber(),
             'email' => $this->faker->unique()->safeEmail(),
-            'website' => $this->faker->word(),
-            'known' => $this->faker->word(),
+            'website' => $this->faker->url,
+            'known' => $this->faker->randomElement(['supplier', 'colleagues', 'ads']),
             'description' => $this->faker->text(),
+            'created_at' => Carbon::now(),
+            'updated_at' => Carbon::now(),
         ];
     }
 }

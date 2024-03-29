@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class RequestSuggestion extends Model
 {
@@ -11,6 +12,7 @@ class RequestSuggestion extends Model
 
     protected $fillable = [
         'supplier_request_id',
+        'user_id',
         'company',
         'phone',
         'email',
@@ -18,4 +20,19 @@ class RequestSuggestion extends Model
         'known',
         'description',
     ];
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public static function getKnowTypes(): array
+    {
+        return [
+            'supplier' => 'I have had it as a supplier',
+            'colleagues' => 'Colleagues recommended it to me',
+            'ads' => 'Advertising, social networks or business fairs',
+        ];
+    }
+
 }

@@ -4,20 +4,20 @@
             <thead
                 class="text-xs text-gray-700 uppercase bg-gray-300 dark:bg-gray-700 dark:text-gray-400">
             <tr>
-                <th scope="col" class="px-6 py-3 w-60">{{ __('Request Number') }}</th>
-                <th scope="col" class="px-6 py-3 w-60">{{ __('Date') }}</th>
-                <th scope="col" class="px-6 py-3 text-left">{{ __('Segment') }}</th>
-                <th scope="col" class="px-6 py-3 text-left">{{ __('Coverage') }}</th>
-                <th scope="col" class="px-6 py-3">{{ __('Product/Service') }}</th>
-                <th scope="col" class="px-6 py-3">{{ __('Answers') }}</th>
+                <th scope="col" class="py-3 w-36">{{ __('Request Number') }}</th>
+                <th scope="col" class="py-3 w-36">{{ __('Date') }}</th>
+                <th scope="col" class="py-3 pl-6 text-left">{{ __('Segment') }}</th>
+                <th scope="col" class="py-3 pl-6 text-left">{{ __('Coverage') }}</th>
+                <th scope="col" class="py-3">{{ __('Product/Service') }}</th>
+                <th scope="col" class="py-3 w-36">{{ __('Answers') }}</th>
             </tr>
             </thead>
             <tbody>
             @forelse($supplierRequests as $i => $supplierRequest)
                 <tr class="border-b dark:bg-gray-800 dark:border-gray-700 {{ $i % 2 ? 'bg-white ' : 'bg-gray-50' }}"
                     wire:key="{{ $supplierRequest->id }}">
-                    <td class="px-6 py-4 mr-5 font-medium text-gray-900 whitespace-nowrap dark:text-white truncate capitalize">{{ $supplierRequest->id }}</td>
-                    <td class="px-6 py-4 ml-6 overflow-auto">{{ $supplierRequest->created_at->format('d/m/Y') }}</td>
+                    <td class="py-2 font-medium text-gray-900">{{ $supplierRequest->id }}</td>
+                    <td class="py-2">{{ $supplierRequest->created_at->format('d/m/Y') }}</td>
                     <td class="px-6 py-4 text-left">
                         <ul class="list-disc text-left">
                             @foreach($supplierRequest->segments as $segment)
@@ -38,15 +38,7 @@
                     </td>
                     <td class="px-6 py-4 ml-6 overflow-auto">{{ $supplierRequest->required_product }}</td>
                     <td>
-                        <button type="button"
-                                class="inline-flex items-center px-5 py-2.5 text-sm font-medium text-center text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
-                            Messages
-                            <span
-                                class="inline-flex items-center justify-center w-4 h-4 ms-2 text-xs font-semibold text-blue-800 bg-blue-200 rounded-full">
-                                {{ $supplierRequest->suggestions->count() }}
-                            </span>
-                        </button>
-
+                        <livewire:supplier-request-suggestions :supplierRequest="$supplierRequest" wire:key="{{ $supplierRequest->id }}"/>
                     </td>
                 </tr>
             @empty

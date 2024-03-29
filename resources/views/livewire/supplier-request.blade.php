@@ -57,12 +57,9 @@
                     <x-combo id="request_type" name="request_type" wire:model.blur="form.request_type"
                              class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1">
                         <option value="">{{ __('- Please choose an option -') }}</option>
-                        <option value="urgent_purchase">{{ __('Urgent purchase') }}</option>
-                        <option value="priority_purchase">{{ __('Priority purchase') }}</option>
-                        <option value="regular_purchase">{{ __('Regular purchase') }}</option>
-                        <option value="supplier_prospecting">{{ __('Supplier prospecting') }}</option>
-                        <option value="market_quotation">{{ __('Market price quotation') }}</option>
-                        <option value="bidding_process">{{ __('Bidding process') }}</option>
+                        @foreach(\App\Models\SupplierRequest::getRequestTypes() as $value => $requestType)
+                            <option value="{{$value}}">{{ __($requestType) }}</option>
+                        @endforeach
                     </x-combo>
                     <div>
                         @error('form.request_type')<span class="text-red-500">{{ $message }}</span> @enderror
