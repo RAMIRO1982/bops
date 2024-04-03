@@ -9,9 +9,17 @@ use Livewire\Component;
 
 class IndustrySegmentsRegistration extends Component
 {
+    public $industry_id = '';
     public $segmentOptions = [];
 
-    #[On('change-industry')]
+    public function mount(): void
+    {
+        if(!empty($this->industry_id)) {
+            $this->segmentOptions = Segment::query()->industry($this->industry_id)->orderBy('name')->get();
+        }
+    }
+
+    #[On('change-industry-id')]
     public function updateSegments($industryId): void
     {
         if ($industryId === '') {

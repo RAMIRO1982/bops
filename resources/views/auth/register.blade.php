@@ -18,7 +18,7 @@
                 </div>
                 <div class="w-1/2">
                     <x-label for="email" value="{{ __('Email') }}" required="true"/>
-                    <x-input id="email" type="email" name="email" :value="old('email')"
+                    <x-input id="email" type="text" name="email" :value="old('email')"
                              class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1 block"/>
                     <div>
                         @error('email') <span class="text-red-500">{{ $message }}</span> @enderror
@@ -29,7 +29,7 @@
             <div class="flex mt-4">
                 <div class="w-1/2 mr-4">
                     <x-label for="city" value="{{ __('City') }}" required="true"/>
-                    <x-simple-combo-with-autocomple :placeholder="__('- Please choose an option -')" name="city">
+                    <x-simple-combo-with-autocomple :placeholder="__('- Please choose an option -')" name="city" :value="old('city')">
                         @foreach(\App\Models\City::with("country")->orderBy('name')->get() as $city)
                             <option value="{{ $city->id }}">{{ $city->getNameWithCountry() }}</option>
                         @endforeach
@@ -40,22 +40,24 @@
                 </div>
                 <div class="w-1/2">
                     <x-label for="company" value="{{ __('Company') }}" required="true"/>
-                    <livewire:company-registration/>
+                    <livewire:company-registration :company_id="old('company_id')" :company_name="old('company_name')"/>
                     <div>
-                        @error('company') <span class="text-red-500">{{ $message }}</span> @enderror
+                        @error('company_name') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
             </div>
 
-            <livewire:industry-segments-registration/>
+            <livewire:industry-segments-registration :industry_id="old('industry_id')"/>
 
             <div class="flex mt-4">
                 <div class="w-1/2">
-                    <x-label for="needs" value="{{ __('How can BOPS help you?') }}"/>
+                    <x-label for="needs" value="{{ __('How can BOPS help you?') }}" required="true"/>
                     <x-combo id="needs" name="needs" class="w-full">
                         <option value="">{{ __('- Please choose an option -') }}</option>
                         @foreach(\App\Models\Need::orderBy('description')->get() as $need)
-                            <option value="{{ $need->id }}">{{ $need->description }}</option>
+                            <option value="{{ $need->id }}" {{ !is_null(old('needs')) && old('needs') == $need->id ? 'selected' : '' }}>
+                                {{ $need->description }}
+                            </option>
                         @endforeach
                     </x-combo>
                     <div>
@@ -66,7 +68,7 @@
 
             <div class="flex mt-4">
                 <div class="w-1/2 mr-4">
-                    <x-label for="password" value="{{ __('Password') }}"/>
+                    <x-label for="password" value="{{ __('Password') }}" required="true"/>
                     <x-input id="password" type="password" name="password"
                              class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1 block"/>
                     <div>
@@ -75,7 +77,7 @@
                 </div>
 
                 <div class="w-1/2">
-                    <x-label for="password_confirmation" value="{{ __('Confirm Password') }}"/>
+                    <x-label for="password_confirmation" value="{{ __('Confirm Password') }}" required="true"/>
                     <x-input id="password_confirmation" type="password" name="password_confirmation"
                              class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1 block"/>
                     <div>

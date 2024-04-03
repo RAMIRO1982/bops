@@ -73,7 +73,7 @@
     }"
     class="max-w-sm w-full h-11"
 >
-    <input type="hidden" name="{{ $name }}" id="{{ $name }}">
+    <input type="hidden" name="{{ $name }}" id="{{ $name }}" value="{{ implode(',', $selected) }}">
     <select x-ref="select" class="w-full h-11"></select>
 </div>
 <style>

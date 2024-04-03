@@ -1,12 +1,11 @@
 <div x-data="" @click.outside="$wire.clearCompanies()" @keydown.escape.prevent.stop="$wire.clearCompanies()">
-    <x-input id="company" class="block mt-1 w-full" type="text" name="company" :value="old('company')"
-             wire:keyup.debounce="search" wire:model="companyName" autofocus autocomplete="off"
+    <x-input class="block mt-1 w-full" type="text" wire:keyup.debounce="search" wire:model="company_name"
+             name="company_name" :value="$company_name" autocomplete="off"
         @class([
            'border-red-500 rounded-md shadow-sm w-full mt-1' => $errors->has('industry_id'),
            'border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1 block' => !$errors->has('industry_id'),
         ]) />
-    <x-input type="hidden" name="company_id" :value="old('company_id') ?? $companyId"
-             wire:model="companyId"/>
+    <x-input type="hidden" name="company_id" :value="$company_id"/>
     <div
         class="relative rounded-md focus-within:ring-indigo-500 focus:ring-indigo-500 shadow-sm">
         @if(count($companies) > 0)

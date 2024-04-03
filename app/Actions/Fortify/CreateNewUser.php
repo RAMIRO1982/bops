@@ -25,17 +25,20 @@ class CreateNewUser implements CreatesNewUsers
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'city' => ['required'],
-            'company' => ['required', 'string', 'max:255'],
-            'industry' => Rule::requiredIf(empty(request('company_id'))),
+            'company_name' => [
+                Rule::requiredIf(empty(request('company_id'))),
+                'string',
+                'max:255'
+            ],
+            'industry_id' => Rule::requiredIf(empty(request('company_id'))),
             'segments' => Rule::requiredIf(empty(request('company_id'))),
             'needs' => ['required'],
             'password' => $this->passwordRules(),
             'terms' => Jetstream::hasTermsAndPrivacyPolicyFeature() ? ['accepted', 'required'] : '',
         ])->validate();
 
-        $companyId = $input['company_id'];
         if (is_null($input['company_id'])) {
-            $company = Company::create(['name' => $input['company']]);
+            $company = Company::create(['name' => $input['company_name']]);
 
             foreach (explode(',', $input['segments']) as $segment) {
                 $company->segments()->attach($segment);
@@ -43,13 +46,19 @@ class CreateNewUser implements CreatesNewUsers
             $companyId = $company->id;
         }
 
-        return User::create([
+        $user = User::create([
             'name' => $input['name'],
             'email' => $input['email'],
             'city_id' => $input['city'],
-            'company_id' => $companyId,
+            'company_id' => $companyId ?? $input['company_id'],
             'need_id' => $input['needs'],
             'password' => Hash::make($input['password']),
         ]);
+
+        if(isset($company)) {
+            $company->user()->associate($user);
+        }
+
+        return $user;
     }
 }

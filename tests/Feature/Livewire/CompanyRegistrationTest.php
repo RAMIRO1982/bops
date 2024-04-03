@@ -11,30 +11,30 @@ it('see livewire company search component', function () {
         ->assertSeeLivewire(CompanyRegistration::class);
 });
 
-it('can search companies', function () {
+it('companies can be searched', function () {
 
     Company::factory()->create(['name' => 'Bops 01']);
     Company::factory()->create(['name' => 'Bops 02']);
     Company::factory()->create(['name' => 'Lalal']);
 
     livewire(CompanyRegistration::class)
-        ->set('companyName', 'Bops')
+        ->set('company_name', 'Bops')
         ->call('search')
         ->assertSee(['Bops 01', 'Bops 02'])
         ->assertDontSee('Lalal');
 });
 
-it('when can select a company', function () {
+it('company can be selected in the dropdown', function () {
 
     $selectedCompany = Company::factory()->create(['name' => 'Bops 01']);
     Company::factory()->create(['name' => 'Bops 02']);
     Company::factory()->create(['name' => 'Lalal']);
 
     livewire(CompanyRegistration::class)
-        ->set('companyName', 'Bops')
+        ->set('company_name', 'Bops')
         ->call('search')
         ->assertSee(['Bops 01', 'Bops 02'])
         ->call('setCompany', $selectedCompany->id, $selectedCompany->name)
-        ->assertSet('companyId', $selectedCompany->id)
-        ->assertSet('companyName', $selectedCompany->name);
+        ->assertSet('company_id', $selectedCompany->id)
+        ->assertSet('company_name', $selectedCompany->name);
 });

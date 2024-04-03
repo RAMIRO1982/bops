@@ -34,7 +34,7 @@
         },
     }"
 >
-    <input type="hidden" name="{{$name}}">
+    <input type="hidden" name="{{$name}}" value="{{$value}}">
     <select
         x-ref="filter"
         data-te-class-select-arrow="absolute right-3 text-[0.8rem] cursor-pointer peer-focus:text-primary peer-data-[te-input-focused]:text-primary group-data-[te-was-validated]/validation:peer-valid:text-green-600 group-data-[te-was-validated]/validation:peer-invalid:text-[rgb(220,76,100)] w-5 h-5 hidden"

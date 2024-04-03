@@ -69,10 +69,10 @@ class RegistrationTest extends TestCase
         $response = $this->post('/register', [
             'name' => 'Test User',
             'email' => 'test@example.com',
-            'company' => 'Test Company',
+            'company_name' => 'Test Company',
             'company_id' => '',
             'city' => City::factory()->create()->id,
-            'industry' => $segments[0]->industry_id,
+            'industry_id' => $segments[0]->industry_id,
             'segments' => $segments[0]->id.','.$segments[1]->id,
             'needs' => Need::factory()->create()->id,
             'password' => 'password',

@@ -8,8 +8,8 @@ use Livewire\Component;
 
 class CompanyRegistration extends Component
 {
-    public $companyId = '';
-    public $companyName = '';
+    public $company_id = '';
+    public $company_name = '';
     public $companies = [];
 
     public function clearCompanies(): void
@@ -26,14 +26,14 @@ class CompanyRegistration extends Component
     #[On('set-company-id')]
     public function setCompany($id, $name): void
     {
-        $this->companyName = $name;
+        $this->company_name = $name;
         $this->setCompanyId($id);
         $this->clearCompanies();
     }
 
     public function setCompanyId($id = ''): void
     {
-        $this->companyId = $id;
+        $this->company_id = $id;
 
         if ($id == '') {
             $this->dispatch('show-component')->to(IndustrySegmentsRegistration::class);
@@ -47,13 +47,13 @@ class CompanyRegistration extends Component
      */
     public function setCompanies(): void
     {
-        if ($this->companyName == '') {
+        if ($this->company_name == '') {
             $this->clearCompanies();
 
             return;
         }
 
-        $this->companies = Company::where('name', 'like', "%{$this->companyName}%")
+        $this->companies = Company::where('name', 'like', "%{$this->company_name}%")
             ->limit(10)
             ->get();
     }

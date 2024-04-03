@@ -1,21 +1,21 @@
 <div class="flex mt-4" x-data="" id="serviceSegmentBlock">
     <div class="w-1/2 mr-4">
-        <x-label for="industry" value="{{ __('Industry') }}" required="true"/>
+        <x-label for="industry_id" value="{{ __('Industry') }}" required="true"/>
         <span wire:ignore>
-            <x-simple-combo-with-autocomple :placeholder="__('- Please choose an option -')" name="industry">
+            <x-simple-combo-with-autocomple :placeholder="__('- Please choose an option -')" name="industry_id" :value="old('industry_id')">
                 @foreach($industries as $industry)
                     <option value="{{ $industry->id }}">{{ $industry->name }}</option>
                 @endforeach
             </x-simple-combo-with-autocomple>
         </span>
         <div>
-            @error('industry') <span class="text-red-500">{{ $message }}</span> @enderror
+            @error('industry_id') <span class="text-red-500">{{ $message }}</span> @enderror
         </div>
     </div>
     <div class="w-1/2">
         <x-label for="segments" value="{{ __('Segments') }}" required="true"/>
         <x-multiple-combo :options="$segmentOptions" name="segments"
-                          :selected="auth()->check() ? auth()->user()->company->segments : []"/>
+                          :selected="is_null(old('segments')) ? [] : explode(',', old('segments'))" />
         <div>
             @error('segments') <span class="text-red-500">{{ $message }}</span> @enderror
         </div>
@@ -30,8 +30,8 @@
         $('#serviceSegmentBlock').slideDown(300);
     });
     $(document).ready(function () {
-        $('input[name=industry]').change(function () {
-            $wire.dispatch('change-industry', {industryId: $(this).val()});
+        $('input[name=industry_id]').change(function () {
+            $wire.dispatch('change-industry-id', {industryId: $(this).val()});
         });
     });
 </script>
