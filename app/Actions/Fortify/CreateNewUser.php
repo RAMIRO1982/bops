@@ -24,14 +24,11 @@ class CreateNewUser implements CreatesNewUsers
         Validator::make($input, [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-            'city' => ['required'],
             'company_name' => [
                 Rule::requiredIf(empty(request('company_id'))),
                 'string',
                 'max:255'
             ],
-            'industry_id' => Rule::requiredIf(empty(request('company_id'))),
-            'segments' => Rule::requiredIf(empty(request('company_id'))),
             'needs' => ['required'],
             'password' => $this->passwordRules(),
             'terms' => Jetstream::hasTermsAndPrivacyPolicyFeature() ? ['accepted', 'required'] : '',
@@ -40,8 +37,10 @@ class CreateNewUser implements CreatesNewUsers
         if (is_null($input['company_id'])) {
             $company = Company::create(['name' => $input['company_name']]);
 
-            foreach (explode(',', $input['segments']) as $segment) {
-                $company->segments()->attach($segment);
+            if(!empty($input['segments'])) {
+                foreach (explode(',', $input['segments']) as $segment) {
+                    $company->segments()->attach($segment);
+                }
             }
             $companyId = $company->id;
         }
@@ -56,7 +55,7 @@ class CreateNewUser implements CreatesNewUsers
         ]);
 
         if(isset($company)) {
-            $company->user()->associate($user);
+            $company->update(['user_id' => $user->id]);
         }
 
         return $user;

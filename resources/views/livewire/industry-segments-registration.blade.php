@@ -1,6 +1,6 @@
 <div class="flex mt-4" x-data="" id="serviceSegmentBlock">
     <div class="w-1/2 mr-4">
-        <x-label for="industry_id" value="{{ __('Industry') }}" required="true"/>
+        <x-label for="industry_id" value="{{ __('Industry') }}"/>
         <span wire:ignore>
             <x-simple-combo-with-autocomple :placeholder="__('- Please choose an option -')" name="industry_id" :value="old('industry_id')">
                 @foreach($industries as $industry)
@@ -13,7 +13,7 @@
         </div>
     </div>
     <div class="w-1/2">
-        <x-label for="segments" value="{{ __('Segments') }}" required="true"/>
+        <x-label for="segments" value="{{ __('Segments') }}"/>
         <x-multiple-combo :options="$segmentOptions" name="segments"
                           :selected="is_null(old('segments')) ? [] : explode(',', old('segments'))" />
         <div>
