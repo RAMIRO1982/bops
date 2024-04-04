@@ -17,24 +17,10 @@ class CompanyRegistrationForm3 extends Form
     public $locations = [];
     public $address;
     public $coverages = [];
-//    public $sales_email1;
-//    public $sales_email2;
-//    public $purchase_email1;
-//    public $purchase_email2;
-//    public $whatsapp1;
-//    public $whatsapp2;
-//    public $phone1;
-//    public $phone2;
 
     public function rules(): array
     {
         return [
-//            'sales_email1' => Rule::when(auth()->user()->need->type === 'seller', ['required', 'email']),
-//            'sales_email2' => 'email',
-//            'purchase_email1' => Rule::when(auth()->user()->need->type === 'buyer', ['required', 'email']),
-//            'purchase_email2' => 'email',
-//            'whatsapp1' => Rule::when(auth()->user()->need->type === 'seller', ['required']),
-//            'phone1' => 'required',
             'locations' => 'required',
             'coverages' => new RequiredForSellerRule(),
         ];
@@ -46,14 +32,6 @@ class CompanyRegistrationForm3 extends Form
         $this->locations = $company->locations->pluck('id')->toArray();
         $this->address = $company->address;
         $this->coverages = $company->coverages->pluck('id')->toArray();
-//        $this->sales_email1 = $company->sales_email1;
-//        $this->sales_email2 = $company->sales_email2;
-//        $this->purchase_email1 = $company->purchase_email1;
-//        $this->purchase_email2 = $company->purchase_email2;
-//        $this->whatsapp1 = $company->whatsapp1;
-//        $this->whatsapp2 = $company->whatsapp2;
-//        $this->phone1 = $company->phone1;
-//        $this->phone2 = $company->phone2;
     }
 
     #[On('save-company-registration-form-3')]
@@ -61,14 +39,6 @@ class CompanyRegistrationForm3 extends Form
     {
         $this->company->update([
             'address' => $this->address,
-//            'sales_email1' => $this->sales_email1,
-//            'sales_email2' => $this->sales_email2,
-//            'purchase_email1' => $this->purchase_email1,
-//            'purchase_email2' => $this->purchase_email2,
-//            'whatsapp1' => $this->whatsapp1,
-//            'whatsapp2' => $this->whatsapp2,
-//            'phone1' => $this->phone1,
-//            'phone2' => $this->phone2,
         ]);
 
         foreach ($this->locations as $cityId) {
