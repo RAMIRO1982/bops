@@ -65,7 +65,7 @@
                 <div class="w-1/2 mr-4">
                     <x-label for="foundation_year" value="{{ __('Foundation Year') }}"/>
                     <x-input id="foundation_year" name="foundation_year" wire:model.blur="form2.foundation_year"
-                             class="block mt-1 w-full" type="number" min="1500" wire:change.debounce.500ms="storeField"/>
+                             class="block mt-1 w-full" type="number" min="1500"/>
                     <div>
                         @error('form2.foundation_year') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
