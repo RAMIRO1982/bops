@@ -9,9 +9,7 @@ uses(RefreshDatabase::class);
 
 it('When the form is shown for the first time, the industry and segments fields should have values', function () {
     // Given a user and an incomplete company with a segment
-    $company = \App\Models\Company::factory()->create([
-        'active_registration_form' => 2,
-    ]);
+    $company = \App\Models\Company::factory()->create();
 
     $user = \App\Models\User::factory()->create([
         'company_id' => $company->id,
@@ -55,9 +53,7 @@ it('When the "Remind me Later" button is clicked, then the form is hidden', func
 
 it('When the "Next" button is clicked and the form is completed, then the form 3 should be shown', function () {
     // Given a user and an incomplete company with a segment
-    $company = \App\Models\Company::factory()->create([
-        'active_registration_form' => 2,
-    ]);
+    $company = \App\Models\Company::factory()->create();
 
     $user = \App\Models\User::factory()->create([
         'company_id' => $company->id,
@@ -114,9 +110,7 @@ it('When the "Next" button is clicked and the form is completed, then the form 3
 it('When the website input is not a valid url, when the "Next" button is clicked, then the error message should be shown',
     function () {
         // Given a user and an incomplete company with a segment
-        $company = \App\Models\Company::factory()->create([
-            'active_registration_form' => 2,
-        ]);
+        $company = \App\Models\Company::factory()->create();
 
         $user = \App\Models\User::factory()->create([
             'company_id' => $company->id,
@@ -153,9 +147,7 @@ it('When the website input is not a valid url, when the "Next" button is clicked
 it('When the industry combo is empty, when the "Next" button is clicked, then the error message should be shown',
     function () {
         // Given a user and an incomplete company with a segment
-        $company = \App\Models\Company::factory()->create([
-            'active_registration_form' => 2,
-        ]);
+        $company = \App\Models\Company::factory()->create();
 
         $user = \App\Models\User::factory()->create([
             'company_id' => $company->id,
@@ -191,9 +183,7 @@ it('When the industry combo is empty, when the "Next" button is clicked, then th
 it('When the segment multi combo is empty, when the "Next" button is clicked, then the error message should be shown',
     function () {
         // Given a user and an incomplete company with a segment
-        $company = \App\Models\Company::factory()->create([
-            'active_registration_form' => 2,
-        ]);
+        $company = \App\Models\Company::factory()->create();
 
         $user = \App\Models\User::factory()->create([
             'company_id' => $company->id,
@@ -228,9 +218,7 @@ it('When the segment multi combo is empty, when the "Next" button is clicked, th
 it('When the activity multi combo is empty, when the "Next" button is clicked, then the error message should be shown',
     function () {
         // Given a user and an incomplete company with a segment
-        $company = \App\Models\Company::factory()->create([
-            'active_registration_form' => 2,
-        ]);
+        $company = \App\Models\Company::factory()->create();
 
         $user = \App\Models\User::factory()->create([
             'company_id' => $company->id,
@@ -263,9 +251,7 @@ it('When the activity multi combo is empty, when the "Next" button is clicked, t
 it('When the client type combo is empty, when the "Next" button is clicked, then the error message should be shown',
     function () {
         // Given a user and an incomplete company with a segment
-        $company = \App\Models\Company::factory()->create([
-            'active_registration_form' => 2,
-        ]);
+        $company = \App\Models\Company::factory()->create();
 
         $user = \App\Models\User::factory()->create([
             'company_id' => $company->id,
@@ -301,9 +287,7 @@ it('When the client type combo is empty, when the "Next" button is clicked, then
 it('When the foundation input is greater the current year, when the "Next" button is clicked, then the error message should be shown',
     function () {
         // Given a user and an incomplete company with a segment
-        $company = \App\Models\Company::factory()->create([
-            'active_registration_form' => 2,
-        ]);
+        $company = \App\Models\Company::factory()->create();
 
         $user = \App\Models\User::factory()->create([
             'company_id' => $company->id,
@@ -340,9 +324,7 @@ it('When the foundation input is greater the current year, when the "Next" butto
 it('When the description field is empty, when the "Next" button is clicked, then the error message should be shown',
     function () {
         // Given a user and an incomplete company with a segment
-        $company = \App\Models\Company::factory()->create([
-            'active_registration_form' => 2,
-        ]);
+        $company = \App\Models\Company::factory()->create();
 
         $user = \App\Models\User::factory()->create([
             'company_id' => $company->id,

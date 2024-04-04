@@ -9,9 +9,7 @@ uses(RefreshDatabase::class);
 it('When the user is a buyer, the page title is "Buyer Information"',
     function () {
         // Given a user and an incomplete company
-        $company = \App\Models\Company::factory()->create([
-            'active_registration_form' => 1,
-        ]);
+        $company = \App\Models\Company::factory()->create();
 
         $needs = \App\Models\Need::factory()->create([
             'type' => 'buyer',
@@ -32,9 +30,7 @@ it('When the user is a buyer, the page title is "Buyer Information"',
 it('When the user is a seller, the page title is "Seller Information"',
     function () {
         // Given a user and an incomplete company
-        $company = \App\Models\Company::factory()->create([
-            'active_registration_form' => 1,
-        ]);
+        $company = \App\Models\Company::factory()->create();
 
         $needs = \App\Models\Need::factory()->create([
             'type' => 'seller',
@@ -70,9 +66,7 @@ it('When the "Remind me Later" button is clicked, then the form is hidden', func
 
 it('When the "Next" button is clicked and the form is completed, then the data is stored in the database', function () {
     // Given a user and an incomplete company
-    $company = \App\Models\Company::factory()->create([
-        'active_registration_form' => 1,
-    ]);
+    $company = \App\Models\Company::factory()->create();
 
     $user = \App\Models\User::factory()->create([
         'company_id' => $company->id,
@@ -122,9 +116,7 @@ it('When the "Next" button is clicked and the form is completed, then the data i
 
 it('When the "Next" button is clicked and the form is completed, then the form 2 should be shown if active_registration_form is 2', function () {
     // Given a user and an incomplete company
-    $company = \App\Models\Company::factory()->create([
-        'active_registration_form' => 1,
-    ]);
+    $company = \App\Models\Company::factory()->create();
 
     $user = \App\Models\User::factory()->create([
         'company_id' => $company->id,
@@ -174,9 +166,7 @@ it('When the "Next" button is clicked and the form is completed, then the form 2
 it('When the purchasing segments field is empty, the user is a buyer and the "Next" button is clicked, then the error message should be shown',
     function () {
         // Given a user and an incomplete company
-        $company = \App\Models\Company::factory()->create([
-            'active_registration_form' => 1,
-        ]);
+        $company = \App\Models\Company::factory()->create();
 
         $needs = \App\Models\Need::factory()->create([
             'type' => 'buyer',
@@ -213,9 +203,7 @@ it('When the purchasing segments field is empty, the user is a buyer and the "Ne
 it('When the sales_email field is empty, the user is a seller and the "Next" button is clicked, then the error message should be shown',
     function () {
         // Given a user and an incomplete company
-        $company = \App\Models\Company::factory()->create([
-            'active_registration_form' => 1,
-        ]);
+        $company = \App\Models\Company::factory()->create();
 
         $needs = \App\Models\Need::factory()->create([
             'type' => 'seller',
@@ -255,9 +243,7 @@ it('When the sales_email field is empty, the user is a seller and the "Next" but
 it('When the whatsapp field is empty, the user is a seller and the "Next" button is clicked, then the error message should be shown',
     function () {
         // Given a user and an incomplete company
-        $company = \App\Models\Company::factory()->create([
-            'active_registration_form' => 1,
-        ]);
+        $company = \App\Models\Company::factory()->create();
 
         $needs = \App\Models\Need::factory()->create([
             'type' => 'seller',

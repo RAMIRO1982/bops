@@ -20,7 +20,6 @@ class Company extends Model
         'user_id',
         'sales',
         'employees',
-        'active_registration_form',
         'website',
         'type_clients',
         'foundation_year',

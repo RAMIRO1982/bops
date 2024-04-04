@@ -33,9 +33,7 @@ it('When the "Remind me Later" button is clicked, then the form is hidden', func
 
 it('When the "Next" button is clicked and the form is completed, then the form 4 should be shown', function () {
     // Given a user and an incomplete company with a segment
-    $company = \App\Models\Company::factory()->create([
-        'active_registration_form' => 3,
-    ]);
+    $company = \App\Models\Company::factory()->create();
 
     $user = \App\Models\User::factory()->create([
         'company_id' => $company->id,
@@ -80,9 +78,7 @@ it('When the "Next" button is clicked and the form is completed, then the form 4
 it('When the location input is empty and the "Next" button is clicked, then the error message should be shown',
     function () {
         // Given a user and an incomplete company with a segment
-        $company = \App\Models\Company::factory()->create([
-            'active_registration_form' => 3,
-        ]);
+        $company = \App\Models\Company::factory()->create();
 
         $user = \App\Models\User::factory()->create([
             'company_id' => $company->id,
@@ -108,9 +104,7 @@ it('When the location input is empty and the "Next" button is clicked, then the 
 it('When the coverages is empty, the user is buyer and the "Next" button is clicked, then the form 4 should be shown',
     function () {
         // Given a user and an incomplete company with a segment
-        $company = \App\Models\Company::factory()->create([
-            'active_registration_form' => 3,
-        ]);
+        $company = \App\Models\Company::factory()->create();
 
         $needs = \App\Models\Need::factory()->create([
             'type' => 'buyer',
@@ -152,9 +146,7 @@ it('When the coverages is empty, the user is buyer and the "Next" button is clic
 it('When the coverages is empty, the user is a seller and the "Next" button is clicked, then the error message should be shown',
     function () {
         // Given a user and an incomplete company with a segment
-        $company = \App\Models\Company::factory()->create([
-            'active_registration_form' => 3,
-        ]);
+        $company = \App\Models\Company::factory()->create();
 
         $needs = \App\Models\Need::factory()->create([
             'type' => 'seller',

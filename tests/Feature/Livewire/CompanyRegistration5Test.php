@@ -40,9 +40,7 @@ it('When the "Remind me Later" button is clicked, then the form is hidden', func
 
 it('When the "Next" button is clicked and the form is completed, then the form 7 should be shown', function () {
     // Given a user and an incomplete company with a segment
-    $company = \App\Models\Company::factory()->create([
-        'active_registration_form' => 5,
-    ]);
+    $company = \App\Models\Company::factory()->create();
 
     $user = \App\Models\User::factory()->create([
         'company_id' => $company->id,
@@ -91,9 +89,7 @@ it('When the "Next" button is clicked and the form is completed, then the form 7
 it('When the certifications field is empty, and the "Next" button is clicked, then an error message should be shown',
     function () {
         // Given a user and an incomplete company with a segment
-        $company = \App\Models\Company::factory()->create([
-            'active_registration_form' => 5,
-        ]);
+        $company = \App\Models\Company::factory()->create();
 
         $user = \App\Models\User::factory()->create([
             'company_id' => $company->id,

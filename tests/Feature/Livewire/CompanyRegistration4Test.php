@@ -9,9 +9,7 @@ uses(RefreshDatabase::class);
 it('When the user is a seller, the page title is "Supply of products and services to suppliers"',
     function () {
         // Given a user and an incomplete company
-        $company = \App\Models\Company::factory()->create([
-            'active_registration_form' => 4,
-        ]);
+        $company = \App\Models\Company::factory()->create();
 
         $needs = \App\Models\Need::factory()->create([
             'type' => 'seller',
@@ -64,9 +62,7 @@ it('When the "Remind me Later" button is clicked, then the form is hidden', func
 
 it('When the "Next" button is clicked and the form is completed, then the form 5 should be shown', function () {
     // Given a user and an incomplete company
-    $company = \App\Models\Company::factory()->create([
-        'active_registration_form' => 4,
-    ]);
+    $company = \App\Models\Company::factory()->create();
 
     $user = \App\Models\User::factory()->create([
         'company_id' => $company->id,
@@ -107,9 +103,7 @@ it('When the "Next" button is clicked and the form is completed, then the form 5
 it('When the products field is empty, the user is a seller and the "Next" button is clicked, then the error message should be shown',
     function () {
         // Given a user and an incomplete company
-        $company = \App\Models\Company::factory()->create([
-            'active_registration_form' => 4,
-        ]);
+        $company = \App\Models\Company::factory()->create();
 
         $needs = \App\Models\Need::factory()->create([
             'type' => 'seller',
@@ -147,9 +141,7 @@ it('When the products field is empty, the user is a seller and the "Next" button
 it('When the clients field is empty, the user is a seller and the "Next" button is clicked, then the error message should be shown',
     function () {
         // Given a user and an incomplete company
-        $company = \App\Models\Company::factory()->create([
-            'active_registration_form' => 4,
-        ]);
+        $company = \App\Models\Company::factory()->create();
 
         $needs = \App\Models\Need::factory()->create([
             'type' => 'seller',
