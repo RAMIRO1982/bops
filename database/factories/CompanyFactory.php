@@ -27,8 +27,6 @@ class CompanyFactory extends Factory
             'address' => $this->faker->address,
             'differential' => $this->faker->text(),
             'video_link' => $this->faker->url,
-            'phone1' => $this->faker->phoneNumber(),
-            'phone2' => $this->faker->phoneNumber(),
             'catalog' => $this->faker->url,
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now()

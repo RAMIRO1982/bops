@@ -30,8 +30,6 @@ class Company extends Model
         'differential',
         'video_link',
         'logo',
-        'phone1',
-        'phone2',
         'catalog',
     ];
 
