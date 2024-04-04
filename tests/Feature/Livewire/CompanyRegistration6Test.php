@@ -48,7 +48,6 @@ it('When the logo field is empty, and the "Finish" button is clicked, then an er
         $company = \App\Models\Company::factory()->create([
             'active_registration_form' => 6,
             'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
-            'show_registration_form' => true,
         ]);
 
         $user = \App\Models\User::factory()->create([

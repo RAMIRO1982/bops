@@ -25,7 +25,6 @@ class Company extends Model
         'website',
         'type_clients',
         'foundation_year',
-        'show_registration_form',
         'tax_id',
         'address',
         'differential',
@@ -135,21 +134,6 @@ class Company extends Model
         }
 
         return 0;
-    }
-
-    public function showRegistrationReminder(): bool
-    {
-        return $this->registration_reminder->diffInHours(now()) >= 24
-            && !is_null($this->active_registration_form)
-            && !$this->show_registration_form;
-    }
-
-    public function showRegistrationForm($formNumber): bool
-    {
-        return $this->registration_reminder->diffInHours(now()) >= 24
-            && !is_null($this->active_registration_form)
-            && $this->active_registration_form === $formNumber
-            && $this->show_registration_form;
     }
 
     function setFoundationYearAttribute($value): void

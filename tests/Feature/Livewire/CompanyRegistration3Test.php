@@ -36,7 +36,6 @@ it('When the "Next" button is clicked and the form is completed, then the form 4
     $company = \App\Models\Company::factory()->create([
         'active_registration_form' => 3,
         'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
-        'show_registration_form' => true,
     ]);
 
     $user = \App\Models\User::factory()->create([
@@ -85,7 +84,6 @@ it('When the location input is empty and the "Next" button is clicked, then the 
         $company = \App\Models\Company::factory()->create([
             'active_registration_form' => 3,
             'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
-            'show_registration_form' => true,
         ]);
 
         $user = \App\Models\User::factory()->create([
@@ -115,7 +113,6 @@ it('When the coverages is empty, the user is buyer and the "Next" button is clic
         $company = \App\Models\Company::factory()->create([
             'active_registration_form' => 3,
             'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
-            'show_registration_form' => true,
         ]);
 
         $needs = \App\Models\Need::factory()->create([
@@ -161,7 +158,6 @@ it('When the coverages is empty, the user is a seller and the "Next" button is c
         $company = \App\Models\Company::factory()->create([
             'active_registration_form' => 3,
             'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
-            'show_registration_form' => true,
         ]);
 
         $needs = \App\Models\Need::factory()->create([

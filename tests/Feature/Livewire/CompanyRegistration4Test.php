@@ -12,7 +12,6 @@ it('When the user is a seller, the page title is "Supply of products and service
         $company = \App\Models\Company::factory()->create([
             'active_registration_form' => 4,
             'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
-            'show_registration_form' => true,
         ]);
 
         $needs = \App\Models\Need::factory()->create([
@@ -69,7 +68,6 @@ it('When the "Next" button is clicked and the form is completed, then the form 5
     $company = \App\Models\Company::factory()->create([
         'active_registration_form' => 4,
         'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
-        'show_registration_form' => true,
     ]);
 
     $user = \App\Models\User::factory()->create([
@@ -114,7 +112,6 @@ it('When the products field is empty, the user is a seller and the "Next" button
         $company = \App\Models\Company::factory()->create([
             'active_registration_form' => 4,
             'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
-            'show_registration_form' => true,
         ]);
 
         $needs = \App\Models\Need::factory()->create([
@@ -156,7 +153,6 @@ it('When the clients field is empty, the user is a seller and the "Next" button 
         $company = \App\Models\Company::factory()->create([
             'active_registration_form' => 4,
             'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
-            'show_registration_form' => true,
         ]);
 
         $needs = \App\Models\Need::factory()->create([
