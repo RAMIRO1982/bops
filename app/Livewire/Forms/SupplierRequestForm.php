@@ -48,7 +48,6 @@ class SupplierRequestForm extends Form
     public function setCompany(Company $company): void
     {
         $this->company = $company;
-        $this->purchase_email = $company->purchase_email1;
     }
 
     public function save(): void

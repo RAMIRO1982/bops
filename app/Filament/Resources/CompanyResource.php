@@ -34,22 +34,6 @@ class CompanyResource extends Resource
                 Forms\Components\TextInput::make('website')
                     ->maxLength(255),
 
-                Forms\Components\TextInput::make('sales_email1')
-                    ->email()
-                    ->maxLength(255),
-
-                Forms\Components\TextInput::make('sales_email2')
-                    ->email()
-                    ->maxLength(255),
-
-                Forms\Components\TextInput::make('purchase_email1')
-                    ->email()
-                    ->maxLength(255),
-
-                Forms\Components\TextInput::make('purchase_email2')
-                    ->email()
-                    ->maxLength(255),
-
                 Forms\Components\TextInput::make('whatsapp1')
                     ->maxLength(255),
 
