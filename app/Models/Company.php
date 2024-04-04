@@ -20,7 +20,6 @@ class Company extends Model
         'user_id',
         'sales',
         'employees',
-        'registration_reminder',
         'active_registration_form',
         'website',
         'type_clients',
@@ -31,10 +30,6 @@ class Company extends Model
         'video_link',
         'logo',
         'catalog',
-    ];
-
-    protected $casts = [
-        'registration_reminder' => 'datetime:Y-m-d H:i:s',
     ];
 
     public function activities(): BelongsToMany

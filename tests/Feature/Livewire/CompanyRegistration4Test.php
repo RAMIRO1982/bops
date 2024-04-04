@@ -11,7 +11,6 @@ it('When the user is a seller, the page title is "Supply of products and service
         // Given a user and an incomplete company
         $company = \App\Models\Company::factory()->create([
             'active_registration_form' => 4,
-            'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
         ]);
 
         $needs = \App\Models\Need::factory()->create([
@@ -67,7 +66,6 @@ it('When the "Next" button is clicked and the form is completed, then the form 5
     // Given a user and an incomplete company
     $company = \App\Models\Company::factory()->create([
         'active_registration_form' => 4,
-        'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
     ]);
 
     $user = \App\Models\User::factory()->create([
@@ -111,7 +109,6 @@ it('When the products field is empty, the user is a seller and the "Next" button
         // Given a user and an incomplete company
         $company = \App\Models\Company::factory()->create([
             'active_registration_form' => 4,
-            'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
         ]);
 
         $needs = \App\Models\Need::factory()->create([
@@ -152,7 +149,6 @@ it('When the clients field is empty, the user is a seller and the "Next" button 
         // Given a user and an incomplete company
         $company = \App\Models\Company::factory()->create([
             'active_registration_form' => 4,
-            'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
         ]);
 
         $needs = \App\Models\Need::factory()->create([

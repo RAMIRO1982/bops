@@ -11,7 +11,6 @@ it('When the form is shown for the first time, the industry and segments fields 
     // Given a user and an incomplete company with a segment
     $company = \App\Models\Company::factory()->create([
         'active_registration_form' => 2,
-        'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
     ]);
 
     $user = \App\Models\User::factory()->create([
@@ -58,7 +57,6 @@ it('When the "Next" button is clicked and the form is completed, then the form 3
     // Given a user and an incomplete company with a segment
     $company = \App\Models\Company::factory()->create([
         'active_registration_form' => 2,
-        'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
     ]);
 
     $user = \App\Models\User::factory()->create([
@@ -118,7 +116,6 @@ it('When the website input is not a valid url, when the "Next" button is clicked
         // Given a user and an incomplete company with a segment
         $company = \App\Models\Company::factory()->create([
             'active_registration_form' => 2,
-            'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
         ]);
 
         $user = \App\Models\User::factory()->create([
@@ -158,7 +155,6 @@ it('When the industry combo is empty, when the "Next" button is clicked, then th
         // Given a user and an incomplete company with a segment
         $company = \App\Models\Company::factory()->create([
             'active_registration_form' => 2,
-            'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
         ]);
 
         $user = \App\Models\User::factory()->create([
@@ -197,7 +193,6 @@ it('When the segment multi combo is empty, when the "Next" button is clicked, th
         // Given a user and an incomplete company with a segment
         $company = \App\Models\Company::factory()->create([
             'active_registration_form' => 2,
-            'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
         ]);
 
         $user = \App\Models\User::factory()->create([
@@ -235,7 +230,6 @@ it('When the activity multi combo is empty, when the "Next" button is clicked, t
         // Given a user and an incomplete company with a segment
         $company = \App\Models\Company::factory()->create([
             'active_registration_form' => 2,
-            'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
         ]);
 
         $user = \App\Models\User::factory()->create([
@@ -271,7 +265,6 @@ it('When the client type combo is empty, when the "Next" button is clicked, then
         // Given a user and an incomplete company with a segment
         $company = \App\Models\Company::factory()->create([
             'active_registration_form' => 2,
-            'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
         ]);
 
         $user = \App\Models\User::factory()->create([
@@ -310,7 +303,6 @@ it('When the foundation input is greater the current year, when the "Next" butto
         // Given a user and an incomplete company with a segment
         $company = \App\Models\Company::factory()->create([
             'active_registration_form' => 2,
-            'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
         ]);
 
         $user = \App\Models\User::factory()->create([
@@ -350,7 +342,6 @@ it('When the description field is empty, when the "Next" button is clicked, then
         // Given a user and an incomplete company with a segment
         $company = \App\Models\Company::factory()->create([
             'active_registration_form' => 2,
-            'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
         ]);
 
         $user = \App\Models\User::factory()->create([

@@ -42,7 +42,6 @@ it('When the "Next" button is clicked and the form is completed, then the form 7
     // Given a user and an incomplete company with a segment
     $company = \App\Models\Company::factory()->create([
         'active_registration_form' => 5,
-        'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
     ]);
 
     $user = \App\Models\User::factory()->create([
@@ -94,7 +93,6 @@ it('When the certifications field is empty, and the "Next" button is clicked, th
         // Given a user and an incomplete company with a segment
         $company = \App\Models\Company::factory()->create([
             'active_registration_form' => 5,
-            'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
         ]);
 
         $user = \App\Models\User::factory()->create([

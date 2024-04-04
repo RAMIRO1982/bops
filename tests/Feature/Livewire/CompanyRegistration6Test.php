@@ -47,7 +47,6 @@ it('When the logo field is empty, and the "Finish" button is clicked, then an er
         // Given a user and an incomplete company with a segment
         $company = \App\Models\Company::factory()->create([
             'active_registration_form' => 6,
-            'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
         ]);
 
         $user = \App\Models\User::factory()->create([
