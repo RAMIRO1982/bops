@@ -49,7 +49,10 @@ class UserFactory extends Factory
             },
             'department_id' => function () {
                 return Department::factory()->create()->id;
-            }
+            },
+            'whatsapp' => $this->faker->phoneNumber(),
+            'phone' => $this->faker->phoneNumber(),
+            'sales_email' => $this->faker->unique()->safeEmail(),
         ];
     }
 

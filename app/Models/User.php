@@ -37,6 +37,9 @@ class User extends Authenticatable implements FilamentUser
         'city_id',
         'position_id',
         'department_id',
+        'whatsapp',
+        'phone',
+        'sales_email',
     ];
 
     /**
@@ -141,5 +144,15 @@ class User extends Authenticatable implements FilamentUser
         return $this->supplierRequests()
             ->where('segment_user.created_at', '>=', now()->subDays(7))
             ->get();
+    }
+
+    public function setPositionIdAttribute($value): void
+    {
+        $this->attributes['position_id'] = empty($value) ? null : $value;
+    }
+
+    public function setDepartmentIdAttribute($value): void
+    {
+        $this->attributes['department_id'] = empty($value) ? null : $value;
     }
 }

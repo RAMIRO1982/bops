@@ -25,8 +25,6 @@ class CompanyFactory extends Factory
             'website' => $this->faker->url,
             'type_clients' => $this->faker->randomElement(['B2B', 'B2C', 'B2B+B2C']),
             'address' => $this->faker->address,
-            'whatsapp1' => $this->faker->phoneNumber(),
-            'whatsapp2' => $this->faker->phoneNumber(),
             'differential' => $this->faker->text(),
             'video_link' => $this->faker->url,
             'phone1' => $this->faker->phoneNumber(),

@@ -27,8 +27,6 @@ class Company extends Model
         'show_registration_form',
         'tax_id',
         'address',
-        'whatsapp1',
-        'whatsapp2',
         'differential',
         'video_link',
         'logo',

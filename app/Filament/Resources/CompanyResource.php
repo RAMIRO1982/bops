@@ -34,12 +34,6 @@ class CompanyResource extends Resource
                 Forms\Components\TextInput::make('website')
                     ->maxLength(255),
 
-                Forms\Components\TextInput::make('whatsapp1')
-                    ->maxLength(255),
-
-                Forms\Components\TextInput::make('whatsapp2')
-                    ->maxLength(255),
-
                 Forms\Components\Checkbox::make('public'),
 
                 Forms\Components\Checkbox::make('multinational'),
