@@ -24,7 +24,6 @@ class CompanyRegistrationForm4 extends Form
 
     #[Validate(new RequiredForSellerRule())]
     public $clients;
-    public $purchasing_segments;
 
     public function setCompany(Company $company): void
     {
@@ -34,7 +33,6 @@ class CompanyRegistrationForm4 extends Form
         $this->catalog = $company->catalog;
         $this->products = $company->products->pluck('id')->toArray();
         $this->clients = $company->clients->pluck('id')->toArray();
-        $this->purchasing_segments = auth()->user()->purchasingSegments->pluck('id')->toArray();
     }
 
     #[On('save-company-registration-form-4')]
@@ -55,12 +53,6 @@ class CompanyRegistrationForm4 extends Form
         foreach ($this->clients as $clientId) {
             if (!$this->company->clients()->where('client_id', $clientId)->exists()) {
                 $this->company->clients()->attach($clientId);
-            }
-        }
-
-        foreach ($this->purchasing_segments as $segmentId) {
-            if (!auth()->user()->purchasingSegments()->where('segment_id', $segmentId)->exists()) {
-                auth()->user()->purchasingSegments()->attach($segmentId);
             }
         }
     }
@@ -97,19 +89,5 @@ class CompanyRegistrationForm4 extends Form
     {
         $this->products = [];
         $this->company->products()->detach();
-    }
-
-    public function addPurchasingSegment($id): void
-    {
-        if (!auth()->user()->purchasingSegments()->where('segment_id', $id)->exists()) {
-            auth()->user()->purchasingSegments()->attach($id);
-            $this->purchasing_segments = auth()->user()->purchasingSegments->pluck('id')->toArray();
-        }
-    }
-
-    public function removePurchasingSegments(): void
-    {
-        $this->purchasing_segments = [];
-        auth()->user()->purchasingSegments()->detach();
     }
 }

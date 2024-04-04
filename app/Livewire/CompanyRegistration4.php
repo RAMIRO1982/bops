@@ -17,7 +17,6 @@ class CompanyRegistration4 extends Component
     public $products;
     public $clients;
     public $segments;
-    public $purchasingSegments;
 
     public function mount(): void
     {
@@ -42,8 +41,6 @@ class CompanyRegistration4 extends Component
                     'name' => addslashes($client->name),
                 ];
             });
-
-        $this->purchasingSegments = Segment::orderBy('name')->get();
     }
 
     #[On('add-clients')]
@@ -68,18 +65,6 @@ class CompanyRegistration4 extends Component
     public function removeProducts(): void
     {
         $this->form4->removeProducts();
-    }
-
-    #[On('add-purchasing-segments')]
-    public function addPurchasingSegments($id): void
-    {
-        $this->form4->addPurchasingSegment($id);
-    }
-
-    #[On('remove-purchasing-segments')]
-    public function removePurchasingSegments(): void
-    {
-        $this->form4->removePurchasingSegments();
     }
 
     public function storeField(): void
