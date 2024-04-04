@@ -53,6 +53,8 @@ class UserFactory extends Factory
             'whatsapp' => $this->faker->phoneNumber(),
             'phone' => $this->faker->phoneNumber(),
             'sales_email' => $this->faker->unique()->safeEmail(),
+            'completed_registration_form' => 0,
+            'registration_reminder' => now(),
         ];
     }
 

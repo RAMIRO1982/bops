@@ -1,6 +1,6 @@
 <div>
-    @if($showModal === true)
-        <x-dialog-modal wire:model.live="showModal">
+    @if($showReminder)
+        <x-dialog-modal wire:model.live="showReminder">
             <x-slot name="title">
                 {{ __('Complete your company information') }}
             </x-slot>
@@ -20,19 +20,22 @@
             </x-slot>
         </x-dialog-modal>
     @endif
-    @if($showModal === 2)
+    @if($activeForm === 1)
+        @livewire('company-registration1')
+    @endif
+    @if($activeForm === 2)
         @livewire('company-registration2')
     @endif
-    @if($showModal === 3)
+    @if($activeForm === 3)
         @livewire('company-registration3')
     @endif
-    @if($showModal === 4)
+    @if($activeForm === 4)
         @livewire('company-registration4')
     @endif
-    @if($showModal === 5)
+    @if($activeForm === 5)
         @livewire('company-registration5')
     @endif
-    @if($showModal === 6)
+    @if($activeForm === 6)
         @livewire('company-registration6')
     @endif
 </div>

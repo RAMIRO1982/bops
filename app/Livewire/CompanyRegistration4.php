@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Livewire\Forms\CompanyRegistrationForm4;
 use App\Models\Client;
+use App\Models\CompanyRegistrationForm;
 use App\Models\Product;
 use App\Models\Segment;
 use Livewire\Attributes\On;
@@ -12,7 +13,7 @@ use Livewire\Component;
 class CompanyRegistration4 extends Component
 {
     public CompanyRegistrationform4 $form4;
-    public $showModal = false;
+    public $showModal;
     public $company;
     public $products;
     public $clients;
@@ -21,7 +22,7 @@ class CompanyRegistration4 extends Component
     public function mount(): void
     {
         $this->company = auth()->user()->company;
-        $this->showModal = $this->company->showRegistrationForm(4);
+        $this->showModal = true;
         $this->form4->setCompany($this->company);
 
         $this->products = Product::orderBy('description')
@@ -75,6 +76,7 @@ class CompanyRegistration4 extends Component
     public function save(): void
     {
         $this->form4->saveForm();
+        CompanyRegistrationForm::where('company_id', $this->company->id)->where('form', 4)->update(['completed' => true]);
         $this->dispatch('next-registration-form')->component(CompanyRegistrationReminder::class);
     }
 

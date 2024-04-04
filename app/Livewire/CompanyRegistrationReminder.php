@@ -7,40 +7,54 @@ use Livewire\Component;
 
 class CompanyRegistrationReminder extends Component
 {
-    public $showModal = false;
+    public $user;
+    public $showReminder;
+    public $activeForm;
     public $company;
 
     public function mount(): void
     {
-        $this->company = auth()->user()->company;
-        $this->showModal = $this->company->showRegistrationReminder();
+        $this->user = auth()->user();
+        $this->company = $this->user->company;
+        $this->showReminder = $this->getReminderState();
+        $this->activeForm = false;
     }
 
-    #[On('remind-me-later')]
-    public function remindMeLater(): void
+    public function getReminderState(): bool
     {
-        $this->company->update([
-            'registration_reminder' => now(),
-            'show_registration_form' => false
-        ]);
-        $this->showModal = false;
-    }
+        if($this->user->registration_reminder->diffInHours(now()) < 24) {
+            return false;
+        }
 
-    public function showRegistrationForm(): void
-    {
-        $this->company->update(['show_registration_form' => true]);
-        $this->showModal = $this->company->active_registration_form;
+
+        if(!$this->user->completed_registration_form) {
+            return true;
+        }
+
+        return ($this->company->getActiveRegistrationForm() !== null);
     }
 
     #[On('next-registration-form')]
-    public function setNextActiveRegistrationForm(): void
+    public function showRegistrationForm(): void
     {
-        if ($this->company->active_registration_form < 7) {
-            $nextActiveForm = $this->company->active_registration_form + 1;
+        $this->showReminder = false;
+
+        if(!$this->user->completed_registration_form) {
+            $this->activeForm = 1;
+            return;
         }
 
-        $this->company->update(['active_registration_form' => $nextActiveForm ?? null]);
-        $this->showRegistrationForm();
+        $this->activeForm = $this->company->getActiveRegistrationForm();
+    }
+    #[On('remind-me-later')]
+    public function remindMeLater(): void
+    {
+        $this->user->update([
+            'registration_reminder' => now(),
+        ]);
+
+        $this->showReminder = false;
+        $this->activeForm = false;
     }
 
     public function render()

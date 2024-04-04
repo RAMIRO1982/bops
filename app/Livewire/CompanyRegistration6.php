@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Models\CompanyRegistrationForm;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
@@ -9,14 +10,14 @@ class CompanyRegistration6 extends Component
 {
     use WithFileUploads;
 
-    public $showModal = false;
+    public $showModal = true;
     public $company;
     public $logo;
 
     public function mount(): void
     {
         $this->company = auth()->user()->company;
-        $this->showModal = $this->company->showRegistrationForm(6);
+        $this->showModal = true;
     }
 
     public function save(): void
@@ -33,6 +34,7 @@ class CompanyRegistration6 extends Component
             ]);
         }
 
+        CompanyRegistrationForm::where('company_id', $this->company->id)->where('form', 6)->update(['completed' => true]);
         $this->dispatch('next-registration-form');
         $this->dispatch('notify', content: 'You have successfully completed the registration.', type: 'success');
     }

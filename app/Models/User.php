@@ -40,6 +40,8 @@ class User extends Authenticatable implements FilamentUser
         'whatsapp',
         'phone',
         'sales_email',
+        'registration_reminder',
+        'completed_registration_form',
     ];
 
     /**
@@ -61,6 +63,7 @@ class User extends Authenticatable implements FilamentUser
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
+        'registration_reminder' => 'datetime:Y-m-d H:i:s',
     ];
 
     /**

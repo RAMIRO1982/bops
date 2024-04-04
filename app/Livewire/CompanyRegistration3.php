@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Livewire\Forms\CompanyRegistrationForm3;
 use App\Models\City;
+use App\Models\CompanyRegistrationForm;
 use App\Models\Coverage;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -11,7 +12,7 @@ use Livewire\Component;
 class CompanyRegistration3 extends Component
 {
     public CompanyRegistrationform3 $form3;
-    public $showModal = false;
+    public $showModal;
     public $company;
     public $locations;
     public $coverages;
@@ -19,7 +20,7 @@ class CompanyRegistration3 extends Component
     public function mount(): void
     {
         $this->company = auth()->user()->company;
-        $this->showModal = $this->company->showRegistrationForm(3);
+        $this->showModal = true;
         $this->form3->setCompany($this->company);
         $this->locations = City::orderBy('name')
             ->get()
@@ -70,6 +71,7 @@ class CompanyRegistration3 extends Component
     public function save(): void
     {
         $this->form3->saveForm();
+        CompanyRegistrationForm::where('company_id', $this->company->id)->where('form', 3)->update(['completed' => true]);
         $this->dispatch('next-registration-form')->component(CompanyRegistrationReminder::class);
     }
 

@@ -7,30 +7,35 @@ use function Pest\Livewire\livewire;
 uses(RefreshDatabase::class);
 
 it('When the "Remind me Later" button is clicked, then the form is hidden', function () {
-    // Given a user and an incomplete company
-    $company = \App\Models\Company::factory()->create([
-        'active_registration_form' => 5,
-        'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
-        'show_registration_form' => true,
-    ]);
+    // Given a user that has completed the user registration form and the company registration form 4
+    $company = \App\Models\Company::factory()->create();
+
+    \App\Models\CompanyRegistrationForm::where('company_id', $company->id)
+        ->where('form', 2)
+        ->update(['completed' => 1]);
+
+    \App\Models\CompanyRegistrationForm::where('company_id', $company->id)
+        ->where('form', 3)
+        ->update(['completed' => 1]);
+
+    \App\Models\CompanyRegistrationForm::where('company_id', $company->id)
+        ->where('form', 4)
+        ->update(['completed' => 1]);
 
     $user = \App\Models\User::factory()->create([
+        'completed_registration_form' => 1,
+        'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
         'company_id' => $company->id,
     ]);
 
-
-    // When the "Remind me Later" button is clicked, then the form is hidden
+    // Then the company registration form 5 should be shown
     actingAs($user);
-
     livewire(\App\Livewire\CompanyRegistrationReminder::class)
+        ->call('showRegistrationForm')
+        ->assertSet('activeForm', 5)
+        ->assertSee('Documentation and administrative information')
         ->dispatch('remind-me-later')
         ->assertDontSee('Documentation and administrative information');
-
-    $this->assertDatabaseHas('companies', [
-        'id' => $company->id,
-        'active_registration_form' => 5,
-        'show_registration_form' => false,
-    ]);
 });
 
 it('When the "Next" button is clicked and the form is completed, then the form 7 should be shown', function () {

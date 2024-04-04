@@ -9,73 +9,91 @@ use function Pest\Laravel\actingAs;
 
 uses(RefreshDatabase::class);
 
-it('when active_registration_form is not null, registration_reminder is more than 24 hours and show_registration_form is false then the reminder modal should be shown',
+it('when the user has an incomplete registration form and the user registration_reminder is more than 24 hours then the reminder modal should be shown',
     function () {
-        // Given a user and an incomplete company
-        $company = Company::factory()->create([
-            'active_registration_form' => 2,
-            'registration_reminder' => Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
-            'show_registration_form' => false,
-        ]);
-
+        // Given a user and with an incomplete registration form
         $user = User::factory()->create([
-            'company_id' => $company->id,
+            'registration_reminder' => Carbon::now()->subHours(25)->format('Y-m-d H:i:s')
         ]);
 
         // Then the reminder modal should be shown
         actingAs($user)
             ->get(route('home'))
-            ->assertSee('Complete your company information');
+            ->assertSee('Complete your company information')
+            ->assertDontSee('Buyer Information')
+            ->assertDontSee('Seller Information')
+            ->assertDontSee('Company Details')
+            ->assertDontSee('Location and Contact')
+            ->assertDontSee('Supply of products and services to suppliers')
+            ->assertDontSee('Documentation and administrative information')
+            ->assertDontSee('Company Logo');
     });
 
-it('when active_registration_form is not null, then the reminder modal should be hidden', function () {
-    // Given a user and an incomplete company
-    $company = Company::factory()->create([
-        'active_registration_form' => null,
-        'registration_reminder' => Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
-        'show_registration_form' => false,
-    ]);
+test('if the user has completed all the registration forms, then the reminder should be hidden', function () {
+    // Given a user that has completed the user registration form and the company registration form 5
+    $company = Company::factory()->create();
+
+    \App\Models\CompanyRegistrationForm::where('company_id', $company->id)
+        ->where('form', 2)
+        ->update(['completed' => 1]);
+
+    \App\Models\CompanyRegistrationForm::where('company_id', $company->id)
+        ->where('form', 3)
+        ->update(['completed' => 1]);
+
+    \App\Models\CompanyRegistrationForm::where('company_id', $company->id)
+        ->where('form', 4)
+        ->update(['completed' => 1]);
+
+    \App\Models\CompanyRegistrationForm::where('company_id', $company->id)
+        ->where('form', 5)
+        ->update(['completed' => 1]);
+
+    \App\Models\CompanyRegistrationForm::where('company_id', $company->id)
+        ->where('form', 6)
+        ->update(['completed' => 1]);
 
     $user = User::factory()->create([
+        'completed_registration_form' => 1,
+        'registration_reminder' => Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
         'company_id' => $company->id,
     ]);
 
     // Then the reminder modal should be hidden
     actingAs($user)
         ->get(route('home'))
-        ->assertDontSee('Complete your company information');
+        ->assertDontSee('Complete your company information')
+        ->assertDontSee('Buyer Information')
+        ->assertDontSee('Seller Information')
+        ->assertDontSee('Company Details')
+        ->assertDontSee('Location and Contact')
+        ->assertDontSee('Supply of products and services to suppliers')
+        ->assertDontSee('Documentation and administrative information')
+        ->assertDontSee('Company Logo');
 });
 
-it('when show_registration_form is true, then the reminder modal should be hidden',
+it('when the "Yes, sure!" button is clicked, then the reminder modal should be hidden',
     function () {
-        // Given a user and an incomplete company
-        $company = Company::factory()->create([
-            'active_registration_form' => 2,
-            'registration_reminder' => Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
-            'show_registration_form' => true,
-        ]);
-
+        // Given a user and with an incomplete registration form
         $user = User::factory()->create([
-            'company_id' => $company->id,
+            'registration_reminder' => Carbon::now()->subHours(25)->format('Y-m-d H:i:s')
         ]);
 
-        // Then the reminder modal should be hidden
+        // Then the reminder modal should be shown
         actingAs($user)
             ->get(route('home'))
+            ->assertSee('Complete your company information');
+
+        // Then the reminder modal should be hidden
+        livewire(CompanyRegistrationReminder::class)
+            ->call('showRegistrationForm')
             ->assertDontSee('Complete your company information');
     });
 
 it('when registration_reminder is less than 24 hours, then the reminder modal should be hidden',
     function () {
-        // Given a user and an incomplete company
-        $company = Company::factory()->create([
-            'active_registration_form' => 2,
-            'registration_reminder' => now()->subHours(23)->format('Y-m-d H:i:s'),
-            'show_registration_form' => false,
-        ]);
-
         $user = User::factory()->create([
-            'company_id' => $company->id,
+            'registration_reminder' => now()->subHours(23)->format('Y-m-d H:i:s'),
         ]);
 
         // Then the reminder modal should be hidden
@@ -86,15 +104,8 @@ it('when registration_reminder is less than 24 hours, then the reminder modal sh
 
 it('when the "Remind me Later" button is clicked, the modal should be hidden for the next 24 hours',
     function () {
-        // Given a user and an incomplete company
-        $company = Company::factory()->create([
-            'active_registration_form' => 2,
-            'registration_reminder' => Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
-            'show_registration_form' => false,
-        ]);
-
         $user = User::factory()->create([
-            'company_id' => $company->id,
+            'registration_reminder' => Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
         ]);
 
         // When visiting the home page
@@ -108,17 +119,16 @@ it('when the "Remind me Later" button is clicked, the modal should be hidden for
             ->assertDontSee('Complete your company information');
     });
 
-it('when the "Yes, sure!" button is clicked, the active_registration_form should be shown',
+it('when the "Yes, sure!" button is clicked, the user registration form should be shown',
     function () {
-        // Given a user and an incomplete company
-        $company = Company::factory()->create([
-            'active_registration_form' => 2,
-            'registration_reminder' => Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
-            'show_registration_form' => false,
+        // Given a user and an incomplete registration form
+        $needs = \App\Models\Need::factory()->create([
+            'type' => 'buyer',
         ]);
 
         $user = User::factory()->create([
-            'company_id' => $company->id,
+            'registration_reminder' => Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
+            'need_id' => $needs->id,
         ]);
 
         // When visiting the home page
@@ -129,6 +139,197 @@ it('when the "Yes, sure!" button is clicked, the active_registration_form should
         // Then the active_registration_form should be shown
         livewire(CompanyRegistrationReminder::class)
             ->call('showRegistrationForm')
-            ->assertSet('showModal', $company->active_registration_form)
-            ->assertSee('Company Details');
+            ->assertSet('activeForm', 1)
+            ->assertSee('Buyer Information');
     });
+
+test('if the user registration form needs to be completed, then it should appeared', function () {
+    // Given a user that needs to complete the user registration form
+    $needs = \App\Models\Need::factory()->create([
+        'type' => 'seller',
+    ]);
+
+    $user = User::factory()->create([
+        'need_id' => $needs->id,
+        'completed_registration_form' => 0,
+        'registration_reminder' => Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
+    ]);
+
+    // When visiting the home page
+    actingAs($user)
+        ->get(route('home'))
+        ->assertSee('Complete your company information');
+
+    // Then the user registration form should be shown
+    livewire(CompanyRegistrationReminder::class)
+        ->call('showRegistrationForm')
+        ->assertSet('activeForm', 1)
+        ->assertSee('Seller Information');
+});
+
+test('if the user registration form is completed and the company registration form 2 is not completed, then the company registration form 2 should appeared', function () {
+    // Given a user that has completed the user registration form and has not completed the company registration form 2
+    $company = Company::factory()->create();
+
+    $user = User::factory()->create([
+        'completed_registration_form' => 1,
+        'registration_reminder' => Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
+        'company_id' => $company->id,
+    ]);
+
+    // Then the company registration form 2 should be shown
+    actingAs($user);
+    livewire(CompanyRegistrationReminder::class)
+        ->call('showRegistrationForm')
+        ->assertSet('activeForm', 2)
+        ->assertSee('Company Details');
+});
+
+test('if the user has completed the registration form and the company registration form 2, then the company registration form 3 should appeared', function () {
+    // Given a user that has completed the user registration form and the company registration form 2
+    $company = Company::factory()->create();
+
+    \App\Models\CompanyRegistrationForm::where('company_id', $company->id)
+        ->where('form', 2)
+        ->update(['completed' => 1]);
+
+    $user = User::factory()->create([
+        'completed_registration_form' => 1,
+        'registration_reminder' => Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
+        'company_id' => $company->id,
+    ]);
+
+    // Then the company registration form 3 should be shown
+    actingAs($user);
+    livewire(CompanyRegistrationReminder::class)
+        ->call('showRegistrationForm')
+        ->assertSet('activeForm', 3)
+        ->assertSee('Location and Contact');
+});
+
+test('if a seller user has completed the registration form and the company registration form 3, then the company registration form 4 should appeared', function () {
+    // Given a user that has completed the user registration form and the company registration form 3
+    $company = Company::factory()->create();
+
+    \App\Models\CompanyRegistrationForm::where('company_id', $company->id)
+        ->where('form', 2)
+        ->update(['completed' => 1]);
+
+    \App\Models\CompanyRegistrationForm::where('company_id', $company->id)
+        ->where('form', 3)
+        ->update(['completed' => 1]);
+
+    $needs = \App\Models\Need::factory()->create([
+        'type' => 'seller',
+    ]);
+
+    $user = User::factory()->create([
+        'completed_registration_form' => 1,
+        'registration_reminder' => Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
+        'company_id' => $company->id,
+        'need_id' => $needs->id,
+    ]);
+
+    // Then the company registration form 4 should be shown
+    actingAs($user);
+    livewire(CompanyRegistrationReminder::class)
+        ->call('showRegistrationForm')
+        ->assertSet('activeForm', 4)
+        ->assertSee('Supply of products and services to suppliers');
+});
+
+test('if a buyer user has completed the registration form and the company registration form 3, then the company registration form 5 should appeared', function () {
+    // Given a user that has completed the user registration form and the company registration form 3
+    $company = Company::factory()->create();
+
+    \App\Models\CompanyRegistrationForm::where('company_id', $company->id)
+        ->where('form', 2)
+        ->update(['completed' => 1]);
+
+    \App\Models\CompanyRegistrationForm::where('company_id', $company->id)
+        ->where('form', 3)
+        ->update(['completed' => 1]);
+
+    $needs = \App\Models\Need::factory()->create([
+        'type' => 'buyer',
+    ]);
+
+    $user = User::factory()->create([
+        'completed_registration_form' => 1,
+        'registration_reminder' => Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
+        'company_id' => $company->id,
+        'need_id' => $needs->id,
+    ]);
+
+    // Then the company registration form 5 should be shown
+    actingAs($user);
+    livewire(CompanyRegistrationReminder::class)
+        ->call('showRegistrationForm')
+        ->assertSet('activeForm', 5)
+        ->assertSee('Documentation and administrative information');
+});
+
+test('if the user has completed the registration form and the company registration form 4, then the company registration form 5 should appeared', function () {
+    // Given a user that has completed the user registration form and the company registration form 4
+    $company = Company::factory()->create();
+
+    \App\Models\CompanyRegistrationForm::where('company_id', $company->id)
+        ->where('form', 2)
+        ->update(['completed' => 1]);
+
+    \App\Models\CompanyRegistrationForm::where('company_id', $company->id)
+        ->where('form', 3)
+        ->update(['completed' => 1]);
+
+    \App\Models\CompanyRegistrationForm::where('company_id', $company->id)
+        ->where('form', 4)
+        ->update(['completed' => 1]);
+
+    $user = User::factory()->create([
+        'completed_registration_form' => 1,
+        'registration_reminder' => Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
+        'company_id' => $company->id,
+    ]);
+
+    // Then the company registration form 5 should be shown
+    actingAs($user);
+    livewire(CompanyRegistrationReminder::class)
+        ->call('showRegistrationForm')
+        ->assertSet('activeForm', 5)
+        ->assertSee('Documentation and administrative information');
+});
+
+test('if the user has completed the registration form and the company registration form 5, then the company registration form 6 should appeared', function () {
+    // Given a user that has completed the user registration form and the company registration form 5
+    $company = Company::factory()->create();
+
+    \App\Models\CompanyRegistrationForm::where('company_id', $company->id)
+        ->where('form', 2)
+        ->update(['completed' => 1]);
+
+    \App\Models\CompanyRegistrationForm::where('company_id', $company->id)
+        ->where('form', 3)
+        ->update(['completed' => 1]);
+
+    \App\Models\CompanyRegistrationForm::where('company_id', $company->id)
+        ->where('form', 4)
+        ->update(['completed' => 1]);
+
+    \App\Models\CompanyRegistrationForm::where('company_id', $company->id)
+        ->where('form', 5)
+        ->update(['completed' => 1]);
+
+    $user = User::factory()->create([
+        'completed_registration_form' => 1,
+        'registration_reminder' => Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
+        'company_id' => $company->id,
+    ]);
+
+    // Then the company registration form 6 should be shown
+    actingAs($user);
+    livewire(CompanyRegistrationReminder::class)
+        ->call('showRegistrationForm')
+        ->assertSet('activeForm', 6)
+        ->assertSee('Company Logo');
+});
+

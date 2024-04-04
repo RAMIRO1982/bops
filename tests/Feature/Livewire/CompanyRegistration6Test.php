@@ -7,30 +7,39 @@ use function Pest\Livewire\livewire;
 uses(RefreshDatabase::class);
 
 it('When the "Remind me Later" button is clicked, then the form is hidden', function () {
-    // Given a user and an incomplete company
-    $company = \App\Models\Company::factory()->create([
-        'active_registration_form' => 6,
-        'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
-        'show_registration_form' => true,
-    ]);
+    // Given a user that has completed the user registration form and the company registration form 5
+    $company = \App\Models\Company::factory()->create();
+
+    \App\Models\CompanyRegistrationForm::where('company_id', $company->id)
+        ->where('form', 2)
+        ->update(['completed' => 1]);
+
+    \App\Models\CompanyRegistrationForm::where('company_id', $company->id)
+        ->where('form', 3)
+        ->update(['completed' => 1]);
+
+    \App\Models\CompanyRegistrationForm::where('company_id', $company->id)
+        ->where('form', 4)
+        ->update(['completed' => 1]);
+
+    \App\Models\CompanyRegistrationForm::where('company_id', $company->id)
+        ->where('form', 5)
+        ->update(['completed' => 1]);
 
     $user = \App\Models\User::factory()->create([
+        'completed_registration_form' => 1,
+        'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
         'company_id' => $company->id,
     ]);
 
-
-    // When the "Remind me Later" button is clicked, then the form is hidden
+    // Then the company registration form 6 should be shown
     actingAs($user);
-
     livewire(\App\Livewire\CompanyRegistrationReminder::class)
+        ->call('showRegistrationForm')
+        ->assertSet('activeForm', 6)
+        ->assertSee('Company Logo')
         ->dispatch('remind-me-later')
-        ->assertDontSee('Logo');
-
-    $this->assertDatabaseHas('companies', [
-        'id' => $company->id,
-        'active_registration_form' => 6,
-        'show_registration_form' => false,
-    ]);
+        ->assertDontSee('Company Logo');
 });
 
 it('When the logo field is empty, and the "Finish" button is clicked, then an error message should be shown',

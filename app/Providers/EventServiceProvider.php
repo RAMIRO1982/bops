@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\City;
+use App\Models\Company;
 use App\Models\Continent;
 use App\Models\Country;
 use App\Models\Coverage;
@@ -11,6 +12,7 @@ use App\Models\RequestSuggestion;
 use App\Models\Segment;
 use App\Models\SupplierRequest;
 use App\Observers\CityObserver;
+use App\Observers\CompanyObserver;
 use App\Observers\ContinentObserver;
 use App\Observers\CountryObserver;
 use App\Observers\CoverageObserver;
@@ -42,6 +44,7 @@ class EventServiceProvider extends ServiceProvider
     public function boot(): void
     {
         City::observe(CityObserver::class);
+        Company::observe(CompanyObserver::class);
         Country::observe(CountryObserver::class);
         Continent::observe(ContinentObserver::class);
         Coverage::observe(CoverageObserver::class);

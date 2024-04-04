@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Livewire\Forms\CompanyRegistrationForm5;
 use App\Models\Certification;
+use App\Models\CompanyRegistrationForm;
 use App\Models\Payment;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -11,7 +12,7 @@ use Livewire\Component;
 class CompanyRegistration5 extends Component
 {
     public CompanyRegistrationForm5 $form5;
-    public $showModal = false;
+    public $showModal;
     public $company;
     public $certifications;
     public $payments;
@@ -19,7 +20,7 @@ class CompanyRegistration5 extends Component
     public function mount(): void
     {
         $this->company = auth()->user()->company;
-        $this->showModal = $this->company->showRegistrationForm(5);
+        $this->showModal = true;
         $this->form5->setCompany($this->company);
         $this->certifications = Certification::all();
         $this->payments = Payment::all()
@@ -39,6 +40,7 @@ class CompanyRegistration5 extends Component
     public function save(): void
     {
         $this->form5->saveForm();
+        CompanyRegistrationForm::where('company_id', $this->company->id)->where('form', 5)->update(['completed' => true]);
         $this->dispatch('next-registration-form')->component(CompanyRegistrationReminder::class);
     }
 

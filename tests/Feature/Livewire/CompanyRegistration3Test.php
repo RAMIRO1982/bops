@@ -8,30 +8,27 @@ uses(RefreshDatabase::class);
 
 
 it('When the "Remind me Later" button is clicked, then the form is hidden', function () {
-    // Given a user and an incomplete company
-    $company = \App\Models\Company::factory()->create([
-        'active_registration_form' => 3,
-        'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
-        'show_registration_form' => true,
-    ]);
+    // Given a user that has completed the user registration form and the company registration form 2
+    $company = \App\Models\Company::factory()->create();
+
+    \App\Models\CompanyRegistrationForm::where('company_id', $company->id)
+        ->where('form', 2)
+        ->update(['completed' => 1]);
 
     $user = \App\Models\User::factory()->create([
+        'completed_registration_form' => 1,
+        'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
         'company_id' => $company->id,
     ]);
 
-
-    // When the "Remind me Later" button is clicked, then the form is hidden
+    // Then the company registration form 3 should be shown
     actingAs($user);
-
     livewire(\App\Livewire\CompanyRegistrationReminder::class)
+        ->call('showRegistrationForm')
+        ->assertSet('activeForm', 3)
+        ->assertSee('Location and Contact')
         ->dispatch('remind-me-later')
         ->assertDontSee('Location and Contact');
-
-    $this->assertDatabaseHas('companies', [
-        'id' => $company->id,
-        'active_registration_form' => 3,
-        'show_registration_form' => false,
-    ]);
 });
 
 it('When the "Next" button is clicked and the form is completed, then the form 4 should be shown', function () {

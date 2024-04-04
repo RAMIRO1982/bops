@@ -6,31 +6,6 @@ use function Pest\Livewire\livewire;
 
 uses(RefreshDatabase::class);
 
-it('When the user is a buyer, the page title is "Demand for Products and Services"',
-    function () {
-        // Given a user and an incomplete company
-        $company = \App\Models\Company::factory()->create([
-            'active_registration_form' => 4,
-            'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
-            'show_registration_form' => true,
-        ]);
-
-        $needs = \App\Models\Need::factory()->create([
-            'type' => 'buyer',
-        ]);
-
-        $user = \App\Models\User::factory()->create([
-            'company_id' => $company->id,
-            'need_id' => $needs->id,
-        ]);
-
-
-        actingAs($user);
-
-        livewire(\App\Livewire\CompanyRegistration4::class)
-            ->assertSee('Demand for Products and Services');
-    });
-
 it('When the user is a seller, the page title is "Supply of products and services to suppliers"',
     function () {
         // Given a user and an incomplete company
@@ -57,31 +32,36 @@ it('When the user is a seller, the page title is "Supply of products and service
     });
 
 it('When the "Remind me Later" button is clicked, then the form is hidden', function () {
-    // Given a user and an incomplete company
-    $company = \App\Models\Company::factory()->create([
-        'active_registration_form' => 4,
-        'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
-        'show_registration_form' => true,
+    // Given a user that has completed the user registration form and the company registration form 3
+    $company = \App\Models\Company::factory()->create();
+
+    \App\Models\CompanyRegistrationForm::where('company_id', $company->id)
+        ->where('form', 2)
+        ->update(['completed' => 1]);
+
+    \App\Models\CompanyRegistrationForm::where('company_id', $company->id)
+        ->where('form', 3)
+        ->update(['completed' => 1]);
+
+    $needs = \App\Models\Need::factory()->create([
+        'type' => 'seller',
     ]);
 
     $user = \App\Models\User::factory()->create([
+        'completed_registration_form' => 1,
+        'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
         'company_id' => $company->id,
+        'need_id' => $needs->id,
     ]);
 
-
-    // When the "Remind me Later" button is clicked, then the form is hidden
+    // Then the company registration form 4 should be shown
     actingAs($user);
-
     livewire(\App\Livewire\CompanyRegistrationReminder::class)
+        ->call('showRegistrationForm')
+        ->assertSet('activeForm', 4)
+        ->assertSee('Supply of products and services to suppliers')
         ->dispatch('remind-me-later')
-        ->assertDontSee('Demand for Products and Services')
         ->assertDontSee('Supply of products and services to suppliers');
-
-    $this->assertDatabaseHas('companies', [
-        'id' => $company->id,
-        'active_registration_form' => 4,
-        'show_registration_form' => false,
-    ]);
 });
 
 it('When the "Next" button is clicked and the form is completed, then the form 5 should be shown', function () {

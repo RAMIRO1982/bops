@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Company extends Model
 {
@@ -184,5 +185,18 @@ class Company extends Model
         }
 
         $this->attributes['multinational'] = $value;
+    }
+
+    public function companyRegistrationForms(): HasMany
+    {
+        return $this->hasMany(CompanyRegistrationForm::class)->orderBy('form');
+    }
+
+    public function getActiveRegistrationForm(): int|null
+    {
+        return $this->companyRegistrationForms()
+            ->where('completed', false)
+            ->whereIn('user_type', ['any', auth()->user()->need->type])
+            ->first()?->form;
     }
 }
