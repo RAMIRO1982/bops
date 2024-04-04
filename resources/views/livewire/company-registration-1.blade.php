@@ -18,7 +18,7 @@
                     @else
                         <x-label for="sales_email" value="{{ __('Sales Email') }}" required="true"/>
                         <x-input type="email" id="sales_email" name="sales_email" wire:model.blur="form1.sales_email"
-                                 class="block mt-1 w-full" wire:change.debounce.500ms="storeField"/>
+                                 class="block mt-1 w-full" />
                         <div>
                             @error('form1.sales_email') <span class="text-red-500">{{ $message }}</span> @enderror
                         </div>
@@ -28,7 +28,7 @@
                     @if(auth()->user()->need->type == 'buyer')
                         <x-label for="position_id" value="{{ __('Position') }}"/>
                         <x-combo id="position_id" wire:model.blur="form1.position_id"
-                                 wire:change.debounce.500ms="storeField" class="block mt-1 w-full">
+                                  class="block mt-1 w-full">
                             <option value="">{{ __('- Please choose an option -') }}</option>
                             @foreach($positions as $position)
                                 <option
@@ -39,7 +39,7 @@
                     @else
                         <x-label for="whatsapp" value="{{ __('Whatsapp') }}" required="true"/>
                         <x-input id="whatsapp" name="whatsapp" wire:model.blur="form1.whatsapp" class="block mt-1 w-full"
-                                 wire:change.debounce.500ms="storeField"/>
+                                 />
                         <div>
                             @error('form1.whatsapp') <span class="text-red-500">{{ $message }}</span> @enderror
                         </div>
@@ -51,7 +51,7 @@
                     @if(auth()->user()->need->type == 'buyer')
                         <x-label for="department_id" value="{{ __('Department') }}"/>
                         <x-combo id="department_id" wire:model.blur="form1.department_id"
-                                 wire:change.debounce.500ms="storeField" class="block mt-1 w-full">
+                                  class="block mt-1 w-full">
                             <option value="">{{ __('- Please choose an option -') }}</option>
                             @foreach($departments as $department)
                                 <option
@@ -62,7 +62,7 @@
                     @else
                         <x-label for="phone" value="{{ __('Phone') }}"/>
                         <x-input id="phone" name="phone" wire:model.blur="form1.phone" class="block mt-1 w-full"
-                                 wire:change.debounce.500ms="storeField"/>
+                                 />
                         <div>
                             @error('form1.phone') <span class="text-red-500">{{ $message }}</span> @enderror
                         </div>
@@ -72,7 +72,7 @@
                     <div class="w-1/2">
                         <x-label for="position_id" value="{{ __('Position') }}"/>
                         <x-combo id="position_id" wire:model.blur="form1.position_id"
-                                 wire:change.debounce.500ms="storeField" class="block mt-1 w-full">
+                                  class="block mt-1 w-full">
                             <option value="">{{ __('- Please choose an option -') }}</option>
                             @foreach($positions as $position)
                                 <option
@@ -88,7 +88,7 @@
                     <div class="w-1/2">
                         <x-label for="department_id" value="{{ __('Department') }}"/>
                         <x-combo id="department_id" wire:model.blur="form1.department_id"
-                                 wire:change.debounce.500ms="storeField" class="block mt-1 w-full">
+                                  class="block mt-1 w-full">
                             <option value="">{{ __('- Please choose an option -') }}</option>
                             @foreach($departments as $department)
                                 <option
