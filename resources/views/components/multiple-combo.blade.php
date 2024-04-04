@@ -92,6 +92,10 @@
     .select2-container--default .select2-selection--multiple .select2-selection__choice {
         font-size: 11px !important;
     }
+
+    .select2.select2-container.select2-container--default {
+        width: 304px !important;
+    }
 </style>
 @push('js')
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"

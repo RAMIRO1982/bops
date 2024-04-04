@@ -1,4 +1,4 @@
-<div class="flex mt-4" x-data="" id="serviceSegmentBlock">
+<div class="flex mt-4" x-data="" id="serviceSegmentBlock" style="{{ is_null(old('company_id')) ? '' : 'display:none' }}">
     <div class="w-1/2 mr-4">
         <x-label for="industry_id" value="{{ __('Industry') }}"/>
         <span wire:ignore>
