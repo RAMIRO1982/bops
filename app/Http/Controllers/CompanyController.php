@@ -22,7 +22,7 @@ class CompanyController extends Controller
 
     public function show(Company $company)
     {
-        $company->load('activities', 'locations', 'coverages', 'payments');
+        $company->load('activities', 'locations', 'coverages', 'payments', 'sellers');
 
         $companySegments = $company->segments()->pluck('segments.id')->toArray();
         $companyLocations = $company->locations()->pluck('cities.id')->toArray();

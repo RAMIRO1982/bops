@@ -96,6 +96,12 @@ class Company extends Model
         return $this->belongsToMany(Client::class);
     }
 
+    public function sellers(): HasMany
+    {
+        return $this->hasMany(User::class)->whereHas('need', function ($query) {
+            $query->where('type', 'seller');
+        });
+    }
     public function scopeSearch($query, $name)
     {
         if (!empty($name)) {
