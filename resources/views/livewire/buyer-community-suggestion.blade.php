@@ -1,0 +1,82 @@
+<div>
+    <p class="border border-gray-200 text-gray-500 p-2 rounded-md mt-5 shadow-md cursor-pointer w-1/2" wire:click="openModal">
+        Enter recommendation...</p>
+    <x-dialog-modal :id="$supplierRequest->id" wire:model.live="showModal">
+        <x-slot name="title">{{ __('Supplier Suggestion') }}</x-slot>
+
+        <x-slot name="content">
+            @if(isset($successMessage))
+                <div class="bg-green-200 rounded rounded-lg px-2 py-1 text-center">{{ $successMessage }}</div>
+            @endif
+            <div class="flex">
+                <div class="w-1/2 mr-4">
+                    <x-label for="company" value="{{ __('Company') }}" required="true"/>
+                    <x-input id="company" name="company" wire:model.blur="form.company" autocomplete="off"
+                             class="block mt-1 w-full"/>
+                    <div>
+                        @error('form.company') <span class="text-red-500">{{ $message }}</span> @enderror
+                    </div>
+                </div>
+                <div class="w-1/2">
+                    <x-label for="phone" value="{{ __('Phone') }}"/>
+                    <x-input id="phone" name="phone" wire:model.blur="form.phone" autocomplete="off"
+                             class="block mt-1 w-full"/>
+                    <div>
+                        @error('form.phone') <span class="text-red-500">{{ $message }}</span> @enderror
+                    </div>
+                </div>
+            </div>
+            <div class="flex mt-6">
+                <div class="w-1/2 mr-4">
+                    <x-label for="email" value="{{ __('Contact mail (company emails only)') }}"/>
+                    <x-input id="email" name="email" wire:model.blur="form.email" class="block mt-1 w-full"/>
+                    <div>
+                        @error('form.email') <span class="text-red-500">{{ $message }}</span> @enderror
+                    </div>
+                </div>
+                <div class="w-1/2">
+                    <x-label for="known" value="{{ __('How did you know it?') }}"/>
+                    <x-combo id="known" name="known" wire:model.blur="form.known"
+                             class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1">
+                        <option value="">{{ __('- Please choose an option -') }}</option>
+                        @foreach(\App\Models\RequestSuggestion::getKnowTypes() as $value => $knowType))
+                        <option value="{{$value}}">{{ __($knowType) }}</option>
+                        @endforeach
+                    </x-combo>
+                    <div>
+                        @error('form.known')<span class="text-red-500">{{ $message }}</span> @enderror
+                    </div>
+                </div>
+            </div>
+            <div class="flex mt-6">
+                <div class="w-full">
+                    <x-label for="website" value="{!! __('Website') !!}"/>
+                    <x-input id="website" name="website" wire:model.blur="form.website" class="block mt-1 w-full"/>
+                    <div>
+                        @error('form.website') <span class="text-red-500">{{ $message }}</span> @enderror
+                    </div>
+                </div>
+            </div>
+            <div class="flex mt-6">
+                <div class="w-full">
+                    <x-label for="description" value="{{ __('Description') }}"/>
+                    <x-textarea id="description" name="description" wire:model.blur="form.description"
+                                class="block mt-1 w-full" rows="2"/>
+                    <div>
+                        @error('form.description') <span class="text-danger">{{ $message }}</span> @enderror
+                    </div>
+                </div>
+            </div>
+        </x-slot>
+
+        <x-slot name="footer">
+            <x-secondary-button wire:click="$dispatch('hide-supplier-suggestion-modal')" wire:loading.attr="disabled">
+                {{ __('Cancel') }}
+            </x-secondary-button>
+
+            <x-button class="ml-4" wire:click="save" wire:loading.attr="disabled">
+                {{ __('Send Suggestion') }}
+            </x-button>
+        </x-slot>
+    </x-dialog-modal>
+</div>

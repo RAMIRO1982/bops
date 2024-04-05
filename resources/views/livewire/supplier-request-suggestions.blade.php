@@ -9,7 +9,21 @@
     </button>
     <x-dialog-modal :id="$supplierRequest->id" wire:model.live="showModal">
         <x-slot name="title">
-            <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-100">{{ __('Supplier Request Suggestions') }}</h2>
+            <div class="flex justify-end">
+                <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6 m-2 cursor-pointer" wire:click="hideModal">
+                    <g clip-path="url(#clip0_429_11081)">
+                        <circle cx="12" cy="11.9999" r="9" stroke="#292929" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M14 10.0001L10 14.0001" stroke="#292929" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M10 10.0001L14 14.0001" stroke="#292929" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </g>
+                    <defs>
+                        <clipPath id="clip0_429_11081">
+                            <rect width="24" height="24" fill="white"/>
+                        </clipPath>
+                    </defs>
+                </svg>
+
+            </div>
         </x-slot>
 
         <x-slot name="content">
@@ -68,7 +82,7 @@
                                     </li>
                                 @endif
                                 @if(!empty($suggestion->known) && isset(\App\Models\RequestSuggestion::getKnowTypes()[$suggestion->known]))
-                                    <li>{{ __('Kind of search') }}:<span
+                                    <li>{{ __('How did you know it?') }}:<span
                                             class="font-bold ml-1">{{ \App\Models\RequestSuggestion::getKnowTypes()[$suggestion->known] }}</span>
                                     </li>
                                 @endif

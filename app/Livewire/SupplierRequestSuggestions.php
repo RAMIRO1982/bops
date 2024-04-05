@@ -23,4 +23,9 @@ class SupplierRequestSuggestions extends Component
     {
         $this->showModal = true;
     }
+
+    public function hideModal(): void
+    {
+        $this->showModal = false;
+    }
 }

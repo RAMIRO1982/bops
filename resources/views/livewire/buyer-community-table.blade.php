@@ -48,9 +48,9 @@
                     @if(!in_array($supplierRequest->request_type, ['urgent_purchase', 'priority_purchase']))
                         <x-info-pill>{{ \App\Models\SupplierRequest::getRequestTypes()[$supplierRequest->request_type] }}</x-info-pill>
                     @endif
-                    {{ $supplierRequest->description }}</p>
-                <p class="border border-gray-200 text-gray-500 p-2 rounded-md mt-5 shadow-md cursor-pointer">
-                    Enter recommendation...</p>
+                    {{ $supplierRequest->description }}
+                </p>
+                <livewire:buyer-community-suggestion :supplierRequest="$supplierRequest"/>
             </div>
         @empty
             <div class="bg-white p-4 rounded-md shadow text-center">

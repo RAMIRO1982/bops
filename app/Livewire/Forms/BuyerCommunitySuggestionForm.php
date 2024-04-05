@@ -1,0 +1,47 @@
+<?php
+
+namespace App\Livewire\Forms;
+
+use App\Models\RequestSuggestion;
+use App\Models\SupplierRequest;
+use Livewire\Attributes\Rule;
+use Livewire\Form;
+
+class BuyerCommunitySuggestionForm extends Form
+{
+    public $supplierRequest;
+
+    #[Rule('required')]
+    public $company;
+    public $phone;
+
+    #[Rule(['nullable', 'email'])]
+    public $email;
+
+    #[Rule('nullable', 'url')]
+    public $website;
+    public $known;
+
+    public $description;
+
+    public function setSupplierRequest(SupplierRequest $supplierRequest): void
+    {
+        $this->supplierRequest = $supplierRequest;
+    }
+
+    public function save(): void
+    {
+        $this->validate();
+
+        RequestSuggestion::create([
+            'supplier_request_id' => $this->supplierRequest->id,
+            'user_id' => \Auth::id(),
+            'company' => $this->company,
+            'phone' => $this->phone,
+            'email' => $this->email,
+            'website' => $this->website,
+            'known' => $this->known,
+            'description' => $this->description,
+        ]);
+    }
+}
