@@ -19,10 +19,9 @@
                     @if(auth()->user()->need->type === 'buyer')
 
                         <!-- Buyer community -->
-                        <button
-                            type="button"
+                        <a
                             class="flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 px-4 mr-4 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)] dark:shadow-[0_4px_9px_-4px_rgba(59,113,202,0.5)] dark:hover:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:focus:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)]"
-                            @click="$dispatch('show-supplier-request-modal')"
+                            href="{{ route('buyer-communities.index') }}"
                         >
                             <svg fill="#000000" class="w-10 mr-2" viewBox="0 0 100 100">
                                 <g>
@@ -39,7 +38,7 @@
                                 </g>
                             </svg>
                             <span>{{ __('Buyer community') }}</span>
-                        </button>
+                        </a>
 
                         <!-- User Request -->
                         <button

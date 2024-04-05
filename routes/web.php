@@ -23,6 +23,9 @@ Route::get('companies/{company}', [\App\Http\Controllers\CompanyController::clas
 Route::get('supplier-requests', [\App\Http\Controllers\SupplierRequestController::class, 'index'])
     ->name('supplier-requests.index');
 
+Route::get('buyer-community', [\App\Http\Controllers\BuyerCommunityController::class, 'index'])
+    ->name('buyer-communities.index');
+
 Route::middleware([
     'auth:sanctum',
     config('jetstream.auth_session'),

@@ -3,6 +3,7 @@
     'elementName',
     'filter',
     'class' => '',
+    'fontSize' => ''
 ])
 
 <button type="button" x-data="{ show: true }" x-show="show" wire:key="{{ $elementId }}"
@@ -10,7 +11,7 @@
     class=""
     >
     <span class="font-extralight pr-1">{{ $filter }}: </span><span
-        class="font-bold">{{ $elementName }}</span>
+        class="font-bold {{$fontSize}}">{{ $elementName }}</span>
     <svg xmlns="http://www.w3.org/2000/svg" x-data="{fill: '#000000'}" :fill="fill"
          @mouseenter="fill = 'red'" @mouseleave="fill = '#000000'"
          @click="show= false; $dispatch('remove-filter', { id: '{{ $elementId }}', filter: '{{ $filter }}', class: '{{ $class }}' })"
