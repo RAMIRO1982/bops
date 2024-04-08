@@ -3,7 +3,7 @@
     <div class="space-y-4">
         @forelse($supplierRequests as $supplierRequest)
             <!-- Sample Post -->
-            <div class="bg-white p-4 rounded-md shadow">
+            <div class="bg-white p-4 rounded-md shadow" wire:key="{{$supplierRequest->id}}">
                 <div class="flex items-center mb-2">
                     <img src="{{ $supplierRequest->user->profile_photo_url }}"
                          alt="{{ $supplierRequest->user->name }}" class="rounded-full mr-2 w-10 h-10">
@@ -50,7 +50,7 @@
                     @endif
                     {{ $supplierRequest->description }}
                 </p>
-                <livewire:buyer-community-suggestion :supplierRequest="$supplierRequest"/>
+                <livewire:buyer-community-suggestion :supplierRequest="$supplierRequest" :key="$supplierRequest->id" />
             </div>
         @empty
             <div class="bg-white p-4 rounded-md shadow text-center">
