@@ -15,11 +15,9 @@ class ShowNotifications extends Component
     {
         if (\Auth::check()) {
             $this->unreadNotifications = \Auth::user()->unreadNotifications()
-                ->where('type', SentSupplierRequest::class)
                 ->count();
 
             $this->notifications = \Auth::user()->notifications()
-                ->where('type', SentSupplierRequest::class)
                 ->latest()
                 ->get();
         }
@@ -49,7 +47,6 @@ class ShowNotifications extends Component
         if (\Auth::check()) {
             \Auth::user()->notifications()->where('id', $id)->delete();
             $this->notifications = \Auth::user()->notifications()
-                ->where('type', SentSupplierRequest::class)
                 ->latest()
                 ->get();
         }

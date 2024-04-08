@@ -7,6 +7,7 @@ use App\Models\Continent;
 use App\Models\Country;
 use App\Models\Coverage;
 use Livewire\Attributes\On;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -14,6 +15,7 @@ class SupplierRequestTable extends Component
 {
     use WithPagination;
 
+    #[Url]
     public $request_numbers = [];
     public $date_ranges = [];
     public $segments = [];

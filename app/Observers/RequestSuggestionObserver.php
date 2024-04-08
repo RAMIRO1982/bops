@@ -13,6 +13,8 @@ class RequestSuggestionObserver
             'name' => $requestSuggestion->company,
             'website' => $requestSuggestion->website,
         ]);
+
+        \Notification::send($requestSuggestion->supplierRequest->user, new \App\Notifications\SentRequestSuggestion($requestSuggestion));
     }
 
     public function updated(RequestSuggestion $requestSuggestion): void

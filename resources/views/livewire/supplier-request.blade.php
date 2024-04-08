@@ -1,5 +1,5 @@
 <div>
-    <x-dialog-modal wire:model.live="showModal">
+    <x-dialog-modal id="supplier-request" wire:model.live="showModal">
         <x-slot name="title">{{ __('Supplier Request') }}</x-slot>
 
         <x-slot name="content">

@@ -16,7 +16,9 @@ class SupplierRequestObserver
                 $need->where('type', 'buyer');
             })->get();
 
-        Notification::send($users, new SentSupplierRequest($supplierRequest));
+        if($supplierRequest->related_suppliers == 1) {
+            Notification::send($users, new SentSupplierRequest($supplierRequest));
+        }
     }
 
     public function updated(SupplierRequest $supplierRequest): void

@@ -18,14 +18,24 @@
         <x-slot name="content">
             <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
                 <tbody>
-                @forelse($notifications as $supplierRequest)
-                    <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 text-center h-10 hover:bg-gray-400 hover:text-white cursor-pointer hover:fill-white">
-                        <td class="text-left pr-1">{{ $supplierRequest->data['user'] }} - {{ $supplierRequest->data['company'] }}</td>
-                        <td class="text-left pr-1 w-7/12 pt-2 pb-1">
-                            <x-primary-pill>{{ __('Supplier request') }}</x-primary-pill>{{ $supplierRequest->data['required_product'] }}
+                @forelse($notifications as $notification)
+                    <tr x-data="" class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 text-center h-10 hover:bg-gray-400 hover:text-white cursor-pointer hover:fill-white">
+                        @if($notification->type == \App\Notifications\SentSupplierRequest::class)
+                            @php $link = route('buyer-communities.index').'?request_numbers[0]='.$notification->data['supplier_request_id'] @endphp
+                        @elseif($notification->type == \App\Notifications\SentRequestSuggestion::class)
+                            @php $link = route('supplier-requests.index').'?request_numbers[0]='.$notification->data['supplier_request_id'] @endphp
+                        @endif
+                        <td @click="window.location='{{$link}}'" class="text-left pr-1">{{ $notification->data['user'] }} - {{ $notification->data['company'] }}</td>
+                        <td @click="window.location='{{$link}}'" class="text-left pr-1 w-7/12 pt-2 pb-1">
+                            @if($notification->type == \App\Notifications\SentSupplierRequest::class)
+                                <x-primary-pill>{{ __('Supplier request') }}</x-primary-pill>
+                            @elseif($notification->type == \App\Notifications\SentRequestSuggestion::class)
+                                <x-success-pill>{{ __('Supplier suggestion') }}</x-success-pill>
+                            @endif
+                            {{ $notification->data['description'] }}
                         </td>
-                        <td class="text-left" >{{ $supplierRequest->created_at->diffForHumans() }}</td>
-                        <td class="text-right hover:fill-black hover:scale-150 hover:stroke-2" wire:click="delete('{{$supplierRequest->id}}')" wire:confirm="Are you sure you want to delete this notification?">
+                        <td @click="window.location='{{$link}}'" class="text-left" >{{ $notification->created_at->diffForHumans() }}</td>
+                        <td class="text-right hover:fill-black hover:scale-150 hover:stroke-2" wire:click="delete('{{$notification->id}}')" wire:confirm="Are you sure you want to delete this notification?">
                             <svg id="Layer_1" class="w-6 h-6 stroke-1" viewBox="0 0 40 40" xml:space="preserve">
                                 <title>Delete</title>
                                 <g display="none">

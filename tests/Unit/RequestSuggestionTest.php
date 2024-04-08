@@ -9,3 +9,11 @@ test('when a request suggestion is created, also is created a company', function
         'confirmed' => false,
     ]);
 });
+
+test('when a request suggestion is created, also is created a notification', function () {
+    $requestSuggestion = \App\Models\RequestSuggestion::factory()->create();
+
+    $this->assertDatabaseHas('notifications', [
+        'type' => 'App\Notifications\SentRequestSuggestion',
+    ]);
+});

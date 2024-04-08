@@ -15,7 +15,7 @@ return new class extends Migration {
     public function down(): void
     {
         Schema::table('companies', function (Blueprint $table) {
-            $table->year('foundation_year')->nullable()->change();
+            $table->integer('foundation_year')->nullable()->change();
         });
     }
 };

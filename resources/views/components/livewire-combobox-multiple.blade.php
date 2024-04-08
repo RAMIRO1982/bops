@@ -9,7 +9,7 @@
         ],
         options: [
         @foreach($options as $option)
-            { value: {{ $option['id'] }}, label: '{{ $option['name'] }}' },
+            { value: {{ $option['id'] }}, label: '{{ htmlspecialchars($option['name']) }}' },
         @endforeach
         ],
         init() {

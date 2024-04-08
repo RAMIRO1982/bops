@@ -58,8 +58,7 @@ class SentSupplierRequest extends Notification
             'supplier_request_id' => $this->supplierRequest->id,
             'user' => $this->supplierRequest->user->name,
             'company' => $this->supplierRequest->user->company->name,
-            'required_product' => $this->supplierRequest->required_product,
-            'request_type' => $this->supplierRequest->request_type,
+            'description' => $this->supplierRequest->required_product
         ];
     }
 }

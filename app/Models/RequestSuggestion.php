@@ -35,4 +35,9 @@ class RequestSuggestion extends Model
         ];
     }
 
+    public function supplierRequest(): BelongsTo
+    {
+        return $this->belongsTo(SupplierRequest::class, 'supplier_request_id');
+    }
+
 }

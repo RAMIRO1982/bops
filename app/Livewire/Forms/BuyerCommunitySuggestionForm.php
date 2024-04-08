@@ -43,5 +43,12 @@ class BuyerCommunitySuggestionForm extends Form
             'known' => $this->known,
             'description' => $this->description,
         ]);
+
+        $this->company = '';
+        $this->phone = '';
+        $this->email = '';
+        $this->website = '';
+        $this->known = '';
+        $this->description = '';
     }
 }
