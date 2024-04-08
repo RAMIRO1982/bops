@@ -9,7 +9,16 @@
                          alt="{{ $supplierRequest->user->name }}" class="rounded-full mr-2 w-10 h-10">
                     <div>
                         <h2 class="font-bold">{{ $supplierRequest->user->name }}</h2>
-                        <p class="text-xs text-gray-500">{{ $supplierRequest->user->company->name }}<span class="ml-1 mr-1">|</span>{{ $supplierRequest->created_at->diffForHumans() }}</p>
+                        <p class="text-xs text-gray-500">
+                            <span>{{ $supplierRequest->user->company->name }}</span>
+                            @if(isset($supplierRequest->user->department))
+                                <span class="ml-1 mr-1">|</span>{{ $supplierRequest->user->department->name }}
+                            @endif
+                            @if(isset($supplierRequest->user->position))
+                                <span class="ml-1 mr-1">|</span>{{ $supplierRequest->user->position->name }}
+                            @endif
+                            <span class="ml-1 mr-1">|</span>{{ $supplierRequest->created_at->diffForHumans() }}
+                        </p>
                     </div>
                 </div>
                 @php
