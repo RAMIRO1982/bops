@@ -11,29 +11,20 @@
         @endif
     </button>
 
-    <x-dialog-modal wire:model.live="showModal">
+    <x-dialog-modal wire:model.live="showModal" max-width="4xl">
         <x-slot name="title">
             <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-100 text-center">{{ __('Notifications') }}</h2>
         </x-slot>
         <x-slot name="content">
             <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
-                <thead
-                    class="text-xs text-gray-700 uppercase bg-gray-100 dark:bg-gray-700 dark:text-gray-400">
-                <tr>
-                    <th scope="col" class="py-1 text-center">{{ __('Type') }}</th>
-                    <th scope="col" class="py-1 text-center">{{ __('User') }}</th>
-                    <th scope="col" class="py-1 text-center">{{ __('Company') }}</th>
-                    <th scope="col" class="py-1 text-center">{{ __('Product/Service') }}</th>
-                    <th scope="col" class="py-1"></th>
-                </tr>
-                </thead>
                 <tbody>
                 @forelse($notifications as $supplierRequest)
                     <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 text-center h-10 hover:bg-gray-400 hover:text-white cursor-pointer hover:fill-white">
-                        <td>{{ __('Supplier request') }}</td>
-                        <td>{{ $supplierRequest->data['user'] }}</td>
-                        <td>{{ $supplierRequest->data['company'] }}</td>
-                        <td>{{ $supplierRequest->data['required_product'] }}</td>
+                        <td class="text-left pr-1">{{ $supplierRequest->data['user'] }} - {{ $supplierRequest->data['company'] }}</td>
+                        <td class="text-left pr-1 w-7/12 pt-2 pb-1">
+                            <x-primary-pill>{{ __('Supplier request') }}</x-primary-pill>{{ $supplierRequest->data['required_product'] }}
+                        </td>
+                        <td class="text-left" >{{ $supplierRequest->created_at->diffForHumans() }}</td>
                         <td class="text-right hover:fill-black hover:scale-150 hover:stroke-2" wire:click="delete('{{$supplierRequest->id}}')" wire:confirm="Are you sure you want to delete this notification?">
                             <svg id="Layer_1" class="w-6 h-6 stroke-1" viewBox="0 0 40 40" xml:space="preserve">
                                 <title>Delete</title>
@@ -85,7 +76,7 @@
             </table>
         </x-slot>
         <x-slot name="footer">
-            <x-button wire:click="closeModal" class="bg-gray-500 hover:bg-gray-700">{{ __('Close') }}</x-button>
+            <x-button wire:click="closeModal" class="bg-gray-500 hover:bg-gray-700" type="button">{{ __('Close') }}</x-button>
         </x-slot>
     </x-dialog-modal>
 </div>
