@@ -31,12 +31,19 @@ class CompanyResource extends Resource
                     ->required()
                     ->maxLength(255),
 
+                Forms\Components\Fieldset::make('Options')
+                    ->schema([
+                        Forms\Components\Toggle::make('confirmed'),
+
+                        Forms\Components\Toggle::make('public'),
+
+                        Forms\Components\Toggle::make('multinational'),
+
+                    ])
+                    ->columns(3),
+
                 Forms\Components\TextInput::make('website')
                     ->maxLength(255),
-
-                Forms\Components\Checkbox::make('public'),
-
-                Forms\Components\Checkbox::make('multinational'),
 
                 Forms\Components\TextInput::make('employees')
                     ->numeric(),

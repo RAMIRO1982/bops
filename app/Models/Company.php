@@ -29,6 +29,7 @@ class Company extends Model
         'video_link',
         'logo',
         'catalog',
+        'confirmed',
     ];
 
     public function activities(): BelongsToMany
