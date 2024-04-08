@@ -1,18 +1,7 @@
 <?php
 
-use App\Livewire\CompanyTable;
-use App\Models\Company;
-use App\Models\Continent;
-use App\Models\Country;
-use App\Models\Employee;
-use App\Models\Foundation;
-use App\Models\Keyword;
-use App\Models\Payment;
-use App\Models\Sale;
-use App\Models\Industry;
-use Livewire\Livewire;
-
 use function Pest\Livewire\livewire;
+uses(\Illuminate\Foundation\Testing\RefreshDatabase::class);
 
 it('given supplier requests, the supplier request should appear on the list', function () {
 

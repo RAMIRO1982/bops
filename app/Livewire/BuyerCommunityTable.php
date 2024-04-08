@@ -118,7 +118,7 @@ class BuyerCommunityTable extends Component
         })
         ->where('network_buyers', 1)
         ->orderBy('created_at', 'desc')
-            ->cursorPaginate($this->perPage);
+        ->cursorPaginate($this->perPage);
 
         return view('livewire.buyer-community-table', [
             'supplierRequests' => $supplierRequests,

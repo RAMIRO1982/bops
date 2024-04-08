@@ -66,8 +66,9 @@
                 <p class="text-gray-800 font-medium">{{ __('No supplier requests found.') }}</p>
             </div>
         @endforelse
-        <div x-data="" x-intersect="$wire.loadMore()">
-        </div>
+        @if($supplierRequests->hasMorePages())
+            <div x-data="" x-intersect="$wire.loadMore()"></div>
+        @endif
     </div>
     <div wire:loading>
         <div class="w-full h-full fixed top-0 left-0 bg-black opacity-50 z-50">
