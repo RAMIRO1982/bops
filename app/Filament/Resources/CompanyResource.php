@@ -27,115 +27,136 @@ class CompanyResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\TextInput::make('name')
-                    ->required()
-                    ->maxLength(255),
 
-                Forms\Components\Fieldset::make('Options')
-                    ->schema([
-                        Forms\Components\Toggle::make('confirmed'),
-
-                        Forms\Components\Toggle::make('public'),
-
-                        Forms\Components\Toggle::make('multinational'),
-
-                    ])
-                    ->columns(3),
-
-                Forms\Components\TextInput::make('website')
-                    ->maxLength(255),
-
-                Forms\Components\TextInput::make('employees')
-                    ->numeric(),
-
-                Forms\Components\TextInput::make('sales')
-                    ->numeric(),
+                Forms\Components\Toggle::make('confirmed'),
 
                 Forms\Components\Select::make('user_id')
+                    ->label('Administrator')
                     ->relationship('user', 'name')
                     ->searchable()
                     ->preload(),
 
-                Forms\Components\TextInput::make('foundation_year')
-                    ->numeric(),
+                Forms\Components\Fieldset::make('FORM 01')
+                ->schema([
+                    Forms\Components\TextInput::make('name')
+                        ->required()
+                        ->maxLength(255),
 
-                Forms\Components\Select::make('type_clients')
-                    ->options([
-                        'B2B' => 'B2B',
-                        'B2C' => 'B2C',
-                        'B2B+B2C' => 'B2B+B2C',
+                    Forms\Components\Select::make('segments')
+                        ->multiple()
+                        ->relationship('segments', 'name')
+                        ->searchable()
+                        ->preload(),
+                ])
+                ->columns(2),
+
+                Forms\Components\Fieldset::make('FORM 02')
+                    ->schema([
+                        Forms\Components\TextInput::make('website')
+                            ->maxLength(255),
+
+                        Forms\Components\Select::make('activities')
+                            ->label('Activities')
+                            ->multiple()
+                            ->relationship('activities', 'description')
+                            ->searchable()
+                            ->preload(),
+
+                        Forms\Components\Select::make('type_clients')
+                            ->options([
+                                'B2B' => 'B2B',
+                                'B2C' => 'B2C',
+                                'B2B+B2C' => 'B2B+B2C',
+                            ])
+                            ->required(),
+
+                        Forms\Components\TextInput::make('foundation_year')
+                            ->numeric(),
+
+                        Forms\Components\TextInput::make('tax_id')
+                            ->required()
+                            ->maxLength(255),
+
+                        Forms\Components\Textarea::make('description')
+                            ->required()
+                            ->columnSpanFull()
+                            ->rows(3)
+                            ->maxLength(255),
                     ])
-                    ->required(),
+                    ->columns(2),
 
-                Forms\Components\TextInput::make('tax_id')
-                    ->required()
-                    ->maxLength(255),
+                Forms\Components\Fieldset::make('FORM 03')
+                    ->schema([
+                        Forms\Components\Select::make('locations')
+                            ->multiple()
+                            ->relationship('locations', 'name')
+                            ->searchable()
+                            ->preload(),
 
-                Forms\Components\TextInput::make('address')
-                    ->maxLength(255),
+                        Forms\Components\TextInput::make('address')
+                            ->maxLength(255),
 
-                Forms\Components\Select::make('locations')
-                    ->multiple()
-                    ->relationship('locations', 'name')
-                    ->searchable()
-                    ->preload(),
+                        Forms\Components\Select::make('coverages')
+                            ->multiple()
+                            ->relationship('coverages')
+                            ->options(
+                                Coverage::all()->pluck('coverageable.name', 'id')->toArray()
+                            )
+                            ->searchable()
+                            ->preload(),
+                    ])
+                    ->columns(2),
 
-                Forms\Components\Select::make('segments')
-                    ->multiple()
-                    ->relationship('segments', 'name')
-                    ->searchable()
-                    ->preload(),
+                Forms\Components\Fieldset::make('FORM 04')
+                    ->schema([
+                        Forms\Components\TextInput::make('catalog'),
 
-                Forms\Components\Select::make('certifications')
-                    ->multiple()
-                    ->relationship('certifications', 'name')
-                    ->searchable()
-                    ->preload(),
+                        Forms\Components\Select::make('products')
+                            ->multiple()
+                            ->relationship('products', 'description')
+                            ->searchable()
+                            ->preload(),
 
-                Forms\Components\Select::make('payments')
-                    ->multiple()
-                    ->relationship('payments', 'detail')
-                    ->searchable()
-                    ->preload(),
+                        Forms\Components\Textarea::make('differential')
+                            ->maxLength(255),
 
-                Forms\Components\Select::make('coverages')
-                    ->multiple()
-                    ->relationship('coverages')
-                    ->options(
-                        Coverage::all()->pluck('coverageable.name', 'id')->toArray()
-                    )
-                    ->searchable()
-                    ->preload(),
+                        Forms\Components\Select::make('clients')
+                            ->multiple()
+                            ->relationship('clients', 'name')
+                            ->searchable()
+                            ->preload(),
 
-                Forms\Components\Select::make('activities')
-                    ->label('Activities')
-                    ->multiple()
-                    ->relationship('activities', 'description')
-                    ->searchable()
-                    ->preload(),
+                        Forms\Components\TextInput::make('video_link'),
+                    ])
+                    ->columns(2),
 
-                Forms\Components\Textarea::make('description')
-                    ->required()
-                    ->maxLength(255),
+                Forms\Components\Fieldset::make('FORM 05')
+                    ->schema([
+                        Forms\Components\Select::make('certifications')
+                            ->multiple()
+                            ->relationship('certifications', 'name')
+                            ->searchable()
+                            ->preload(),
 
-                Forms\Components\Textarea::make('differential')
-                    ->maxLength(255),
+                        Forms\Components\TextInput::make('sales')
+                            ->numeric(),
 
-                Forms\Components\TextInput::make('video_link'),
+                        Forms\Components\TextInput::make('employees')
+                            ->numeric(),
 
-                Forms\Components\TextInput::make('catalog'),
+                        Forms\Components\Select::make('payments')
+                            ->multiple()
+                            ->relationship('payments', 'detail')
+                            ->searchable()
+                            ->preload(),
 
-                Forms\Components\Select::make('products')
-                    ->multiple()
-                    ->relationship('products', 'description')
-                    ->searchable()
-                    ->preload(),
+                        Forms\Components\Toggle::make('public'),
 
-                Forms\Components\Select::make('clients')
-                    ->multiple()
-                    ->relationship('clients', 'name')
-                    ->searchable()
-                    ->preload(),
+                        Forms\Components\Toggle::make('multinational'),
+                    ])
+                    ->columns(2),
+
+
             ]);
     }
 
@@ -177,11 +198,11 @@ class CompanyResource extends Resource
     public static function getRelations(): array
     {
         return [
-            RelationManagers\CertificationsRelationManager::class,
-            RelationManagers\PaymentsRelationManager::class,
-            RelationManagers\SegmentsRelationManager::class,
-            RelationManagers\LocationsRelationManager::class,
-            RelationManagers\ActivitiesRelationManager::class,
+//            RelationManagers\CertificationsRelationManager::class,
+//            RelationManagers\PaymentsRelationManager::class,
+//            RelationManagers\SegmentsRelationManager::class,
+//            RelationManagers\LocationsRelationManager::class,
+//            RelationManagers\ActivitiesRelationManager::class,
 //            RelationManagers\CoveragesRelationManager::class
         ];
     }
