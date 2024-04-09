@@ -8,8 +8,8 @@ use Livewire\Component;
 class ShowNotifications extends Component
 {
     public $showModal = false;
-    public $unreadNotifications;
-    public $notifications;
+    public $unreadNotifications = 1;
+    public $notifications = [];
 
     public function mount(): void
     {
@@ -26,6 +26,7 @@ class ShowNotifications extends Component
     public function openModal(): void
     {
         $this->showModal = true;
+        $this->unreadNotifications = 0;
         \Auth::user()->unreadNotifications()->update(['read_at' => now()]);
     }
 
