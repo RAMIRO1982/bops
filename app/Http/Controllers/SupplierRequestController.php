@@ -9,7 +9,7 @@ class SupplierRequestController extends Controller
 
     public function __construct()
     {
-        $this->middleware('auth');
+        $this->middleware(['auth', 'buyer']);
     }
 
     public function index()

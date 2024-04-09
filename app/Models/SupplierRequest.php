@@ -22,6 +22,7 @@ class SupplierRequest extends Model
         'request_type',
         'network_buyers',
         'related_suppliers',
+        'sos',
     ];
 
     public function segments(): BelongsToMany

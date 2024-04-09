@@ -1,11 +1,17 @@
 <?php
 
-test('only logged users can see the supplier requests', function () {
+test('only buyers can see the supplier requests', function () {
 
     $this->get('/supplier-requests')
         ->assertRedirect('/login');
 
-    $user = \App\Models\User::factory()->create();
+    $needs = \App\Models\Need::factory()->create([
+        'type' => 'buyer',
+    ]);
+
+    $user = \App\Models\User::factory()->create([
+        'need_id' => $needs->id,
+    ]);
 
     $this->actingAs($user)
         ->get('/supplier-requests')

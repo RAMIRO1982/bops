@@ -28,4 +28,9 @@ class SupplierRequestSuggestions extends Component
     {
         $this->showModal = false;
     }
+
+    public function askForHelp(): void
+    {
+        $this->supplierRequest->update(['sos' => 1]);
+    }
 }

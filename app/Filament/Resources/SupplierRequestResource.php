@@ -75,8 +75,15 @@ class SupplierRequestResource extends Resource
                 Tables\Columns\TextColumn::make('user.name')
                     ->searchable()
                     ->sortable(),
+
                 Tables\Columns\TextColumn::make('request_type')
                     ->searchable(),
+
+                Tables\Columns\TextColumn::make('sos')
+                    ->label('SOS')
+                    ->sortable()
+                    ->formatStateUsing(fn (string $state): string => $state === '1' ? 'Yes' : 'No'),
+
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable(),

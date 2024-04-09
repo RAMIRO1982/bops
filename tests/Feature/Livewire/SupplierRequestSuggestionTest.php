@@ -45,3 +45,22 @@ test('see supplier request suggestions', function () {
         ->assertSee($suggestion->user->company->name)
         ->assertSee($suggestion->created_at->diffForHumans());
 });
+
+it('buyers can ask for help if they do not found suppliers', function () {
+    // Given a buyer and a supplier request
+    $need = \App\Models\Need::factory()->create(['type' => 'buyer']);
+    $buyer = \App\Models\User::factory()->create([
+        'need_id' => $need->id
+    ]);
+    $supplierRequest = \App\Models\SupplierRequest::factory()->create([
+        'user_id' => $buyer->id,
+        'sos' => 0
+    ]);
+
+    // When visit the supplier request, the buyer can ask for help
+    \Pest\Laravel\actingAs($buyer);
+    \Pest\Livewire\livewire(\App\Livewire\SupplierRequestSuggestions::class, ['supplierRequest' => $supplierRequest])
+        ->assertSee('Send your request to our advisors to receive extra help')
+        ->call('askForHelp')
+        ->assertSee('One of our advisors will contact you shortly to provide you with support');
+});
