@@ -8,7 +8,9 @@ it('given supplier requests, the supplier request should appear on the list', fu
     // Given a user and 2 supplier requests
     $user = \App\Models\User::factory()->create();
 
-    $supplierRequests = \App\Models\SupplierRequest::factory()->count(2)->create();
+    $supplierRequests = \App\Models\SupplierRequest::factory()->count(2)->create([
+        'network_buyers' => true
+    ]);
 
     \Pest\Laravel\actingAs($user);
 
@@ -23,17 +25,21 @@ it('when a date range is searched, the correct supplier request should appear on
     // Given a user and 2 supplier requests
     $user = \App\Models\User::factory()->create();
 
-    $todaySupplierRequest = \App\Models\SupplierRequest::factory()->create();
+    $todaySupplierRequest = \App\Models\SupplierRequest::factory()->create([
+        'network_buyers' => true,
+    ]);
 
-    $yesterdaySupplierRequest = \App\Models\SupplierRequest::factory()->create();
-    $yesterdaySupplierRequest->created_at = \Carbon\Carbon::now()->subDay()->format('Y-m-d H:i:s');
-    $yesterdaySupplierRequest->save();
+    $yesterdaySupplierRequest = \App\Models\SupplierRequest::factory()->create([
+        'created_at' => \Carbon\Carbon::now()->subDay()->format('Y-m-d H:i:s'),
+        'network_buyers' => true,
+    ]);
 
     \Pest\Laravel\actingAs($user);
 
     // When a date range is searched, the correct supplier request should appear on the table list
     livewire(\App\Livewire\BuyerCommunityTable::class)
         ->call('addFilter', \Carbon\Carbon::now()->format('d/m/Y').' - '. \Carbon\Carbon::now()->format('d/m/Y'), 'date_ranges')
+        ->assertSet('date_ranges', [\Carbon\Carbon::now()->format('d/m/Y').' - '. \Carbon\Carbon::now()->format('d/m/Y')])
         ->assertSee($todaySupplierRequest->required_product)
         ->assertDontSee($yesterdaySupplierRequest->required_product);
 });
@@ -44,10 +50,14 @@ it('when a segment is searched, the correct supplier request should appear on th
     $user = \App\Models\User::factory()->create();
     $segment = \App\Models\Segment::factory()->create();
 
-    $supplierRequest1 = \App\Models\SupplierRequest::factory()->create();
+    $supplierRequest1 = \App\Models\SupplierRequest::factory()->create([
+        'network_buyers' => true,
+    ]);
     $supplierRequest1->segments()->attach($segment->id);
 
-    $supplierRequest2 = \App\Models\SupplierRequest::factory()->create();
+    $supplierRequest2 = \App\Models\SupplierRequest::factory()->create([
+        'network_buyers' => true,
+    ]);
 
     \Pest\Laravel\actingAs($user);
 
@@ -65,10 +75,14 @@ it('when a coverage is searched, the correct supplier request should appear on t
     $user = \App\Models\User::factory()->create();
     $coverage = \App\Models\Coverage::factory()->create();
 
-    $supplierRequest1 = \App\Models\SupplierRequest::factory()->create();
+    $supplierRequest1 = \App\Models\SupplierRequest::factory()->create([
+        'network_buyers' => true,
+    ]);
     $supplierRequest1->coverages()->attach($coverage->id);
 
-    $supplierRequest2 = \App\Models\SupplierRequest::factory()->create();
+    $supplierRequest2 = \App\Models\SupplierRequest::factory()->create([
+        'network_buyers' => true,
+    ]);
 
     \Pest\Laravel\actingAs($user);
 
@@ -87,11 +101,15 @@ it('When the clean filters button is clicked, no filter is set', function () {
     $coverage = \App\Models\Coverage::factory()->create();
     $segment = \App\Models\Segment::factory()->create();
 
-    $supplierRequest1 = \App\Models\SupplierRequest::factory()->create();
+    $supplierRequest1 = \App\Models\SupplierRequest::factory()->create([
+        'network_buyers' => true,
+    ]);
     $supplierRequest1->coverages()->attach($coverage);
     $supplierRequest1->segments()->attach($segment);
 
-    \App\Models\SupplierRequest::factory()->create();
+    \App\Models\SupplierRequest::factory()->create([
+        'network_buyers' => true,
+    ]);
 
     \Pest\Laravel\actingAs($user);
 
