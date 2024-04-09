@@ -16,7 +16,9 @@ it('HomeSearcher is on the page', function () {
 
 it('see the searched company', function () {
     // Given 3 company
-    $companies = Company::factory()->count(3)->create();
+    $companies = Company::factory()->count(3)->create([
+        'confirmed' => 1
+    ]);
 
     // When the company is searched, it appears in the search list
     livewire(HomeSearcher::class)

@@ -30,6 +30,7 @@ class HomeSearcher extends Component
         }
 
         $companies = \DB::table('companies')->select('id', 'name')
+            ->where('confirmed', 1)
             ->addSelect(\DB::raw("'Company' as type"))->where('name', 'like',
                 "%{$this->inputSearch}%");
 

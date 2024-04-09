@@ -94,6 +94,7 @@ class CompanyTable extends Component
     {
         return view('livewire.company-table', [
             'suppliers' => Company::with('ratings', 'segments.industry')
+                ->where('confirmed', 1)
                 ->when($this->companies, function ($query) {
                     $query->whereIn('id', $this->companies);
                 })

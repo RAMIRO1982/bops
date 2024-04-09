@@ -168,13 +168,14 @@ class CompanyResource extends Resource
                     ->searchable()
                     ->sortable(),
 
+                Tables\Columns\TextColumn::make('confirmed')
+                    ->sortable()
+                    ->formatStateUsing(fn (string $state): string => $state === '1' ? 'Yes' : 'No'),
+
                 Tables\Columns\ImageColumn::make('logo')
                     ->disk('s3'),
 
                 Tables\Columns\TextColumn::make('created_at')
-                    ->sortable()
-                    ->date('Y-m-d H:i:s'),
-                Tables\Columns\TextColumn::make('updated_at')
                     ->sortable()
                     ->date('Y-m-d H:i:s'),
             ])

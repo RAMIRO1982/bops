@@ -10,7 +10,9 @@ use function Pest\Laravel\get;
 it('shows company rating', function () {
 
     // Given a company
-    $company = Company::factory()->create();
+    $company = Company::factory()->create([
+        'confirmed' => 1
+    ]);
 
     // The company rating module is shown
     get(route('home'))

@@ -29,7 +29,8 @@ class CompanyFactory extends Factory
             'video_link' => $this->faker->url,
             'catalog' => $this->faker->url,
             'created_at' => Carbon::now(),
-            'updated_at' => Carbon::now()
+            'updated_at' => Carbon::now(),
+            'confirmed' => $this->faker->boolean(),
         ];
     }
 }

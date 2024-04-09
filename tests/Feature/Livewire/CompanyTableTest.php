@@ -35,7 +35,9 @@ it('see companies on the list', function () {
 
     $companies = \App\Models\Company::factory()
         ->count(3)
-        ->create();
+        ->create([
+            'confirmed' => 1
+        ]);
 
     // When I visit the home page, I should see the search component
     Livewire::test(CompanyTable::class)
@@ -53,7 +55,9 @@ it('see the company that has the industry I searched it', function () {
 
     $fakeBops = \App\Models\Company::factory()
         ->has(\App\Models\Segment::factory()->count(3))
-        ->create();
+        ->create([
+            'confirmed' => 1
+        ]);
 
     // When I search an industry, I should see the company details that has the industry in the search results
     Livewire::test(CompanyTable::class)
@@ -76,7 +80,9 @@ it('see the company that has the segment I chose in the dropdown it', function (
 
     $fakeBops = \App\Models\Company::factory()
         ->has(\App\Models\Segment::factory()->count(3))
-        ->create();
+        ->create([
+            'confirmed' => 1
+        ]);
 
     // When I chose a segment, I should see the company details that has the segment in the search results
     Livewire::test(CompanyTable::class)
@@ -102,7 +108,9 @@ it('see the company that has the location I searched it', function () {
 
     $fakeBops = \App\Models\Company::factory()
         ->has(\App\Models\City::factory()->count(3), 'locations')
-        ->create();
+        ->create([
+            'confirmed' => 1
+        ]);
 
     // When I search a city, I should see the company details that has the city in the search results
     Livewire::test(CompanyTable::class)
@@ -115,7 +123,9 @@ it('see the company that has the location I searched it', function () {
 
 it('should see the company that has the searched coverage', function () {
     // Given 3 company
-    $companies = \App\Models\Company::factory()->count(3)->create();
+    $companies = \App\Models\Company::factory()->count(3)->create([
+        'confirmed' => 1
+    ]);
     $continents = \App\Models\Continent::factory()->count(3)->create();
 
     $this->assertDatabaseCount('coverages', 3);
@@ -145,6 +155,7 @@ it('see the company that has the foundations range selected', function () {
 
     $fakeBops = \App\Models\Company::factory()->create([
         'foundation_year' => 2000,
+        'confirmed' => 1
     ]);
 
     $fakeCompany2 = \App\Models\Company::factory()->create([
@@ -168,6 +179,7 @@ it('see the company that has the sales range selected', function () {
 
     $fakeBops = \App\Models\Company::factory()->create([
         'sales' => 2000,
+        'confirmed' => 1
     ]);
 
     $fakeCompany2 = \App\Models\Company::factory()->create([
@@ -195,6 +207,7 @@ it('see the company that has the employees range selected', function () {
 
     $fakeBops = \App\Models\Company::factory()->create([
         'employees' => 88,
+        'confirmed' => 1
     ]);
 
     $fakeCompany2 = \App\Models\Company::factory()->create([
@@ -237,7 +250,9 @@ it('see the company that has the payment method I chose it', function () {
     Sale::factory()->count(6)->create();
     Employee::factory()->count(7)->create();
 
-    $fakeBops = \App\Models\Company::factory()->create();
+    $fakeBops = \App\Models\Company::factory()->create([
+        'confirmed' => 1
+    ]);
     $anotherCompany = \App\Models\Company::factory()->create();
 
     $payments = Payment::factory()->count(3)->create();
@@ -257,7 +272,9 @@ it('see the company selected by id', function () {
     // Given 3 company
     $companies = \App\Models\Company::factory()
         ->count(3)
-        ->create();
+        ->create([
+            'confirmed' => 1
+        ]);
 
     // When I set a company, I should see the company details in the search results
     Livewire::test(CompanyTable::class)
@@ -269,7 +286,9 @@ it('see the company selected by id', function () {
 
 it('see the company that has a keyword which was selected by id', function () {
     // Given 3 company and 1 keyword
-    $companies = Company::factory()->count(3)->create();
+    $companies = Company::factory()->count(3)->create([
+        'confirmed' => 1
+    ]);
 
     $keyword = Keyword::factory()->create();
     $segment = \App\Models\Segment::factory()->create();
@@ -289,7 +308,9 @@ it('see the company that has a segment which was selected by id', function () {
     // Given 3 company and 1 segment
     $companies = \App\Models\Company::factory()
         ->count(3)
-        ->create();
+        ->create([
+            'confirmed' => 1
+        ]);
 
     $segment = \App\Models\Segment::factory()->create();
     $companies[0]->segments()->attach($segment);
@@ -305,7 +326,9 @@ it('see the company that has a segment which was selected by id', function () {
 it('if the user searched a segment, we can see it under the filters', function () {
 
     // Given 3 companies and 1 segment
-    $companies = \App\Models\Company::factory()->count(3)->create();
+    $companies = \App\Models\Company::factory()->count(3)->create([
+        'confirmed' => 1
+    ]);
     $segment = \App\Models\Segment::factory()->create();
     $companies[0]->segments()->attach($segment);
 
@@ -320,7 +343,9 @@ it('see the company that has the activities selected', function () {
     // Given 3 activities ranges and 2 companies
     $activities = \App\Models\Activity::factory()->count(3)->create();
 
-    $fakeBops = \App\Models\Company::factory()->create();
+    $fakeBops = \App\Models\Company::factory()->create([
+        'confirmed' => 1
+    ]);
 
     $fakeBops->activities()->attach($activities[0]);
 
