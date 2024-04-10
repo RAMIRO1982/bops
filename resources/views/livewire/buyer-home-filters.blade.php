@@ -1,7 +1,7 @@
 <div>
     <div class="flex items-center">
         <span wire:ignore>
-            <x-company-filter placeholder="Industry" filter="industries" class="Industry" autocomplete="true">
+            <x-company-filter placeholder="{{ __('Industry') }}" filter="industries" class="Industry" autocomplete="true">
                 @foreach($industries as $industry)
                     <option value="{{ $industry->id }}">{{ $industry->name }}</option>
                 @endforeach
@@ -9,7 +9,7 @@
         </span>
 
         <span wire:ignore>
-            <x-company-filter placeholder="Segment" filter="segments" class="Segment" autocomplete="true">
+            <x-company-filter placeholder="{{ __('Segment') }}" filter="segments" class="Segment" autocomplete="true">
                 @foreach($this->segments as $segment)
                     <option value="{{ $segment->id }}">{{ $segment->name }}</option>
                 @endforeach
@@ -17,7 +17,7 @@
         </span>
 
         <span wire:ignore>
-            <x-company-filter placeholder="Location" filter="locations" class="City" autocomplete="true">
+            <x-company-filter placeholder="{{ __('Location') }}" filter="locations" class="City" autocomplete="true">
                 @foreach($locations as $city)
                     <option value="{{ $city->id }}">{{ $city->name }}</option>
                 @endforeach
@@ -25,7 +25,7 @@
         </span>
 
         <span wire:ignore>
-            <x-company-filter placeholder="Coverage" filter="coverages" class="Coverage" autocomplete="true">
+            <x-company-filter placeholder="{{ __('Coverage') }}" filter="coverages" class="Coverage" autocomplete="true">
                 @foreach($this->coverages as $coverage)
                     @if($coverage->coverageable_type == 'App\Models\\'.City::class)
                         <option
@@ -39,7 +39,7 @@
         </span>
 
         <span wire:ignore>
-            <x-company-filter placeholder="Activity" filter="activities" class="Activity" autocomplete="true">
+            <x-company-filter placeholder="{{ __('Activity') }}" filter="activities" class="Activity" autocomplete="true">
                 @foreach($activities as $activity)
                     <option value="{{ $activity->id }}">{{ $activity->description }}</option>
                 @endforeach
@@ -110,21 +110,21 @@
     </div>
     <div x-cloak x-show="otherFilters" class="mt-2 flex" x-transition.duration.500ms>
         <span wire:ignore>
-        <x-company-filter placeholder="Company Type" filter="company_types">
+        <x-company-filter placeholder="{{ __('Company Type') }}" filter="company_types">
             <option value="1">Public</option>
             <option value="0">Private</option>
         </x-company-filter>
         </span>
 
         <span wire:ignore>
-        <x-company-filter placeholder="Multinational" filter="multinationals">
+        <x-company-filter placeholder="{{ __('Multinational') }}" filter="multinationals">
             <option value="1">Yes</option>
             <option value="0">No</option>
         </x-company-filter>
         </span>
 
         <span wire:ignore>
-        <x-company-filter placeholder="Employees" filter="employees" class="Employee" autocomplete="true">
+        <x-company-filter placeholder="{{ __('Employees') }}" filter="employees" class="Employee" autocomplete="true">
             @foreach($employees as $employee)
                 <option value="{{ $employee->id }}">{{ $employee->description }}</option>
             @endforeach
@@ -132,7 +132,7 @@
         </span>
 
         <span wire:ignore>
-        <x-company-filter placeholder="Sales (USD)" filter="sales" class="Sale" autocomplete="true">
+        <x-company-filter placeholder="{{ __('Sales (USD)') }}" filter="sales" class="Sale" autocomplete="true">
             @foreach($sales as $sale)
                 <option value="{{ $sale->id }}">{{ $sale->description }}</option>
             @endforeach
@@ -140,7 +140,7 @@
         </span>
 
         <span wire:ignore>
-        <x-company-filter placeholder="Certification" filter="certifications" class="Certification" autocomplete="true">
+        <x-company-filter placeholder="{{ __('Certification') }}" filter="certifications" class="Certification" autocomplete="true">
             @foreach($certifications as $certification)
                 <option value="{{ $certification->id }}">{{ $certification->name }}</option>
             @endforeach
@@ -148,7 +148,7 @@
         </span>
 
         <span wire:ignore>
-        <x-company-filter placeholder="Payment Terms" filter="payments" class="Payment" autocomplete="true">
+        <x-company-filter placeholder="{{ __('Payment Terms') }}" filter="payments" class="Payment" autocomplete="true">
             @foreach($payments as $payment)
                 <option value="{{ $payment->id }}">{{ $payment->detail }}</option>
             @endforeach
@@ -156,7 +156,7 @@
         </span>
 
         <span wire:ignore>
-            <x-company-filter placeholder="Foundation" filter="foundations" class="Foundation" autocomplete="true">
+            <x-company-filter placeholder="{{ __('Foundation') }}" filter="foundations" class="Foundation" autocomplete="true">
                 @foreach($foundations as $foundation)
                     <option value="{{ $foundation->id }}">{{ $foundation->description }}</option>
                 @endforeach

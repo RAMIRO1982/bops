@@ -125,7 +125,7 @@
                                         <div class="border-t border-gray-200"></div>
 
                                         <x-dropdown-link href="{{ url('supplier-requests') }}">
-                                            {{ __('Supplier requests') }}
+                                            {{ __('Supplier Requests') }}
                                         </x-dropdown-link>
                                     @endif
 

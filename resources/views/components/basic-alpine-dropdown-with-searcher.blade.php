@@ -31,7 +31,7 @@
                     :display-value="framework => framework.name"
                     @change="query = $event.target.value;"
                     class="border-none p-0 focus:outline-none focus:ring-0 w-[90%]"
-                    placeholder="Search..."
+                    placeholder="{{ __('Search') }}..."
                     id="{{ $name }}"
                     autofocus
                     autocomplete="off"

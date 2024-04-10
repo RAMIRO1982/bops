@@ -29,8 +29,7 @@
                                class="request-supplier-option block bg-blue-600 hover:bg-blue-500 flex items-center
                             transition easy-in-out duration-100 px-3 py-1 text-white supplier-option text-center
                             text-[14px] cursor-pointer">
-                                <div>Can't find what you need? Try <span class="underline font-bold">Request
-                                        Suppliers</span>
+                                <div>{{ __('Can\'t find what you need?') }} {{ __('Try') }} <span class="underline font-bold">{{ __('Request a supplier') }}</span>
                                 </div>
                             </a>
                         </li>
