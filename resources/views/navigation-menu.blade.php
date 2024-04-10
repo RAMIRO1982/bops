@@ -104,14 +104,6 @@
                                         </x-dropdown-link>
                                     @endif
 
-                                    @if(auth()->user()->need->type === 'seller')
-                                        <div class="border-t border-gray-200"></div>
-
-                                        <x-dropdown-link href="{{ url('received-requests') }}">
-                                            {{ __('Received requests') }}
-                                        </x-dropdown-link>
-                                    @endif
-
                                     <div class="border-t border-gray-200"></div>
 
                                     <!-- Authentication -->

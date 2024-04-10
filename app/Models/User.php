@@ -158,4 +158,14 @@ class User extends Authenticatable implements FilamentUser
     {
         $this->attributes['department_id'] = empty($value) ? null : $value;
     }
+
+    public function isBuyer(): bool
+    {
+        return $this->need->type == 'buyer';
+    }
+
+    public function isSupplier(): bool
+    {
+        return $this->need->type == 'seller';
+    }
 }

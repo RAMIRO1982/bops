@@ -25,6 +25,15 @@ class SupplierRequest extends Model
         'sos',
     ];
 
+    CONST REQUEST_TYPE = [
+        'bidding_process' => 'Bidding process',
+        'market_quotation' => 'Market price quotation',
+        'priority_purchase' => 'Priority purchase',
+        'regular_purchase' => 'Regular purchase',
+        'supplier_prospecting' => 'Supplier prospecting',
+        'urgent_purchase' => 'Urgent purchase',
+    ];
+
     public function segments(): BelongsToMany
     {
         return $this->belongsToMany(Segment::class);
@@ -52,13 +61,6 @@ class SupplierRequest extends Model
 
     public static function getRequestTypes(): array
     {
-        return [
-            'urgent_purchase' => 'Urgent purchase',
-            'priority_purchase' => 'Priority purchase',
-            'regular_purchase' => 'Regular purchase',
-            'supplier_prospecting' => 'Supplier prospecting',
-            'market_quotation' => 'Market price quotation',
-            'bidding_process' => 'Bidding process',
-        ];
+        return self::REQUEST_TYPE;
     }
 }

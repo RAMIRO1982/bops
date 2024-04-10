@@ -22,7 +22,7 @@ class SupplierRequestFactory extends Factory
             'updated_at' => Carbon::now(),
             'required_product' => $this->faker->words(3, true),
             'purchase_email' => $this->faker->safeEmail(),
-            'request_type' => $this->faker->randomElement(['urgent_purchase', 'priority_purchase', 'regular_purchase', 'supplier_prospecting', 'market_quotation', 'bidding_process']),
+            'request_type' => $this->faker->randomElement(array_keys(SupplierRequest::REQUEST_TYPE)),
             'network_buyers' => $this->faker->boolean(),
             'related_suppliers' => $this->faker->boolean(),
         ];

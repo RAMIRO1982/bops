@@ -1,5 +1,5 @@
 <div>
-    <div class="flex flex-row items-center mb-1">
+    <div class="inline-block items-center mb-1">
         @foreach($companies as $company)
             <x-remove-filter :element-id="$company->id" :element-name="$company->name" filter="companies"
                                      class="Company"/>
@@ -68,8 +68,15 @@
 
         @foreach($activities as $activity)
             <x-remove-filter :element-id="$activity->id" :element-name="$activity->description"
-                                     filter="activities"
-                                     class="Activity"/>
+                 filter="activities" class="Activity"/>
+        @endforeach
+
+        @foreach($date_ranges as $date_range)
+            <x-remove-filter :element-id="$date_range" :element-name="$date_range" filter="date_ranges"/>
+        @endforeach
+
+        @foreach($request_types as $requestType)
+            <x-remove-filter :element-id="$requestType" :element-name="$requestType" filter="request_types"/>
         @endforeach
     </div>
 </div>

@@ -14,7 +14,7 @@ use Livewire\Attributes\On;
 use Livewire\Component;
 use Livewire\WithPagination;
 
-class CompanyTable extends Component
+class BuyerHomeTable extends Component
 {
     use WithPagination;
 
@@ -36,6 +36,7 @@ class CompanyTable extends Component
     #[On('add-filter')]
     public function addFilter($id, $filter): void
     {
+        $this->resetPage();
         $key = collect($this->$filter)->search($id);
 
         if ($key === false) {
@@ -46,6 +47,7 @@ class CompanyTable extends Component
     #[On('remove-filter')]
     public function removeFilter($id, $filter): void
     {
+        $this->resetPage();
         $key = collect($this->$filter)->search($id);
 
         if ($key !== false) {
@@ -88,11 +90,12 @@ class CompanyTable extends Component
         $this->certifications = [];
         $this->payments = [];
         $this->activities = [];
+        $this->resetPage();
     }
 
     public function render()
     {
-        return view('livewire.company-table', [
+        return view('livewire.buyer-home-table', [
             'suppliers' => Company::with('ratings', 'segments.industry')
                 ->where('confirmed', 1)
                 ->when($this->companies, function ($query) {

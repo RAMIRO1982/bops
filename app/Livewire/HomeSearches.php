@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\App;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
-class DashboardSearches extends Component
+class HomeSearches extends Component
 {
     public $companies = [];
     public $keywords = [];
@@ -22,6 +22,8 @@ class DashboardSearches extends Component
     public $company_types = [];
     public $segments = [];
     public $activities = [];
+    public array $date_ranges = [];
+    public array $request_types = [];
 
     #[On('add-filter')]
     public function addFilter($id, $filter, $class): void
@@ -60,11 +62,13 @@ class DashboardSearches extends Component
         $this->segments = [];
         $this->company_types = [];
         $this->activities = [];
+        $this->date_ranges = [];
+        $this->request_types = [];
     }
 
     public function render()
     {
-        return view('livewire.dashboard-searches');
+        return view('livewire.home-searches');
     }
 
     /**

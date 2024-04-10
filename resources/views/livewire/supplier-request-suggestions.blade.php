@@ -56,7 +56,7 @@
                                 </li>
                             @endif
                             @if(!empty($supplierRequest->request_type) && isset(\App\Models\SupplierRequest::getRequestTypes()[$supplierRequest->request_type]))
-                                <li>{{ __('Kind of search') }}:<span
+                                <li>{{ __('Request Type') }}:<span
                                         class="font-bold ml-1">{{ \App\Models\SupplierRequest::getRequestTypes()[$supplierRequest->request_type] }}</span>
                                 </li>
                             @endif

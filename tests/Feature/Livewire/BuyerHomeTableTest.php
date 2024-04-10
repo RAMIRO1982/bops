@@ -1,6 +1,6 @@
 <?php
 
-use App\Livewire\CompanyTable;
+use App\Livewire\BuyerHomeTable;
 use App\Models\Company;
 use App\Models\Continent;
 use App\Models\Country;
@@ -16,14 +16,14 @@ use function Pest\Livewire\livewire;
 
 
 it('renders successfully', function () {
-    Livewire::test(CompanyTable::class)
+    Livewire::test(BuyerHomeTable::class)
         ->assertStatus(200);
 });
 
 it('has the component on the page', function () {
     // When I visit the home page, I should see the search component
     \Pest\Laravel\get('/')
-        ->assertSeeLivewire(CompanyTable::class);
+        ->assertSeeLivewire(BuyerHomeTable::class);
 
 });
 
@@ -40,7 +40,7 @@ it('see companies on the list', function () {
         ]);
 
     // When I visit the home page, I should see the search component
-    Livewire::test(CompanyTable::class)
+    Livewire::test(BuyerHomeTable::class)
         ->assertSee($companies[0]->name)
         ->assertSee($companies[1]->name)
         ->assertSee($companies[2]->name);
@@ -60,7 +60,7 @@ it('see the company that has the industry I searched it', function () {
         ]);
 
     // When I search an industry, I should see the company details that has the industry in the search results
-    Livewire::test(CompanyTable::class)
+    Livewire::test(BuyerHomeTable::class)
         ->set('addFilter', $fakeBops->segments[0]->industry_id, 'industries')
         ->assertSet('addFilter', $fakeBops->segments[0]->industry_id, 'industries')
         ->assertSee($fakeBops->name);
@@ -85,7 +85,7 @@ it('see the company that has the segment I chose in the dropdown it', function (
         ]);
 
     // When I chose a segment, I should see the company details that has the segment in the search results
-    Livewire::test(CompanyTable::class)
+    Livewire::test(BuyerHomeTable::class)
         ->call('addFilter', $fakeBops->segments[0]->id, 'segments')
         ->assertSet('segments', [$fakeBops->segments[0]->id])
         ->assertSee($fakeBops->name)
@@ -113,7 +113,7 @@ it('see the company that has the location I searched it', function () {
         ]);
 
     // When I search a city, I should see the company details that has the city in the search results
-    Livewire::test(CompanyTable::class)
+    Livewire::test(BuyerHomeTable::class)
         ->call('addFilter', $fakeBops->locations[0]->id, 'locations')
         ->assertSet('locations', [$fakeBops->locations[0]->id])
         ->assertSee($fakeBops->name)
@@ -137,7 +137,7 @@ it('should see the company that has the searched coverage', function () {
     $companies[0]->coverages()->attach($coverage->id);
 
     // When a coverage is searched, the companies details that has that coverage should appear in the search results
-    Livewire::test(CompanyTable::class)
+    Livewire::test(BuyerHomeTable::class)
         ->call('addFilter', $coverage->id, 'coverages')
         ->assertSet('coverages', [$coverage->id])
         ->assertSee($companies[0]->name)
@@ -163,7 +163,7 @@ it('see the company that has the foundations range selected', function () {
     ]);
 
     // When a foundations range is selected, the company details that is in that foundations range is shown in the search results
-    Livewire::test(CompanyTable::class)
+    Livewire::test(BuyerHomeTable::class)
         ->call('addFilter', $foundations[0]->id, 'foundations')
         ->assertSee($fakeBops->name)
         ->assertDontSee($fakeCompany2->name);
@@ -187,7 +187,7 @@ it('see the company that has the sales range selected', function () {
     ]);
 
     // When a sales range is selected, the company details that is in that sales range is shown in the search results
-    Livewire::test(CompanyTable::class)
+    Livewire::test(BuyerHomeTable::class)
         ->call('addFilter', $sales[0]->id, 'sales')
         ->assertSee($fakeBops->name)
         ->assertDontSee($fakeCompany2->name);
@@ -215,7 +215,7 @@ it('see the company that has the employees range selected', function () {
     ]);
 
     // When an employee range is selected, the company details that is in that employee range is shown in the search results
-    Livewire::test(CompanyTable::class)
+    Livewire::test(BuyerHomeTable::class)
         ->call('addFilter', $employees[0]->id, 'employees')
         ->assertSee($fakeBops->name)
         ->assertDontSee($fakeCompany2->name);
@@ -226,7 +226,7 @@ it('set no filter after click Clean filters button', function () {
     $segment = \App\Models\Segment::factory()->create();
     Continent::factory()->create();
 
-    Livewire::test(CompanyTable::class)
+    Livewire::test(BuyerHomeTable::class)
         ->set('industries', [1])
         ->call('addSelectedSegment', $segment->id)
         ->set('locations', [1])
@@ -261,7 +261,7 @@ it('see the company that has the payment method I chose it', function () {
     $anotherCompany->payments()->attach($payments[2]);
 
     // When I search a foundation range, I should see the company details that has the foundation range in the search results
-    Livewire::test(CompanyTable::class)
+    Livewire::test(BuyerHomeTable::class)
         ->call('addFilter', $fakeBops->payments->first()->id, 'payments')
         ->assertSet('payments', [$fakeBops->payments->first()->id])
         ->assertSee($fakeBops->name)
@@ -277,7 +277,7 @@ it('see the company selected by id', function () {
         ]);
 
     // When I set a company, I should see the company details in the search results
-    Livewire::test(CompanyTable::class)
+    Livewire::test(BuyerHomeTable::class)
         ->call('addFilter', $companies[0]->id, 'companies')
         ->assertSee($companies[0]->name)
         ->assertDontSee($companies[1]->name)
@@ -297,7 +297,7 @@ it('see the company that has a keyword which was selected by id', function () {
     $companies[0]->segments()->attach($segment);
 
     // When a keyword is selected in the searcher, the company that has a segment with that keyword should appear in the search results
-    livewire(CompanyTable::class)
+    livewire(BuyerHomeTable::class)
         ->call('addFilter', $keyword->id, 'keywords')
         ->assertSee($companies[0]->name)
         ->assertDontSee($companies[1]->name)
@@ -316,7 +316,7 @@ it('see the company that has a segment which was selected by id', function () {
     $companies[0]->segments()->attach($segment);
 
     // When I set a keyword, I should see the company that has that keyword in the search results
-    Livewire::test(CompanyTable::class)
+    Livewire::test(BuyerHomeTable::class)
         ->call('addSelectedSegment', $segment->id)
         ->assertSee($companies[0]->name)
         ->assertDontSee($companies[1]->name)
@@ -333,7 +333,7 @@ it('if the user searched a segment, we can see it under the filters', function (
     $companies[0]->segments()->attach($segment);
 
     // When I search a segment, I should see it under the filters
-    Livewire::test(CompanyTable::class)
+    Livewire::test(BuyerHomeTable::class)
         ->call('addSelectedSegment', $segment->id, true)
         ->assertSet('segments', [$segment->id])
         ->assertDispatched('segment-selected', $segment->id);
@@ -352,7 +352,7 @@ it('see the company that has the activities selected', function () {
     $fakeCompany2 = \App\Models\Company::factory()->create();
 
     // When an activity is selected, the company details that has that activity is shown in the search results
-    Livewire::test(CompanyTable::class)
+    Livewire::test(BuyerHomeTable::class)
         ->call('addFilter', $activities[0]->id, 'activities')
         ->assertSee($fakeBops->name)
         ->assertDontSee($fakeCompany2->name);

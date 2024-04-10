@@ -2,7 +2,7 @@
 
 use App\Models\Company;
 use App\Models\Keyword;
-use App\Livewire\DashboardSearches;
+use App\Livewire\HomeSearches;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use function Pest\Livewire\livewire;
 
@@ -13,7 +13,7 @@ it('if the user searched a company, we can see it under the filters', function (
     $companies = \App\Models\Company::factory()->count(3)->create();
 
     // When I search a company, I should see it under the filters
-    Livewire::test(\App\Livewire\DashboardSearches::class)
+    Livewire::test(\App\Livewire\HomeSearches::class)
         ->call('addFilter', $companies[0]->id, 'companies', 'Company')
         ->assertSee($companies[0]->name)
         ->assertSee("Remove companies");
@@ -24,7 +24,7 @@ it('when we click to remove a searched company, we will not see the remove compa
     $companies = \App\Models\Company::factory()->count(3)->create();
 
     // When I click to remove the company, I should not see the remove company button
-    Livewire::test(\App\Livewire\DashboardSearches::class)
+    Livewire::test(\App\Livewire\HomeSearches::class)
         ->call('addFilter', $companies[0]->id, 'companies', 'Company')
         ->dispatch('remove-filter', $companies[0]->id, 'companies', 'Company')
         ->assertSet('companies', []);
@@ -38,7 +38,7 @@ it('when a keyword is searched, it appeared on the filters', function () {
 //    $companies[0]->segments()->attach($keyword->segment);
 
     // When a keyword is searched, it appeared on the filters
-    livewire(DashboardSearches::class)
+    livewire(HomeSearches::class)
         ->set('keywords', [$keyword])
         ->assertSee($keyword->name)
         ->assertSee('Remove keyword');
@@ -51,7 +51,7 @@ it('when the user click to remove a selected keyword, the remove keyword button 
 //    $companies[0]->segments()->attach($keyword->segment);
 
     // When the user click to remove a selected keyword, the remove keyword button disappeared
-    livewire(DashboardSearches::class)
+    livewire(HomeSearches::class)
         ->call('addFilter', $keyword->id, 'keywords', 'Keyword')
         ->dispatch('remove-filter', $keyword->id, 'keywords', 'Keyword')
         ->assertSet('keywords', []);

@@ -18,7 +18,7 @@ use Illuminate\Support\Collection;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
-class CompanyFilters extends Component
+class SupplierHomeFilters extends Component
 {
     public $industries;
     public $segments;
@@ -117,6 +117,6 @@ class CompanyFilters extends Component
 
     public function render()
     {
-        return view('livewire.company-filters');
+        return view('livewire.supplier-home-filters');
     }
 }

@@ -1,5 +1,5 @@
 <div>
-    <div class="flex flex-row items-center mb-1">
+    <div class="inline-block items-center mb-1">
         @foreach($request_numbers as $id)
             <x-remove-filter :element-id="$id" :element-name="$id" filter="request_numbers"/>
         @endforeach

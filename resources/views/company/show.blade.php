@@ -21,72 +21,78 @@
                                 class="mt-6 space-y-7 text-base text-zinc-600 dark:text-zinc-400">{{ $company->description }}</div>
 
                             <dl class="mt-6 max-w-lg divide-y divide-gray-200 dark:text-white dark:divide-gray-700">
-                                <div class="flex flex-col py-3">
-                                    <div class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">Industry: <span
-                                            class="text-lg font-semibold text-black">{{ $company->segments()->first()->industry->name }}</span>
+                                @if($company->segments()->count() > 0)
+                                    <div class="flex flex-col py-3">
+                                        <div class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">Industry: <span
+                                                class="text-lg font-semibold text-black">{{ $company->segments()->first()->industry->name }}</span>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="flex flex-col py-3">
-                                    <dt class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">Segments</dt>
-                                    <ul class="max-w-md space-y-1 list-inside dark:text-gray-400">
-                                        @foreach($company->segments as $segment)
-                                            <li class="flex items-center">
-                                                <svg xmlns="http://www.w3.org/2000/svg"
-                                                     class="w-3.5 h-3.5 me-2 flex-shrink-0"
-                                                     xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512"
-                                                     fill="#10da39"
-                                                     xml:space="preserve">
-                                                    <g>
-                                                        <path class="st0"
-                                                              d="M469.402,35.492C334.09,110.664,197.114,324.5,197.114,324.5L73.509,184.176L0,254.336l178.732,222.172   l65.15-2.504C327.414,223.414,512,55.539,512,55.539L469.402,35.492z"/>
-                                                    </g>
-                                                </svg>
-                                                <dd class="text-lg font-semibold">{{ $segment->name }}</dd>
-                                            </li>
-                                        @endforeach
-                                    </ul>
-                                </div>
-                                <div class="flex flex-col py-3">
-                                    <dt class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">Activities</dt>
-                                    <ul class="max-w-md space-y-1 list-inside dark:text-gray-400">
-                                        @foreach($company->activities as $activity)
-                                            <li class="flex items-center">
-                                                <svg xmlns="http://www.w3.org/2000/svg"
-                                                     class="w-3.5 h-3.5 me-2 flex-shrink-0 stroke-current"
-                                                     xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512"
-                                                     fill="#10da39"
-                                                     xml:space="preserve">
-                                                    <g>
-                                                        <path class="st0"
-                                                              d="M469.402,35.492C334.09,110.664,197.114,324.5,197.114,324.5L73.509,184.176L0,254.336l178.732,222.172   l65.15-2.504C327.414,223.414,512,55.539,512,55.539L469.402,35.492z"/>
-                                                    </g>
-                                                </svg>
-                                                <dd class="text-lg font-semibold">{{ $activity->description }}</dd>
-                                            </li>
-                                        @endforeach
-                                    </ul>
-                                </div>
-                                <div class="flex flex-col py-3">
-                                    <dt class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">Locations</dt>
-                                    <ul class="max-w-md space-y-1 list-inside dark:text-gray-400">
-                                        @foreach($company->locations as $location)
-                                            <li class="flex items-center">
-                                                <svg xmlns="http://www.w3.org/2000/svg"
-                                                     class="w-3.5 h-3.5 me-2 flex-shrink-0 stroke-current"
-                                                     xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512"
-                                                     fill="#10da39"
-                                                     xml:space="preserve">
-                                                    <g>
-                                                        <path class="st0"
-                                                              d="M469.402,35.492C334.09,110.664,197.114,324.5,197.114,324.5L73.509,184.176L0,254.336l178.732,222.172   l65.15-2.504C327.414,223.414,512,55.539,512,55.539L469.402,35.492z"/>
-                                                    </g>
-                                                </svg>
-                                                <dd class="text-lg font-semibold">{{ $location->name }}</dd>
-                                            </li>
-                                        @endforeach
-                                    </ul>
-                                </div>
-                                @if($company->coverages->count() > 0)
+                                    <div class="flex flex-col py-3">
+                                        <dt class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">Segments</dt>
+                                        <ul class="max-w-md space-y-1 list-inside dark:text-gray-400">
+                                            @foreach($company->segments as $segment)
+                                                <li class="flex items-center">
+                                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                                         class="w-3.5 h-3.5 me-2 flex-shrink-0"
+                                                         xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512"
+                                                         fill="#10da39"
+                                                         xml:space="preserve">
+                                                        <g>
+                                                            <path class="st0"
+                                                                  d="M469.402,35.492C334.09,110.664,197.114,324.5,197.114,324.5L73.509,184.176L0,254.336l178.732,222.172   l65.15-2.504C327.414,223.414,512,55.539,512,55.539L469.402,35.492z"/>
+                                                        </g>
+                                                    </svg>
+                                                    <dd class="text-lg font-semibold">{{ $segment->name }}</dd>
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                @endif
+                                @if($company->activities()->count() > 0)
+                                    <div class="flex flex-col py-3">
+                                        <dt class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">Activities</dt>
+                                        <ul class="max-w-md space-y-1 list-inside dark:text-gray-400">
+                                            @foreach($company->activities as $activity)
+                                                <li class="flex items-center">
+                                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                                         class="w-3.5 h-3.5 me-2 flex-shrink-0 stroke-current"
+                                                         xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512"
+                                                         fill="#10da39"
+                                                         xml:space="preserve">
+                                                        <g>
+                                                            <path class="st0"
+                                                                  d="M469.402,35.492C334.09,110.664,197.114,324.5,197.114,324.5L73.509,184.176L0,254.336l178.732,222.172   l65.15-2.504C327.414,223.414,512,55.539,512,55.539L469.402,35.492z"/>
+                                                        </g>
+                                                    </svg>
+                                                    <dd class="text-lg font-semibold">{{ $activity->description }}</dd>
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                @endif
+                                @if($company->locations()->count() > 0)
+                                    <div class="flex flex-col py-3">
+                                        <dt class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">Locations</dt>
+                                        <ul class="max-w-md space-y-1 list-inside dark:text-gray-400">
+                                            @foreach($company->locations as $location)
+                                                <li class="flex items-center">
+                                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                                         class="w-3.5 h-3.5 me-2 flex-shrink-0 stroke-current"
+                                                         xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512"
+                                                         fill="#10da39"
+                                                         xml:space="preserve">
+                                                        <g>
+                                                            <path class="st0"
+                                                                  d="M469.402,35.492C334.09,110.664,197.114,324.5,197.114,324.5L73.509,184.176L0,254.336l178.732,222.172   l65.15-2.504C327.414,223.414,512,55.539,512,55.539L469.402,35.492z"/>
+                                                        </g>
+                                                    </svg>
+                                                    <dd class="text-lg font-semibold">{{ $location->name }}</dd>
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                @endif
+                                @if($company->coverages()->count() > 0)
                                     <div class="flex flex-col py-3">
                                         <dt class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">Coverage</dt>
                                         <ul class="max-w-md space-y-1 list-inside dark:text-gray-400">
