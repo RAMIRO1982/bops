@@ -73,7 +73,7 @@
                     <path d="M60,42H36a6,6,0,0,0,0,12H60a6,6,0,0,0,0-12Z"/>
                 </g>
             </svg>
-            <span>Otros filtros</span>
+            <span>{{ __('Other Filters') }}</span>
         </button>
 
         <button
@@ -105,7 +105,7 @@
                         </g>
                     </g>
                 </svg>
-            <span>Limpiar filtros</span>
+            <span>{{ __('Remove filter') }}</span>
         </button>
     </div>
     <div x-cloak x-show="otherFilters" class="mt-2 flex" x-transition.duration.500ms>

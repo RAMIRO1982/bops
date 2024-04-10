@@ -6,8 +6,8 @@
             <div class="container mx-auto mt-4 px-4 flex w-full">
                 <!-- Filter Section -->
                 <div class="w-1/4">
-                    <livewire:buyer-community-filters/>
-                    <livewire:buyer-community-searches/>
+                    <livewire:community-filters/>
+                    <livewire:community-searches/>
                 </div>
 
                 <!-- Post List -->

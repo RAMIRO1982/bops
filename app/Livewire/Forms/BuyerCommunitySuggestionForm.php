@@ -13,20 +13,24 @@ class BuyerCommunitySuggestionForm extends Form
 
     #[Rule('required')]
     public $company;
+
+    #[Rule('required')]
     public $phone;
 
-    #[Rule(['nullable', 'email'])]
+    #[Rule(['required', 'email'])]
     public $email;
 
     #[Rule('nullable', 'url')]
     public $website;
-    public $known;
-
     public $description;
 
     public function setSupplierRequest(SupplierRequest $supplierRequest): void
     {
         $this->supplierRequest = $supplierRequest;
+        $this->company = auth()->user()->company->name;
+        $this->email = auth()->user()->sales_email;
+        $this->phone = auth()->user()->whatsapp;
+        $this->website = auth()->user()->company->website;
     }
 
     public function save(): void
@@ -40,7 +44,6 @@ class BuyerCommunitySuggestionForm extends Form
             'phone' => $this->phone,
             'email' => $this->email,
             'website' => $this->website,
-            'known' => $this->known,
             'description' => $this->description,
         ]);
 
@@ -48,7 +51,6 @@ class BuyerCommunitySuggestionForm extends Form
         $this->phone = '';
         $this->email = '';
         $this->website = '';
-        $this->known = '';
         $this->description = '';
     }
 }

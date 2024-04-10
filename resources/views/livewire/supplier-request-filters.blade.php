@@ -73,7 +73,7 @@
                         </g>
                     </g>
                 </svg>
-            <span>Limpiar filtros</span>
+            <span>{{ __('Remove filter') }}</span>
         </button>
     </div>
 </div>

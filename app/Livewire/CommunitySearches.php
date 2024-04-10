@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\App;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
-class BuyerCommunitySearches extends Component
+class CommunitySearches extends Component
 {
     public $date_ranges = [];
     public $segments = [];
@@ -42,7 +42,7 @@ class BuyerCommunitySearches extends Component
 
     public function render()
     {
-        return view('livewire.buyer-community-searches');
+        return view('livewire.community-searches');
     }
 
     /**

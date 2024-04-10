@@ -1,5 +1,5 @@
 <div>
-    <h2 class="text-lg font-bold mb-4 text-gray-600">{{ __('Search for suppliers by:') }}</h2>
+    <h2 class="text-lg font-bold mb-4 text-gray-600">{{ __('Search for supplier request by:') }}</h2>
     <ul class="space-y-2 w-56">
         <div class="mb-2">
             <span wire:ignore>

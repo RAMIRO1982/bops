@@ -25,6 +25,6 @@
                 @endwhile
             </div>
         </div>
-        <div class="text-xs font-bold mt-1 text-right">{{ $this->company->ratings->count() }} valoraciones</div>
+        <div class="text-xs font-bold mt-1 text-right">{{ $this->company->ratings->count() }} {{ __('reviews') }}</div>
     </div>
 </div>

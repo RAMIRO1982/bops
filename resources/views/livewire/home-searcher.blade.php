@@ -12,7 +12,7 @@
             </div>
             <input type="text" id="default-search" wire:model="inputSearch" wire:keydown="search"
                    class="block w-full p-3 pl-10 text-sm text-gray-900 border border-gray-300 rounded-full bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                   placeholder="Search any company">
+                   placeholder="{{ __('Search companies') }}">
             <div class="absolute z-50 bg-gray-500 text-xs rounded w-64 mt-2">
                 <ul class="max-h-96 overflow-y-auto" wire:click.away="clearSuggestions()" wire:click>
                     @foreach($suggestions as $suggestion)

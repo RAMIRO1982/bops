@@ -1,26 +1,31 @@
 <?php
 
-namespace App\Livewire;
+namespace App\Http\Controllers;
 
 use App\Models\City;
 use App\Models\Continent;
 use App\Models\Country;
 use App\Models\Coverage;
 use App\Models\Segment;
+use App\Models\SupplierRequest;
+use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
-use Livewire\Component;
 
-class BuyerCommunityFilters extends Component
+class SellerOpportunityController extends Controller
 {
-    public $supplierRequests = [];
-    public $segments = [];
-    public $coverages = [];
 
-    public function mount(): void
+    public function __construct()
     {
-        $this->supplierRequests = \App\Models\SupplierRequest::all();
-        $this->segments = Segment::orderBy('name')->get();
-        $this->coverages = $this->orderCoverage();
+        $this->middleware('auth');
+    }
+
+    public function index()
+    {
+        $segments = Segment::orderBy('name')->get();
+        $coverages = $this->orderCoverage();
+        $supplierRequests = SupplierRequest::with('user', 'coverages', 'activities', 'segments')->orderBy('created_at', 'desc')->get();
+
+        return view('seller_opportunity.index', compact('supplierRequests', 'segments', 'coverages'));
     }
 
     private function orderCoverage(): Collection
@@ -51,9 +56,27 @@ class BuyerCommunityFilters extends Component
 
         return collect($coverages)->flatten(1);
     }
-
-    public function render()
+    public function create()
     {
-        return view('livewire.buyer-community-filters');
+    }
+
+    public function store(Request $request)
+    {
+    }
+
+    public function show($id)
+    {
+    }
+
+    public function edit($id)
+    {
+    }
+
+    public function update(Request $request, $id)
+    {
+    }
+
+    public function destroy($id)
+    {
     }
 }

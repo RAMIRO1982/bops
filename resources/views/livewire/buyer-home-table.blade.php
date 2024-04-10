@@ -4,24 +4,12 @@
             <thead
                 class="text-xs text-gray-700 uppercase bg-gray-300 dark:bg-gray-700 dark:text-gray-400">
             <tr>
-                <th scope="col" class="px-6 py-3 w-60">
-                    Nombre Comercial
-                </th>
-                <th scope="col" class="px-6 py-3 w-60">
-                    Descripción
-                </th>
-                <th scope="col" class="px-6 py-3 text-left">
-                    Industría
-                </th>
-                <th scope="col" class="px-6 py-3 text-left">
-                    Segmento
-                </th>
-                <th scope="col" class="px-6 py-3 text-left">
-                    Ubicaciones
-                </th>
-                <th scope="col" class="px-6 py-3 text-left">
-                    Cobertura
-                </th>
+                <th scope="col" class="px-6 py-3 w-60">{{ __('Company') }}</th>
+                <th scope="col" class="px-6 py-3 w-60">{{ __('Description') }}</th>
+                <th scope="col" class="px-6 py-3 text-left">{{ __('Industry') }}</th>
+                <th scope="col" class="px-6 py-3 text-left">{{ __('Segment') }}</th>
+                <th scope="col" class="px-6 py-3 text-left">{{ __('Location') }}</th>
+                <th scope="col" class="px-6 py-3 text-left">{{ __('Coverage') }}</th>
                 <th></th>
             </tr>
             </thead>
