@@ -47,8 +47,8 @@
                              class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1"
                              >
                         <option value="">{{ __('- Please choose an option -') }}</option>
-                        <option value="1">Public</option>
-                        <option value="0">Private</option>
+                        <option value="1">{{ __('Public') }}</option>
+                        <option value="0">{{ __('Private') }}</option>
                     </x-combo>
                     <div>
                         @error('form5.public') <span class="text-red-500">{{ $message }}</span> @enderror

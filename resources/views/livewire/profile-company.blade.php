@@ -181,7 +181,7 @@
             </div>
 
             <div class="col-span-6">
-                <x-label for="differential" value="{{ __('Differential between the company and its competitors ') }}"/>
+                <x-label for="differential" value="{{ __('Differential between the company and its competitors') }}"/>
                 <x-textarea id="differential" class="mt-1 block w-full" wire:model="form.differential" rows="5"
                     :disabled="auth()->id() !== auth()->user()->company->user_id"
                     @class(['mt-1', 'block', 'w-full', 'bg-gray-200' => auth()->id() !== auth()->user()->company->user_id])

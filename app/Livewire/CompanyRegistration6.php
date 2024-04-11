@@ -36,7 +36,7 @@ class CompanyRegistration6 extends Component
 
         CompanyRegistrationForm::where('company_id', $this->company->id)->where('form', 6)->update(['completed' => true]);
         $this->dispatch('next-registration-form');
-        $this->dispatch('notify', content: 'You have successfully completed the registration.', type: 'success');
+        $this->dispatch('notify', content: __('You have successfully completed the registration.'), type: 'success');
     }
 
     public function render()

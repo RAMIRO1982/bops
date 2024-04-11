@@ -1,7 +1,7 @@
 <div>
     <div class="flex items-center">
         <span wire:ignore>
-            <x-company-filter placeholder="Industry" filter="industries" class="Industry" autocomplete="true">
+            <x-company-filter placeholder="{{ __('Industry') }}" filter="industries" class="Industry" autocomplete="true">
                 @foreach($industries as $industry)
                     <option value="{{ $industry->id }}">{{ $industry->name }}</option>
                 @endforeach
@@ -9,7 +9,7 @@
         </span>
 
         <span wire:ignore>
-            <x-company-filter placeholder="Segment" filter="segments" class="Segment" autocomplete="true">
+            <x-company-filter placeholder="{{ __('Segment') }}" filter="segments" class="Segment" autocomplete="true">
                 @foreach($this->segments as $segment)
                     <option value="{{ $segment->id }}">{{ $segment->name }}</option>
                 @endforeach
@@ -17,7 +17,7 @@
         </span>
 
         <span wire:ignore>
-            <x-company-filter placeholder="Location" filter="locations" class="City" autocomplete="true">
+            <x-company-filter placeholder="{{ __('Location') }}" filter="locations" class="City" autocomplete="true">
                 @foreach($locations as $city)
                     <option value="{{ $city->id }}">{{ $city->name }}</option>
                 @endforeach
@@ -25,7 +25,7 @@
         </span>
 
         <span wire:ignore>
-            <x-company-filter placeholder="Coverage" filter="coverages" class="Coverage" autocomplete="true">
+            <x-company-filter placeholder="{{ __('Coverage') }}" filter="coverages" class="Coverage" autocomplete="true">
                 @foreach($this->coverages as $coverage)
                     @if($coverage->coverageable_type == 'App\Models\\'.City::class)
                         <option
@@ -39,7 +39,7 @@
         </span>
 
         <span wire:ignore>
-            <x-company-filter placeholder="Activity" filter="activities" class="Activity" autocomplete="true">
+            <x-company-filter placeholder="{{ __('Activity') }}" filter="activities" class="Activity" autocomplete="true">
                 @foreach($activities as $activity)
                     <option value="{{ $activity->id }}">{{ $activity->description }}</option>
                 @endforeach
@@ -116,9 +116,9 @@
         </span>
 
             <span wire:ignore>
-            <x-company-filter placeholder="Request Type" filter="request_types">
+            <x-company-filter placeholder="{{ __('Request Type') }}" filter="request_types">
                 @foreach(\App\Models\SupplierRequest::REQUEST_TYPE as $key => $value)
-                    <option value="{{ $key }}">{{ $value }}</option>
+                    <option value="{{ $key }}">{{ __($value) }}</option>
                 @endforeach
             </x-company-filter>
         </span>

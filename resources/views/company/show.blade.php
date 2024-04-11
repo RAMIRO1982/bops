@@ -211,55 +211,54 @@
                                 @endif
                                 @if(!empty($company->differential))
                                     <div class="flex flex-col py-3">
-                                        <dt class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">Differential
-                                            between the company and its competitors
+                                        <dt class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">{{ __('Differential between the company and its competitors') }}
                                         </dt>
                                         <dd class="text-xs font-semibold">{{ $company->differential }}</dd>
                                     </div>
                                 @endif
                                 <div class="flex flex-col py-3">
-                                    <div class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">Type Clients: <span
+                                    <div class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">{{ __('Type of Clients') }}: <span
                                             class="text-lg font-semibold text-black">{{ $company->type_clients }}</span>
                                     </div>
                                 </div>
                                 @if(!empty($company->foundation_year))
                                     <div class="flex flex-col py-3">
-                                        <div class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">Foundation: <span
+                                        <div class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">{{ __('Foundation') }}: <span
                                                 class="text-lg font-semibold text-black">{{ $company->foundation_year }}</span>
                                         </div>
                                     </div>
                                 @endif
                                 @if(!empty($company->tax_id))
                                     <div class="flex flex-col py-3">
-                                        <div class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">Tax ID: <span
+                                        <div class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">{{ __('Tax ID') }}: <span
                                                 class="text-lg font-semibold text-black">{{ $company->tax_id }}</span>
                                         </div>
                                     </div>
                                 @endif
                                 @if(!empty($company->address))
                                     <div class="flex flex-col py-3">
-                                        <dt class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">Address</dt>
+                                        <dt class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">{{ __('Address') }}:</dt>
                                         <dd class="text-lg font-semibold">{{ $company->address }}</dd>
                                     </div>
                                 @endif
                                 @if(!empty($company->sales))
                                     <div class="flex flex-col py-3">
-                                        <div class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">Last Year Sales: <span
-                                                class="text-lg font-semibold text-black">{{ $company->sales }} USD</span>
+                                        <div class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">{{ __('Last year sales (USD)') }}: <span
+                                                class="text-lg font-semibold text-black">{{ $company->sales }}</span>
                                         </div>
                                     </div>
                                 @endif
                                 @if(!empty($company->employees))
                                     <div class="flex flex-col py-3">
-                                        <div class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">Employees: <span
+                                        <div class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">{{ __('Employees') }}: <span
                                                 class="text-lg font-semibold text-black">{{ $company->employees }}</span>
                                         </div>
                                     </div>
                                 @endif
                                 <div class="flex flex-col py-3">
                                     <div class="flex flex-col py-3">
-                                        <div class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">Company Type: <span
-                                                class="text-lg font-semibold text-black">{{ $company->public ? 'Public' : 'Private' }}</span>
+                                        <div class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">{{ __('Company Type') }}: <span
+                                                class="text-lg font-semibold text-black">{{ $company->public ? __('Public') : __('Private') }}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -350,7 +349,7 @@
                                                 <path
                                                     d="M10.7134 8.01444C9.91064 7.95655 9.10506 8.0732 8.35137 8.35632C7.59775 8.63941 6.91382 9.08232 6.34597 9.65431L3.5831 12.4365L3.57097 12.449C2.5508 13.5126 1.98748 14.9358 2.00021 16.4117C2.01295 17.8875 2.60076 19.3007 3.6392 20.3464C4.67787 21.3924 6.08439 21.9869 7.55623 21.9998C9.02807 22.0127 10.4447 21.4428 11.5014 20.4151L11.5137 20.4029L12.3012 19.6099C12.6903 19.218 12.6881 18.5849 12.2962 18.1957C11.9043 17.8066 11.2712 17.8088 10.882 18.2007L10.1011 18.9871C9.42133 19.6452 8.51402 20.0081 7.57373 19.9999C6.63074 19.9916 5.72728 19.6108 5.05834 18.9371C4.38918 18.2633 4.00839 17.3503 4.00014 16.3944C3.99191 15.4412 4.35479 14.5242 5.00874 13.8393L7.76537 11.0633C8.13118 10.6948 8.57097 10.4103 9.05467 10.2286C9.53836 10.0469 10.0549 9.97215 10.5695 10.0093C11.0841 10.0464 11.585 10.1945 12.0383 10.4439C12.4917 10.6933 12.887 11.0383 13.1972 11.4559C13.5266 11.8993 14.1529 11.9917 14.5963 11.6624C15.0397 11.3331 15.1321 10.7067 14.8028 10.2633C14.3219 9.61599 13.708 9.07982 13.0024 8.69161C12.2968 8.30338 11.5161 8.07233 10.7134 8.01444Z"/>
                                             </svg>
-                                            <span class="ml-4">{{ __('Catalog') }}</span>
+                                            <span class="ml-4">{{ __('Catalog URL') }}</span>
                                         </a>
                                     </li>
                                 @endif
@@ -382,7 +381,7 @@
                             </ul>
                             @if(count($similarCompanies) > 0)
                                 <div class="mt-10 flex border border-gray-400 rounded p-2 grid grid-cols-1">
-                                    <div class="mb-1 text-gray-500 text-lg font-semibold text-center">Similar Companies
+                                    <div class="mb-1 text-gray-500 text-lg font-semibold text-center">{{ __('Similar companies') }}
                                     </div>
                                     <div class="w-full">
                                         <ul class="max-w-md space-y-1 list-inside dark:text-gray-400">

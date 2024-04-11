@@ -10,7 +10,7 @@
                 <th scope="col" class="px-6 py-3">{{ __('Segment') }}</th>
                 <th scope="col" class="px-6 py-3">{{ __('Coverage') }}</th>
                 <th scope="col" class="px-6 py-3">{{ __('Activity') }}</th>
-                <th scope="col" class="px-6 py-3">{{ __('Request type') }}</th>
+                <th scope="col" class="px-6 py-3">{{ __('Request Type') }}</th>
             </tr>
             </thead>
             <tbody>
@@ -54,7 +54,7 @@
                             @endforeach
                         </ul>
                     </td>
-                    <td class="px-6 py-4">{{ \App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type] }}</td>
+                    <td class="px-6 py-4">{{ __(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type]) }}</td>
                 </tr>
             @empty
                 <tr>

@@ -34,7 +34,7 @@
             <div class="flex mt-8">
                 <div class="w-full">
                     <x-label for="differential"
-                             value="{{ __('Differential between the company and its competitors ') }}"/>
+                             value="{{ __('Differential between the company and its competitors') }}"/>
                     <x-textarea id="differential" name="differential" wire:model.blur="form4.differential"
                                 class="block mt-1 w-full"  rows="4"/>
                     <div>

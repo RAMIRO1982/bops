@@ -12,7 +12,7 @@
                     @endif
 
                     <input type="file" wire:model="logo"/>
-                    <div wire:loading wire:target="logo">Uploading...</div>
+                    <div wire:loading wire:target="logo">{{ __('Uploading...') }}</div>
                     <div>
                         @error('logo') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
