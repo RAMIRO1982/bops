@@ -35,10 +35,8 @@
     "Password": "Contraseña",
     "Confirm Password": "Confirmar contraseña",
     "Already registered?": "¿Ya estás registrado?",
-    "Register": "Registrarse",
     "Remember me": "Recordarme",
     "Forgot your password?": "¿Olvidaste tu contraseña?",
-    "Log in": "Iniciar sesión",
     "Complete your company information": "Completa la información de tu empresa",
     "A little more info will help us customize your experience": "Un poco más de información nos ayudará a personalizar tu experiencia",
     "Remind me later": "Recordarme más tarde",
@@ -145,5 +143,7 @@
     "One of our advisors will contact you shortly to provide you with support": "Uno de nuestros asesores se pondrá en contacto contigo en breve para brindarte apoyo",
     "Still can't find the provider you need?": "¿Aún no encuentras el proveedor que necesitas?",
     "Send your request to our advisors to receive extra help": "Envía tu solicitud a nuestros asesores para recibir ayuda adicional",
-    "Click here": "Haz clic aquí"
+    "Click here": "Haz clic aquí",
+    "Log in": "Iniciar sesión",
+    "Register": "Registrarse"
 }

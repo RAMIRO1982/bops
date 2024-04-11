@@ -24,7 +24,7 @@
                                 @if($company->segments()->count() > 0)
                                     <div class="flex flex-col py-2">
                                         <div class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Industry') }}: <span
-                                                class="text-md font-semibold text-black uppercase">{{ $company->segments()->first()->industry->name }}</span>
+                                                class="text-sm font-semibold text-black uppercase">{{ $company->segments()->first()->industry->name }}</span>
                                         </div>
                                     </div>
                                     <div class="flex flex-col py-2">
@@ -42,7 +42,7 @@
                                                                   d="M469.402,35.492C334.09,110.664,197.114,324.5,197.114,324.5L73.509,184.176L0,254.336l178.732,222.172   l65.15-2.504C327.414,223.414,512,55.539,512,55.539L469.402,35.492z"/>
                                                         </g>
                                                     </svg>
-                                                    <dd class="font-semibold">{{ $segment->name }}</dd>
+                                                    <dd class="font-semibold text-sm">{{ $segment->name }}</dd>
                                                 </li>
                                             @endforeach
                                         </ul>
@@ -64,7 +64,7 @@
                                                                   d="M469.402,35.492C334.09,110.664,197.114,324.5,197.114,324.5L73.509,184.176L0,254.336l178.732,222.172   l65.15-2.504C327.414,223.414,512,55.539,512,55.539L469.402,35.492z"/>
                                                         </g>
                                                     </svg>
-                                                    <dd class="font-semibold">{{ $activity->description }}</dd>
+                                                    <dd class="font-semibold text-sm">{{ $activity->description }}</dd>
                                                 </li>
                                             @endforeach
                                         </ul>
@@ -86,7 +86,7 @@
                                                                   d="M469.402,35.492C334.09,110.664,197.114,324.5,197.114,324.5L73.509,184.176L0,254.336l178.732,222.172   l65.15-2.504C327.414,223.414,512,55.539,512,55.539L469.402,35.492z"/>
                                                         </g>
                                                     </svg>
-                                                    <dd class="font-semibold">{{ $location->name }}</dd>
+                                                    <dd class="font-semibold text-sm">{{ $location->name }}</dd>
                                                 </li>
                                             @endforeach
                                         </ul>
@@ -109,7 +109,7 @@
                                                                   d="M469.402,35.492C334.09,110.664,197.114,324.5,197.114,324.5L73.509,184.176L0,254.336l178.732,222.172   l65.15-2.504C327.414,223.414,512,55.539,512,55.539L469.402,35.492z"/>
                                                         </g>
                                                     </svg>
-                                                    <dd class="font-semibold">{{ ($coverage->coverageable_type == \App\Models\City::class) ? $coverage->coverageable->getNameWithCountry() : $coverage->coverageable->name }}</dd>
+                                                    <dd class="font-semibold text-sm">{{ ($coverage->coverageable_type == \App\Models\City::class) ? $coverage->coverageable->getNameWithCountry() : $coverage->coverageable->name }}</dd>
                                                 </li>
                                             @endforeach
                                         </ul>
@@ -132,7 +132,7 @@
                                                               d="M469.402,35.492C334.09,110.664,197.114,324.5,197.114,324.5L73.509,184.176L0,254.336l178.732,222.172   l65.15-2.504C327.414,223.414,512,55.539,512,55.539L469.402,35.492z"/>
                                                     </g>
                                                 </svg>
-                                                    <dd class="font-semibold">{{ $product->description }}</dd>
+                                                    <dd class="font-semibold text-sm">{{ $product->description }}</dd>
                                                 </li>
                                             @endforeach
                                         </ul>
@@ -155,7 +155,7 @@
                                                               d="M469.402,35.492C334.09,110.664,197.114,324.5,197.114,324.5L73.509,184.176L0,254.336l178.732,222.172   l65.15-2.504C327.414,223.414,512,55.539,512,55.539L469.402,35.492z"/>
                                                     </g>
                                                 </svg>
-                                                    <dd class="font-semibold">{{ $client->name }}</dd>
+                                                    <dd class="font-semibold text-sm">{{ $client->name }}</dd>
                                                 </li>
                                             @endforeach
                                         </ul>
@@ -178,7 +178,7 @@
                                                               d="M469.402,35.492C334.09,110.664,197.114,324.5,197.114,324.5L73.509,184.176L0,254.336l178.732,222.172   l65.15-2.504C327.414,223.414,512,55.539,512,55.539L469.402,35.492z"/>
                                                     </g>
                                                 </svg>
-                                                    <dd class="font-semibold">{{ $certification->name }}</dd>
+                                                    <dd class="font-semibold text-sm">{{ $certification->name }}</dd>
                                                 </li>
                                             @endforeach
                                         </ul>
@@ -201,7 +201,7 @@
                                                               d="M469.402,35.492C334.09,110.664,197.114,324.5,197.114,324.5L73.509,184.176L0,254.336l178.732,222.172   l65.15-2.504C327.414,223.414,512,55.539,512,55.539L469.402,35.492z"/>
                                                     </g>
                                                 </svg>
-                                                    <dd class="font-semibold">{{ $payment->detail }}</dd>
+                                                    <dd class="font-semibold text-sm">{{ $payment->detail }}</dd>
                                                 </li>
                                             @endforeach
                                         </ul>
@@ -210,52 +210,52 @@
                                 @if(!empty($company->differential))
                                     <div class="flex flex-col py-2">
                                         <dt class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Differential between the company and its competitors') }}:</dt>
-                                        <dd class="text-xs font-semibold">{{ $company->differential }}</dd>
+                                        <dd class="text-sm font-semibold">{{ $company->differential }}</dd>
                                     </div>
                                 @endif
                                 <div class="flex flex-col py-2">
                                     <div class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Type of Clients') }}: <span
-                                            class="font-semibold text-black uppercase">{{ $company->type_clients }}</span>
+                                            class="font-semibold text-black uppercase text-sm">{{ $company->type_clients }}</span>
                                     </div>
                                 </div>
                                 @if(!empty($company->foundation_year))
                                     <div class="flex flex-col py-2">
                                         <div class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Foundation') }}: <span
-                                                class="font-semibold text-black uppercase">{{ $company->foundation_year }}</span>
+                                                class="font-semibold text-black uppercase text-sm">{{ $company->foundation_year }}</span>
                                         </div>
                                     </div>
                                 @endif
                                 @if(!empty($company->tax_id))
                                     <div class="flex flex-col py-2">
                                         <div class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Tax ID') }}: <span
-                                                class="font-semibold text-black uppercase">{{ $company->tax_id }}</span>
+                                                class="font-semibold text-black uppercase text-sm">{{ $company->tax_id }}</span>
                                         </div>
                                     </div>
                                 @endif
                                 @if(!empty($company->address))
                                     <div class="flex flex-col py-2">
                                         <dt class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Address') }}:</dt>
-                                        <dd class="font-semibold uppercase">{{ $company->address }}</dd>
+                                        <dd class="font-semibold uppercase text-sm">{{ $company->address }}</dd>
                                     </div>
                                 @endif
                                 @if(!empty($company->sales))
                                     <div class="flex flex-col py-2">
                                         <div class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Last year sales (USD)') }}:&nbsp;<span
-                                                class="font-semibold text-black uppercase">{{ $company->sales }}</span>
+                                                class="font-semibold text-black uppercase text-sm">{{ $company->sales }}</span>
                                         </div>
                                     </div>
                                 @endif
                                 @if(!empty($company->employees))
                                     <div class="flex flex-col py-2">
                                         <div class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Employees') }}: <span
-                                                class="font-semibold text-black uppercase">{{ $company->employees }}</span>
+                                                class="font-semibold text-black uppercase text-sm">{{ $company->employees }}</span>
                                         </div>
                                     </div>
                                 @endif
                                 <div class="flex flex-col py-2">
                                     <div class="flex flex-col py-2">
                                         <div class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Company Type') }}: <span
-                                                class="font-semibold text-black uppercase">{{ $company->public ? __('Public') : __('Private') }}</span>
+                                                class="font-semibold text-black uppercase text-sm">{{ $company->public ? __('Public') : __('Private') }}</span>
                                         </div>
                                     </div>
                                 </div>
