@@ -58,7 +58,7 @@
                             @endforeach
                         </ul>
                     </td>
-                    <td class="items-center">
+                    <td class="items-center mr-2">
                         <livewire:company-rating :company="$supplier" wire:key="{{ $supplier->id }}"/>
                     </td>
                 </tr>

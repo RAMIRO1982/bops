@@ -4,7 +4,7 @@
           <span class="text-sm text-gray-500 sm:text-center dark:text-gray-400">© 2023 <a href="https://bops.com/"
                                                                                           class="hover:underline">Bops™</a>. All Rights Reserved.
           </span>
-            <div class="flex mt-4 space-x-5 sm:justify-center sm:mt-0">
+            <div class="flex space-x-5 sm:justify-center sm:mt-0">
                 <a href="#" class="text-gray-500 hover:text-gray-900 dark:hover:text-white">
                     <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor"
                          viewBox="0 0 8 19">
