@@ -16,24 +16,24 @@
                             </div>
                         </div>
                         <div class="lg:order-first lg:row-span-2">
-                            <h1 class="text-4xl font-bold tracking-tight text-zinc-800 sm:text-5xl dark:text-zinc-100">{{ $company->name }}</h1>
+                            <h1 class="text-4xl font-bold tracking-tight text-zinc-800 sm:text-4xl dark:text-zinc-100">{{ $company->name }}</h1>
                             <div
                                 class="mt-6 space-y-7 text-base text-zinc-600 dark:text-zinc-400">{{ $company->description }}</div>
 
                             <dl class="mt-6 max-w-lg divide-y divide-gray-200 dark:text-white dark:divide-gray-700">
                                 @if($company->segments()->count() > 0)
-                                    <div class="flex flex-col py-3">
-                                        <div class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">Industry: <span
-                                                class="text-lg font-semibold text-black">{{ $company->segments()->first()->industry->name }}</span>
+                                    <div class="flex flex-col py-2">
+                                        <div class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Industry') }}: <span
+                                                class="text-md font-semibold text-black uppercase">{{ $company->segments()->first()->industry->name }}</span>
                                         </div>
                                     </div>
-                                    <div class="flex flex-col py-3">
-                                        <dt class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">Segments</dt>
-                                        <ul class="max-w-md space-y-1 list-inside dark:text-gray-400">
+                                    <div class="flex flex-col py-2">
+                                        <dt class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Segments') }}:</dt>
+                                        <ul class="max-w-md space-y-1 list-inside dark:text-gray-400 uppercase">
                                             @foreach($company->segments as $segment)
                                                 <li class="flex items-center">
                                                     <svg xmlns="http://www.w3.org/2000/svg"
-                                                         class="w-3.5 h-3.5 me-2 flex-shrink-0"
+                                                         class="w-3 h-3 me-2 flex-shrink-0"
                                                          xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512"
                                                          fill="#10da39"
                                                          xml:space="preserve">
@@ -42,20 +42,20 @@
                                                                   d="M469.402,35.492C334.09,110.664,197.114,324.5,197.114,324.5L73.509,184.176L0,254.336l178.732,222.172   l65.15-2.504C327.414,223.414,512,55.539,512,55.539L469.402,35.492z"/>
                                                         </g>
                                                     </svg>
-                                                    <dd class="text-lg font-semibold">{{ $segment->name }}</dd>
+                                                    <dd class="font-semibold">{{ $segment->name }}</dd>
                                                 </li>
                                             @endforeach
                                         </ul>
                                     </div>
                                 @endif
                                 @if($company->activities()->count() > 0)
-                                    <div class="flex flex-col py-3">
-                                        <dt class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">Activities</dt>
-                                        <ul class="max-w-md space-y-1 list-inside dark:text-gray-400">
+                                    <div class="flex flex-col py-2">
+                                        <dt class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Activities') }}:</dt>
+                                        <ul class="max-w-md space-y-1 list-inside dark:text-gray-400 uppercase">
                                             @foreach($company->activities as $activity)
                                                 <li class="flex items-center">
                                                     <svg xmlns="http://www.w3.org/2000/svg"
-                                                         class="w-3.5 h-3.5 me-2 flex-shrink-0 stroke-current"
+                                                         class="w-3 h-3 me-2 flex-shrink-0 stroke-current"
                                                          xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512"
                                                          fill="#10da39"
                                                          xml:space="preserve">
@@ -64,20 +64,20 @@
                                                                   d="M469.402,35.492C334.09,110.664,197.114,324.5,197.114,324.5L73.509,184.176L0,254.336l178.732,222.172   l65.15-2.504C327.414,223.414,512,55.539,512,55.539L469.402,35.492z"/>
                                                         </g>
                                                     </svg>
-                                                    <dd class="text-lg font-semibold">{{ $activity->description }}</dd>
+                                                    <dd class="font-semibold">{{ $activity->description }}</dd>
                                                 </li>
                                             @endforeach
                                         </ul>
                                     </div>
                                 @endif
                                 @if($company->locations()->count() > 0)
-                                    <div class="flex flex-col py-3">
-                                        <dt class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">Locations</dt>
-                                        <ul class="max-w-md space-y-1 list-inside dark:text-gray-400">
+                                    <div class="flex flex-col py-2">
+                                        <dt class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Locations') }}:</dt>
+                                        <ul class="max-w-md space-y-1 list-inside dark:text-gray-400 uppercase">
                                             @foreach($company->locations as $location)
                                                 <li class="flex items-center">
                                                     <svg xmlns="http://www.w3.org/2000/svg"
-                                                         class="w-3.5 h-3.5 me-2 flex-shrink-0 stroke-current"
+                                                         class="w-3 h-3 me-2 flex-shrink-0 stroke-current"
                                                          xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512"
                                                          fill="#10da39"
                                                          xml:space="preserve">
@@ -86,20 +86,20 @@
                                                                   d="M469.402,35.492C334.09,110.664,197.114,324.5,197.114,324.5L73.509,184.176L0,254.336l178.732,222.172   l65.15-2.504C327.414,223.414,512,55.539,512,55.539L469.402,35.492z"/>
                                                         </g>
                                                     </svg>
-                                                    <dd class="text-lg font-semibold">{{ $location->name }}</dd>
+                                                    <dd class="font-semibold">{{ $location->name }}</dd>
                                                 </li>
                                             @endforeach
                                         </ul>
                                     </div>
                                 @endif
                                 @if($company->coverages()->count() > 0)
-                                    <div class="flex flex-col py-3">
-                                        <dt class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">Coverage</dt>
-                                        <ul class="max-w-md space-y-1 list-inside dark:text-gray-400">
+                                    <div class="flex flex-col py-2">
+                                        <dt class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Coverage') }}:</dt>
+                                        <ul class="max-w-md space-y-1 list-inside dark:text-gray-400 uppercase">
                                             @foreach($company->coverages as $coverage)
                                                 <li class="flex items-center">
                                                     <svg xmlns="http://www.w3.org/2000/svg"
-                                                         class="w-3.5 h-3.5 me-2 flex-shrink-0 stroke-current"
+                                                         class="w-3 h-3 me-2 flex-shrink-0 stroke-current"
                                                          xmlns:xlink="http://www.w3.org/1999/xlink"
                                                          viewBox="0 0 512 512"
                                                          fill="#10da39"
@@ -109,22 +109,20 @@
                                                                   d="M469.402,35.492C334.09,110.664,197.114,324.5,197.114,324.5L73.509,184.176L0,254.336l178.732,222.172   l65.15-2.504C327.414,223.414,512,55.539,512,55.539L469.402,35.492z"/>
                                                         </g>
                                                     </svg>
-                                                    <dd class="text-lg font-semibold">{{ ($coverage->coverageable_type == \App\Models\City::class) ? $coverage->coverageable->getNameWithCountry() : $coverage->coverageable->name }}</dd>
+                                                    <dd class="font-semibold">{{ ($coverage->coverageable_type == \App\Models\City::class) ? $coverage->coverageable->getNameWithCountry() : $coverage->coverageable->name }}</dd>
                                                 </li>
                                             @endforeach
                                         </ul>
                                     </div>
                                 @endif
                                 @if($company->products()->count() > 0)
-                                    <div class="flex flex-col py-3">
-                                        <dt class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">Products and
-                                            Services
-                                        </dt>
-                                        <ul class="max-w-md space-y-1 list-inside dark:text-gray-400">
+                                    <div class="flex flex-col py-2">
+                                        <dt class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Products and Services') }}:</dt>
+                                        <ul class="max-w-md space-y-1 list-inside dark:text-gray-400 uppercase">
                                             @foreach($company->products as $product)
                                                 <li class="flex items-center">
                                                     <svg xmlns="http://www.w3.org/2000/svg"
-                                                         class="w-3.5 h-3.5 me-2 flex-shrink-0 stroke-current"
+                                                         class="w-3 h-3 me-2 flex-shrink-0 stroke-current"
                                                          xmlns:xlink="http://www.w3.org/1999/xlink"
                                                          viewBox="0 0 512 512"
                                                          fill="#10da39"
@@ -134,20 +132,20 @@
                                                               d="M469.402,35.492C334.09,110.664,197.114,324.5,197.114,324.5L73.509,184.176L0,254.336l178.732,222.172   l65.15-2.504C327.414,223.414,512,55.539,512,55.539L469.402,35.492z"/>
                                                     </g>
                                                 </svg>
-                                                    <dd class="text-lg font-semibold">{{ $product->description }}</dd>
+                                                    <dd class="font-semibold">{{ $product->description }}</dd>
                                                 </li>
                                             @endforeach
                                         </ul>
                                     </div>
                                 @endif
                                 @if($company->clients()->count() > 0)
-                                    <div class="flex flex-col py-3">
-                                        <dt class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">Clients</dt>
-                                        <ul class="max-w-md space-y-1 list-inside dark:text-gray-400">
+                                    <div class="flex flex-col py-2">
+                                        <dt class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Clients') }}:</dt>
+                                        <ul class="max-w-md space-y-1 list-inside dark:text-gray-400 uppercase">
                                             @foreach($company->clients as $client)
                                                 <li class="flex items-center">
                                                     <svg xmlns="http://www.w3.org/2000/svg"
-                                                         class="w-3.5 h-3.5 me-2 flex-shrink-0 stroke-current"
+                                                         class="w-3 h-3 me-2 flex-shrink-0 stroke-current"
                                                          xmlns:xlink="http://www.w3.org/1999/xlink"
                                                          viewBox="0 0 512 512"
                                                          fill="#10da39"
@@ -157,20 +155,20 @@
                                                               d="M469.402,35.492C334.09,110.664,197.114,324.5,197.114,324.5L73.509,184.176L0,254.336l178.732,222.172   l65.15-2.504C327.414,223.414,512,55.539,512,55.539L469.402,35.492z"/>
                                                     </g>
                                                 </svg>
-                                                    <dd class="text-lg font-semibold">{{ $client->name }}</dd>
+                                                    <dd class="font-semibold">{{ $client->name }}</dd>
                                                 </li>
                                             @endforeach
                                         </ul>
                                     </div>
                                 @endif
                                 @if($company->certifications()->count() > 0)
-                                    <div class="flex flex-col py-3">
-                                        <dt class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">Certifications</dt>
-                                        <ul class="max-w-md space-y-1 list-inside dark:text-gray-400">
+                                    <div class="flex flex-col py-2">
+                                        <dt class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Certifications') }}:</dt>
+                                        <ul class="max-w-md space-y-1 list-inside dark:text-gray-400 uppercase">
                                             @foreach($company->certifications as $certification)
                                                 <li class="flex items-center">
                                                     <svg xmlns="http://www.w3.org/2000/svg"
-                                                         class="w-3.5 h-3.5 me-2 flex-shrink-0 stroke-current"
+                                                         class="w-3 h-3 me-2 flex-shrink-0 stroke-current"
                                                          xmlns:xlink="http://www.w3.org/1999/xlink"
                                                          viewBox="0 0 512 512"
                                                          fill="#10da39"
@@ -180,20 +178,20 @@
                                                               d="M469.402,35.492C334.09,110.664,197.114,324.5,197.114,324.5L73.509,184.176L0,254.336l178.732,222.172   l65.15-2.504C327.414,223.414,512,55.539,512,55.539L469.402,35.492z"/>
                                                     </g>
                                                 </svg>
-                                                    <dd class="text-lg font-semibold">{{ $certification->name }}</dd>
+                                                    <dd class="font-semibold">{{ $certification->name }}</dd>
                                                 </li>
                                             @endforeach
                                         </ul>
                                     </div>
                                 @endif
                                 @if($company->payments()->count() > 0)
-                                    <div class="flex flex-col py-3">
-                                        <dt class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">Payment Terms</dt>
-                                        <ul class="max-w-md space-y-1 list-inside dark:text-gray-400">
+                                    <div class="flex flex-col py-2">
+                                        <dt class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Payment Terms') }}:</dt>
+                                        <ul class="max-w-md space-y-1 list-inside dark:text-gray-400 uppercase">
                                             @foreach($company->payments as $payment)
                                                 <li class="flex items-center">
                                                     <svg xmlns="http://www.w3.org/2000/svg"
-                                                         class="w-3.5 h-3.5 me-2 flex-shrink-0 stroke-current"
+                                                         class="w-3 h-3 me-2 flex-shrink-0 stroke-current"
                                                          xmlns:xlink="http://www.w3.org/1999/xlink"
                                                          viewBox="0 0 512 512"
                                                          fill="#10da39"
@@ -203,62 +201,61 @@
                                                               d="M469.402,35.492C334.09,110.664,197.114,324.5,197.114,324.5L73.509,184.176L0,254.336l178.732,222.172   l65.15-2.504C327.414,223.414,512,55.539,512,55.539L469.402,35.492z"/>
                                                     </g>
                                                 </svg>
-                                                    <dd class="text-lg font-semibold">{{ $payment->detail }}</dd>
+                                                    <dd class="font-semibold">{{ $payment->detail }}</dd>
                                                 </li>
                                             @endforeach
                                         </ul>
                                     </div>
                                 @endif
                                 @if(!empty($company->differential))
-                                    <div class="flex flex-col py-3">
-                                        <dt class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">{{ __('Differential between the company and its competitors') }}
-                                        </dt>
+                                    <div class="flex flex-col py-2">
+                                        <dt class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Differential between the company and its competitors') }}:</dt>
                                         <dd class="text-xs font-semibold">{{ $company->differential }}</dd>
                                     </div>
                                 @endif
-                                <div class="flex flex-col py-3">
-                                    <div class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">{{ __('Type of Clients') }}: <span
-                                            class="text-lg font-semibold text-black">{{ $company->type_clients }}</span>
+                                <div class="flex flex-col py-2">
+                                    <div class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Type of Clients') }}: <span
+                                            class="font-semibold text-black uppercase">{{ $company->type_clients }}</span>
                                     </div>
                                 </div>
                                 @if(!empty($company->foundation_year))
-                                    <div class="flex flex-col py-3">
-                                        <div class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">{{ __('Foundation') }}: <span
-                                                class="text-lg font-semibold text-black">{{ $company->foundation_year }}</span>
+                                    <div class="flex flex-col py-2">
+                                        <div class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Foundation') }}: <span
+                                                class="font-semibold text-black uppercase">{{ $company->foundation_year }}</span>
                                         </div>
                                     </div>
                                 @endif
                                 @if(!empty($company->tax_id))
-                                    <div class="flex flex-col py-3">
-                                        <div class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">{{ __('Tax ID') }}: <span
-                                                class="text-lg font-semibold text-black">{{ $company->tax_id }}</span>
+                                    <div class="flex flex-col py-2">
+                                        <div class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Tax ID') }}: <span
+                                                class="font-semibold text-black uppercase">{{ $company->tax_id }}</span>
                                         </div>
                                     </div>
                                 @endif
                                 @if(!empty($company->address))
-                                    <div class="flex flex-col py-3">
-                                        <dt class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">{{ __('Address') }}:</dt>
-                                        <dd class="text-lg font-semibold">{{ $company->address }}</dd>
+                                    <div class="flex flex-col py-2">
+                                        <dt class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Address') }}:</dt>
+                                        <dd class="font-semibold uppercase">{{ $company->address }}</dd>
                                     </div>
                                 @endif
                                 @if(!empty($company->sales))
-                                    <div class="flex flex-col py-3">
-                                        <div class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">{{ __('Last year sales (USD)') }}: <span
-                                                class="text-lg font-semibold text-black">{{ $company->sales }}</span>
+                                    <div class="flex flex-col py-2">
+                                        <div class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Last year sales (USD)') }}:&nbsp;<span
+                                                class="font-semibold text-black uppercase">{{ $company->sales }}</span>
                                         </div>
                                     </div>
                                 @endif
                                 @if(!empty($company->employees))
-                                    <div class="flex flex-col py-3">
-                                        <div class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">{{ __('Employees') }}: <span
-                                                class="text-lg font-semibold text-black">{{ $company->employees }}</span>
+                                    <div class="flex flex-col py-2">
+                                        <div class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Employees') }}: <span
+                                                class="font-semibold text-black uppercase">{{ $company->employees }}</span>
                                         </div>
                                     </div>
                                 @endif
-                                <div class="flex flex-col py-3">
-                                    <div class="flex flex-col py-3">
-                                        <div class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">{{ __('Company Type') }}: <span
-                                                class="text-lg font-semibold text-black">{{ $company->public ? __('Public') : __('Private') }}</span>
+                                <div class="flex flex-col py-2">
+                                    <div class="flex flex-col py-2">
+                                        <div class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Company Type') }}: <span
+                                                class="font-semibold text-black uppercase">{{ $company->public ? __('Public') : __('Private') }}</span>
                                         </div>
                                     </div>
                                 </div>

@@ -3,7 +3,7 @@
     <ul class="space-y-2 w-56">
         <div class="mb-2">
             <span wire:ignore>
-                <x-company-filter placeholder="Segment" filter="segments" class="Segment" autocomplete="true">
+                <x-company-filter placeholder="{{ __('Segment') }}" filter="segments" class="Segment" autocomplete="true">
                     @foreach($segments as $segment)
                         <option value="{{ $segment->id }}">{{ $segment->name }}</option>
                     @endforeach
@@ -12,7 +12,7 @@
         </div>
         <div class="mb-2">
             <span wire:ignore>
-                <x-company-filter placeholder="Coverage" filter="coverages" class="Coverage" autocomplete="true">
+                <x-company-filter placeholder="{{ __('Coverage') }}" filter="coverages" class="Coverage" autocomplete="true">
                     @foreach($coverages as $coverage)
                         @if($coverage->coverageable_type == 'App\Models\\'.City::class)
                             <option
@@ -60,6 +60,6 @@
                     </g>
                 </g>
             </svg>
-        <span>{{ __('Remove Filters') }}</span>
+        <span>{{ __('Remove filter') }}</span>
     </button>
 </div>

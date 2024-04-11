@@ -49,13 +49,13 @@
                 </p>
                 <p class="text-gray-700 mt-2">
                     @if($supplierRequest->request_type == 'urgent_purchase')
-                        <x-danger-pill>{{ \App\Models\SupplierRequest::getRequestTypes()[$supplierRequest->request_type] }}</x-danger-pill>
+                        <x-danger-pill>{{ __(\App\Models\SupplierRequest::getRequestTypes()[$supplierRequest->request_type]) }}</x-danger-pill>
                     @endif
                     @if($supplierRequest->request_type == 'priority_purchase')
-                        <x-warning-pill>{{ \App\Models\SupplierRequest::getRequestTypes()[$supplierRequest->request_type] }}</x-warning-pill>
+                        <x-warning-pill>{{ __(\App\Models\SupplierRequest::getRequestTypes()[$supplierRequest->request_type]) }}</x-warning-pill>
                     @endif
                     @if(!in_array($supplierRequest->request_type, ['urgent_purchase', 'priority_purchase']))
-                        <x-info-pill>{{ \App\Models\SupplierRequest::getRequestTypes()[$supplierRequest->request_type] }}</x-info-pill>
+                        <x-info-pill>{{ __(\App\Models\SupplierRequest::getRequestTypes()[$supplierRequest->request_type]) }}</x-info-pill>
                     @endif
                     {{ $supplierRequest->description }}
                 </p>
@@ -63,7 +63,7 @@
             </div>
         @empty
             <div class="bg-white p-4 rounded-md shadow text-center">
-                <p class="text-gray-800 font-medium">{{ __('No supplier requests found.') }}</p>
+                <p class="text-gray-800 font-medium">{{ __('No results found.') }}</p>
             </div>
         @endforelse
         @if($supplierRequests->hasMorePages())

@@ -22,7 +22,7 @@ class SellerCommunitySuggestion extends Component
     {
         $this->form->save();
         $this->showModal = false;
-        $this->dispatch('notify', content: 'Your suggestion has been sent successfully.', type: 'success');
+        $this->dispatch('notify', content: __('Your suggestion has been sent successfully.'), type: 'success');
     }
 
     #[On('show-supplier-request-modal')]

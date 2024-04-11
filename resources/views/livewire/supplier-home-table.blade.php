@@ -58,7 +58,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="7" class="px-6 py-4 text-center">{{ __('No results') }}</td>
+                    <td colspan="7" class="px-6 py-4 text-center">{{ __('No results found.') }}</td>
                 </tr>
             @endforelse
             </tbody>

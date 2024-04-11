@@ -1,7 +1,7 @@
 <div>
     <button type="button" wire:click="openModal"
             class="inline-flex items-center px-5 py-2.5 text-sm font-medium text-center text-gray-800 bg-gray-300 hover:bg-gray-400 rounded-lg">
-        Messages
+        {{ __('Messages') }}
         <span
             class="inline-flex items-center justify-center w-4 h-4 ms-2 text-xs font-semibold text-gray-800 bg-white rounded-full">
             {{ $supplierRequest->suggestions->count() }}
@@ -86,7 +86,7 @@
                                 @endif
                                 @if(!empty($suggestion->known) && isset(\App\Models\RequestSuggestion::getKnowTypes()[$suggestion->known]))
                                     <li>{{ __('How did you know it?') }}:<span
-                                            class="font-bold ml-1">{{ \App\Models\RequestSuggestion::getKnowTypes()[$suggestion->known] }}</span>
+                                            class="font-bold ml-1">{{ __(\App\Models\RequestSuggestion::getKnowTypes()[$suggestion->known]) }}</span>
                                     </li>
                                 @endif
                                 @if(!empty($suggestion->website))

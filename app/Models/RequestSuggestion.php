@@ -21,6 +21,12 @@ class RequestSuggestion extends Model
         'description',
     ];
 
+    CONST KNOWN_TYPES = [
+        'supplier' => 'I have had it as a supplier',
+        'colleagues' => 'Colleagues recommended it to me',
+        'ads' => 'Advertising, social networks or business fairs',
+    ];
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
@@ -28,11 +34,7 @@ class RequestSuggestion extends Model
 
     public static function getKnowTypes(): array
     {
-        return [
-            'supplier' => 'I have had it as a supplier',
-            'colleagues' => 'Colleagues recommended it to me',
-            'ads' => 'Advertising, social networks or business fairs',
-        ];
+        return self::KNOWN_TYPES;
     }
 
     public function supplierRequest(): BelongsTo

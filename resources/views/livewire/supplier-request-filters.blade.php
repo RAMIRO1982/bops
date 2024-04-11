@@ -1,7 +1,7 @@
 <div>
     <div class="flex items-center">
         <span wire:ignore>
-            <x-company-filter placeholder="Request Number" filter="request_numbers" autocomplete="true">
+            <x-company-filter placeholder="{{ __('Request Number') }}" filter="request_numbers" autocomplete="true">
                 @foreach($this->supplierRequests as $supplierRequest)
                     <option value="{{ $supplierRequest->id }}">{{ $supplierRequest->id }}</option>
                 @endforeach
@@ -15,7 +15,7 @@
         </span>
 
         <span wire:ignore>
-            <x-company-filter placeholder="Segment" filter="segments" class="Segment" autocomplete="true">
+            <x-company-filter placeholder="{{ __('Segment') }}" filter="segments" class="Segment" autocomplete="true">
                 @foreach($this->segments as $segment)
                     <option value="{{ $segment->id }}">{{ $segment->name }}</option>
                 @endforeach
@@ -23,7 +23,7 @@
         </span>
 
         <span wire:ignore>
-            <x-company-filter placeholder="Coverage" filter="coverages" class="Coverage" autocomplete="true">
+            <x-company-filter placeholder="{{ __('Coverage') }}" filter="coverages" class="Coverage" autocomplete="true">
                 @foreach($this->coverages as $coverage)
                     @if($coverage->coverageable_type == 'App\Models\\'.City::class)
                         <option
@@ -37,7 +37,7 @@
         </span>
 
         <span wire:ignore>
-            <x-company-filter placeholder="Product/Service" filter="required_products" autocomplete="true">
+            <x-company-filter placeholder="{{ __('Product/Service') }}" filter="required_products" autocomplete="true">
                 @foreach($this->supplierRequests as $supplierRequest)
                     <option value="{{ $supplierRequest->required_product }}">{{ $supplierRequest->required_product }}</option>
                 @endforeach

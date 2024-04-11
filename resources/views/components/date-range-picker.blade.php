@@ -10,12 +10,12 @@
                 startDate: this.value[0],
                 endDate: this.value[1],
                 ranges: {
-                    'Today': [moment(), moment()],
-                    'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
-                    'Last 7 Days': [moment().subtract(6, 'days'), moment()],
-                    'Last 30 Days': [moment().subtract(29, 'days'), moment()],
-                    'This Month': [moment().startOf('month'), moment().endOf('month')],
-                    'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+                    '{{ __('Today') }}': [moment(), moment()],
+                    '{{ __('Yesterday') }}': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                    '{{ __('Last 7 Days') }}': [moment().subtract(6, 'days'), moment()],
+                    '{{ __('Last 30 Days') }}': [moment().subtract(29, 'days'), moment()],
+                    '{{ __('This Month') }}': [moment().startOf('month'), moment().endOf('month')],
+                    '{{ __('Last Month') }}': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
                 },
             }, (start, end) => {
                 this.value[0] = start.format('DD/MM/YYYY')

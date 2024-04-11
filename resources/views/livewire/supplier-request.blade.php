@@ -1,6 +1,6 @@
 <div>
     <x-dialog-modal id="supplier-request" wire:model.live="showModal">
-        <x-slot name="title">{{ __('Supplier Request') }}</x-slot>
+        <x-slot name="title">{{ __('Supplier request') }}</x-slot>
 
         <x-slot name="content">
             @if(isset($successMessage))
@@ -84,16 +84,14 @@
                             <input wire:model.blur="form.network_buyers" id="network_buyers" type="checkbox"
                                    class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
                             <label for="network_buyers"
-                                   class="w-full py-4 ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Network
-                                buyers</label>
+                                   class="w-full py-4 ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">{{ __('Network buyers') }}</label>
                             @error('form.network_buyers')<div><span class="text-danger">{{ $message }}</span></div> @enderror
                         </div>
                         <div class="flex items-center ps-4 border border-gray-200 rounded dark:border-gray-700">
                             <input wire:model.blur="form.related_suppliers" id="related_suppliers" type="checkbox"
                                    class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
                             <label for="related_suppliers"
-                                   class="w-full py-4 ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Suppliers
-                                that may match the search</label>
+                                   class="w-full py-4 ms-2 text-sm font-medium text-gray-900 dark:text-gray-300 pr-2">{{ __('Suppliers that may match the search') }}</label>
                             @error('form.related_suppliers')<div><span class="text-danger">{{ $message }}</span></div>@enderror
                         </div>
                     </div>

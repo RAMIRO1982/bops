@@ -26,8 +26,11 @@
                         @elseif($notification->type == \App\Notifications\SentRequestSuggestion::class)
                             @php $link = route('supplier-requests.index').'?request_numbers[0]='.$notification->data['supplier_request_id'] @endphp
                         @endif
-                        <td @click="window.location='{{$link}}'" class="text-left pr-1">{{ $notification->data['user'] }} - {{ $notification->data['company'] }}</td>
-                        <td @click="window.location='{{$link}}'" class="text-left pr-1 w-7/12 pt-2 pb-1">
+                        <td @click="window.location='{{$link}}'" class="text-left pt-2 pb-1">
+                            <p>{{ $notification->data['user'] }}</p>
+                            <p>{{ $notification->data['company'] }}</p>
+                        </td>
+                        <td @click="window.location='{{$link}}'" class="text-left pl-3 w-6/12 pt-2 pb-1">
                             @if($notification->type == \App\Notifications\SentSupplierRequest::class)
                                 <x-primary-pill>{{ __('Supplier request') }}</x-primary-pill>
                             @elseif($notification->type == \App\Notifications\SentRequestSuggestion::class)
@@ -35,10 +38,10 @@
                             @endif
                             {{ $notification->data['description'] }}
                         </td>
-                        <td @click="window.location='{{$link}}'" class="text-left" >{{ $notification->created_at->diffForHumans() }}</td>
-                        <td class="text-right hover:fill-black hover:scale-150 hover:stroke-2" wire:click="delete('{{$notification->id}}')" wire:confirm="Are you sure you want to delete this notification?">
+                        <td @click="window.location='{{$link}}'" class="text-right w-2/12" >{{ $notification->created_at->diffForHumans() }}</td>
+                        <td class="text-right hover:fill-black hover:scale-150 hover:stroke-2 pl-3" wire:click="delete('{{$notification->id}}')" wire:confirm="Are you sure you want to delete this notification?">
                             <svg id="Layer_1" class="w-6 h-6 stroke-1" viewBox="0 0 40 40" xml:space="preserve">
-                                <title>Delete</title>
+                                <title>{{ __('Delete') }}</title>
                                 <g display="none">
                                     <path display="inline"
                                           d="M20.01,36.5c-0.277,0-0.537-0.137-0.693-0.368L9.468,21.529c-1.171-1.861-1.79-3.993-1.79-6.162   C7.678,8.824,13.206,3.5,20,3.5c6.795,0,12.322,5.324,12.322,11.867c0,2.164-0.612,4.284-1.77,6.129l-9.851,14.636   C20.547,36.363,20.287,36.5,20.01,36.5L20.01,36.5z M20,5.17c-5.873,0-10.652,4.574-10.652,10.197c0,1.854,0.525,3.669,1.52,5.251   l9.14,13.55l9.146-13.581c0.981-1.566,1.499-3.371,1.499-5.22C30.652,9.744,25.873,5.17,20,5.17L20,5.17z"/>
