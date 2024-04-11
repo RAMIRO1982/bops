@@ -1,15 +1,15 @@
 <div>
     <div class="relative overflow-x-auto shadow-md sm:rounded-lg">
-        <table class="w-full text-sm text-center text-gray-500 dark:text-gray-400 table-fixed">
+        <table class="w-full text-xs md:text-sm text-center text-gray-500 dark:text-gray-400 table-fixed">
             <thead
                 class="text-xs text-gray-700 uppercase bg-gray-300 dark:bg-gray-700 dark:text-gray-400">
             <tr>
                 <th scope="col" class="px-6 py-3 w-60">{{ __('Company') }}</th>
-                <th scope="col" class="px-6 py-3 w-60">{{ __('Description') }}</th>
-                <th scope="col" class="px-6 py-3 text-left">{{ __('Industry') }}</th>
-                <th scope="col" class="px-6 py-3 text-left">{{ __('Segment') }}</th>
-                <th scope="col" class="px-6 py-3 text-left">{{ __('Location') }}</th>
-                <th scope="col" class="px-6 py-3 text-left">{{ __('Coverage') }}</th>
+                <th scope="col" class="hidden md:table-cell px-6 py-3 w-60">{{ __('Description') }}</th>
+                <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Industry') }}</th>
+                <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Segment') }}</th>
+                <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Location') }}</th>
+                <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Coverage') }}</th>
                 <th></th>
             </tr>
             </thead>
@@ -17,37 +17,37 @@
             @forelse($suppliers as $i => $supplier)
                 <tr class="border-b dark:bg-gray-800 dark:border-gray-700 {{ $i % 2 ? 'bg-white ' : 'bg-gray-50' }}"
                     wire:key="{{ $supplier->id }}">
-                    <td class="px-6 py-4 mr-5 font-medium text-gray-900 whitespace-nowrap dark:text-white truncate capitalize"
+                    <td class="px-1 md:px-6 py-4 mr-5 font-medium text-gray-900 whitespace-nowrap dark:text-white truncate capitalize"
                         title="{{ $supplier->name }}">
                         <a href="{{ route('company.show', $supplier->id) }}"
-                           class="inline-flex items-center justify-center p-5 text-base font-medium text-gray-500 rounded-lg bg-transparent hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:bg-gray-800 dark:hover:bg-gray-700 dark:hover:text-white">
+                           class="inline-flex items-center justify-center p-5 font-medium text-gray-500 rounded-lg bg-transparent hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:bg-gray-800 dark:hover:bg-gray-700 dark:hover:text-white">
                             @if($supplier->logo)
-                                <img src="{{ Storage::disk('s3')->url($supplier->logo)  }}" alt="logo" class="w-10 h-10 me-3"/>
+                                <img src="{{ Storage::disk('s3')->url($supplier->logo)  }}" alt="logo" class="hidden md:block w-10 h-10 me-3"/>
                             @endif
                             <span class="w-full">{{ $supplier->name }}</span>
                         </a>
                     </td>
-                    <td class="px-6 py-4 ml-6 overflow-auto">{!! $supplier->description !!}</td>
-                    <td class="px-6 py-4 text-left">
+                    <td class="hidden md:table-cell px-6 py-4 ml-6 overflow-auto">{!! $supplier->description !!}</td>
+                    <td class="hidden md:table-cell px-6 py-4 text-left">
                         @if($supplier->segments->count())
                             {{ $supplier->segments->first()->industry->name }}
                         @endif
                     </td>
-                    <td class="px-6 py-4 text-left">
+                    <td class="hidden md:table-cell px-6 py-4 text-left">
                         <ul class="list-disc">
                             @foreach($supplier->segments as $segment)
                                 <li>{{ $segment->name }}</li>
                             @endforeach
                         </ul>
                     </td>
-                    <td class="px-6 py-4 text-left">
+                    <td class="hidden md:table-cell px-6 py-4 text-left">
                         <ul class="list-disc text-left">
                             @foreach($supplier->locations as $city)
                                 <li>{{ $city->getNameWithCountry() }}</li>
                             @endforeach
                         </ul>
                     </td>
-                    <td class="px-6 py-4 text-left">
+                    <td class="hidden md:table-cell px-6 py-4 text-left">
                         <ul class="list-disc text-left">
                             @foreach($supplier->coverages as $coverage)
                                 @if($coverage->coverage_type == \App\Models\City::class)
