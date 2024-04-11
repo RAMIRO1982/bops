@@ -4,7 +4,7 @@
             <thead
                 class="text-xs text-gray-700 uppercase bg-gray-300 dark:bg-gray-700 dark:text-gray-400">
             <tr>
-                <th scope="col" class="px-6 py-3 w-60">{{ __('Company') }}</th>
+                <th scope="col" class="px-6 py-3 w-52 md:w-60">{{ __('Company') }}</th>
                 <th scope="col" class="hidden md:table-cell px-6 py-3 w-60">{{ __('Description') }}</th>
                 <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Industry') }}</th>
                 <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Segment') }}</th>
@@ -20,7 +20,7 @@
                     <td class="px-1 md:px-6 py-4 mr-5 font-medium text-gray-900 whitespace-nowrap dark:text-white truncate capitalize"
                         title="{{ $supplier->name }}">
                         <a href="{{ route('company.show', $supplier->id) }}"
-                           class="inline-flex items-center justify-center p-5 font-medium text-gray-500 rounded-lg bg-transparent hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:bg-gray-800 dark:hover:bg-gray-700 dark:hover:text-white">
+                           class="inline-flex items-center justify-center p-2 md:p-5 font-medium text-gray-500 rounded-lg bg-transparent hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:bg-gray-800 dark:hover:bg-gray-700 dark:hover:text-white">
                             @if($supplier->logo)
                                 <img src="{{ Storage::disk('s3')->url($supplier->logo)  }}" alt="logo" class="hidden md:block w-10 h-10 me-3"/>
                             @endif

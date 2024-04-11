@@ -234,7 +234,7 @@ class BuyerHomeTable extends Component
                     fn($query) => $query->whereIn('payment_id', $this->payments)))
                 ->when($this->activities, fn($query) => $query->whereHas('activities',
                     fn($query) => $query->whereIn('activities.id', $this->activities)))
-                ->paginate(6)
+                ->paginate(5)
         ]);
     }
 }
