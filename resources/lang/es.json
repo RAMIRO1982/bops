@@ -149,5 +149,22 @@
     "Showing": "Mostrando",
     "to": "a",
     "of": "de",
-    "results": "resultados"
+    "results": "resultados",
+    "companies": "empresa",
+    "industries": "industria",
+    "segments": "segmento",
+    "locations": "ubicacion",
+    "activities": "actividad",
+    "coverages": "cobertura",
+    "company_types": "tipo de empresa",
+    "multinationals": "multinacional",
+    "employees": "empleados",
+    "sales": "ventas",
+    "certifications": "certificación",
+    "payments": "forma de pago",
+    "foundations": "fundación",
+    "Yes": "Sí",
+    "date_ranges": "fecha",
+    "request_numbers": "nro solicitud",
+    "required_products": "producto/servicio"
 }

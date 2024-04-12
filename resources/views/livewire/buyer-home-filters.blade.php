@@ -111,14 +111,14 @@
     <div x-cloak x-show="otherFilters" class="mt-2 flex" x-transition.duration.500ms>
         <span wire:ignore>
         <x-company-filter placeholder="{{ __('Company Type') }}" filter="company_types">
-            <option value="1">Public</option>
-            <option value="0">Private</option>
+            <option value="1">{{ __('Public') }}</option>
+            <option value="0">{{ __('Private') }}</option>
         </x-company-filter>
         </span>
 
         <span wire:ignore>
         <x-company-filter placeholder="{{ __('Multinational') }}" filter="multinationals">
-            <option value="1">Yes</option>
+            <option value="1">{{ __('Yes') }}</option>
             <option value="0">No</option>
         </x-company-filter>
         </span>

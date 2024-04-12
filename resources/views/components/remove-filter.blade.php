@@ -10,8 +10,8 @@
     {{ $attributes->class(['border border-gray-600  rounded-lg text-sm p-1 text-center inline-flex items-center mt-2 md:mt-0 mb-2 bg-gray-300 mr-2']) }}
     class=""
     >
-    <span class="font-extralight pr-1">{{ $filter }}: </span><span
-        class="font-bold {{$fontSize}}">{{ $elementName }}</span>
+    <span class="font-extralight pr-1">{{ __($filter) }}: </span><span
+        class="font-bold {{$fontSize}}">{{ __($elementName) }}</span>
     <svg xmlns="http://www.w3.org/2000/svg" x-data="{fill: '#000000'}" :fill="fill"
          @mouseenter="fill = 'red'" @mouseleave="fill = '#000000'"
          @click="show= false; $dispatch('remove-filter', { id: '{{ $elementId }}', filter: '{{ $filter }}', class: '{{ $class }}' })"
