@@ -7,7 +7,7 @@
 ])
 
 <button type="button" x-data="{ show: true }" x-show="show" wire:key="{{ $elementId }}"
-    {{ $attributes->class(['border border-gray-600  rounded-lg text-sm p-1 text-center inline-flex items-center mb-2 bg-gray-300 mr-2']) }}
+    {{ $attributes->class(['border border-gray-600  rounded-lg text-sm p-1 text-center inline-flex items-center mt-2 md:mt-0 mb-2 bg-gray-300 mr-2']) }}
     class=""
     >
     <span class="font-extralight pr-1">{{ $filter }}: </span><span
