@@ -10,14 +10,14 @@
                 <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Segment') }}</th>
                 <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Location') }}</th>
                 <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Coverage') }}</th>
-                <th></th>
+                <th scope="col" class="w-full md:w-fit"></th>
             </tr>
             </thead>
             <tbody>
             @forelse($suppliers as $i => $supplier)
                 <tr class="border-b {{ $i % 2 ? 'bg-white ' : 'bg-gray-50' }}"
                     wire:key="{{ $supplier->id }}">
-                    <td class="px-1 md:px-6 py-4 mr-5 font-medium text-gray-900 whitespace-nowrap truncate capitalize"
+                    <td class="px-1 py-1 md:px-6 md:py-4 mr-5 font-medium text-gray-900 whitespace-nowrap truncate capitalize"
                         title="{{ $supplier->name }}">
                         <a href="{{ route('company.show', $supplier->id) }}"
                            class="inline-flex items-center justify-center p-2 md:p-5 font-medium text-gray-500 rounded-lg bg-transparent hover:text-gray-900 hover:bg-gray-100">
@@ -58,7 +58,7 @@
                             @endforeach
                         </ul>
                     </td>
-                    <td class="items-center mr-2">
+                    <td class="px-3 py-3">
                         <livewire:company-rating :company="$supplier" wire:key="{{ $supplier->id }}"/>
                     </td>
                 </tr>
