@@ -13,28 +13,31 @@
             <input type="text" id="default-search" wire:model="inputSearch" wire:keydown="search"
                    class="block w-full p-3 pl-10 text-sm text-gray-900 border border-gray-300 rounded-full bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                    placeholder="{{ __('Search companies') }}">
-            <div class="absolute z-50 bg-gray-500 text-xs rounded w-64 mt-2">
-                <ul class="max-h-96 overflow-y-auto" wire:click.away="clearSuggestions()" wire:click>
-                    @foreach($suggestions as $suggestion)
-                        <li class="border-b border-gray-700">
-                            <a href="#"
-                               wire:click.prevent="setSuggestion({{ $suggestion->id }}, '{{ $suggestion->type }}')"
-                               class="block hover:bg-gray-700 flex items-center transition easy-in-out duration-100 px-3 py-1 text-white">{{ $suggestion->name }}</a>
-                        </li>
-                    @endforeach
-                    @if(!empty($inputSearch))
-                        <li class="border-b border-gray-700">
-                            <a type="button" href="@auth # @else {{ route('login') }} @endauth"
-                               wire:click="clearSuggestions(); $dispatch('show-supplier-request-modal')"
-                               class="request-supplier-option block bg-blue-600 hover:bg-blue-500 flex items-center
-                            transition easy-in-out duration-100 px-3 py-1 text-white supplier-option text-center
-                            text-[14px] cursor-pointer">
-                                <div>{{ __('Can\'t find what you need?') }} {{ __('Try') }} <span class="underline font-bold">{{ __('Request a supplier') }}</span>
-                                </div>
-                            </a>
-                        </li>
-                    @endif
-                </ul>
+            <div
+                class="relative rounded-md focus-within:ring-indigo-500 focus:ring-indigo-500 shadow-sm">
+                <div class="absolute left-0 max-w-xs w-full max-h-60 mt-2 z-10 origin-top-right overflow-auto bg-white rounded-md shadow-md outline-none">
+                    <ul class="divide-y divide-gray-100" wire:click.away="clearSuggestions()" wire:click>
+                        @foreach($suggestions as $suggestion)
+                            <li class="flex items-center cursor-default justify-between gap-2 w-full px-3 py-2 text-sm text-gray-600 hover:bg-cyan-500/10 hover:text-gray-900">
+                                <a href="#"
+                                   wire:click.prevent="setSuggestion({{ $suggestion->id }}, '{{ $suggestion->type }}')"
+                                   class="block flex items-center transition easy-in-out duration-100 px-3 py-1 text-sm">{{ $suggestion->name }}</a>
+                            </li>
+                        @endforeach
+                        @if(!empty($inputSearch))
+                            <li class="flex items-center cursor-default justify-between gap-2 w-full px-3 py-2 text-sm bg-blue-600 text-white font-bold hover:bg-blue-500 hover:text-white">
+                                <a type="button" href="@auth # @else {{ route('login') }} @endauth"
+                                   wire:click="clearSuggestions(); $dispatch('show-supplier-request-modal')"
+                                   class="block flex items-center transition easy-in-out duration-100 px-3 py-1 text-xs">
+                                    <div>
+                                        <p>{{ __('Can\'t find what you need?') }}</p>
+                                        <p>{{ __('Try') }} <span class="underline font-bold">{{ __('Request a supplier') }}</span></p>
+                                    </div>
+                                </a>
+                            </li>
+                        @endif
+                    </ul>
+                </div>
             </div>
         </div>
     </form>
