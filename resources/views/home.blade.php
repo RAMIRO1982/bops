@@ -3,7 +3,7 @@
         @livewire('company-registration-reminder')
     @endif
     <div
-        class="relative xs:flex sm:flex xs:overflow-x-scroll md:flex md:overflow-x-auto md:justify-start sm:justify-center min-h-fit bg-dots-darker bg-center bg-gray-100 dark:bg-dots-lighter dark:bg-gray-900 selection:bg-red-500 selection:text-white">
+        class="relative xs:flex sm:flex xs:overflow-x-scroll md:flex md:overflow-x-auto md:justify-start sm:justify-center min-h-fit bg-dots-darker bg-center bg-gray-100 selection:bg-red-500 selection:text-white">
         <div class="max-w-7xl mx-auto p-6 pt-0 lg:p-8 lg:pt-4">
             @if(auth()->check() && auth()->user()->isSupplier())
                 <div class="text-2xl font-bold">{{ __('Look for active sales opportunities by:') }}</div>

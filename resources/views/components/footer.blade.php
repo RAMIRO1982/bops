@@ -1,4 +1,4 @@
-<footer {{ $attributes->class(['bg-white dark:bg-gray-900']) }}>
+<footer {{ $attributes->class(['bg-white']) }}>
     <div class="mx-auto w-full max-w-screen-xl p-4 py-6 lg:py-8">
         <div class="flex items-center justify-between">
           <span class="text-sm text-gray-500 sm:text-center dark:text-gray-400">© 2023 <a href="https://bops.com/"
