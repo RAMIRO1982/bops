@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css"/>
     @livewireStyles
 </head>
-<body class="font-sans antialiased" x-data="{ search: '', otherFilters: false }">
+<body class="font-sans antialiased min-h-screen dark:bg-gray-100" x-data="{ search: '', otherFilters: false }">
 <x-banner/>
 
 <div class="min-h-fit bg-gray-100">
