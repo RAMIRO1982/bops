@@ -2,7 +2,6 @@
     "Supplier request": "Solicitud de proveedor",
     "Supplier suggestion": "Sugerencia de proveedor",
     "Supplier Requests": "Ultimas Solicitudes",
-    "Remove filter": "Eliminar filtro",
     "Other Filters": "Otros filtros",
     "Search companies": "Buscar empresas",
     "Buyer community": "Comunidad de compradores",
@@ -166,5 +165,6 @@
     "Yes": "Sí",
     "date_ranges": "fecha",
     "request_numbers": "nro solicitud",
-    "required_products": "producto/servicio"
+    "required_products": "producto/servicio",
+    "Remove filter": "Quitar filtro"
 }

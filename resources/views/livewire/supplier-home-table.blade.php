@@ -54,7 +54,11 @@
                             @endforeach
                         </ul>
                     </td>
-                    <td class="px-6 py-4">{{ __(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type]) }}</td>
+                    <td class="px-6 py-4">
+                        @if(!empty($supplierRequest->request_type) && isset(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type]))
+                            {{ __(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type]) }}
+                        @endif
+                    </td>
                 </tr>
             @empty
                 <tr>
