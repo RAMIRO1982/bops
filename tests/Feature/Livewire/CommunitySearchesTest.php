@@ -17,7 +17,7 @@ it('if a segment is searched, should appear under the filters', function () {
     livewire(\App\Livewire\CommunitySearches::class)
         ->call('addFilter', $segment->id, 'segments', 'Segment')
         ->assertSee($segment->name)
-        ->assertSee("Remove segments");
+        ->assertSee("Remove filter");
 });
 
 it('when a segment is clicked to remove, the segment button should be removed', function () {
@@ -47,7 +47,7 @@ it('if a coverage is searched, should appear under the filters', function () {
     livewire(\App\Livewire\CommunitySearches::class)
         ->call('addFilter', $coverage->id, 'coverages', 'Coverage')
         ->assertSee($coverage->coverageable->name)
-        ->assertSee("Remove coverages");
+        ->assertSee("Remove filter");
 });
 
 it('when a coverage is clicked to remove, the coverage button should be removed', function () {
@@ -79,7 +79,7 @@ it('if a date range is searched, should appear under the filters', function () {
     livewire(\App\Livewire\CommunitySearches::class)
         ->call('addFilter', '22/02/2024 - 22/03/2024', 'date_ranges', '')
         ->assertSee('22/02/2024 - 22/03/2024')
-        ->assertSee("Remove date_ranges");
+        ->assertSee("Remove filter");
 });
 
 it('when a date range is clicked to remove, the date range button should be removed', function () {

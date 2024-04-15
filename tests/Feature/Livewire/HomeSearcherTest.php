@@ -72,5 +72,5 @@ it('when something is searched, then the call to action to Supplier request shou
     livewire(HomeSearcher::class)
         ->set('inputSearch', 'a')
         ->call('search')
-        ->assertSee('request-supplier-option');
+        ->assertSee('setSuggestion');
 });

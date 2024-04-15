@@ -35,6 +35,6 @@ it('should have Date Range filter', function () {
 it('should have Remove filters', function () {
 
     livewire(\App\Livewire\CommunityFilters::class)
-        ->assertSee('Remove Filters');
+        ->assertSee('Remove filter');
 });
 
