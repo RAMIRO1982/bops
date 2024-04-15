@@ -55,7 +55,7 @@
 
         <!-- Name -->
         <div class="col-span-3">
-            <x-label for="name" value="{{ __('Name') }}"/>
+            <x-label for="name" value="{{ __('Name') }}" required="true"/>
             <x-input id="name" type="text" class="mt-1 block w-full" wire:model="state.name" required
                      autocomplete="name"/>
             <x-input-error for="name" class="mt-2"/>
@@ -63,7 +63,7 @@
 
         <!-- Email -->
         <div class="col-span-3">
-            <x-label for="email" value="{{ __('Email') }}"/>
+            <x-label for="email" value="{{ __('Email') }}" required="true"/>
             <x-input id="email" type="email" class="mt-1 block w-full" wire:model="state.email" required
                      autocomplete="username"/>
             <x-input-error for="email" class="mt-2"/>
@@ -99,6 +99,22 @@
                 @endforeach
             </x-combo>
             <x-input-error for="city_id" class="mt-2"/>
+        </div>
+
+        <!-- Whatsapp -->
+        <div class="col-span-3">
+            <x-label for="whatsapp" value="{{ __('Whatsapp') }}" required="true"/>
+            <x-input id="whatsapp" type="text" class="mt-1 block w-full" wire:model="state.whatsapp" required
+                     autocomplete="whatsapp"/>
+            <x-input-error for="whatsapp" class="mt-2"/>
+        </div>
+
+        <!-- Phone -->
+        <div class="col-span-3">
+            <x-label for="phone" value="{{ __('Phone') }}"/>
+            <x-input id="phone" type="text" class="mt-1 block w-full" wire:model="state.phone" required
+                     autocomplete="phone"/>
+            <x-input-error for="phone" class="mt-2"/>
         </div>
 
         <!-- Company -->

@@ -28,6 +28,8 @@ class ProfileInformationTest extends TestCase
         $this->assertEquals($user->position_id, $component->state['position_id']);
         $this->assertEquals($user->department_id, $component->state['department_id']);
         $this->assertEquals($user->city_id, $component->state['city_id']);
+        $this->assertEquals($user->whatsapp, $component->state['whatsapp']);
+        $this->assertEquals($user->phone, $component->state['phone']);
     }
 
     public function test_profile_information_can_be_updated(): void
@@ -47,6 +49,8 @@ class ProfileInformationTest extends TestCase
                 'position_id' => $position->id,
                 'department_id' => $department->id,
                 'city_id' => $city->id,
+                'whatsapp' => '1234567890',
+                'phone' => '1234567890',
             ])
             ->call('updateProfileInformation');
 
@@ -56,5 +60,7 @@ class ProfileInformationTest extends TestCase
         $this->assertEquals($position->id, $user->fresh()->position_id);
         $this->assertEquals($department->id, $user->fresh()->department_id);
         $this->assertEquals($city->id, $user->fresh()->city_id);
+        $this->assertEquals('1234567890', $user->fresh()->whatsapp);
+        $this->assertEquals('1234567890', $user->fresh()->phone);
     }
 }

@@ -39,6 +39,11 @@ class UserResource extends Resource
                     ->relationship('city', 'name')
                     ->required(),
 
+                Forms\Components\TextInput::make('whatsapp')
+                    ->required(),
+
+                Forms\Components\TextInput::make('phone'),
+
                 Forms\Components\Select::make('company')
                     ->relationship('company', 'name')
                     ->required(),
