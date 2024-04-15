@@ -16,8 +16,8 @@
                             @error('form1.purchasing_segments') <span class="text-red-500">{{ $message }}</span> @enderror
                         </div>
                     @else
-                        <x-label for="sales_email" value="{{ __('Sales Email') }}" required="true"/>
-                        <x-input type="email" id="sales_email" name="sales_email" wire:model.blur="form1.sales_email"
+                        <x-label for="sales_email" value="{{ __('Sales Email') }}" required="true" help="{{ __('You must enter your corporate email') }}"/>
+                        <x-input type="email" id="sales_email" name="sales_email" wire:model="form1.sales_email"
                                  class="block mt-1 w-full" />
                         <div>
                             @error('form1.sales_email') <span class="text-red-500">{{ $message }}</span> @enderror
@@ -27,7 +27,7 @@
                 <div class="w-1/2">
                     @if(auth()->user()->need->type == 'buyer')
                         <x-label for="position_id" value="{{ __('Position') }}"/>
-                        <x-combo id="position_id" wire:model.blur="form1.position_id"
+                        <x-combo id="position_id" wire:model="form1.position_id"
                                   class="block mt-1 w-full">
                             <option value="">{{ __('- Please choose an option -') }}</option>
                             @foreach($positions as $position)
@@ -38,7 +38,7 @@
                         </x-combo>
                     @else
                         <x-label for="whatsapp" value="{{ __('Whatsapp') }}" required="true"/>
-                        <x-input id="whatsapp" name="whatsapp" wire:model.blur="form1.whatsapp" class="block mt-1 w-full"
+                        <x-input id="whatsapp" name="whatsapp" wire:model="form1.whatsapp" class="block mt-1 w-full"
                                  />
                         <div>
                             @error('form1.whatsapp') <span class="text-red-500">{{ $message }}</span> @enderror
@@ -50,7 +50,7 @@
                 <div class="w-1/2 mr-4">
                     @if(auth()->user()->need->type == 'buyer')
                         <x-label for="department_id" value="{{ __('Department') }}"/>
-                        <x-combo id="department_id" wire:model.blur="form1.department_id"
+                        <x-combo id="department_id" wire:model="form1.department_id"
                                   class="block mt-1 w-full">
                             <option value="">{{ __('- Please choose an option -') }}</option>
                             @foreach($departments as $department)
@@ -61,7 +61,7 @@
                         </x-combo>
                     @else
                         <x-label for="phone" value="{{ __('Phone') }}"/>
-                        <x-input id="phone" name="phone" wire:model.blur="form1.phone" class="block mt-1 w-full"
+                        <x-input id="phone" name="phone" wire:model="form1.phone" class="block mt-1 w-full"
                                  />
                         <div>
                             @error('form1.phone') <span class="text-red-500">{{ $message }}</span> @enderror
@@ -71,7 +71,7 @@
                 @if(auth()->user()->need->type == 'seller')
                     <div class="w-1/2">
                         <x-label for="position_id" value="{{ __('Position') }}"/>
-                        <x-combo id="position_id" wire:model.blur="form1.position_id"
+                        <x-combo id="position_id" wire:model="form1.position_id"
                                   class="block mt-1 w-full">
                             <option value="">{{ __('- Please choose an option -') }}</option>
                             @foreach($positions as $position)
@@ -87,7 +87,7 @@
                 <div class="flex mt-6">
                     <div class="w-1/2">
                         <x-label for="department_id" value="{{ __('Department') }}"/>
-                        <x-combo id="department_id" wire:model.blur="form1.department_id"
+                        <x-combo id="department_id" wire:model="form1.department_id"
                                   class="block mt-1 w-full">
                             <option value="">{{ __('- Please choose an option -') }}</option>
                             @foreach($departments as $department)

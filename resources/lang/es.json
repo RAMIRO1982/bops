@@ -166,5 +166,7 @@
     "date_ranges": "fecha",
     "request_numbers": "nro solicitud",
     "required_products": "producto/servicio",
-    "Remove filter": "Quitar filtro"
+    "Remove filter": "Quitar filtro",
+    "You must enter your personal email": "Debes ingresar tu correo personal",
+    "You must enter your corporate email": "Debes ingresar tu correo corporativo"
 }

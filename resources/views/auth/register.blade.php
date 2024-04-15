@@ -9,7 +9,7 @@
 
             <div class="flex mt-4">
                 <div class="w-1/2 mr-4">
-                    <x-label for="name" value="{{ __('Name') }}" required="true"/>
+                    <x-label for="name" value="{{ __('Name') }}" required="true" help="{{ __('You must enter your personal email') }}"/>
                     <x-input id="name" type="text" name="name" :value="old('name')" autofocus
                              class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1 block"/>
                     <div>
