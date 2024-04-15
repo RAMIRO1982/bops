@@ -3,15 +3,12 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\UserResource\Pages;
-use App\Filament\Resources\UserResource\RelationManagers;
 use App\Models\User;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class UserResource extends Resource
 {
@@ -23,6 +20,11 @@ class UserResource extends Resource
     {
         return $form
             ->schema([
+                Forms\Components\Select::make('need')
+                    ->label('User type')
+                    ->relationship('need', 'type')
+                    ->required(),
+
                 Forms\Components\TextInput::make('name')
                     ->required()
                     ->maxLength(255),
@@ -30,20 +32,22 @@ class UserResource extends Resource
                 Forms\Components\TextInput::make('email')
                     ->email()
                     ->required()
-                    ->unique('users', 'email')
-                    ->maxLength(255),
-
-                Forms\Components\Select::make('company')
-                    ->relationship('company', 'name')
-                    ->required(),
+                    ->maxLength(255)
+                    ->unique(ignoreRecord: true),
 
                 Forms\Components\Select::make('city')
                     ->relationship('city', 'name')
                     ->required(),
 
-                Forms\Components\Select::make('need')
-                    ->relationship('need', 'description')
+                Forms\Components\Select::make('company')
+                    ->relationship('company', 'name')
                     ->required(),
+
+                Forms\Components\Select::make('department_id')
+                    ->relationship('department', 'name'),
+
+                Forms\Components\Select::make('position_id')
+                    ->relationship('position', 'name'),
             ]);
     }
 

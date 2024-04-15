@@ -87,6 +87,20 @@
             @endif
         </div>
 
+        <!-- City -->
+        <div class="col-span-3">
+            <x-label for="city_id" value="{{ __('City') }}" required="true"/>
+            <x-combo id="city_id" type="text" class="mt-1 block w-full" wire:model="state.city_id"
+                     required
+                     autocomplete="city_id">
+                <option value="">Select a position</option>
+                @foreach(\App\Models\City::orderBy('name')->get() as $city)
+                    <option value="{{ $city->id }}">{{ $city->name }}</option>
+                @endforeach
+            </x-combo>
+            <x-input-error for="city_id" class="mt-2"/>
+        </div>
+
         <!-- Company -->
         <div class="col-span-3">
             <x-label for="company_id" value="{{ __('Company') }}" required="true" />
