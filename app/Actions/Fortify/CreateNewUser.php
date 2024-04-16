@@ -48,7 +48,7 @@ class CreateNewUser implements CreatesNewUsers
         $user = User::create([
             'name' => $input['name'],
             'email' => $input['email'],
-            'city_id' => $input['city'],
+            'city_id' => $input['city']['id'] ?? null,
             'company_id' => $companyId ?? $input['company_id'],
             'need_id' => $input['needs'],
             'password' => Hash::make($input['password']),

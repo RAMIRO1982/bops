@@ -29,11 +29,10 @@
             <div class="flex mt-4">
                 <div class="w-1/2 mr-4">
                     <x-label for="city" value="{{ __('City') }}"/>
-                    <x-simple-combo-with-autocomple :placeholder="__('- Please choose an option -')" name="city" :value="old('city')">
-                        @foreach(\App\Models\City::with("country")->orderBy('name')->get() as $city)
-                            <option value="{{ $city->id }}">{{ $city->getNameWithCountry() }}</option>
-                        @endforeach
-                    </x-simple-combo-with-autocomple>
+                    @php
+                        $cities = \App\Models\City::with('country')->orderBy('name')->get()->toArray();
+                    @endphp
+                    <x-basic-alpine-dropdown-with-searcher :options="\App\Models\City::with('country')->orderBy('name')->get()" name="city" :value="old('city')"/>
                     <div>
                         @error('city') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
