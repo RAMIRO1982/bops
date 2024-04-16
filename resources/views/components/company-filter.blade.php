@@ -22,26 +22,28 @@
                 if (e.value !== null) {
                     $dispatch('add-filter', {id: e.value, filter: '{{ $filter }}', class: '{{ $class }}'})
                     $el.querySelector('[data-te-select-clear-btn-ref]').click()
+                    filter._resetFilterState()
+                    filter._updateSelections()
                 }
             })
 
-            @if ($class === 'Segment')
-                window.addEventListener('segments-updated', (e) => {
-                    while (this.$refs.filter.options.length > 0) {
-                        this.$refs.filter.remove(0);
-                    }
+{{--            @if ($class === 'Segment')--}}
+{{--                window.addEventListener('segments-updated', (e) => {--}}
+{{--                    while (this.$refs.filter.options.length > 0) {--}}
+{{--                        this.$refs.filter.remove(0);--}}
+{{--                    }--}}
 
-                    let newSegments = e.detail[0];
+{{--                    let newSegments = e.detail[0];--}}
 
-                    let newOption = new Option('Segment', null);
-                    this.$refs.filter.add(newOption, undefined);
-                    this.$refs.filter.options[0].disabled = true;
-                    for(const key in newSegments){
-                        let newOption = new Option(newSegments[key], key);
-                        this.$refs.filter.add(newOption, undefined);
-                    }
-                });
-            @endif
+{{--                    let newOption = new Option('Segment', null);--}}
+{{--                    this.$refs.filter.add(newOption, undefined);--}}
+{{--                    this.$refs.filter.options[0].disabled = true;--}}
+{{--                    for(const key in newSegments){--}}
+{{--                        let newOption = new Option(newSegments[key], key);--}}
+{{--                        this.$refs.filter.add(newOption, undefined);--}}
+{{--                    }--}}
+{{--                });--}}
+{{--            @endif--}}
         },
     }"
 >
