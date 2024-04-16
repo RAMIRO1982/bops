@@ -25,6 +25,7 @@ class SentRequestSuggestion extends Notification
     public function toArray(object $notifiable): array
     {
         return [
+            'request_suggestion_id' => $this->requestSuggestion->id,
             'supplier_request_id' => $this->requestSuggestion->supplier_request_id,
             'user' => $this->requestSuggestion->user->name,
             'company' => $this->requestSuggestion->user->company->name,
