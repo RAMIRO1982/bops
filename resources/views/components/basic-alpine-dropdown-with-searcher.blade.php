@@ -1,24 +1,20 @@
 @props([
     'name' => $name,
-    'options' => $options
+    'options' => $options,
+    'value' => $value,
 ])
-
-{{--    <div x-combobox name="{{ $name }}" x-model="selected">--}}
-{{--                <input--}}
-{{--                    x-combobox:input--}}
-{{--                    :display-value="framework => framework.name"--}}
-{{--                    @change="query = $event.target.value;"--}}
-{{--                    class="border-none p-0 focus:outline-none focus:ring-0 w-[90%]"--}}
-{{--                    placeholder="{{ __('Search') }}..."--}}
-{{--                    id="{{ $name }}"--}}
-{{--                    autofocus--}}
-{{--                    autocomplete="off"--}}
-{{--                />--}}
 
 <div
     x-data="{
         query: '',
-        selected: null,
+        selected: @if($value)
+            {
+                id: {{ $value['id'] }},
+                name: '{!! html_entity_decode($value['name']) !!}',
+            },
+        @else
+            null,
+        @endif
         options: [
             @foreach($options as $option)
                 {
@@ -36,7 +32,7 @@
                 })
         },
     }"
-    {{ $attributes->class(['max-w-xs w-full']) }}
+    class="max-w-xs w-full"
 >
     <div x-combobox x-model="selected" name="{{ $name }}">
         <div class="mt-1 relative rounded-md focus-within:ring-2 focus-within:ring-indigo-500">
