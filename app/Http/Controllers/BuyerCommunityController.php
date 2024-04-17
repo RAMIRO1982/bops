@@ -17,11 +17,7 @@ class BuyerCommunityController extends Controller
 
     public function index()
     {
-        $segments = Segment::orderBy('name')->get();
-        $coverages = Coverage::getAllSortedForFilter();
-        $supplierRequests = SupplierRequest::with('user', 'coverages', 'activities', 'segments')->orderBy('created_at', 'desc')->get();
-
-        return view('buyer_community.index', compact('supplierRequests', 'segments', 'coverages'));
+        return view('buyer_community.index');
     }
 
     public function create()
