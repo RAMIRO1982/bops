@@ -7,14 +7,23 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Collection;
+use Rennokki\QueryCache\Traits\QueryCacheable;
 
 class Country extends Model
 {
-    use HasFactory;
+    use HasFactory, QueryCacheable;
 
     protected $fillable = [
         'name', 'continent_id'
     ];
+
+    /**
+     * Specify the amount of time to cache queries.
+     * Do not specify or set it to null to disable caching.
+     *
+     * @var int|\DateTime
+     */
+    public int|\DateTime $cacheFor = 3600;
 
     public function cities(): HasMany
     {
@@ -34,5 +43,15 @@ class Country extends Model
     {
         return self::whereIn('continent_id', $continentIds)
             ->pluck('id');
+    }
+
+    /**
+     * The cache driver to be used.
+     *
+     * @return string
+     */
+    protected function cacheDriverValue(): string
+    {
+        return env('CACHE_DRIVER', 'file');
     }
 }
