@@ -30,7 +30,7 @@ class ContinentObserver
     public function deleting(Continent $continent): void
     {
         $coverage = Coverage::where('coverageable_id', $continent->id)
-            ->where('coverageable_type', Continent::class)
+            ->continent()
             ->first();
 
         $coverage->companies()->detach();

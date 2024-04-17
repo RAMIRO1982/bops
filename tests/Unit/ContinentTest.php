@@ -15,7 +15,7 @@ it('When a continent is deleted also needs to be deleted the continent from comp
     ]);
 
     $coverage = \App\Models\Coverage::where('coverageable_id', $continent->id)
-        ->where('coverageable_type', Continent::class)
+        ->continent()
         ->first();
 
     $company->coverages()->attach($coverage->id);

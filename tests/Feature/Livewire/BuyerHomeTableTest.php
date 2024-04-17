@@ -131,7 +131,7 @@ it('should see the company that has the searched coverage', function () {
     $this->assertDatabaseCount('coverages', 3);
 
     $coverage = \App\Models\Coverage::where('coverageable_id', $continents[0]->id)
-        ->where('coverageable_type', Continent::class)
+        ->continent()
         ->first();
 
     $companies[0]->coverages()->attach($coverage->id);
