@@ -93,7 +93,7 @@ class BuyerHomeTable extends Component
     public function render()
     {
         return view('livewire.buyer-home-table', [
-            'suppliers' => Company::with('ratings', 'segments.industry', 'locations.country')
+            'suppliers' => Company::with('ratings', 'segments.industry', 'locations.country', 'coverages.coverageable')
                 ->where('confirmed', 1)
                 ->when($this->companies, function ($query) {
                     $query->whereIn('id', $this->companies);
