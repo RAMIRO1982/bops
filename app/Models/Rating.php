@@ -5,16 +5,25 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Rennokki\QueryCache\Traits\QueryCacheable;
 
 class Rating extends Model
 {
-    use HasFactory;
+    use HasFactory, QueryCacheable;
 
     protected $fillable = [
         'user_id',
         'company_id',
         'rating',
     ];
+
+    /**
+     * Specify the amount of time to cache queries.
+     * Do not specify or set it to null to disable caching.
+     *
+     * @var int|\DateTime
+     */
+    public int|\DateTime $cacheFor = 3600;
 
     public function company(): BelongsTo
     {
@@ -24,5 +33,15 @@ class Rating extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * The cache driver to be used.
+     *
+     * @return string
+     */
+    protected function cacheDriverValue(): string
+    {
+        return env('CACHE_DRIVER', 'file');
     }
 }
