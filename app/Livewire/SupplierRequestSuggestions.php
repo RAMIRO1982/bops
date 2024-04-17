@@ -5,7 +5,6 @@ namespace App\Livewire;
 use App\Models\RequestSuggestion;
 use Livewire\Component;
 use Livewire\WithPagination;
-use Illuminate\Pagination\LengthAwarePaginator;
 
 class SupplierRequestSuggestions extends Component
 {
@@ -22,7 +21,8 @@ class SupplierRequestSuggestions extends Component
     }
     public function render()
     {
-        $suggestions = RequestSuggestion::where('supplier_request_id', $this->supplierRequest->id)
+        $suggestions = RequestSuggestion::with('user.company')
+            ->where('supplier_request_id', $this->supplierRequest->id)
             ->when(request('request_suggestion_id'), function($query) {
                 return $query->orderByRaw("id = ".request('request_suggestion_id')." DESC");
             })

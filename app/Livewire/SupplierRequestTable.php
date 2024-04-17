@@ -52,7 +52,8 @@ class SupplierRequestTable extends Component
     public function render()
     {
         return view('livewire.supplier-request-table', [
-            'supplierRequests' => \App\Models\SupplierRequest::with('segments', 'coverages')
+            'supplierRequests' => \App\Models\SupplierRequest::with('segments', 'coverages.coverageable', 'activities')
+                ->withCount('suggestions')
                 ->where('user_id', auth()->id())
                 ->when($this->request_numbers, function ($query) {
                     $query->whereIn('id', $this->request_numbers);
