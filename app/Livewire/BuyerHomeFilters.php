@@ -33,12 +33,12 @@ class BuyerHomeFilters extends Component
     {
         $this->industries = Industry::orderBy('name')->get();
         $this->segments = Segment::orderBy('name')->get();
-        $this->locations = City::with('country')->orderBy('name')->get();
+        $this->locations = City::orderBy('name')->get();
         $this->coverages = Coverage::getAllSortedForFilter();
         $this->foundations = Foundation::orderBy('order')->get();
         $this->employees = Employee::orderBy('order')->get();
         $this->certifications = Certification::orderBy('name')->get();
-        $this->payments = Payment::has('companies')->orderBy('detail')->get();
+        $this->payments = Payment::orderBy('detail')->get();
         $this->sales = Sale::orderBy('order')->get();
         $this->activities = Activity::orderBy('order')->get();
 
