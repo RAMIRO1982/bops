@@ -6,17 +6,36 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Rennokki\QueryCache\Traits\QueryCacheable;
 
 class Payment extends Model
 {
-    use HasFactory;
+    use HasFactory, QueryCacheable;
 
     protected $fillable = [
         'detail',
     ];
 
+    /**
+     * Specify the amount of time to cache queries.
+     * Do not specify or set it to null to disable caching.
+     *
+     * @var int|\DateTime
+     */
+    public int|\DateTime $cacheFor = 3600;
+
     public function companies(): BelongsToMany
     {
         return $this->belongsToMany(Company::class);
+    }
+
+    /**
+     * The cache driver to be used.
+     *
+     * @return string
+     */
+    protected function cacheDriverValue(): string
+    {
+        return env('CACHE_DRIVER', 'file');
     }
 }
