@@ -31,7 +31,7 @@ class CityObserver
         $city->companies()->detach();
 
         $coverage = Coverage::where('coverageable_id', $city->id)
-            ->where('coverageable_type', City::class)
+            ->city()
             ->first();
 
         $coverage->companies()->detach();

@@ -127,7 +127,7 @@ class SupplierHomeTable extends Component
                         ->pluck('id');
 
                     $coverageCities = Coverage::whereIn('coverageable_id', $cities)
-                        ->where('coverageable_type', City::class)
+                        ->city()
                         ->pluck('id')
                         ->toArray();
 
@@ -135,7 +135,7 @@ class SupplierHomeTable extends Component
                         ->pluck('id');
 
                     $coverageCountry = Coverage::whereIn('coverageable_id', $countries)
-                        ->where('coverageable_type', Country::class)
+                        ->country()
                         ->pluck('id')
                         ->toArray();
 

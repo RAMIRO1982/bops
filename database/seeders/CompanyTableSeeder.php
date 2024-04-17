@@ -138,21 +138,21 @@ class CompanyTableSeeder extends Seeder
 
             $company->locations()->attach($cities[$cityIndex]);
             $cityCoverage = Coverage::where('coverageable_id', $cities[$cityIndex]->id)
-                ->where('coverageable_type', City::class)
+                ->city()
                 ->first();
 
             $company->coverages()->attach($cityCoverage);
             $supplierRequests[$i]->coverages()->attach($cityCoverage);
 
             $countryCoverage = Coverage::where('coverageable_id', $cities[$cityIndex]->country_id)
-                ->where('coverageable_type', Country::class)
+                ->country()
                 ->first();
 
             $company->coverages()->attach($countryCoverage);
             $supplierRequests[$i]->coverages()->attach($countryCoverage);
 
             $continentCoverage = Coverage::where('coverageable_id', $cities[$cityIndex]->country->continent_id)
-                ->where('coverageable_type', Continent::class)
+                ->continent()
                 ->first();
 
             $company->coverages()->attach($continentCoverage);

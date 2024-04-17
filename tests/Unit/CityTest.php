@@ -18,7 +18,7 @@ it('When a city is deleted also needs to be deleted the city from company covera
     ]);
 
     $coverage = Coverage::where('coverageable_id', $city->id)
-        ->where('coverageable_type', City::class)
+        ->city()
         ->first();
 
     $company->coverages()->attach($coverage->id);
