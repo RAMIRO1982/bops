@@ -15,7 +15,7 @@ it('When a country is deleted also needs to be deleted the country from company 
     ]);
 
     $coverage = \App\Models\Coverage::where('coverageable_id', $country->id)
-        ->where('coverageable_type', Country::class)
+        ->country()
         ->first();
 
     $company->coverages()->attach($coverage->id);

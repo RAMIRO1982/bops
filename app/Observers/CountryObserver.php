@@ -29,7 +29,7 @@ class CountryObserver
     public function deleting(Country $country): void
     {
         $coverage = Coverage::where('coverageable_id', $country->id)
-            ->where('coverageable_type', Country::class)
+            ->country()
             ->first();
 
         $coverage->companies()->detach();
