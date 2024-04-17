@@ -81,9 +81,9 @@ class Coverage extends Model
     public static function getAllSortedForFilter(): Collection
     {
         $countries = self::getCountries();
-
         $cities = self::getCities();
 
+        $coverages = [];
         self::getContinents()
             ->each(function ($continent) use ($countries, $cities, &$coverages) {
                 $coverages[] = $continent;
@@ -104,6 +104,15 @@ class Coverage extends Model
      */
     protected function cacheDriverValue(): string
     {
-        return 'redis';
+        return env('CACHE_DRIVER', 'file');
+    }
+
+    public function getCustomName(): string
+    {
+        if(isset($this->coverageable)) {
+            return ($this->coverage_type == \App\Models\City::class) ? $this->coverageable->getNameWithCountry() : $this->coverageable->name;
+        }
+
+        return '';
     }
 }

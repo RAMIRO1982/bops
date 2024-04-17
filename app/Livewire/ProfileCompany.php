@@ -63,7 +63,7 @@ class ProfileCompany extends Component
             ->map(function ($coverage) {
                 return [
                     'id' => $coverage->id,
-                    'name' => ($coverage->coverageable_type == City::class) ? $coverage->coverageable->getNameWithCountry() : $coverage->coverageable->name,
+                    'name' => $coverage->getCustomName(),
                 ];
             });
 

@@ -50,11 +50,7 @@
                     <td class="hidden md:table-cell px-6 py-4 text-left">
                         <ul class="list-disc text-left">
                             @foreach($supplier->coverages as $coverage)
-                                @if($coverage->coverage_type == \App\Models\City::class)
-                                    <li>{{ $coverage->coverageable->getNameWithCountry() }}</li>
-                                @else
-                                    <li>{{ $coverage->coverageable->name }}</li>
-                                @endif
+                                <li>{{ $coverage->getCustomName() }}</li>
                             @endforeach
                         </ul>
                     </td>

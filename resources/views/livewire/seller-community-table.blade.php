@@ -38,11 +38,7 @@
                                 if ($key > 0) {
                                     echo ', ';
                                 }
-                                if ($coverage->coverage_type == \App\Models\City::class) {
-                                    echo $coverage->coverageable->getNameWithCountry();
-                                } else {
-                                    echo $coverage->coverageable->name;
-                                }
+                                echo $coverage->getCustomName();
                             });
                         @endphp
                     @endif

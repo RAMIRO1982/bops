@@ -27,13 +27,7 @@
         <span wire:ignore>
             <x-company-filter placeholder="{{ __('Coverage') }}" filter="coverages" class="Coverage" autocomplete="true">
                 @foreach($this->coverages as $coverage)
-                    @if($coverage->coverageable_type == 'App\Models\\'.City::class)
-                        <option
-                            value="{{ $coverage->id }}">{{ $coverage->coverageable->getNameWithCountry() }}</option>
-                    @else
-                        <option
-                            value="{{ $coverage->id }}">{{ $coverage->coverageable->name }}</option>
-                    @endif
+                    <option value="{{ $coverage->id }}">{{ $coverage->getCustomName() }}</option>
                 @endforeach
             </x-company-filter>
         </span>

@@ -24,13 +24,12 @@ class SupplierRequest extends Component
     public function mount(): void
     {
         $this->form->setCompany(auth()->user()->company);
-        $this->coverages = Coverage::with('coverageable')
-            ->has('coverageable')
-            ->get()
+        $this->coverages = Coverage::getAllSortedForFilter()
+            ->filter(fn ($coverage) => isset($coverage->coverageable))
             ->map(function ($coverage) {
                 return [
                     'id' => $coverage->id,
-                    'name' => ($coverage->coverageable_type == City::class) ? $coverage->coverageable->getNameWithCountry() : $coverage->coverageable->name,
+                    'name' => $coverage->getCustomName(),
                 ];
             });
 
