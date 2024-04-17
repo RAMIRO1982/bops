@@ -22,10 +22,10 @@ class CompanyController extends Controller
 
     public function show(Company $company)
     {
-        $company->load('activities', 'locations', 'coverages', 'payments', 'sellers');
+        $company->load('activities', 'locations', 'coverages', 'payments', 'sellers', 'coverages.coverageable', 'segments', 'products', 'clients');
 
-        $companySegments = $company->segments()->pluck('segments.id')->toArray();
-        $companyLocations = $company->locations()->pluck('cities.id')->toArray();
+        $companySegments = $company->segments->pluck('segments.id')->toArray();
+        $companyLocations = $company->locations->pluck('cities.id')->toArray();
 
         $similarCompanies = Company::whereHas('segments', function ($query) use ($companySegments) {
                 $query->whereIn('segment_id', $companySegments);

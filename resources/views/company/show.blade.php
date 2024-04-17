@@ -21,7 +21,7 @@
                                 class="mt-6 space-y-7 text-base text-zinc-600 dark:text-zinc-400">{{ $company->description }}</div>
 
                             <dl class="mt-6 max-w-lg divide-y divide-gray-200 dark:text-white dark:divide-gray-700">
-                                @if($company->segments()->count() > 0)
+                                @if($company->segments->count() > 0)
                                     <div class="flex flex-col py-2">
                                         <div class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Industry') }}: <span
                                                 class="text-sm font-semibold text-black uppercase">{{ $company->segments()->first()->industry->name }}</span>
@@ -48,7 +48,7 @@
                                         </ul>
                                     </div>
                                 @endif
-                                @if($company->activities()->count() > 0)
+                                @if($company->activities->count() > 0)
                                     <div class="flex flex-col py-2">
                                         <dt class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Activities') }}:</dt>
                                         <ul class="max-w-md space-y-1 list-inside dark:text-gray-400 uppercase">
@@ -70,7 +70,7 @@
                                         </ul>
                                     </div>
                                 @endif
-                                @if($company->locations()->count() > 0)
+                                @if($company->locations->count() > 0)
                                     <div class="flex flex-col py-2">
                                         <dt class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Locations') }}:</dt>
                                         <ul class="max-w-md space-y-1 list-inside dark:text-gray-400 uppercase">
@@ -92,7 +92,7 @@
                                         </ul>
                                     </div>
                                 @endif
-                                @if($company->coverages()->count() > 0)
+                                @if($company->coverages->count() > 0)
                                     <div class="flex flex-col py-2">
                                         <dt class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Coverage') }}:</dt>
                                         <ul class="max-w-md space-y-1 list-inside dark:text-gray-400 uppercase">
@@ -115,7 +115,7 @@
                                         </ul>
                                     </div>
                                 @endif
-                                @if($company->products()->count() > 0)
+                                @if($company->products->count() > 0)
                                     <div class="flex flex-col py-2">
                                         <dt class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Products and Services') }}:</dt>
                                         <ul class="max-w-md space-y-1 list-inside dark:text-gray-400 uppercase">
@@ -138,7 +138,7 @@
                                         </ul>
                                     </div>
                                 @endif
-                                @if($company->clients()->count() > 0)
+                                @if($company->clients->count() > 0)
                                     <div class="flex flex-col py-2">
                                         <dt class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Clients') }}:</dt>
                                         <ul class="max-w-md space-y-1 list-inside dark:text-gray-400 uppercase">
@@ -161,7 +161,7 @@
                                         </ul>
                                     </div>
                                 @endif
-                                @if($company->certifications()->count() > 0)
+                                @if($company->certifications->count() > 0)
                                     <div class="flex flex-col py-2">
                                         <dt class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Certifications') }}:</dt>
                                         <ul class="max-w-md space-y-1 list-inside dark:text-gray-400 uppercase">
@@ -184,7 +184,7 @@
                                         </ul>
                                     </div>
                                 @endif
-                                @if($company->payments()->count() > 0)
+                                @if($company->payments->count() > 0)
                                     <div class="flex flex-col py-2">
                                         <dt class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Payment Terms') }}:</dt>
                                         <ul class="max-w-md space-y-1 list-inside dark:text-gray-400 uppercase">
