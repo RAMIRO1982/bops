@@ -115,4 +115,44 @@ class Coverage extends Model
 
         return '';
     }
+
+    public static function getCoveragesInsideCoverages(array $coverageIds): array
+    {
+        $countryIds = $continentIds = [];
+        self::whereIn('id', $coverageIds)
+            ->get()
+            ->each(function ($coverage) use (&$countryIds, &$continentIds) {
+                if ($coverage->coverageable_type === Country::class) {
+                    $countryIds[] = $coverage->coverageable_id;
+                } elseif ($coverage->coverageable_type === Continent::class) {
+                    $continentIds[] = $coverage->coverageable_id;
+                }
+            });
+
+        $cities = City::getCitiesInCountriesAndContinents($countryIds, $continentIds);
+
+        $coverageCities = self::getCoveragesByCities($cities);
+
+        $countries = Country::getCountriesInContinents($continentIds);
+
+        $coverageCountry = self::getCoveragesByCountries($countries);
+
+        return array_merge($coverageIds, $coverageCities, $coverageCountry);
+    }
+
+    public static function getCoveragesByCities($cityIds): array
+    {
+        return self::whereIn('coverageable_id', $cityIds)
+            ->city()
+            ->pluck('id')
+            ->toArray();
+    }
+
+    public static function getCoveragesByCountries($countryIds): array
+    {
+        return self::whereIn('coverageable_id', $countryIds)
+            ->country()
+            ->pluck('id')
+            ->toArray();
+    }
 }

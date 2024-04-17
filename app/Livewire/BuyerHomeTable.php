@@ -2,10 +2,7 @@
 
 namespace App\Livewire;
 
-use App\Models\City;
 use App\Models\Company;
-use App\Models\Continent;
-use App\Models\Country;
 use App\Models\Coverage;
 use App\Models\Employee;
 use App\Models\Foundation;
@@ -96,7 +93,7 @@ class BuyerHomeTable extends Component
     public function render()
     {
         return view('livewire.buyer-home-table', [
-            'suppliers' => Company::with('ratings', 'segments.industry')
+            'suppliers' => Company::with('ratings', 'segments.industry', 'locations.country')
                 ->where('confirmed', 1)
                 ->when($this->companies, function ($query) {
                     $query->whereIn('id', $this->companies);
@@ -117,42 +114,8 @@ class BuyerHomeTable extends Component
                 ->when($this->locations, fn($query) => $query->whereHas('locations',
                     fn($query) => $query->whereIn('city_id', $this->locations)))
                 ->when($this->coverages, function ($query) {
-
-                    $countryIds = [];
-                    $continentIds = [];
-                    Coverage::whereIn('id', $this->coverages)
-                        ->get()
-                        ->each(function ($coverage) use (&$countryIds, &$continentIds) {
-                            if ($coverage->coverageable_type === Country::class) {
-                                $countryIds[] = $coverage->coverageable_id;
-                            } elseif ($coverage->coverageable_type === Continent::class) {
-                                $continentIds[] = $coverage->coverageable_id;
-                            }
-                        });
-
-                    $cities = City::whereIn('country_id', $countryIds)
-                        ->orWhereHas('country', function ($query) use ($continentIds) {
-                            $query->whereIn('continent_id', $continentIds);
-                        })
-                        ->pluck('id');
-
-                    $coverageCities = Coverage::whereIn('coverageable_id', $cities)
-                        ->where('coverageable_type', City::class)
-                        ->pluck('id')
-                        ->toArray();
-
-                    $countries = Country::whereIn('continent_id', $continentIds)
-                        ->pluck('id');
-
-                    $coverageCountry = Coverage::whereIn('coverageable_id', $countries)
-                        ->where('coverageable_type', Country::class)
-                        ->pluck('id')
-                        ->toArray();
-
-                    $coverages = array_merge($this->coverages, $coverageCities, $coverageCountry);
-
-                    $query->whereHas('coverages', function ($query) use ($coverages) {
-                        $query->whereIn('coverages.id', $coverages);
+                    $query->whereHas('coverages', function ($query) {
+                        $query->whereIn('coverages.id', Coverage::getCoveragesInsideCoverages($this->coverages));
                     });
                 })
                 ->when($this->foundations, function ($query) {

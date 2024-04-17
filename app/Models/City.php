@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\Relations\MorphOne;
+use Illuminate\Support\Collection;
 
 class City extends Model
 {
@@ -26,12 +26,28 @@ class City extends Model
         return $this->belongsToMany(Company::class);
     }
 
-    public function getNameWithCountry()
+    public function getNameWithCountry(): string
     {
         $cityWithCountry = $this->name;
+
         if (isset($this->country)) {
             $cityWithCountry .= " ({$this->country->name})";
         }
+
         return $cityWithCountry;
+    }
+
+    /**
+     * @param  array  $countryIds
+     * @param  array  $continentIds
+     * @return Collection
+     */
+    public static function getCitiesInCountriesAndContinents(array $countryIds, array $continentIds): Collection
+    {
+        return self::whereIn('country_id', $countryIds)
+            ->orWhereHas('country', function ($query) use ($continentIds) {
+                $query->whereIn('continent_id', $continentIds);
+            })
+            ->pluck('id');
     }
 }
