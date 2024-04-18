@@ -15,11 +15,16 @@ class RatingFactory extends Factory
     public function definition(): array
     {
         return [
-            'user_id' => User::factory(),
-            'company_id' => Company::factory(),
             'rating' => $this->faker->numberBetween(1, 5),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
+
+            'user_id' => function () {
+                return User::factory()->create()->id;
+            },
+            'company_id' => function () {
+                return Company::factory()->create()->id;
+            },
         ];
     }
 }
