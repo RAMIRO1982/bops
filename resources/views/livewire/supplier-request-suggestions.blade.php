@@ -4,7 +4,7 @@
         {{ __('Messages') }}
         <span
             class="inline-flex items-center justify-center w-4 h-4 ms-2 text-xs font-semibold text-gray-800 bg-white rounded-full">
-            {{ $supplierRequest->suggestions_count }}
+            {{ $this->suggestionCount }}
         </span>
     </button>
     <x-dialog-modal :id="$supplierRequest->id" wire:model.live="showModal" max-width="4xl">

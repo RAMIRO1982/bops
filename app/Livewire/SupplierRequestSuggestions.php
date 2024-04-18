@@ -4,17 +4,21 @@ namespace App\Livewire;
 
 use App\Models\RequestSuggestion;
 use Livewire\Component;
+use Livewire\WithoutUrlPagination;
 use Livewire\WithPagination;
 
 class SupplierRequestSuggestions extends Component
 {
-    use WithPagination;
+    use WithPagination, WithoutUrlPagination;
 
     public $supplierRequest;
     public $showModal = false;
+    public $suggestionCount = 0;
 
     public function mount($supplierRequest)
     {
+        $this->suggestionCount = $supplierRequest->suggestions_count;
+
         if(!is_null(request('request_suggestion_id'))) {
             $this->showModal = true;
         }
