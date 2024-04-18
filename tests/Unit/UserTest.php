@@ -5,24 +5,43 @@ namespace Tests\Unit;
 use App\Models\Segment;
 use App\Models\User;
 
-it('When a user is deleted also should be deleted the purchasing segments', function () {
+it('When a user can be deleted', function () {
 
-    // Given a user with a purchasing segment
+    // Given a user with a purchasing segment, rating, supplier request and company
     $user = User::factory()->create();
     $segment = Segment::factory()->create();
     $user->purchasingSegments()->attach($segment->id);
 
-    $this->assertDatabaseHas('segment_user', [
+    \App\Models\Rating::factory()->create([
         'user_id' => $user->id,
-        'segment_id' => $segment->id
+        'rating' => 5
+    ]);
+
+    \App\Models\SupplierRequest::factory()->create([
+        'user_id' => $user->id
+    ]);
+
+    $user->company->update([
+        'user_id' => $user->id
     ]);
 
     // When the user is deleted
     $user->delete();
 
-    // Then the segment should not be attached to the user
+    // Then the relationship with purchasing segment, rating, supplier request and company should be deleted
     $this->assertDatabaseMissing('segment_user', [
         'user_id' => $user->id,
-        'segment_id' => $segment->id
+    ]);
+
+    $this->assertDatabaseMissing('ratings', [
+        'user_id' => $user->id,
+    ]);
+
+    $this->assertDatabaseMissing('supplier_requests', [
+        'user_id' => $user->id,
+    ]);
+
+    $this->assertDatabaseMissing('companies', [
+        'user_id' => $user->id,
     ]);
 });

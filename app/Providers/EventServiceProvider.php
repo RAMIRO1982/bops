@@ -12,6 +12,7 @@ use App\Models\Keyword;
 use App\Models\RequestSuggestion;
 use App\Models\Segment;
 use App\Models\SupplierRequest;
+use App\Models\User;
 use App\Observers\CityObserver;
 use App\Observers\CompanyObserver;
 use App\Observers\ContinentObserver;
@@ -22,6 +23,7 @@ use App\Observers\KeywordObserver;
 use App\Observers\RequestSuggestionObserver;
 use App\Observers\SegmentObserver;
 use App\Observers\SupplierRequestObserver;
+use App\Observers\UserObserver;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
@@ -56,6 +58,7 @@ class EventServiceProvider extends ServiceProvider
         RequestSuggestion::observe(RequestSuggestionObserver::class);
         Segment::observe(SegmentObserver::class);
         SupplierRequest::observe(SupplierRequestObserver::class);
+        User::observe(UserObserver::class);
     }
 
     /**
