@@ -9,6 +9,7 @@
     "license": "MIT",
     "require": {
         "php": "^8.2",
+        "chelout/laravel-relationship-events": "^2.0",
         "filament/filament": "^3.0-stable",
         "filament/notifications": "^3.1",
         "guzzlehttp/guzzle": "^7.2",
