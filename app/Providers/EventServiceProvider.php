@@ -7,6 +7,7 @@ use App\Models\Company;
 use App\Models\Continent;
 use App\Models\Country;
 use App\Models\Coverage;
+use App\Models\Industry;
 use App\Models\Keyword;
 use App\Models\RequestSuggestion;
 use App\Models\Segment;
@@ -16,6 +17,7 @@ use App\Observers\CompanyObserver;
 use App\Observers\ContinentObserver;
 use App\Observers\CountryObserver;
 use App\Observers\CoverageObserver;
+use App\Observers\IndustryObserver;
 use App\Observers\KeywordObserver;
 use App\Observers\RequestSuggestionObserver;
 use App\Observers\SegmentObserver;
@@ -24,6 +26,7 @@ use Illuminate\Auth\Events\Registered;
 use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Validation\Rules\In;
 
 class EventServiceProvider extends ServiceProvider
 {
@@ -48,6 +51,7 @@ class EventServiceProvider extends ServiceProvider
         Country::observe(CountryObserver::class);
         Continent::observe(ContinentObserver::class);
         Coverage::observe(CoverageObserver::class);
+        Industry::observe(IndustryObserver::class);
         Keyword::observe(KeywordObserver::class);
         RequestSuggestion::observe(RequestSuggestionObserver::class);
         Segment::observe(SegmentObserver::class);
