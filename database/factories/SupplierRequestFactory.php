@@ -14,9 +14,6 @@ class SupplierRequestFactory extends Factory
     public function definition(): array
     {
         return [
-            'user_id' => function () {
-                return User::factory()->create()->id;
-            },
             'description' => $this->faker->text(),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
@@ -25,6 +22,10 @@ class SupplierRequestFactory extends Factory
             'request_type' => $this->faker->randomElement(array_keys(SupplierRequest::REQUEST_TYPE)),
             'network_buyers' => $this->faker->boolean(),
             'related_suppliers' => $this->faker->boolean(),
+
+            'user_id' => function () {
+                return User::factory()->create()->id;
+            },
         ];
     }
 }
