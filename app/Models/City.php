@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Chelout\RelationshipEvents\Concerns\HasBelongsToManyEvents;
+use Chelout\RelationshipEvents\Traits\HasRelationshipObservables;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -11,7 +13,10 @@ use Rennokki\QueryCache\Traits\QueryCacheable;
 
 class City extends Model
 {
-    use HasFactory, QueryCacheable;
+    use HasFactory;
+    use QueryCacheable;
+    use HasBelongsToManyEvents;
+    use HasRelationshipObservables;
 
     protected $fillable = [
         'name', 'country_id'
@@ -24,6 +29,14 @@ class City extends Model
      * @var int|\DateTime
      */
     public int|\DateTime $cacheFor = 3600;
+
+    /**
+     * Invalidate the cache automatically
+     * upon update in the database.
+     *
+     * @var bool
+     */
+    protected static bool $flushCacheOnUpdate = true;
 
     public function country(): BelongsTo
     {
