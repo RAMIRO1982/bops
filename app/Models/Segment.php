@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Chelout\RelationshipEvents\Concerns\HasBelongsToManyEvents;
+use Chelout\RelationshipEvents\Traits\HasRelationshipObservables;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -10,7 +12,10 @@ use Rennokki\QueryCache\Traits\QueryCacheable;
 
 class Segment extends Model
 {
-    use HasFactory, QueryCacheable;
+    use HasFactory;
+    use QueryCacheable;
+    use HasBelongsToManyEvents;
+    use HasRelationshipObservables;
 
     protected $fillable = [
         'name', 'industry_id'
