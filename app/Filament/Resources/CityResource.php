@@ -32,6 +32,12 @@ class CityResource extends Resource
                     ->relationship('country', 'name')
                     ->searchable()
                     ->preload(),
+
+                Forms\Components\Select::make('companies')
+                    ->relationship('companies', 'name')
+                    ->multiple()
+                    ->searchable()
+                    ->preload(),
             ]);
     }
 
@@ -50,7 +56,6 @@ class CityResource extends Resource
                 //
             ])
             ->actions([
-                Tables\Actions\ViewAction::make(),
                 Tables\Actions\EditAction::make(),
             ])
             ->bulkActions([

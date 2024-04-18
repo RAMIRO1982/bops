@@ -3,7 +3,6 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\IndustryResource\Pages;
-use App\Filament\Resources\IndustryResource\RelationManagers;
 use App\Models\Industry;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -38,7 +37,7 @@ class IndustryResource extends Resource
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+                    ->toggleable(isToggledHiddenByDefault: false),
                 Tables\Columns\TextColumn::make('updated_at')
                     ->dateTime()
                     ->sortable()
