@@ -53,6 +53,12 @@ class UserResource extends Resource
 
                 Forms\Components\Select::make('position_id')
                     ->relationship('position', 'name'),
+
+                Forms\Components\Select::make('purchasingSegments')
+                    ->label('Purchasing segments')
+                    ->relationship('purchasingSegments', 'name')
+                    ->preload()
+                    ->multiple(),
             ]);
     }
 
