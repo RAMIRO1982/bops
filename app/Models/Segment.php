@@ -24,6 +24,14 @@ class Segment extends Model
      */
     public int|\DateTime $cacheFor = 3600;
 
+    /**
+     * Invalidate the cache automatically
+     * upon update in the database.
+     *
+     * @var bool
+     */
+    protected static bool $flushCacheOnUpdate = true;
+
     public function industry(): BelongsTo
     {
         return $this->belongsTo(Industry::class);
@@ -37,6 +45,16 @@ class Segment extends Model
     public function keywords() : BelongsToMany
     {
         return $this->belongsToMany(Keyword::class);
+    }
+
+    public function users(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class);
+    }
+
+    public function supplierRequests(): BelongsToMany
+    {
+        return $this->belongsToMany(SupplierRequest::class);
     }
 
     public function scopeIndustries($query, $industries)

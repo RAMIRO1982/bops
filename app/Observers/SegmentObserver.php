@@ -18,6 +18,9 @@ class SegmentObserver
     public function deleting(Segment $segment): void
     {
         $segment->keywords()->detach();
+        $segment->companies()->detach();
+        $segment->users()->detach();
+        $segment->supplierRequests()->detach();
     }
 
     public function deleted(Segment $segment): void
