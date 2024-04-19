@@ -27,6 +27,9 @@ class SupplierRequestObserver
 
     public function deleting(SupplierRequest $supplierRequest): void
     {
+        $supplierRequest->suggestions()->each(function ($suggestion) {
+            $suggestion->delete();
+        });
     }
 
     public function deleted(SupplierRequest $supplierRequest): void
