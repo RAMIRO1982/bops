@@ -27,14 +27,6 @@ class ProductResource extends Resource
     {
         return $form
             ->schema([
-                Placeholder::make('created_at')
-                    ->label('Created Date')
-                    ->content(fn(?Product $record): string => $record?->created_at?->diffForHumans() ?? '-'),
-
-                Placeholder::make('updated_at')
-                    ->label('Last Modified Date')
-                    ->content(fn(?Product $record): string => $record?->updated_at?->diffForHumans() ?? '-'),
-
                 TextInput::make('description')
                     ->required(),
             ]);
@@ -44,7 +36,18 @@ class ProductResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('description'),
+                TextColumn::make('description')
+                    ->sortable(),
+
+                TextColumn::make('created_at')
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: false),
+
+                TextColumn::make('updated_at')
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 //
