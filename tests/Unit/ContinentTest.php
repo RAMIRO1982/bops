@@ -1,41 +1,29 @@
 <?php
 
 use App\Models\Continent;
-use App\Models\Company;
 
-it('When a continent is deleted also needs to be deleted the continent from company coverage', function () {
+it('A continent can be deleted', function () {
 
-    // Given a company and continent, and the city is covered by the company
+    // Given a continent related to a country and a coverage
     $continent = Continent::factory()->create();
-    $company = Company::factory()->create();
+    $country = \App\Models\Country::factory()->create();
+    $continent->countries()->save($country);
 
     $this->assertDatabaseHas('coverages', [
         'coverageable_id' => $continent->id,
         'coverageable_type' => Continent::class
     ]);
 
-    $coverage = \App\Models\Coverage::where('coverageable_id', $continent->id)
-        ->continent()
-        ->first();
-
-    $company->coverages()->attach($coverage->id);
-    $this->assertDatabaseHas('company_coverage', [
-        'company_id' => $company->id,
-        'coverage_id' => $coverage->id
-    ]);
-
     // When the continent is deleted
     $continent->delete();
 
-    // Then the continent is not covered by the company
+    // Then the continent is not a coverage and no countries are not related with the continent
     $this->assertDatabaseMissing('coverages', [
         'coverageable_id' => $continent->id,
         'coverageable_type' => Continent::class
     ]);
 
-    $this->assertDatabaseMissing('company_coverage', [
-        'company_id' => $company->id,
-        'coverage_id' => $coverage->id
+    $this->assertDatabaseMissing('countries', [
+        'continent_id' => $continent->id
     ]);
-
 });
