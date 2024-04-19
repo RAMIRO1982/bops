@@ -18,15 +18,17 @@ class CompanyRating extends Component
 
     public function rate($rating): void
     {
-        $this->company->ratings()->detach(auth()->id());
-        $this->company->ratings()->attach(auth()->id(), [
-            'rating' => $rating,
-        ]);
+        Rating::updateOrInsert(
+            ['company_id' => $this->company->id, 'user_id' => auth()->id()],
+            ['rating' => $rating]
+        );
     }
 
     public function render()
     {
-        $userRating = User::getCompanyRating($this->company);
+        $userRating = Rating::where('company_id', $this->company->id)
+            ->where('user_id', auth()->id())
+            ->value('rating');
         $stars = $userRating ?? $this->company->getRating();
         $starColor = isset($userRating) ? '#2684FC' : '#FFA41C';
         $starBorderColor = isset($userRating) ? 'blue' : '#E5944D';

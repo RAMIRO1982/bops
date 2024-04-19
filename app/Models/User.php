@@ -26,9 +26,9 @@ class User extends Authenticatable implements FilamentUser
     use HasProfilePhoto;
     use Notifiable;
     use TwoFactorAuthenticatable;
+    use QueryCacheable;
     use HasBelongsToManyEvents;
     use HasRelationshipObservables;
-    use QueryCacheable;
 
     /**
      * The attributes that are mass assignable.
@@ -98,11 +98,6 @@ class User extends Authenticatable implements FilamentUser
      */
     protected static bool $flushCacheOnUpdate = true;
 
-    public function ratings(): BelongsToMany
-    {
-        return $this->belongsToMany(Company::class, 'ratings')->withPivot('rating');
-    }
-
     public function supplierRequests(): HasMany
     {
         return $this->hasMany(SupplierRequest::class);
@@ -147,17 +142,6 @@ class User extends Authenticatable implements FilamentUser
     {
 //        return str_ends_with($this->email, '@yourdomain.com') && $this->hasVerifiedEmail();
         return in_array($this->email, ['ramirorimoldi@gmail.com', 'andresf.rojasl@gmail.com']);
-    }
-
-    public static function getCompanyRating(Company $company): mixed
-    {
-        if (auth()->check()) {
-            $rating = Rating::where('company_id', $company->id)
-                ->where('user_id', auth()->id())
-                ->first();
-        }
-
-        return isset($rating) ? $rating->rating : null;
     }
 
     public function receivedSupplierRequests(): \Illuminate\Database\Eloquent\Collection
