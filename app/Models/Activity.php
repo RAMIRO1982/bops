@@ -6,6 +6,7 @@ use Chelout\RelationshipEvents\Concerns\HasBelongsToManyEvents;
 use Chelout\RelationshipEvents\Traits\HasRelationshipObservables;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Rennokki\QueryCache\Traits\QueryCacheable;
 
 class Activity extends Model
@@ -35,6 +36,11 @@ class Activity extends Model
      * @var bool
      */
     protected static bool $flushCacheOnUpdate = true;
+
+    public function companies(): BelongsToMany
+    {
+        return $this->belongsToMany(Company::class);
+    }
 
     /**
      * The cache driver to be used.
