@@ -2,13 +2,18 @@
 
 namespace App\Models;
 
+use Chelout\RelationshipEvents\Concerns\HasBelongsToManyEvents;
+use Chelout\RelationshipEvents\Traits\HasRelationshipObservables;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Rennokki\QueryCache\Traits\QueryCacheable;
 
 class Activity extends Model
 {
-    use HasFactory, QueryCacheable;
+    use HasFactory;
+    use QueryCacheable;
+    use HasBelongsToManyEvents;
+    use HasRelationshipObservables;
 
     protected $fillable = [
         'description',
@@ -22,6 +27,14 @@ class Activity extends Model
      * @var int|\DateTime
      */
     public int|\DateTime $cacheFor = 3600;
+
+    /**
+     * Invalidate the cache automatically
+     * upon update in the database.
+     *
+     * @var bool
+     */
+    protected static bool $flushCacheOnUpdate = true;
 
     /**
      * The cache driver to be used.
