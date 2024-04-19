@@ -35,6 +35,11 @@ class Department extends Model
      */
     protected static bool $flushCacheOnUpdate = true;
 
+    public function users()
+    {
+        return $this->hasMany(User::class);
+    }
+
     /**
      * The cache driver to be used.
      *
