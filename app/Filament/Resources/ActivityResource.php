@@ -27,14 +27,6 @@ class ActivityResource extends Resource
     {
         return $form
             ->schema([
-                Placeholder::make('created_at')
-                    ->label('Created Date')
-                    ->content(fn(?Activity $record): string => $record?->created_at?->diffForHumans() ?? '-'),
-
-                Placeholder::make('updated_at')
-                    ->label('Last Modified Date')
-                    ->content(fn(?Activity $record): string => $record?->updated_at?->diffForHumans() ?? '-'),
-
                 TextInput::make('description')
                     ->required(),
 
@@ -48,10 +40,18 @@ class ActivityResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('description'),
-
-                TextColumn::make('order'),
+                TextColumn::make('description')->sortable(),
+                TextColumn::make('order')->sortable(),
+                TextColumn::make('created_at')
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: false),
+                TextColumn::make('updated_at')
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
             ])
+            ->defaultSort('order')
             ->filters([
                 //
             ])
