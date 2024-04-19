@@ -23,6 +23,7 @@ class PaymentResource extends Resource
         return $form
             ->schema([
                 Forms\Components\TextInput::make('detail')
+                    ->label('Description')
                     ->required()
                     ->maxLength(255),
             ]);
@@ -33,6 +34,7 @@ class PaymentResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('detail')
+                    ->label('Description')
                     ->searchable()
                     ->sortable(),
                 Tables\Columns\TextColumn::make('created_at')
