@@ -16,9 +16,7 @@ class ShowNotifications extends Component
         if (\Auth::check()) {
             $this->unreadNotifications = \Auth::user()->unreadNotifications->count();
 
-            $this->notifications = \Auth::user()->notifications()
-                ->latest()
-                ->get();
+            $this->notifications = \Auth::user()->notifications()->get();
         }
     }
 
