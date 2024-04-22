@@ -50,7 +50,7 @@ class BuyerCommunityTable extends Component
     public function render()
     {
         $supplierRequests = \App\Models\SupplierRequest::with([
-            'segments', 'coverages',
+            'segments', 'coverages.coverageable',
             'user' => function ($user) {
                 $user->with('position', 'department', 'company');
             },

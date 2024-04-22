@@ -8,13 +8,11 @@ use Livewire\Component;
 
 class CommunityFilters extends Component
 {
-    public $supplierRequests = [];
     public $segments = [];
     public $coverages = [];
 
     public function mount(): void
     {
-        $this->supplierRequests = \App\Models\SupplierRequest::all();
         $this->segments = Segment::orderBy('name')->get();
         $this->coverages = Coverage::getAllSortedForFilter();
     }
