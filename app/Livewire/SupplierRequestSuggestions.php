@@ -9,7 +9,8 @@ use Livewire\WithPagination;
 
 class SupplierRequestSuggestions extends Component
 {
-    use WithPagination, WithoutUrlPagination;
+    use WithPagination;
+    use WithoutUrlPagination;
 
     public $supplierRequest;
     public $showModal = false;

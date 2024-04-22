@@ -14,7 +14,7 @@ class SupplierRequestFilters extends Component
 
     public function mount(): void
     {
-        $this->supplierRequests = \App\Models\SupplierRequest::where('user_id', auth()->id())->get();
+        $this->supplierRequests = auth()->user()->supplierRequests;
         $this->segments = Segment::orderBy('name')->get();
         $this->coverages = Coverage::getAllSortedForFilter();
     }
