@@ -85,32 +85,32 @@ class ProfileCompany extends Component
                 ];
             });
 
-        $this->businessChallenges = Challenge::where('type', 'business')
-            ->get()
-            ->map(function ($challenge) {
-                return [
-                    'id' => $challenge->id,
-                    'name' => $challenge->description,
-                ];
-            });
-
-        $this->purchasingChallenges = Challenge::where('type', 'purchasing')
-            ->get()
-            ->map(function ($challenge) {
-                return [
-                    'id' => $challenge->id,
-                    'name' => $challenge->description,
-                ];
-            });
-
-        $this->salesChallenges = Challenge::where('type', 'sales')
-            ->get()
-            ->map(function ($challenge) {
-                return [
-                    'id' => $challenge->id,
-                    'name' => $challenge->description,
-                ];
-            });
+//        $this->businessChallenges = Challenge::where('type', 'business')
+//            ->get()
+//            ->map(function ($challenge) {
+//                return [
+//                    'id' => $challenge->id,
+//                    'name' => $challenge->description,
+//                ];
+//            });
+//
+//        $this->purchasingChallenges = Challenge::where('type', 'purchasing')
+//            ->get()
+//            ->map(function ($challenge) {
+//                return [
+//                    'id' => $challenge->id,
+//                    'name' => $challenge->description,
+//                ];
+//            });
+//
+//        $this->salesChallenges = Challenge::where('type', 'sales')
+//            ->get()
+//            ->map(function ($challenge) {
+//                return [
+//                    'id' => $challenge->id,
+//                    'name' => $challenge->description,
+//                ];
+//            });
 
         $this->certifications = Certification::all();
 

@@ -88,9 +88,9 @@ class ProfileCompanyForm extends Form
         $this->coverages = $company->coverages->pluck('id')->toArray();
         $this->products = $company->products->pluck('id')->toArray();
         $this->clients = $company->clients->pluck('id')->toArray();
-        $this->business_challenges = $company->businessChallenges->pluck('id')->toArray();
-        $this->purchasing_challenges = $company->purchasingChallenges->pluck('id')->toArray();
-        $this->sales_challenges = $company->salesChallenges->pluck('id')->toArray();
+//        $this->business_challenges = $company->businessChallenges->pluck('id')->toArray();
+//        $this->purchasing_challenges = $company->purchasingChallenges->pluck('id')->toArray();
+//        $this->sales_challenges = $company->salesChallenges->pluck('id')->toArray();
         $this->certifications = $company->certifications->pluck('id')->toArray();
         $this->payments = $company->payments->pluck('id')->toArray();
         $this->purchasing_segments = auth()->user()->purchasingSegments->pluck('id')->toArray();
