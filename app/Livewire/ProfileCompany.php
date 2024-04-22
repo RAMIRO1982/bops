@@ -49,7 +49,7 @@ class ProfileCompany extends Component
             ];
         });
 
-        $this->locations = City::orderBy('name')
+        $this->locations = City::with('country')->orderBy('name')
             ->get()
             ->map(function ($city) {
                 return [
@@ -58,8 +58,7 @@ class ProfileCompany extends Component
                 ];
             });
 
-        $this->coverages = Coverage::with('coverageable')
-            ->get()
+        $this->coverages = Coverage::getAllSortedForFilter()
             ->map(function ($coverage) {
                 return [
                     'id' => $coverage->id,
