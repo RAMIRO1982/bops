@@ -14,9 +14,8 @@ class ShowNotifications extends Component
     public function mount(): void
     {
         if (\Auth::check()) {
-            $this->unreadNotifications = \Auth::user()->unreadNotifications->count();
-
             $this->notifications = \Auth::user()->notifications()->get();
+            $this->unreadNotifications = $this->notifications->whereNull('read_at')->count();
         }
     }
 
