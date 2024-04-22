@@ -9,8 +9,7 @@ use Livewire\WithPagination;
 
 class SupplierRequestSuggestions extends Component
 {
-    use WithPagination;
-    use WithoutUrlPagination;
+    use WithPagination, WithoutUrlPagination;
 
     public $supplierRequest;
     public $showModal = false;
@@ -26,12 +25,15 @@ class SupplierRequestSuggestions extends Component
     }
     public function render()
     {
-        $suggestions = RequestSuggestion::with('user.company')
-            ->where('supplier_request_id', $this->supplierRequest->id)
-            ->when(request('request_suggestion_id'), function($query) {
-                return $query->orderByRaw("id = ".request('request_suggestion_id')." DESC");
-            })
-            ->simplePaginate(1, pageName: 'suggestion-page');
+        $suggestions = [];
+        if($this->showModal) {
+            $suggestions = RequestSuggestion::with('user.company')
+                ->where('supplier_request_id', $this->supplierRequest->id)
+                ->when(request('request_suggestion_id'), function($query) {
+                    return $query->orderByRaw("id = ".request('request_suggestion_id')." DESC");
+                })
+                ->simplePaginate(1, pageName: 'suggestion-page');
+        }
 
         return view('livewire.supplier-request-suggestions', [
             'suggestions' => $suggestions,
