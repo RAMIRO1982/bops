@@ -18,7 +18,7 @@
                     </div>
                 </div>
                 <div class="w-1/2">
-                    <x-label for="phone" value="{{ __('Phone') }}"/>
+                    <x-label for="phone" value="{{ __('Phone') }}" required="true"/>
                     <x-input id="phone" name="phone" wire:model.blur="form.phone" autocomplete="off"
                              class="block mt-1 w-full"/>
                     <div>
@@ -28,7 +28,7 @@
             </div>
             <div class="flex mt-6">
                 <div class="w-1/2 mr-4">
-                    <x-label for="email" value="{{ __('Contact mail (company emails only)') }}"/>
+                    <x-label for="email" value="{{ __('Contact mail (company emails only)') }}" required="true"/>
                     <x-input id="email" name="email" wire:model.blur="form.email" class="block mt-1 w-full"/>
                     <div>
                         @error('form.email') <span class="text-red-500">{{ $message }}</span> @enderror
