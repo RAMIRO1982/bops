@@ -43,7 +43,7 @@
                             @endif
                             @if($supplierRequest->coverages->count() > 0)
                                 <li>{{ __('Coverage') }}:<span
-                                        class="font-bold ml-1">{{ implode(', ', $supplierRequest->coverages->map(fn($coverage) => ['name' => $coverage->coverageable->name ])->pluck('name')->toArray()) }}</span>
+                                        class="font-bold ml-1">{{ implode(', ', $supplierRequest->coverages->map(fn($coverage) => ['name' => $coverage->getCustomName() ])->pluck('name')->toArray()) }}</span>
                                 </li>
                             @endif
                             @if(!empty($supplierRequest->purchase_email))
