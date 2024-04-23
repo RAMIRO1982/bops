@@ -201,9 +201,12 @@ class BuyerHomeTable extends Component
                 fn($query) => $query->whereIn('activities.id', $this->activities)))
             ->paginate(5);
 
-        $userRatings = Rating::whereIn('company_id', $suppliers->pluck('id'))
-            ->where('user_id', auth()->id())
-            ->get();
+        $userRatings = collect();
+        if(auth()->check()) {
+            $userRatings = Rating::whereIn('company_id', $suppliers->pluck('id'))
+                ->where('user_id', auth()->id())
+                ->get();
+        }
 
         return view('livewire.buyer-home-table', compact('suppliers', 'userRatings'));
     }
