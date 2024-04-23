@@ -6,7 +6,7 @@
             <div class="container mx-auto mt-4 px-4 flex w-full">
                 <!-- Filter Section -->
                 <div class="w-1/4">
-                    <livewire:community-filters/>
+                    <livewire:community-filters lazy />
                     <livewire:community-searches/>
                 </div>
 
