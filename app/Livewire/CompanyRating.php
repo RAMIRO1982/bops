@@ -27,6 +27,8 @@ class CompanyRating extends Component
             ['company_id' => $this->company->id, 'user_id' => auth()->id()],
             ['rating' => $rating]
         );
+
+        $this->userRating = $rating;
     }
 
     public function render()
