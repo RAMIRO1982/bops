@@ -2,9 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Coverage;
-use App\Models\Segment;
-use App\Models\SupplierRequest;
 use Illuminate\Http\Request;
 
 class SellerOpportunityController extends Controller
@@ -17,11 +14,7 @@ class SellerOpportunityController extends Controller
 
     public function index()
     {
-        $segments = Segment::orderBy('name')->get();
-        $coverages = Coverage::getAllSortedForFilter();
-        $supplierRequests = SupplierRequest::with('user', 'coverages', 'activities', 'segments')->orderBy('created_at', 'desc')->get();
-
-        return view('seller_opportunity.index', compact('supplierRequests', 'segments', 'coverages'));
+        return view('seller_opportunity.index');
     }
 
     public function create()

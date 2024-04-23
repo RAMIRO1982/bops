@@ -27,6 +27,12 @@ class SupplierHomeFilters extends Component
         $this->coverages = Coverage::getAllSortedForFilter();
         $this->activities = Activity::orderBy('order')->get();
     }
+
+    public function placeholder(): string
+    {
+        return view('livewire.placeholders.skeleton_supplier_home_filters');
+    }
+
     #[On('add-filter')]
     public function addFilter($id, $filter, $class): void
     {
