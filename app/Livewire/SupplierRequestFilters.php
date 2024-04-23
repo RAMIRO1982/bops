@@ -19,6 +19,10 @@ class SupplierRequestFilters extends Component
         $this->coverages = Coverage::getAllSortedForFilter();
     }
 
+    public function placeholder(): string
+    {
+        return view('livewire.placeholders.skeleton_supplier_requests_filters');
+    }
     public function render()
     {
         return view('livewire.supplier-request-filters');
