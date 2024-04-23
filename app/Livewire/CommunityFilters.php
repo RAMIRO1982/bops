@@ -17,6 +17,11 @@ class CommunityFilters extends Component
         $this->coverages = Coverage::getAllSortedForFilter();
     }
 
+    public function placeholder()
+    {
+        return view('livewire.placeholders.skeleton_buyer_community_filters');
+    }
+
     public function render()
     {
         return view('livewire.community-filters');
