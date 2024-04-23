@@ -58,7 +58,7 @@
                                 <span>{{ __('Request a supplier') }}</span>
                             </button>
 
-                            <livewire:supplier-request/>
+                            <livewire:supplier-request lazy />
                         @endif
                     @endif
 
