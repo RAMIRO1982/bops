@@ -10,14 +10,14 @@
             @endif
             <livewire:home-searches/>
             @if(!auth()->check() || auth()->user()->isBuyer())
-                <livewire:buyer-home-filters/>
+                <livewire:buyer-home-filters lazy />
                 <div class="mt-0 md:mt-4">
                     <div class="flex">
                         <livewire:buyer-home-table/>
                     </div>
                 </div>
             @elseif(auth()->user()->isSupplier())
-                <livewire:supplier-home-filters/>
+                <livewire:supplier-home-filters lazy />
                 <div class="mt-0 md:mt-4">
                     <div class="flex">
                         <livewire:supplier-home-table/>
