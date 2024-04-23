@@ -34,6 +34,7 @@ test('see supplier request suggestions', function () {
 
     \Pest\Laravel\actingAs($supplierRequest->user);
     \Pest\Livewire\livewire(\App\Livewire\SupplierRequestSuggestions::class, ['supplierRequest' => $supplierRequest])
+        ->set('showModal', true)
         ->assertSee('Supplier information')
         ->assertSee($suggestion->company)
         ->assertSee($suggestion->email)
