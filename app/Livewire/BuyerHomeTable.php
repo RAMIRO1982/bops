@@ -6,14 +6,17 @@ use App\Models\Company;
 use App\Models\Coverage;
 use App\Models\Employee;
 use App\Models\Foundation;
+use App\Models\Rating;
 use App\Models\Sale;
 use Livewire\Attributes\On;
 use Livewire\Component;
+use Livewire\WithoutUrlPagination;
 use Livewire\WithPagination;
 
 class BuyerHomeTable extends Component
 {
     use WithPagination;
+    use WithoutUrlPagination;
 
     public array $industries = [];
     public array $companies = [];
@@ -92,112 +95,116 @@ class BuyerHomeTable extends Component
 
     public function render()
     {
-        return view('livewire.buyer-home-table', [
-            'suppliers' => Company::with('ratings', 'segments.industry', 'locations.country', 'coverages.coverageable')
-                ->where('confirmed', 1)
-                ->when($this->companies, function ($query) {
-                    $query->whereIn('id', $this->companies);
-                })
-                ->when($this->keywords, function ($query) {
-                    $query->whereHas('segments.keywords', function ($query) {
-                        $query->whereIn('keywords.id', $this->keywords);
+        $suppliers = Company::with('ratings', 'segments.industry', 'locations.country', 'coverages.coverageable')
+            ->where('confirmed', 1)
+            ->when($this->companies, function ($query) {
+                $query->whereIn('id', $this->companies);
+            })
+            ->when($this->keywords, function ($query) {
+                $query->whereHas('segments.keywords', function ($query) {
+                    $query->whereIn('keywords.id', $this->keywords);
+                });
+            })
+            ->when($this->industries, function ($query) {
+                $query->whereHas('segments.industry', fn($query) => $query->whereIn('id', $this->industries));
+            })
+            ->when($this->segments, function ($query) {
+                $query->whereHas('segments', function ($query) {
+                    $query->whereIn('segments.id', $this->segments);
+                });
+            })
+            ->when($this->locations, fn($query) => $query->whereHas('locations',
+                fn($query) => $query->whereIn('city_id', $this->locations)))
+            ->when($this->coverages, function ($query) {
+                $query->whereHas('coverages', function ($query) {
+                    $query->whereIn('coverages.id', Coverage::getCoveragesInsideCoverages($this->coverages));
+                });
+            })
+            ->when($this->foundations, function ($query) {
+                Foundation::with('searchConditions')
+                    ->whereIn('id', $this->foundations)
+                    ->get()
+                    ->each(function ($foundation, $i) use ($query) {
+                        $rawConditions = '';
+
+                        $foundation->searchConditions
+                            ->each(function ($searchCondition) use (&$rawConditions) {
+                                if (!empty($rawConditions)) {
+                                    $rawConditions .= ' AND ';
+                                }
+
+                                $rawConditions .= '('.date('Y').' - foundation_year '.$searchCondition->condition.')';
+                            });
+
+                        if ($i === 0) {
+                            $query->whereRaw($rawConditions);
+                        } else {
+                            $query->orWhereRaw($rawConditions);
+                        }
                     });
-                })
-                ->when($this->industries, function ($query) {
-                    $query->whereHas('segments.industry', fn($query) => $query->whereIn('id', $this->industries));
-                })
-                ->when($this->segments, function ($query) {
-                    $query->whereHas('segments', function ($query) {
-                        $query->whereIn('segments.id', $this->segments);
+            })
+            ->when($this->company_types,
+                fn($query) => $query->whereIn('public', $this->company_types))
+            ->when($this->multinationals,
+                fn($query) => $query->whereIn('multinational', $this->multinationals))
+            ->when($this->employees, function ($query) {
+                Employee::with('searchConditions')
+                    ->whereIn('id', $this->employees)
+                    ->get()
+                    ->each(function ($employee, $i) use ($query) {
+                        $rawConditions = '';
+
+                        $employee->searchConditions
+                            ->each(function ($searchCondition) use (&$rawConditions) {
+                                if (!empty($rawConditions)) {
+                                    $rawConditions .= ' AND ';
+                                }
+
+                                $rawConditions .= '(employees '.$searchCondition->condition.')';
+                            });
+
+                        if ($i === 0) {
+                            $query->whereRaw($rawConditions);
+                        } else {
+                            $query->orWhereRaw($rawConditions);
+                        }
                     });
-                })
-                ->when($this->locations, fn($query) => $query->whereHas('locations',
-                    fn($query) => $query->whereIn('city_id', $this->locations)))
-                ->when($this->coverages, function ($query) {
-                    $query->whereHas('coverages', function ($query) {
-                        $query->whereIn('coverages.id', Coverage::getCoveragesInsideCoverages($this->coverages));
+            })
+            ->when($this->sales, function ($query) {
+                Sale::with('searchConditions')
+                    ->whereIn('id', $this->sales)
+                    ->get()
+                    ->each(function ($sale, $i) use ($query) {
+                        $rawConditions = '';
+
+                        $sale->searchConditions
+                            ->each(function ($searchCondition) use (&$rawConditions) {
+                                if (!empty($rawConditions)) {
+                                    $rawConditions .= ' AND ';
+                                }
+
+                                $rawConditions .= '(sales '.$searchCondition->condition.')';
+                            });
+
+                        if ($i === 0) {
+                            $query->whereRaw($rawConditions);
+                        } else {
+                            $query->orWhereRaw($rawConditions);
+                        }
                     });
-                })
-                ->when($this->foundations, function ($query) {
-                    Foundation::with('searchConditions')
-                        ->whereIn('id', $this->foundations)
-                        ->get()
-                        ->each(function ($foundation, $i) use ($query) {
-                            $rawConditions = '';
+            })
+            ->when($this->certifications, fn($query) => $query->whereHas('certifications',
+                fn($query) => $query->whereIn('certifications.id', $this->certifications)))
+            ->when($this->payments, fn($query) => $query->whereHas('payments',
+                fn($query) => $query->whereIn('payment_id', $this->payments)))
+            ->when($this->activities, fn($query) => $query->whereHas('activities',
+                fn($query) => $query->whereIn('activities.id', $this->activities)))
+            ->paginate(5);
 
-                            $foundation->searchConditions
-                                ->each(function ($searchCondition) use (&$rawConditions) {
-                                    if (!empty($rawConditions)) {
-                                        $rawConditions .= ' AND ';
-                                    }
+        $userRatings = Rating::whereIn('company_id', $suppliers->pluck('id'))
+            ->where('user_id', auth()->id())
+            ->get();
 
-                                    $rawConditions .= '('.date('Y').' - foundation_year '.$searchCondition->condition.')';
-                                });
-
-                            if ($i === 0) {
-                                $query->whereRaw($rawConditions);
-                            } else {
-                                $query->orWhereRaw($rawConditions);
-                            }
-                        });
-                })
-                ->when($this->company_types,
-                    fn($query) => $query->whereIn('public', $this->company_types))
-                ->when($this->multinationals,
-                    fn($query) => $query->whereIn('multinational', $this->multinationals))
-                ->when($this->employees, function ($query) {
-                    Employee::with('searchConditions')
-                        ->whereIn('id', $this->employees)
-                        ->get()
-                        ->each(function ($employee, $i) use ($query) {
-                            $rawConditions = '';
-
-                            $employee->searchConditions
-                                ->each(function ($searchCondition) use (&$rawConditions) {
-                                    if (!empty($rawConditions)) {
-                                        $rawConditions .= ' AND ';
-                                    }
-
-                                    $rawConditions .= '(employees '.$searchCondition->condition.')';
-                                });
-
-                            if ($i === 0) {
-                                $query->whereRaw($rawConditions);
-                            } else {
-                                $query->orWhereRaw($rawConditions);
-                            }
-                        });
-                })
-                ->when($this->sales, function ($query) {
-                    Sale::with('searchConditions')
-                        ->whereIn('id', $this->sales)
-                        ->get()
-                        ->each(function ($sale, $i) use ($query) {
-                            $rawConditions = '';
-
-                            $sale->searchConditions
-                                ->each(function ($searchCondition) use (&$rawConditions) {
-                                    if (!empty($rawConditions)) {
-                                        $rawConditions .= ' AND ';
-                                    }
-
-                                    $rawConditions .= '(sales '.$searchCondition->condition.')';
-                                });
-
-                            if ($i === 0) {
-                                $query->whereRaw($rawConditions);
-                            } else {
-                                $query->orWhereRaw($rawConditions);
-                            }
-                        });
-                })
-                ->when($this->certifications, fn($query) => $query->whereHas('certifications',
-                    fn($query) => $query->whereIn('certifications.id', $this->certifications)))
-                ->when($this->payments, fn($query) => $query->whereHas('payments',
-                    fn($query) => $query->whereIn('payment_id', $this->payments)))
-                ->when($this->activities, fn($query) => $query->whereHas('activities',
-                    fn($query) => $query->whereIn('activities.id', $this->activities)))
-                ->paginate(5)
-        ]);
+        return view('livewire.buyer-home-table', compact('suppliers', 'userRatings'));
     }
 }

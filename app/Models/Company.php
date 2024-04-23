@@ -134,9 +134,9 @@ class Company extends Model
         return $query;
     }
 
-    public function ratings(): BelongsToMany
+    public function ratings(): HasMany
     {
-        return $this->belongsToMany(User::class, 'ratings')->withPivot('rating');
+        return $this->hasMany(Rating::class);
     }
 
     /**
@@ -144,8 +144,7 @@ class Company extends Model
      */
     public function getRating(): int|float
     {
-        $ratings = Rating::where('company_id', $this->id)
-            ->get();
+        $ratings = $this->ratings();
 
         $totalCompanyRating = 0;
         $ratings->each(function ($rating) use (&$totalCompanyRating) {

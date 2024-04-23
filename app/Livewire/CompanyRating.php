@@ -2,17 +2,22 @@
 
 namespace App\Livewire;
 
+use App\Models\Company;
 use App\Models\Rating;
-use App\Models\User;
-use Livewire\Attributes\On;
 use Livewire\Component;
 
 class CompanyRating extends Component
 {
+    public $userRating = null;
     public $company;
 
-    public function mount($company): void
+    public function mount(Company $company, $userRatings = null): void
     {
+        if(isset($userRatings)) {
+            $userRating = $userRatings->where('company_id', $company->id)->first();
+            $this->userRating = $userRating?->rating;
+        }
+
         $this->company = $company;
     }
 
@@ -26,14 +31,11 @@ class CompanyRating extends Component
 
     public function render()
     {
-        $userRating = Rating::where('company_id', $this->company->id)
-            ->where('user_id', auth()->id())
-            ->value('rating');
-        $stars = $userRating ?? $this->company->getRating();
-        $starColor = isset($userRating) ? '#2684FC' : '#FFA41C';
-        $starBorderColor = isset($userRating) ? 'blue' : '#E5944D';
+        $stars = $this->userRating ?? $this->company->getRating();
+        $starColor = isset($this->userRating) ? '#2684FC' : '#FFA41C';
+        $starBorderColor = isset($this->userRating) ? 'blue' : '#E5944D';
 
-        return view('livewire.company-rating', compact('userRating', 'stars', 'starColor', 'starBorderColor'));
+        return view('livewire.company-rating', compact('stars', 'starColor', 'starBorderColor'));
     }
 
 }

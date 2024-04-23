@@ -16,7 +16,7 @@
             <div
                 class="relative rounded-md focus-within:ring-indigo-500 focus:ring-indigo-500 shadow-sm">
                 <div class="absolute left-0 max-w-xs w-full max-h-60 mt-2 z-10 origin-top-right overflow-auto bg-white rounded-md shadow-md outline-none">
-                    <ul class="divide-y divide-gray-100" wire:click.away="clearSuggestions()" wire:click>
+                    <ul class="divide-y divide-gray-100">
                         @foreach($suggestions as $suggestion)
                             <li class="flex items-center cursor-default justify-between gap-2 w-full px-3 py-2 text-sm text-gray-600 hover:bg-cyan-500/10 hover:text-gray-900">
                                 <a href="#"

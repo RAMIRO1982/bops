@@ -12,6 +12,9 @@ use Rennokki\QueryCache\Traits\QueryCacheable;
 class Rating extends Model
 {
     use HasFactory;
+    use QueryCacheable;
+    use HasBelongsToManyEvents;
+    use HasRelationshipObservables;
 
     protected $fillable = [
         'user_id', 'company_id', 'rating',
@@ -43,4 +46,13 @@ class Rating extends Model
         return $this->belongsTo(User::class);
     }
 
+    /**
+     * The cache driver to be used.
+     *
+     * @return string
+     */
+    protected function cacheDriverValue(): string
+    {
+        return env('CACHE_DRIVER', 'file');
+    }
 }

@@ -54,7 +54,7 @@
                         </ul>
                     </td>
                     <td class="px-3 py-3">
-                        <livewire:company-rating :company="$supplier" wire:key="{{ $supplier->id }}"/>
+                        <livewire:company-rating :userRatings="$userRatings" :company="$supplier" wire:key="{{ $supplier->id }}"/>
                     </td>
                 </tr>
             @empty
