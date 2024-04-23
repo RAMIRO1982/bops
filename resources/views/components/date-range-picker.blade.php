@@ -43,7 +43,3 @@
         <input type="text" x-ref="picker" class="w-full rounded-md border pl-10 pr-3 text-sm text-gray-500 font-medium border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm h-9">
     </div>
 </div>
-@push('js')
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
-@endpush

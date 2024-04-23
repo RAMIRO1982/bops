@@ -56,7 +56,13 @@ import tippy from "tippy.js";
 import 'tippy.js/dist/tippy.css';
 window.tippy = tippy;
 
+// Datepicker
+import datepicker from 'daterangepicker';
+window.datepicker = datepicker;
+
 document.addEventListener('alpine:init', () => {
+    window.currentDate = moment();
+
     // Magic: $tooltip
     Alpine.magic('tooltip', el => message => {
         let instance = tippy(el, {content: message, trigger: 'manual'})
@@ -75,3 +81,4 @@ document.addEventListener('alpine:init', () => {
         tippy(el, {content: expression})
     })
 })
+
