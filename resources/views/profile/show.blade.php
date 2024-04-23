@@ -22,7 +22,7 @@
             @endif
 
             <div class="mt-10 sm:mt-0">
-                @livewire('profile-company')
+                <livewire:profile-company lazy />
             </div>
 
             <x-section-border />
