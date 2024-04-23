@@ -61,8 +61,6 @@ import datepicker from 'daterangepicker';
 window.datepicker = datepicker;
 
 document.addEventListener('alpine:init', () => {
-    window.currentDate = moment();
-
     // Magic: $tooltip
     Alpine.magic('tooltip', el => message => {
         let instance = tippy(el, {content: message, trigger: 'manual'})
