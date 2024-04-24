@@ -20,6 +20,8 @@ class BuyerCommunitySuggestionForm extends Form
     #[Rule(['required', 'email'])]
     public $email;
 
+    public $known;
+
     #[Rule('nullable', 'url')]
     public $website;
     public $description;
@@ -43,14 +45,17 @@ class BuyerCommunitySuggestionForm extends Form
             'company' => $this->company,
             'phone' => $this->phone,
             'email' => $this->email,
+            'known' => $this->known,
             'website' => $this->website,
             'description' => $this->description,
+
         ]);
 
         $this->company = '';
         $this->phone = '';
         $this->email = '';
         $this->website = '';
+        $this->known = '';
         $this->description = '';
     }
 }

@@ -11,7 +11,7 @@
             <div class="flex">
                 <div class="w-1/2 mr-4">
                     <x-label for="company" value="{{ __('Company') }}" required="true"/>
-                    <x-input id="company" name="company" wire:model.blur="form.company" autocomplete="off"
+                    <x-input id="company" name="company" wire:model="form.company" autocomplete="off"
                              class="block mt-1 w-full"/>
                     <div>
                         @error('form.company') <span class="text-red-500">{{ $message }}</span> @enderror
@@ -19,7 +19,7 @@
                 </div>
                 <div class="w-1/2">
                     <x-label for="phone" value="{{ __('Phone') }}" required="true"/>
-                    <x-input id="phone" name="phone" wire:model.blur="form.phone" autocomplete="off"
+                    <x-input id="phone" name="phone" wire:model="form.phone" autocomplete="off"
                              class="block mt-1 w-full"/>
                     <div>
                         @error('form.phone') <span class="text-red-500">{{ $message }}</span> @enderror
@@ -29,14 +29,14 @@
             <div class="flex mt-6">
                 <div class="w-1/2 mr-4">
                     <x-label for="email" value="{{ __('Contact mail (company emails only)') }}" required="true"/>
-                    <x-input id="email" name="email" wire:model.blur="form.email" class="block mt-1 w-full"/>
+                    <x-input id="email" name="email" wire:model="form.email" class="block mt-1 w-full"/>
                     <div>
                         @error('form.email') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="w-1/2">
                     <x-label for="known" value="{{ __('How did you know it?') }}"/>
-                    <x-combo id="known" name="known" wire:model.blur="form.known"
+                    <x-combo id="known" name="known" wire:model="form.known"
                              class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1">
                         <option value="">{{ __('- Please choose an option -') }}</option>
                         @foreach(\App\Models\RequestSuggestion::getKnowTypes() as $value => $knowType))
@@ -51,7 +51,7 @@
             <div class="flex mt-6">
                 <div class="w-full">
                     <x-label for="website" value="{!! __('Website') !!}"/>
-                    <x-input id="website" name="website" wire:model.blur="form.website" class="block mt-1 w-full"/>
+                    <x-input id="website" name="website" wire:model="form.website" class="block mt-1 w-full"/>
                     <div>
                         @error('form.website') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
@@ -60,7 +60,7 @@
             <div class="flex mt-6">
                 <div class="w-full">
                     <x-label for="description" value="{{ __('Description') }}"/>
-                    <x-textarea id="description" name="description" wire:model.blur="form.description"
+                    <x-textarea id="description" name="description" wire:model="form.description"
                                 class="block mt-1 w-full" rows="2"/>
                     <div>
                         @error('form.description') <span class="text-danger">{{ $message }}</span> @enderror
