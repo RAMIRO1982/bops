@@ -29,12 +29,8 @@ class ProfileCompany extends Component
     public $coverages;
     public $products;
     public $clients;
-    public $businessChallenges;
-    public $purchasingChallenges;
-    public $salesChallenges;
     public $certifications;
     public $payments;
-    public $purchasingSegments;
 
     public function mount(): void
     {   $this->form->setCompany(auth()->user()->company);
@@ -84,33 +80,6 @@ class ProfileCompany extends Component
                 ];
             });
 
-//        $this->businessChallenges = Challenge::where('type', 'business')
-//            ->get()
-//            ->map(function ($challenge) {
-//                return [
-//                    'id' => $challenge->id,
-//                    'name' => $challenge->description,
-//                ];
-//            });
-//
-//        $this->purchasingChallenges = Challenge::where('type', 'purchasing')
-//            ->get()
-//            ->map(function ($challenge) {
-//                return [
-//                    'id' => $challenge->id,
-//                    'name' => $challenge->description,
-//                ];
-//            });
-//
-//        $this->salesChallenges = Challenge::where('type', 'sales')
-//            ->get()
-//            ->map(function ($challenge) {
-//                return [
-//                    'id' => $challenge->id,
-//                    'name' => $challenge->description,
-//                ];
-//            });
-
         $this->certifications = Certification::all();
 
         $this->payments = Payment::all()
@@ -120,8 +89,6 @@ class ProfileCompany extends Component
                     'name' => $payment->detail,
                 ];
             });
-
-        $this->purchasingSegments = Segment::orderBy('name')->get();
     }
 
     #[On('add-segments')]
@@ -202,42 +169,6 @@ class ProfileCompany extends Component
         $this->form->removeProducts();
     }
 
-    #[On('add-business_challenges')]
-    public function addBusinessChallenges($id): void
-    {
-        $this->form->addBusinessChallenge($id);
-    }
-
-    #[On('remove-business_challenges')]
-    public function removeBusinessChallenges(): void
-    {
-        $this->form->removeBusinessChallenges();
-    }
-
-    #[On('add-purchasing_challenges')]
-    public function addPurchasingChallenges($id): void
-    {
-        $this->form->addPurchasingChallenge($id);
-    }
-
-    #[On('remove-purchasing_challenges')]
-    public function removePurchasingChallenges(): void
-    {
-        $this->form->removePurchasingChallenges();
-    }
-
-    #[On('add-sales_challenges')]
-    public function addSalesChallenges($id): void
-    {
-        $this->form->addSalesChallenge($id);
-    }
-
-    #[On('remove-sales_challenges')]
-    public function removeSalesChallenges(): void
-    {
-        $this->form->removeSalesChallenges();
-    }
-
     #[On('add-certifications')]
     public function addCertifications($id): void
     {
@@ -262,24 +193,11 @@ class ProfileCompany extends Component
         $this->form->removePayments();
     }
 
-    #[On('add-purchasing-segments')]
-    public function addPurchasingSegments($id): void
-    {
-        $this->form->addPurchasingSegment($id);
-    }
-
-    #[On('remove-purchasing-segments')]
-    public function removePurchasingSegments(): void
-    {
-        $this->form->removePurchasingSegments();
-    }
-
     public function save(): void
     {
         $this->form->updateCompany();
         $this->dispatch('saved');
     }
-
     public function render()
     {
         return view('livewire.profile-company');

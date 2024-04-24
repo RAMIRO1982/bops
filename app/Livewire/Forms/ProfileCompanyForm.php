@@ -58,12 +58,8 @@ class ProfileCompanyForm extends Form
     public $coverages = [];
     public $products = [];
     public $clients = [];
-    public $business_challenges = [];
-    public $purchasing_challenges = [];
-    public $sales_challenges = [];
     public $certifications = [];
     public $payments = [];
-    public $purchasing_segments = [];
 
     public function setCompany($company): void
     {
@@ -88,12 +84,8 @@ class ProfileCompanyForm extends Form
         $this->coverages = $company->coverages->pluck('id')->toArray();
         $this->products = $company->products->pluck('id')->toArray();
         $this->clients = $company->clients->pluck('id')->toArray();
-//        $this->business_challenges = $company->businessChallenges->pluck('id')->toArray();
-//        $this->purchasing_challenges = $company->purchasingChallenges->pluck('id')->toArray();
-//        $this->sales_challenges = $company->salesChallenges->pluck('id')->toArray();
         $this->certifications = $company->certifications->pluck('id')->toArray();
         $this->payments = $company->payments->pluck('id')->toArray();
-        $this->purchasing_segments = auth()->user()->purchasingSegments->pluck('id')->toArray();
     }
 
     public function updateCompany(): void
@@ -158,24 +150,6 @@ class ProfileCompanyForm extends Form
             }
         }
 
-        foreach ($this->business_challenges as $challengeId) {
-            if (!$this->company->challenges()->where('challenge_id', $challengeId)->exists()) {
-                $this->company->challenges()->attach($challengeId);
-            }
-        }
-
-        foreach ($this->purchasing_challenges as $challengeId) {
-            if (!$this->company->challenges()->where('challenge_id', $challengeId)->exists()) {
-                $this->company->challenges()->attach($challengeId);
-            }
-        }
-
-        foreach ($this->sales_challenges as $challengeId) {
-            if (!$this->company->challenges()->where('challenge_id', $challengeId)->exists()) {
-                $this->company->challenges()->attach($challengeId);
-            }
-        }
-
         foreach ($this->certifications as $certificationId) {
             if (!$this->company->certifications()->where('certification_id', $certificationId)->exists()) {
                 $this->company->certifications()->attach($certificationId);
@@ -185,12 +159,6 @@ class ProfileCompanyForm extends Form
         foreach ($this->payments as $paymentId) {
             if (!$this->company->payments()->where('payment_id', $paymentId)->exists()) {
                 $this->company->payments()->attach($paymentId);
-            }
-        }
-
-        foreach ($this->purchasing_segments as $segmentId) {
-            if (!auth()->user()->purchasingSegments()->where('segment_id', $segmentId)->exists()) {
-                auth()->user()->purchasingSegments()->attach($segmentId);
             }
         }
     }
@@ -279,51 +247,6 @@ class ProfileCompanyForm extends Form
         $this->company->products()->detach();
     }
 
-    public function addBusinessChallenge($id): void
-    {
-        if (!$this->company->challenges()->where('challenge_id', $id)->exists()) {
-            $this->company->challenges()->attach($id);
-            $this->business_challenges = $this->company->businessChallenges()->pluck('challenges.id')->toArray();
-        }
-    }
-
-    public function removeBusinessChallenges(): void
-    {
-        $this->business_challenges = [];
-        $challenges = $this->company->businessChallenges()->pluck('challenges.id')->toArray();
-        $this->company->challenges()->wherePivotIn('challenge_id', $challenges)->detach();
-    }
-
-    public function addPurchasingChallenge($id): void
-    {
-        if (!$this->company->challenges()->where('challenge_id', $id)->exists()) {
-            $this->company->challenges()->attach($id);
-            $this->purchasing_challenges = $this->company->purchasingChallenges()->pluck('challenges.id')->toArray();
-        }
-    }
-
-    public function removePurchasingChallenges(): void
-    {
-        $this->purchasing_challenges = [];
-        $challenges = $this->company->purchasingChallenges()->pluck('challenges.id')->toArray();
-        $this->company->challenges()->wherePivotIn('challenge_id', $challenges)->detach();
-    }
-
-    public function addSalesChallenge($id): void
-    {
-        if (!$this->company->challenges()->where('challenge_id', $id)->exists()) {
-            $this->company->challenges()->attach($id);
-            $this->sales_challenges = $this->company->salesChallenges()->pluck('challenges.id')->toArray();
-        }
-    }
-
-    public function removeSalesChallenges(): void
-    {
-        $this->sales_challenges = [];
-        $challenges = $this->company->salesChallenges()->pluck('challenges.id')->toArray();
-        $this->company->challenges()->wherePivotIn('challenge_id', $challenges)->detach();
-    }
-
     public function addCertification($id): void
     {
         if (!$this->company->certifications()->where('certification_id', $id)->exists()) {
@@ -344,20 +267,6 @@ class ProfileCompanyForm extends Form
             $this->company->payments()->attach($id);
             $this->payments = $this->company->payments()->pluck('payments.id')->toArray();
         }
-    }
-
-    public function addPurchasingSegment($id): void
-    {
-        if (!auth()->user()->purchasingSegments()->where('segment_id', $id)->exists()) {
-            auth()->user()->purchasingSegments()->attach($id);
-            $this->purchasing_segments = auth()->user()->purchasingSegments->pluck('id')->toArray();
-        }
-    }
-
-    public function removePurchasingSegments(): void
-    {
-        $this->purchasing_segments = [];
-        auth()->user()->purchasingSegments()->detach();
     }
 
     public function removePayments(): void
