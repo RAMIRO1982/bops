@@ -7,7 +7,6 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Laravel\Fortify\Contracts\UpdatesUserProfileInformation;
-use Livewire\Attributes\On;
 
 class UpdateUserProfileInformation implements UpdatesUserProfileInformation
 {
@@ -68,19 +67,5 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
         ])->save();
 
         $user->sendEmailVerificationNotification();
-    }
-
-    #[On('add-purchasing-segments')]
-    public function addPurchasingSegments($id): void
-    {
-        if (!auth()->user()->purchasingSegments()->where('segment_id', $id)->exists()) {
-            auth()->user()->purchasingSegments()->attach($id);
-        }
-    }
-
-    #[On('remove-purchasing-segments')]
-    public function removePurchasingSegments(): void
-    {
-        auth()->user()->purchasingSegments()->detach();
     }
 }
