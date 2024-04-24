@@ -6,7 +6,7 @@
             <div class="flex">
                 <div class="w-full">
                     <x-label for="website" value="{{ __('Website') }}"/>
-                    <x-input id="website" type="text" name="website" wire:model.blur="form2.website" autofocus
+                    <x-input id="website" type="text" name="website" wire:model="form2.website" autofocus
                              autocomplete="off"  class="block mt-1 w-full"/>
                     <div>
                         @error('form2.website') <span class="text-red-500">{{ $message }}</span> @enderror
@@ -17,7 +17,7 @@
             <div class="flex mt-4">
                 <div class="w-1/2 mr-4">
                     <x-label for="industry" value="{{ __('Industry') }}" required="true"/>
-                    <x-combo id="industry" wire:model.blur="form2.industry" wire:change="updateSegments"
+                    <x-combo id="industry" wire:model="form2.industry" wire:change="updateSegments"
                               class="block mt-1 w-full">
                         <option value="">{{ __('- Please choose an option -') }}</option>
                         @foreach($industries as $industry)
@@ -48,7 +48,7 @@
                 </div>
                 <div class="w-1/2">
                     <x-label for="type_clients" value="{{ __('Type of Clients') }}" required="true"/>
-                    <x-combo id="type_clients" name="type_clients" wire:model.blur="form2.type_clients"
+                    <x-combo id="type_clients" name="type_clients" wire:model="form2.type_clients"
                              class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1"
                              >
                         <option value="">{{ __('- Please choose an option -') }}</option>
@@ -64,7 +64,7 @@
             <div class="flex mt-8">
                 <div class="w-1/2 mr-4">
                     <x-label for="foundation_year" value="{{ __('Foundation Year') }}"/>
-                    <x-input id="foundation_year" name="foundation_year" wire:model.blur="form2.foundation_year"
+                    <x-input id="foundation_year" name="foundation_year" wire:model="form2.foundation_year"
                              class="block mt-1 w-full" type="number" min="1500"/>
                     <div>
                         @error('form2.foundation_year') <span class="text-red-500">{{ $message }}</span> @enderror
@@ -72,7 +72,7 @@
                 </div>
                 <div class="w-1/2">
                     <x-label for="tax_id" value="{{ __('Tax ID') }}"/>
-                    <x-input id="tax_id" name="tax_id" wire:model.blur="form2.tax_id" class="block mt-1 w-full"
+                    <x-input id="tax_id" name="tax_id" wire:model="form2.tax_id" class="block mt-1 w-full"
                              />
                     <div>
                         @error('form2.tax_id') <span class="text-red-500">{{ $message }}</span> @enderror
@@ -83,7 +83,7 @@
                 <div class="w-full">
                     <x-label for="description" value="{{ __('Description') }}" required="true"/>
                     <x-textarea id="description" class="block mt-1 w-full" name="description"
-                                wire:model.blur="form2.description"
+                                wire:model="form2.description"
                                 rows="2" class="block mt-1 w-full" />
                     <div>
                         @error('form2.description') <span class="text-red-500">{{ $message }}</span> @enderror
@@ -101,7 +101,7 @@
                 {{ __('Next') }}
                 <div wire:loading wire:target="save">
                     <svg aria-hidden="true"
-                         class="inline w-5 h-5 text-gray-200 animate-spin dark:text-gray-600 fill-blue-600 ml-1"
+                         class="inline w-4 h-4 text-gray-200 animate-spin dark:text-gray-600 fill-blue-600 ml-1"
                          viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path
                             d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z"

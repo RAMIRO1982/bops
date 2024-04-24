@@ -6,7 +6,7 @@
             <div class="flex">
                 <div class="w-full">
                     <x-label for="catalog" value="{{ __('Catalog URL') }}"/>
-                    <x-input id="catalog" name="catalog" wire:model.blur="form4.catalog"
+                    <x-input id="catalog" name="catalog" wire:model="form4.catalog"
                              class="block mt-1 w-full"
                              />
                     <div>
@@ -35,7 +35,7 @@
                 <div class="w-full">
                     <x-label for="differential"
                              value="{{ __('Differential between the company and its competitors') }}"/>
-                    <x-textarea id="differential" name="differential" wire:model.blur="form4.differential"
+                    <x-textarea id="differential" name="differential" wire:model="form4.differential"
                                 class="block mt-1 w-full"  rows="4"/>
                     <div>
                         @error('form4.differential') <span class="text-red-500">{{ $message }}</span> @enderror
@@ -45,7 +45,7 @@
             <div class="flex mt-6">
                 <div class="w-full">
                     <x-label for="video_link" value="{{ __('Video URL') }}"/>
-                    <x-input id="video_link" name="video_link" wire:model.blur="form4.video_link"
+                    <x-input id="video_link" name="video_link" wire:model="form4.video_link"
                              class="block mt-1 w-full"
                              />
                     <div>
@@ -64,7 +64,7 @@
                 {{ __('Next') }}
                 <div wire:loading wire:target="save">
                     <svg aria-hidden="true"
-                         class="inline w-5 h-5 text-gray-200 animate-spin dark:text-gray-600 fill-blue-600 ml-1"
+                         class="inline w-4 h-4 text-gray-200 animate-spin dark:text-gray-600 fill-blue-600 ml-1"
                          viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path
                             d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z"
