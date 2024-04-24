@@ -10,7 +10,6 @@ use Livewire\Form;
 class CompanyRegistrationForm1 extends Form
 {
     public Company $company;
-
     public $purchasing_segments;
     public $sales_email;
     public $position_id;
@@ -65,7 +64,7 @@ class CompanyRegistrationForm1 extends Form
     {
         if (!auth()->user()->purchasingSegments()->where('segment_id', $id)->exists()) {
             auth()->user()->purchasingSegments()->attach($id);
-            $this->purchasing_segments = auth()->user()->purchasingSegments->pluck('id')->toArray();
+            $this->purchasing_segments = auth()->user()->purchasingSegments()->pluck('segment_id')->toArray();
         }
     }
 
