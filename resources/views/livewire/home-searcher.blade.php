@@ -1,5 +1,5 @@
 <div>
-    <form class="flex-1 w-48 md:w-52 mt-5 ml-3" autocomplete="off" x-data="{}">
+    <form class="flex-1 w-48 md:w-60 mt-5 ml-3" autocomplete="off" x-data="{}">
         <label for="default-search"
                class="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white">Search</label>
         <div class="relative">

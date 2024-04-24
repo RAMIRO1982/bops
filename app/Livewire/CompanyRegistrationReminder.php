@@ -45,6 +45,9 @@ class CompanyRegistrationReminder extends Component
         }
 
         $this->activeForm = $this->company->getActiveRegistrationForm();
+        if ($this->activeForm === null) {
+            $this->dispatch('notify', content: __('You have successfully completed the registration.'), type: 'success');
+        }
     }
     #[On('remind-me-later')]
     public function remindMeLater(): void
