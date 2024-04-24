@@ -18,6 +18,7 @@ use App\Models\Keyword;
 use App\Models\Need;
 use App\Models\Payment;
 use App\Models\Product;
+use App\Models\Rating;
 use App\Models\RequestSuggestion;
 use App\Models\Sale;
 use App\Models\Segment;
@@ -69,8 +70,10 @@ class CompanyTableSeeder extends Seeder
         $companies->each(function ($company, $i) use ($users, $cities, $supplierRequests) {
 
             $users->each(function ($user) use ($company) {
-                $company->ratings()->attach($user->id, [
+                Rating::create([
                     'rating' => rand(1, 5),
+                    'user_id' => $user->id,
+                    'company_id' => $company->id,
                 ]);
             });
 
