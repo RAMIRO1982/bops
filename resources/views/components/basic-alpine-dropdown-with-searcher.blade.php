@@ -7,7 +7,7 @@
 <div
     x-data="{
         query: '',
-        selected: @if($value)
+        selected: @if(isset($value, $value['id'], $value['name']))
             {
                 id: {{ $value['id'] }},
                 name: '{!! html_entity_decode($value['name']) !!}',
