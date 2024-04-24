@@ -215,47 +215,47 @@
                                 @endif
                                 <div class="flex flex-col py-2">
                                     <div class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Type of Clients') }}: <span
-                                            class="font-semibold text-black uppercase text-sm">{{ $company->type_clients }}</span>
+                                            class="font-semibold text-black text-sm">{{ $company->type_clients }}</span>
                                     </div>
                                 </div>
                                 @if(!empty($company->foundation_year))
                                     <div class="flex flex-col py-2">
                                         <div class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Foundation') }}: <span
-                                                class="font-semibold text-black uppercase text-sm">{{ $company->foundation_year }}</span>
+                                                class="font-semibold text-black text-sm">{{ $company->foundation_year }}</span>
                                         </div>
                                     </div>
                                 @endif
                                 @if(!empty($company->tax_id))
                                     <div class="flex flex-col py-2">
                                         <div class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Tax ID') }}: <span
-                                                class="font-semibold text-black uppercase text-sm">{{ $company->tax_id }}</span>
+                                                class="font-semibold text-black text-sm">{{ $company->tax_id }}</span>
                                         </div>
                                     </div>
                                 @endif
                                 @if(!empty($company->address))
                                     <div class="flex flex-col py-2">
-                                        <dt class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Address') }}:</dt>
-                                        <dd class="font-semibold uppercase text-sm">{{ $company->address }}</dd>
+                                        <dt class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Address') }}: <span
+                                                class="font-semibold text-black text-sm">{{ $company->address }}</span>
                                     </div>
                                 @endif
                                 @if(!empty($company->sales))
                                     <div class="flex flex-col py-2">
                                         <div class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Last year sales (USD)') }}:&nbsp;<span
-                                                class="font-semibold text-black uppercase text-sm">{{ $company->sales }}</span>
+                                                class="font-semibold text-black text-sm">{{ $company->sales }}</span>
                                         </div>
                                     </div>
                                 @endif
                                 @if(!empty($company->employees))
                                     <div class="flex flex-col py-2">
                                         <div class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Employees') }}: <span
-                                                class="font-semibold text-black uppercase text-sm">{{ $company->employees }}</span>
+                                                class="font-semibold text-black text-sm">{{ $company->employees }}</span>
                                         </div>
                                     </div>
                                 @endif
                                 <div class="flex flex-col py-2">
                                     <div class="flex flex-col py-2">
                                         <div class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Company Type') }}: <span
-                                                class="font-semibold text-black uppercase text-sm">{{ $company->public ? __('Public') : __('Private') }}</span>
+                                                class="font-semibold text-black text-sm">{{ $company->public ? __('Public') : __('Private') }}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -288,36 +288,36 @@
                                     </li>
                                 @endif
                                 @foreach($company->sellers as $seller)
-                                    <li class="mt-4 flex">
-                                        <a
-                                            class="group flex text-sm font-medium text-zinc-800 transition hover:text-teal-500 dark:text-zinc-200 dark:hover:text-teal-500"
-                                            href="mailto:{{ $seller->sales_email }}" title="{{ __('Sales email') }}">
-                                            <svg viewBox="0 0 24 24" aria-hidden="true"
-                                                 class="h-6 w-6 flex-none fill-zinc-500 transition group-hover:fill-teal-500">
-                                                <path fill-rule="evenodd"
-                                                      d="M6 5a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H6Zm.245 2.187a.75.75 0 0 0-.99 1.126l6.25 5.5a.75.75 0 0 0 .99 0l6.25-5.5a.75.75 0 0 0-.99-1.126L12 12.251 6.245 7.187Z"></path>
-                                            </svg>
-                                            <span class="ml-4">{{ $seller->sales_email }}</span>
-                                        </a>
-                                    </li>
-                                @endforeach
-                                @foreach($company->sellers as $seller)
-                                    <li class="mt-4 flex">
-                                        <a
-                                            class="group flex text-sm font-medium text-zinc-800 transition hover:text-teal-500 dark:text-zinc-200 dark:hover:text-teal-500"
-                                            href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $seller->whatsapp) }}" target="_blank">
-                                            <svg viewBox="0 0 16 16" aria-hidden="true"
-                                                 class="h-6 w-6 flex-none fill-zinc-500 transition group-hover:fill-teal-500">
-                                                <path
-                                                    d="M11.42 9.49c-.19-.09-1.1-.54-1.27-.61s-.29-.09-.42.1-.48.6-.59.73-.21.14-.4 0a5.13 5.13 0 0 1-1.49-.92 5.25 5.25 0 0 1-1-1.29c-.11-.18 0-.28.08-.38s.18-.21.28-.32a1.39 1.39 0 0 0 .18-.31.38.38 0 0 0 0-.33c0-.09-.42-1-.58-1.37s-.3-.32-.41-.32h-.4a.72.72 0 0 0-.5.23 2.1 2.1 0 0 0-.65 1.55A3.59 3.59 0 0 0 5 8.2 8.32 8.32 0 0 0 8.19 11c.44.19.78.3 1.05.39a2.53 2.53 0 0 0 1.17.07 1.93 1.93 0 0 0 1.26-.88 1.67 1.67 0 0 0 .11-.88c-.05-.07-.17-.12-.36-.21z"/>
-                                                <path
-                                                    d="M13.29 2.68A7.36 7.36 0 0 0 8 .5a7.44 7.44 0 0 0-6.41 11.15l-1 3.85 3.94-1a7.4 7.4 0 0 0 3.55.9H8a7.44 7.44 0 0 0 5.29-12.72zM8 14.12a6.12 6.12 0 0 1-3.15-.87l-.22-.13-2.34.61.62-2.28-.14-.23a6.18 6.18 0 0 1 9.6-7.65 6.12 6.12 0 0 1 1.81 4.37A6.19 6.19 0 0 1 8 14.12z"/>
-                                            </svg>
-                                            <span class="ml-4">{{ $seller->whatsapp }}</span>
-                                        </a>
-                                    </li>
-                                @endforeach
-                                @foreach($company->sellers as $seller)
+                                    @if(!empty($seller->sales_email))
+                                        <li class="mt-4 flex">
+                                            <a
+                                                class="group flex text-sm font-medium text-zinc-800 transition hover:text-teal-500 dark:text-zinc-200 dark:hover:text-teal-500"
+                                                href="mailto:{{ $seller->sales_email }}" title="{{ __('Sales email') }}">
+                                                <svg viewBox="0 0 24 24" aria-hidden="true"
+                                                     class="h-6 w-6 flex-none fill-zinc-500 transition group-hover:fill-teal-500">
+                                                    <path fill-rule="evenodd"
+                                                          d="M6 5a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H6Zm.245 2.187a.75.75 0 0 0-.99 1.126l6.25 5.5a.75.75 0 0 0 .99 0l6.25-5.5a.75.75 0 0 0-.99-1.126L12 12.251 6.245 7.187Z"></path>
+                                                </svg>
+                                                <span class="ml-4">{{ $seller->sales_email }}</span>
+                                            </a>
+                                        </li>
+                                    @endif
+                                    @if(!empty($seller->whatsapp))
+                                        <li class="mt-4 flex">
+                                            <a
+                                                class="group flex text-sm font-medium text-zinc-800 transition hover:text-teal-500 dark:text-zinc-200 dark:hover:text-teal-500"
+                                                href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $seller->whatsapp) }}" target="_blank">
+                                                <svg viewBox="0 0 16 16" aria-hidden="true"
+                                                     class="h-6 w-6 flex-none fill-zinc-500 transition group-hover:fill-teal-500">
+                                                    <path
+                                                        d="M11.42 9.49c-.19-.09-1.1-.54-1.27-.61s-.29-.09-.42.1-.48.6-.59.73-.21.14-.4 0a5.13 5.13 0 0 1-1.49-.92 5.25 5.25 0 0 1-1-1.29c-.11-.18 0-.28.08-.38s.18-.21.28-.32a1.39 1.39 0 0 0 .18-.31.38.38 0 0 0 0-.33c0-.09-.42-1-.58-1.37s-.3-.32-.41-.32h-.4a.72.72 0 0 0-.5.23 2.1 2.1 0 0 0-.65 1.55A3.59 3.59 0 0 0 5 8.2 8.32 8.32 0 0 0 8.19 11c.44.19.78.3 1.05.39a2.53 2.53 0 0 0 1.17.07 1.93 1.93 0 0 0 1.26-.88 1.67 1.67 0 0 0 .11-.88c-.05-.07-.17-.12-.36-.21z"/>
+                                                    <path
+                                                        d="M13.29 2.68A7.36 7.36 0 0 0 8 .5a7.44 7.44 0 0 0-6.41 11.15l-1 3.85 3.94-1a7.4 7.4 0 0 0 3.55.9H8a7.44 7.44 0 0 0 5.29-12.72zM8 14.12a6.12 6.12 0 0 1-3.15-.87l-.22-.13-2.34.61.62-2.28-.14-.23a6.18 6.18 0 0 1 9.6-7.65 6.12 6.12 0 0 1 1.81 4.37A6.19 6.19 0 0 1 8 14.12z"/>
+                                                </svg>
+                                                <span class="ml-4">{{ $seller->whatsapp }}</span>
+                                            </a>
+                                        </li>
+                                    @endif
                                     @if(!empty($seller->phone))
                                         <li class="mt-4 flex">
                                             <a
