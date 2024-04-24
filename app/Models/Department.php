@@ -2,51 +2,20 @@
 
 namespace App\Models;
 
-use Chelout\RelationshipEvents\Concerns\HasBelongsToManyEvents;
-use Chelout\RelationshipEvents\Traits\HasRelationshipObservables;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Rennokki\QueryCache\Traits\QueryCacheable;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Department extends Model
 {
     use HasFactory;
-    use QueryCacheable;
-    use HasBelongsToManyEvents;
-    use HasRelationshipObservables;
 
     protected $fillable = [
         'name',
     ];
 
-    /**
-     * Specify the amount of time to cache queries.
-     * Do not specify or set it to null to disable caching.
-     *
-     * @var int|\DateTime
-     */
-    public int|\DateTime $cacheFor = 3600;
-
-    /**
-     * Invalidate the cache automatically
-     * upon update in the database.
-     *
-     * @var bool
-     */
-    protected static bool $flushCacheOnUpdate = true;
-
-    public function users()
+    public function users(): HasMany
     {
         return $this->hasMany(User::class);
-    }
-
-    /**
-     * The cache driver to be used.
-     *
-     * @return string
-     */
-    protected function cacheDriverValue(): string
-    {
-        return env('CACHE_DRIVER', 'file');
     }
 }
