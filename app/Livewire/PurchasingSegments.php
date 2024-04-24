@@ -24,7 +24,7 @@ class PurchasingSegments extends Component
     public function render()
     {
         $segments = \App\Models\Segment::orderBy('name')->get();
-        $purchasingSegments = \DB::table('segment_user')->where('user_id', auth()->id())->get()->pluck('id')->toArray();
+        $purchasingSegments = \DB::table('segment_user')->where('user_id', auth()->id())->get()->pluck('segment_id')->toArray();
         return view('livewire.purchasing-segments', compact('segments', 'purchasingSegments'));
     }
 }
