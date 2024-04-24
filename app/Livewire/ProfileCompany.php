@@ -23,7 +23,7 @@ class ProfileCompany extends Component
 
     public ProfileCompanyForm $form;
     public $industries;
-    public $segments;
+    public $segments = [];
     public $activities;
     public $locations;
     public $coverages;

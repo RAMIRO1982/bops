@@ -31,7 +31,7 @@
 
             <div class="col-span-3">
                 <x-label for="industry" value="{{ __('Industry') }}" />
-                <x-combo id="industry" wire:model.blur="form.industry" wire:change="updateSegments"
+                <x-combo id="industry" wire:model="form.industry" wire:change="updateSegments"
                     class="block mt-1 w-full" autocomplete="off"
                     :disabled="auth()->id() !== auth()->user()->company->user_id"
                     @class(['mt-1', 'block', 'w-full', 'bg-gray-200' => auth()->id() !== auth()->user()->company->user_id])
