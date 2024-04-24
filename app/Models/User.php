@@ -3,8 +3,6 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Chelout\RelationshipEvents\Concerns\HasBelongsToManyEvents;
-use Chelout\RelationshipEvents\Traits\HasRelationshipObservables;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -17,7 +15,6 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Jetstream\HasProfilePhoto;
 use Laravel\Sanctum\HasApiTokens;
 use Ramsey\Collection\Collection;
-use Rennokki\QueryCache\Traits\QueryCacheable;
 
 class User extends Authenticatable implements FilamentUser
 {
@@ -26,9 +23,6 @@ class User extends Authenticatable implements FilamentUser
     use HasProfilePhoto;
     use Notifiable;
     use TwoFactorAuthenticatable;
-    use QueryCacheable;
-    use HasBelongsToManyEvents;
-    use HasRelationshipObservables;
 
     /**
      * The attributes that are mass assignable.
@@ -81,22 +75,6 @@ class User extends Authenticatable implements FilamentUser
     protected $appends = [
         'profile_photo_url',
     ];
-
-    /**
-     * Specify the amount of time to cache queries.
-     * Do not specify or set it to null to disable caching.
-     *
-     * @var int|\DateTime
-     */
-    public int|\DateTime $cacheFor = 3600;
-
-    /**
-     * Invalidate the cache automatically
-     * upon update in the database.
-     *
-     * @var bool
-     */
-    protected static bool $flushCacheOnUpdate = true;
 
     public function supplierRequests(): HasMany
     {
@@ -179,15 +157,5 @@ class User extends Authenticatable implements FilamentUser
     public function isSupplier(): bool
     {
         return $this->need->type == 'seller';
-    }
-
-    /**
-     * The cache driver to be used.
-     *
-     * @return string
-     */
-    protected function cacheDriverValue(): string
-    {
-        return env('CACHE_DRIVER', 'file');
     }
 }
