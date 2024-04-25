@@ -28,7 +28,7 @@
             </div>
             <div class="flex mt-6">
                 <div class="w-1/2 mr-4">
-                    <x-label for="email" value="{{ __('Contact mail (company emails only)') }}" required="true"/>
+                    <x-label for="email" value="{{ __('Contact mail') }}" required="true" help="{{ __('You must enter your corporate email') }}"/>
                     <x-input id="email" name="email" wire:model.blur="form.email" class="block mt-1 w-full"/>
                     <div>
                         @error('form.email') <span class="text-red-500">{{ $message }}</span> @enderror

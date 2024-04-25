@@ -17,7 +17,7 @@
                     </div>
                 </div>
                 <div class="w-1/2">
-                    <x-label for="coverages" value="{{ __('Coverage: cities where required') }}" required="true"/>
+                    <x-label for="coverages" value="{{ __('Coverage') }}" required="true" help="{{ __('You must enter the cities where required') }}"/>
                     <x-livewire-combobox-multiple :options="$coverages" :selected="$form->coverages" name="coverages"/>
                     <div>
                         @error('form.coverages') <span class="text-red-500">{{ $message }}</span> @enderror
@@ -26,7 +26,7 @@
             </div>
             <div class="flex mt-8">
                 <div class="w-1/2 mr-4">
-                    <x-label for="purchase_email" value="{{ __('Contact mail (company emails only)') }}"
+                    <x-label for="purchase_email" value="{{ __('Contact mail') }}" help="{{ __('You must enter your corporate email') }}"
                              required="true"/>
                     <x-input type="email" id="purchase_email" name="purchase_email"
                              wire:model.blur="form.purchase_email" class="block mt-1 w-full"/>

@@ -10,7 +10,6 @@
     "Segment": "Segmento",
     "Segments": "Segmentos",
     "Location": "Ubicación",
-    "Coverage": "Cobertura",
     "Activity": "Actividad",
     "Company Type": "Tipo de empresa",
     "Multinational": "Multinacional",
@@ -98,7 +97,7 @@
     "Last Month": "El mes pasado",
     "Custom Range": "Rango personalizado",
     "No results found.": "No se encontraron resultados.",
-    "Contact mail (company emails only)": "Email (solo correos corporativos)",
+    "Contact mail": "Email",
     "Supplier Suggestion": "Recomdación de proveedor",
     "Send Suggestion": "Enviar",
     "Cancel": "Cancelar",
@@ -119,7 +118,8 @@
     "Locations": "Ubicaciones",
     "Clients Type": "Tipo de clientes",
     "Required products or services": "Productos o servicios requeridos",
-    "Coverage: cities where required": "Cobertura: ciudades donde se requiere",
+    "Coverage": "Cobertura",
+    "You must enter the cities where required": "Debes ingresar las ciudades donde se requiere",
     "Supplier segment": "Segmento de proveedor",
     "The supplier's activity": "La actividad del proveedor",
     "Tell us who will be able to see the request": "Dinos quién podrá ver la solicitud",
@@ -169,5 +169,7 @@
     "Remove filter": "Quitar filtro",
     "You must enter your personal email": "Debes ingresar tu correo personal",
     "You must enter your corporate email": "Debes ingresar tu correo corporativo",
-    "in" : "en"
+    "in" : "en",
+    "Request details": "Detalles de la solicitud",
+    "Update your account's company information.": "Actualiza la información de la empresa de tu cuenta."
 }
