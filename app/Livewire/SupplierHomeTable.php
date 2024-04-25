@@ -5,11 +5,13 @@ namespace App\Livewire;
 use App\Models\Coverage;
 use Livewire\Attributes\On;
 use Livewire\Component;
+use Livewire\WithoutUrlPagination;
 use Livewire\WithPagination;
 
 class SupplierHomeTable extends Component
 {
     use WithPagination;
+    use WithoutUrlPagination;
 
     public array $companies = [];
     public array $industries = [];
