@@ -13,7 +13,7 @@ class SupplierRequestObserver
     {
         $users = User::where('id', '!=', \Auth::id())
             ->whereHas('need', function ($need) {
-                $need->where('type', 'buyer');
+                $need->where('type', 'seller');
             })->get();
 
         if($supplierRequest->related_suppliers == 1) {

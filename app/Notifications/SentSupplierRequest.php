@@ -20,7 +20,7 @@ class SentSupplierRequest extends Notification
      */
     public function __construct(SupplierRequest $supplierRequest)
     {
-        $this->supplierRequest = $supplierRequest;
+        $this->supplierRequest = $supplierRequest->load('user', 'coverages', 'segments', 'activities');
     }
 
     /**
@@ -30,8 +30,7 @@ class SentSupplierRequest extends Notification
      */
     public function via(object $notifiable): array
     {
-//        return ['mail', 'database'];
-        return ['database'];
+        return ['mail', 'database'];
     }
 
     /**
@@ -39,12 +38,19 @@ class SentSupplierRequest extends Notification
      */
     public function toMail(object $notifiable): MailMessage
     {
-        return (new MailMessage)
-            ->line('Your supplier request has been sent.')
-            ->with(new HtmlString('<b>Segment:</b> '.$this->supplierRequest->segment->name))
-            ->with(new HtmlString('<b>Phone:</b> '.$this->supplierRequest->phone))
-            ->with(new HtmlString('<b>Description:</b> '.$this->supplierRequest->description))
-            ->line('Thank you for using Bops!');
+        $mailMessage = (new MailMessage())
+            ->greeting(__('Hello').' '.$notifiable->name.'!')
+            ->line(__('A buyer has published a supplier request and you may be interested in it.'))
+            ->with(new HtmlString("<b>".__('Required products or services').":</b> ".$this->supplierRequest->required_product));
+
+        if(!empty($this->supplierRequest->request_type) && isset(\App\Models\SupplierRequest::REQUEST_TYPE[$this->supplierRequest->request_type])) {
+            $mailMessage->with(new HtmlString("<b>".__('Request Type').":</b> ".__(SupplierRequest::REQUEST_TYPE[$this->supplierRequest->request_type])));
+        }
+
+        return $mailMessage
+            ->with(new HtmlString("<b>".__('Description').":</b> ".$this->supplierRequest->description))
+            ->action(__('Go to Bops'), env('APP_URL'))
+            ->line(__('Thank you for using Bops!'));
     }
 
     /**

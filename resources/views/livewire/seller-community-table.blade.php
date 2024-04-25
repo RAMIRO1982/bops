@@ -32,15 +32,7 @@
                 <p class="text-gray-800 font-medium mt-4">
                     {{ $supplierRequest->required_product }}
                     @if($supplierRequest->coverages->count() > 0)
-                        {{ __('in') }}
-                        @php
-                            $supplierRequest->coverages->each(function ($coverage, $key) {
-                                if ($key > 0) {
-                                    echo ', ';
-                                }
-                                echo $coverage->getCustomName();
-                            });
-                        @endphp
+                        {{ __('in').' '.implode(', ', $supplierRequest->coverages->map(fn ($coverage) => $coverage->getCustomName())->toArray()) }}
                     @endif
                 </p>
                 <p class="text-gray-700 mt-2">
