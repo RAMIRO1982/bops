@@ -171,5 +171,7 @@
     "You must enter your corporate email": "Debes ingresar tu correo corporativo",
     "in" : "en",
     "Request details": "Detalles de la solicitud",
-    "Update your account's company information.": "Actualiza la información de la empresa de tu cuenta."
+    "Update your account's company information.": "Actualiza la información de la empresa de tu cuenta.",
+    "Your application was sent successfully.": "Tu solicitud fue enviada exitosamente.",
+    "Apply to the request": "Aplicar a la solicitud"
 }

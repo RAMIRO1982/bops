@@ -2,7 +2,7 @@
 
 namespace App\Livewire;
 
-use App\Livewire\Forms\BuyerCommunitySuggestionForm;
+use App\Livewire\Forms\SupplierSuggestionForm;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -11,7 +11,7 @@ class SellerCommunitySuggestion extends Component
     public $supplierRequest;
     public $showModal = false;
 
-    public BuyerCommunitySuggestionForm $form;
+    public SupplierSuggestionForm $form;
 
     public function mount(): void
     {
@@ -22,7 +22,7 @@ class SellerCommunitySuggestion extends Component
     {
         $this->form->save();
         $this->showModal = false;
-        $this->dispatch('notify', content: __('Your suggestion has been sent successfully.'), type: 'success');
+        $this->dispatch('notify', content: __('Your application was sent successfully.'), type: 'success');
     }
 
     #[On('show-supplier-request-modal')]

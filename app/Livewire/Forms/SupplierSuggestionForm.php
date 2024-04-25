@@ -7,7 +7,7 @@ use App\Models\SupplierRequest;
 use Livewire\Attributes\Rule;
 use Livewire\Form;
 
-class BuyerCommunitySuggestionForm extends Form
+class SupplierSuggestionForm extends Form
 {
     public $supplierRequest;
 

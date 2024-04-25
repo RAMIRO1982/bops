@@ -11,6 +11,7 @@
                 <th scope="col" class="px-6 py-3">{{ __('Coverage') }}</th>
                 <th scope="col" class="px-6 py-3">{{ __('Activity') }}</th>
                 <th scope="col" class="px-6 py-3">{{ __('Request Type') }}</th>
+                <th scope="col" class="w-full md:w-14"></th>
             </tr>
             </thead>
             <tbody>
@@ -22,7 +23,8 @@
                         <a href="{{ route('company.show', $supplierRequest->user->company_id) }}"
                            class="inline-flex items-center justify-center p-5 text-base font-medium text-gray-500 rounded-lg bg-transparent hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:bg-gray-800 dark:hover:bg-gray-700 dark:hover:text-white">
                             @if($supplierRequest->user->company->logo)
-                                <img src="{{ Storage::disk('s3')->url($supplierRequest->user->company->logo)  }}" alt="logo" class="w-10 h-10 me-3"/>
+                                <img src="{{ Storage::disk('s3')->url($supplierRequest->user->company->logo)  }}"
+                                     alt="logo" class="w-10 h-10 me-3"/>
                             @endif
                             <span class="w-full">{{ $supplierRequest->user->company->name }}</span>
                         </a>
@@ -54,6 +56,9 @@
                         @if(!empty($supplierRequest->request_type) && isset(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type]))
                             {{ __(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type]) }}
                         @endif
+                    </td>
+                    <td class="px-0 py-3">
+                        <livewire:supplier-home-suggestion :supplierRequest="$supplierRequest" :key="$supplierRequest->id" />
                     </td>
                 </tr>
             @empty
