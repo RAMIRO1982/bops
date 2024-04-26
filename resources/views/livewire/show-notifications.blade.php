@@ -1,5 +1,5 @@
 <div>
-    <button class="inline-block relative w-10 h-10" title="{{ __('Active Notifications') }}" wire:click="openModal">
+    <button class="inline-block relative w-10 h-10" wire:click="openModal" x-data="{}" x-tooltip="{{ __('Active notifications') }}">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-700" fill="none"
              viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
