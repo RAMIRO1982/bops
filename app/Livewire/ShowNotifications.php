@@ -31,14 +31,6 @@ class ShowNotifications extends Component
         $this->showModal = false;
     }
 
-    public function markAsRead(): void
-    {
-        if (\Auth::check()) {
-            \Auth::user()->unreadNotifications()->where('type',
-                SentSupplierRequest::class)->update(['read_at' => now()]);
-        }
-    }
-
     public function delete($id): void
     {
         if (\Auth::check()) {

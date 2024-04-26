@@ -15,7 +15,7 @@ class SupplierRequestSuggestions extends Component
     public $showModal = false;
     public $suggestionCount = 0;
 
-    public function mount($supplierRequest)
+    public function mount($supplierRequest): void
     {
         $this->suggestionCount = $supplierRequest->suggestions_count;
 
