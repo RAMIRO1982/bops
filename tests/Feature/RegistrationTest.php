@@ -110,4 +110,11 @@ class RegistrationTest extends TestCase
         $this->assertAuthenticated();
         $response->assertRedirect(RouteServiceProvider::HOME);
     }
+
+    public function test_registration_has_helper_message_to_user_personal_email(): void
+    {
+        $this->get('/register')
+            ->assertSee(__('You must enter your personal email'));
+    }
+
 }
