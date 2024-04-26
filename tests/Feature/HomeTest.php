@@ -83,5 +83,5 @@ test('When sellers are logged, they should see buttons to see request details an
         $this->actingAs($user);
 
         $this->get('/')
-            ->assertSee(__('Request details'));
+            ->assertSee(__('Apply'));
     });
