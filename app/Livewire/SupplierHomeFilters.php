@@ -12,12 +12,12 @@ use Livewire\Component;
 
 class SupplierHomeFilters extends Component
 {
-    public $industries;
-    public $segments;
+    public $industries = [];
+    public $segments = [];
     public $selectedIndustries = [];
-    public $locations;
-    public $coverages;
-    public $activities;
+    public $locations = [];
+    public $coverages = [];
+    public $activities = [];
 
     public function mount(): void
     {

@@ -17,17 +17,17 @@ use Livewire\Component;
 
 class BuyerHomeFilters extends Component
 {
-    public $industries;
-    public $segments;
+    public $industries = [];
+    public $segments = [];
     public $selectedIndustries = [];
-    public $locations;
-    public $coverages;
-    public $foundations;
-    public $employees;
-    public $certifications;
-    public $payments;
-    public $sales;
-    public $activities;
+    public $locations = [];
+    public $coverages = [];
+    public $foundations = [];
+    public $employees = [];
+    public $certifications = [];
+    public $payments = [];
+    public $sales = [];
+    public $activities = [];
 
     public function mount(): void
     {
@@ -58,8 +58,8 @@ class BuyerHomeFilters extends Component
                 $this->selectedIndustries[] = $id;
 
                 $segments = Segment::when($this->selectedIndustries, function ($query) {
-                    $query->whereIn('industry_id', $this->selectedIndustries);
-                })
+                        $query->whereIn('industry_id', $this->selectedIndustries);
+                    })
                     ->orderBy('name')
                     ->get();
 
