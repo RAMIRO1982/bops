@@ -11,7 +11,7 @@
                 <th scope="col" class="px-6 py-3">{{ __('Coverage') }}</th>
                 <th scope="col" class="px-6 py-3">{{ __('Activity') }}</th>
                 <th scope="col" class="px-6 py-3">{{ __('Request Type') }}</th>
-                <th scope="col" class="w-full md:w-14"></th>
+                <th scope="col" class="w-full md:w-20">{{ __('Apply') }}</th>
             </tr>
             </thead>
             <tbody>
@@ -57,7 +57,7 @@
                             {{ __(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type]) }}
                         @endif
                     </td>
-                    <td class="px-0 py-3">
+                    <td class="px-5 py-3">
                         <livewire:supplier-home-suggestion :supplierRequest="$supplierRequest" :key="$supplierRequest->id" />
                     </td>
                 </tr>
