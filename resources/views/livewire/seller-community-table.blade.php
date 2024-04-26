@@ -8,7 +8,7 @@
                     <img src="{{ $supplierRequest->user->profile_photo_url }}"
                          alt="{{ $supplierRequest->user->name }}" class="rounded-full mr-2 w-10 h-10">
                     <div>
-                        <h2 class="font-bold">{{ $supplierRequest->user->name }}</h2>
+                        <h2 class="font-bold text-base">{{ $supplierRequest->user->name }} <span class="font-thin text-xs">{{ '<'.$supplierRequest->user->email.'>' }}</span></h2>
                         <p class="text-xs text-gray-500">
                             <span>{{ $supplierRequest->user->company->name }}</span>
                             @if(isset($supplierRequest->user->department))
