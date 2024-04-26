@@ -31,7 +31,7 @@ class SupplierRequest extends Component
                 ];
             });
 
-        $this->segments = Segment::all();
+        $this->segments = Segment::orderBy('name')->get();
 
         $this->activities = Activity::orderBy('description')
             ->get()
