@@ -34,8 +34,8 @@
 
 @auth
     <div class="fixed bottom-3 right-5 flex max-w-xs flex-col sm:justify-start cursor-pointer group" x-data="{}" x-tooltip="{{ __('Questions and feedback') }}" >
-        <div class="border border-gray-500 group-hover:border-gray-900 rounded-full p-4">
-            <svg class="w-8 h-8 fill-gray-500 group-hover:fill-gray-900" id="Capa_1" viewBox="0 0 611.999 611.999" xml:space="preserve">
+        <div class="border border-gray-500 group-hover:border-gray-900 rounded-full p-3">
+            <svg class="w-11 h-11 fill-gray-500 group-hover:fill-gray-900" id="Capa_1" viewBox="0 0 611.999 611.999" xml:space="preserve">
                 <g>
                     <g>
                         <path
