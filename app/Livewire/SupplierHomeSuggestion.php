@@ -28,7 +28,6 @@ class SupplierHomeSuggestion extends Component
     #[On('show-supplier-request-modal')]
     public function openModal(): void
     {
-        $this->render();
         $this->showModal = true;
     }
 
