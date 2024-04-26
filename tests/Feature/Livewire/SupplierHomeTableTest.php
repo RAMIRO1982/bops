@@ -30,7 +30,9 @@ it('Users companies should appeared on SupplierHomeTable component', function ()
         ])
     ]);
 
-    $supplierRequests = \App\Models\SupplierRequest::factory()->count(3)->create();
+    $supplierRequests = \App\Models\SupplierRequest::factory()->count(3)->create([
+        'related_suppliers' => true,
+    ]);
 
     // When the suppliers visit the home page, they should see the users companies on the SupplierHomeTable component
     \Pest\Laravel\actingAs($supplier);
@@ -50,7 +52,9 @@ it('Supplier requests dates should appeared on SupplierHomeTable component', fun
         ])
     ]);
 
-    $supplierRequests = \App\Models\SupplierRequest::factory()->count(3)->create();
+    $supplierRequests = \App\Models\SupplierRequest::factory()->count(3)->create([
+        'related_suppliers' => true,
+    ]);
 
     // When the suppliers visit the home page, they should see the supplier requests dates on the SupplierHomeTable component
     \Pest\Laravel\actingAs($supplier);
@@ -70,7 +74,9 @@ it('Supplier requests product/service should appeared on SupplierHomeTable compo
         ])
     ]);
 
-    $supplierRequests = \App\Models\SupplierRequest::factory()->count(3)->create();
+    $supplierRequests = \App\Models\SupplierRequest::factory()->count(3)->create([
+        'related_suppliers' => true,
+    ]);
 
     // When the suppliers visit the home page, they should see the supplier requests product/service on the SupplierHomeTable component
     \Pest\Laravel\actingAs($supplier);
@@ -90,7 +96,9 @@ it('Supplier requests segments should appeared on SupplierHomeTable component', 
         ])
     ]);
 
-    $supplierRequests = \App\Models\SupplierRequest::factory()->count(3)->create();
+    $supplierRequests = \App\Models\SupplierRequest::factory()->count(3)->create([
+        'related_suppliers' => true,
+    ]);
 
     $supplierRequests->each(function ($supplierRequest) {
         $supplierRequest->segments()->attach(\App\Models\Segment::factory()->create());
@@ -114,7 +122,9 @@ it('Supplier requests activities should appeared on SupplierHomeTable component'
         ])
     ]);
 
-    $supplierRequests = \App\Models\SupplierRequest::factory()->count(3)->create();
+    $supplierRequests = \App\Models\SupplierRequest::factory()->count(3)->create([
+        'related_suppliers' => true,
+    ]);
 
     $supplierRequests->each(function ($supplierRequest) {
         $supplierRequest->activities()->attach(\App\Models\Activity::factory()->create());
@@ -138,7 +148,9 @@ it('Supplier requests type should appeared on SupplierHomeTable component', func
         ])
     ]);
 
-    $supplierRequests = \App\Models\SupplierRequest::factory()->count(3)->create();
+    $supplierRequests = \App\Models\SupplierRequest::factory()->count(3)->create([
+        'related_suppliers' => true,
+    ]);
 
     // When the suppliers visit the home page, they should see the supplier requests type on the SupplierHomeTable component
     \Pest\Laravel\actingAs($supplier);

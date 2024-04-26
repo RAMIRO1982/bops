@@ -9,7 +9,7 @@ it('given supplier requests, the supplier request should appear on the list', fu
     $user = \App\Models\User::factory()->create();
 
     $supplierRequests = \App\Models\SupplierRequest::factory()->count(2)->create([
-        'network_buyers' => true
+        'related_suppliers' => true,
     ]);
 
     \Pest\Laravel\actingAs($user);
@@ -26,12 +26,12 @@ it('when a date range is searched, the correct supplier request should appear on
     $user = \App\Models\User::factory()->create();
 
     $todaySupplierRequest = \App\Models\SupplierRequest::factory()->create([
-        'network_buyers' => true,
+        'related_suppliers' => true,
     ]);
 
     $yesterdaySupplierRequest = \App\Models\SupplierRequest::factory()->create([
         'created_at' => \Carbon\Carbon::now()->subDay()->format('Y-m-d H:i:s'),
-        'network_buyers' => true,
+        'related_suppliers' => true,
     ]);
 
     \Pest\Laravel\actingAs($user);
@@ -51,12 +51,12 @@ it('when a segment is searched, the correct supplier request should appear on th
     $segment = \App\Models\Segment::factory()->create();
 
     $supplierRequest1 = \App\Models\SupplierRequest::factory()->create([
-        'network_buyers' => true,
+        'related_suppliers' => true,
     ]);
     $supplierRequest1->segments()->attach($segment->id);
 
     $supplierRequest2 = \App\Models\SupplierRequest::factory()->create([
-        'network_buyers' => true,
+        'related_suppliers' => true,
     ]);
 
     \Pest\Laravel\actingAs($user);
@@ -76,12 +76,12 @@ it('when a coverage is searched, the correct supplier request should appear on t
     $coverage = \App\Models\Coverage::factory()->create();
 
     $supplierRequest1 = \App\Models\SupplierRequest::factory()->create([
-        'network_buyers' => true,
+        'related_suppliers' => true,
     ]);
     $supplierRequest1->coverages()->attach($coverage->id);
 
     $supplierRequest2 = \App\Models\SupplierRequest::factory()->create([
-        'network_buyers' => true,
+        'related_suppliers' => true,
     ]);
 
     \Pest\Laravel\actingAs($user);
@@ -102,13 +102,13 @@ it('When the clean filters button is clicked, no filter is set', function () {
     $segment = \App\Models\Segment::factory()->create();
 
     $supplierRequest1 = \App\Models\SupplierRequest::factory()->create([
-        'network_buyers' => true,
+        'related_suppliers' => true,
     ]);
     $supplierRequest1->coverages()->attach($coverage);
     $supplierRequest1->segments()->attach($segment);
 
     \App\Models\SupplierRequest::factory()->create([
-        'network_buyers' => true,
+        'related_suppliers' => true,
     ]);
 
     \Pest\Laravel\actingAs($user);
