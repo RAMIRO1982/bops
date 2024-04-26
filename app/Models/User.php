@@ -43,6 +43,7 @@ class User extends Authenticatable implements FilamentUser
         'sales_email',
         'registration_reminder',
         'completed_registration_form',
+        'admin',
     ];
 
     /**
@@ -118,8 +119,7 @@ class User extends Authenticatable implements FilamentUser
 
     public function canAccessPanel(Panel $panel): bool
     {
-//        return str_ends_with($this->email, '@yourdomain.com') && $this->hasVerifiedEmail();
-        return in_array($this->email, ['ramirorimoldi@gmail.com', 'andresf.rojasl@gmail.com']);
+        return in_array($this->email, User::where('admin', true)->get()->pluck('email')->toArray());
     }
 
     public function receivedSupplierRequests(): \Illuminate\Database\Eloquent\Collection

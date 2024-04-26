@@ -20,6 +20,9 @@ class UserResource extends Resource
     {
         return $form
             ->schema([
+                Forms\Components\Toggle::make('admin')
+                    ->label('Is admin?'),
+
                 Forms\Components\Select::make('need')
                     ->label('User type')
                     ->relationship('need', 'type')

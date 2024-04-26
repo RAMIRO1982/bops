@@ -4,6 +4,9 @@ namespace Tests\Unit;
 
 use App\Models\Segment;
 use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+
+uses(RefreshDatabase::class);
 
 it('When a user can be deleted', function () {
 
@@ -44,4 +47,18 @@ it('When a user can be deleted', function () {
     $this->assertDatabaseMissing('companies', [
         'user_id' => $user->id,
     ]);
+});
+
+it('user can be administrators', function () {
+    // Given a user
+    $user = User::factory()->create();
+
+    // Then the user cannot access to the admin panel
+    expect($user->admin)->toBeFalse();
+
+    // When the user is an administrator
+    $user->update(['admin' => true]);
+
+    // Then the user can access to the admin panel
+    expect($user->admin)->toBeTrue();
 });
