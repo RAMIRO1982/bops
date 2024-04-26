@@ -132,6 +132,7 @@ class SupplierHomeTable extends Component
                     });
                 })
                 ->when($this->request_types, fn($query) => $query->whereIn('request_type', $this->request_types))
+                ->where('network_buyers', 1)
                 ->orderBy('created_at', 'desc')
                 ->paginate(5)
         ]);
