@@ -66,3 +66,22 @@ test('When sellers are logged, they should see sellers options',
         $this->get('/')
             ->assertSee(__('Recommended opportunities'));
     });
+
+test('When sellers are logged, they should see buttons to see request details and apply to the request', function () {
+
+        // Given we have a logged seller user and a supplier request
+        $needs = \App\Models\Need::factory()->create([
+            'type' => 'seller'
+        ]);
+
+        $user = \App\Models\User::factory()->create([
+            'need_id' => $needs->id
+        ]);
+
+        \App\Models\SupplierRequest::factory()->create();
+
+        $this->actingAs($user);
+
+        $this->get('/')
+            ->assertSee(__('Request details'));
+    });
