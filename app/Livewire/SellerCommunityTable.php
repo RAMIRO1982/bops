@@ -79,7 +79,7 @@ class SellerCommunityTable extends Component
                     $query->whereIn('coverages.id', Coverage::getCoveragesInsideCoverages($this->coverages));
                 });
             })
-            ->where('network_buyers', 1)
+            ->where('related_suppliers', 1)
             ->orderBy('created_at', 'desc')
             ->cursorPaginate($this->perPage);
 
