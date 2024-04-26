@@ -1,6 +1,5 @@
 <?php
 
-use App\Models\Company;
 use App\Models\Keyword;
 use App\Livewire\HomeSearches;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -16,7 +15,7 @@ it('if the user searched a company, we can see it under the filters', function (
     Livewire::test(\App\Livewire\HomeSearches::class)
         ->call('addFilter', $companies[0]->id, 'companies', 'Company')
         ->assertSee($companies[0]->name)
-        ->assertSee("Remove filter");
+        ->assertSee(__('Remove filter'));
 });
 
 it('when we click to remove a searched company, we will not see the remove company button', function () {
@@ -41,7 +40,7 @@ it('when a keyword is searched, it appeared on the filters', function () {
     livewire(HomeSearches::class)
         ->set('keywords', [$keyword])
         ->assertSee($keyword->name)
-        ->assertSee('Remove filter');
+        ->assertSee(__('Remove filter'));
 });
 
 it('when the user click to remove a selected keyword, the remove keyword button disappeared', function () {

@@ -19,14 +19,14 @@ it('when the user has an incomplete registration form and the user registration_
         // Then the reminder modal should be shown
         actingAs($user)
             ->get(route('home'))
-            ->assertSee('Complete your company information')
-            ->assertDontSee('Buyer Information')
-            ->assertDontSee('Seller Information')
-            ->assertDontSee('Company Details')
-            ->assertDontSee('Location and Contact')
-            ->assertDontSee('Supply of products and services to suppliers')
-            ->assertDontSee('Documentation and administrative information')
-            ->assertDontSee('Company Logo');
+            ->assertSee(__('Complete your company information'))
+            ->assertDontSee(__('Buyer Information'))
+            ->assertDontSee(__('Seller Information'))
+            ->assertDontSee(__('Company Details'))
+            ->assertDontSee(__('Location and Contact'))
+            ->assertDontSee(__('Supply of products and services to suppliers'))
+            ->assertDontSee(__('Documentation and administrative information'))
+            ->assertDontSee(__('Company Logo'));
     });
 
 test('if the user has completed all the registration forms, then the reminder should be hidden', function () {
@@ -62,14 +62,14 @@ test('if the user has completed all the registration forms, then the reminder sh
     // Then the reminder modal should be hidden
     actingAs($user)
         ->get(route('home'))
-        ->assertDontSee('Complete your company information')
-        ->assertDontSee('Buyer Information')
-        ->assertDontSee('Seller Information')
-        ->assertDontSee('Company Details')
-        ->assertDontSee('Location and Contact')
-        ->assertDontSee('Supply of products and services to suppliers')
-        ->assertDontSee('Documentation and administrative information')
-        ->assertDontSee('Company Logo');
+        ->assertDontSee(__('Complete your company information'))
+        ->assertDontSee(__('Buyer Information'))
+        ->assertDontSee(__('Seller Information'))
+        ->assertDontSee(__('Company Details'))
+        ->assertDontSee(__('Location and Contact'))
+        ->assertDontSee(__('Supply of products and services to suppliers'))
+        ->assertDontSee(__('Documentation and administrative information'))
+        ->assertDontSee(__('Company Logo'));
 });
 
 it('when the "Yes, sure!" button is clicked, then the reminder modal should be hidden',
@@ -82,12 +82,12 @@ it('when the "Yes, sure!" button is clicked, then the reminder modal should be h
         // Then the reminder modal should be shown
         actingAs($user)
             ->get(route('home'))
-            ->assertSee('Complete your company information');
+            ->assertSee(__('Complete your company information'));
 
         // Then the reminder modal should be hidden
         livewire(CompanyRegistrationReminder::class)
             ->call('showRegistrationForm')
-            ->assertDontSee('Complete your company information');
+            ->assertDontSee(__('Complete your company information'));
     });
 
 it('when registration_reminder is less than 24 hours, then the reminder modal should be hidden',
@@ -99,7 +99,7 @@ it('when registration_reminder is less than 24 hours, then the reminder modal sh
         // Then the reminder modal should be hidden
         actingAs($user)
             ->get(route('home'))
-            ->assertDontSee('Complete your company information');
+            ->assertDontSee(__('Complete your company information'));
     });
 
 it('when the "Remind me Later" button is clicked, the modal should be hidden for the next 24 hours',
@@ -111,12 +111,12 @@ it('when the "Remind me Later" button is clicked, the modal should be hidden for
         // When visiting the home page
         actingAs($user)
             ->get(route('home'))
-            ->assertSee('Complete your company information');
+            ->assertSee(__('Complete your company information'));
 
         // Then the modal should be hidden for the next 24 hours
         livewire(CompanyRegistrationReminder::class)
             ->call('remindMeLater')
-            ->assertDontSee('Complete your company information');
+            ->assertDontSee(__('Complete your company information'));
     });
 
 it('when the "Yes, sure!" button is clicked, the user registration form should be shown',
@@ -134,13 +134,13 @@ it('when the "Yes, sure!" button is clicked, the user registration form should b
         // When visiting the home page
         actingAs($user)
             ->get(route('home'))
-            ->assertSee('Complete your company information');
+            ->assertSee(__('Complete your company information'));
 
         // Then the active_registration_form should be shown
         livewire(CompanyRegistrationReminder::class)
             ->call('showRegistrationForm')
             ->assertSet('activeForm', 1)
-            ->assertSee('Buyer Information');
+            ->assertSee(__('Buyer Information'));
     });
 
 test('if the user registration form needs to be completed, then it should appeared', function () {
@@ -158,13 +158,13 @@ test('if the user registration form needs to be completed, then it should appear
     // When visiting the home page
     actingAs($user)
         ->get(route('home'))
-        ->assertSee('Complete your company information');
+        ->assertSee(__('Complete your company information'));
 
     // Then the user registration form should be shown
     livewire(CompanyRegistrationReminder::class)
         ->call('showRegistrationForm')
         ->assertSet('activeForm', 1)
-        ->assertSee('Seller Information');
+        ->assertSee(__('Seller Information'));
 });
 
 test('if the user registration form is completed and the company registration form 2 is not completed, then the company registration form 2 should appeared', function () {
@@ -182,7 +182,7 @@ test('if the user registration form is completed and the company registration fo
     livewire(CompanyRegistrationReminder::class)
         ->call('showRegistrationForm')
         ->assertSet('activeForm', 2)
-        ->assertSee('Company Details');
+        ->assertSee(__('Company Details'));
 });
 
 test('if the user has completed the registration form and the company registration form 2, then the company registration form 3 should appeared', function () {
@@ -204,7 +204,7 @@ test('if the user has completed the registration form and the company registrati
     livewire(CompanyRegistrationReminder::class)
         ->call('showRegistrationForm')
         ->assertSet('activeForm', 3)
-        ->assertSee('Location and Contact');
+        ->assertSee(__('Location and Contact'));
 });
 
 test('if a seller user has completed the registration form and the company registration form 3, then the company registration form 4 should appeared', function () {
@@ -235,7 +235,7 @@ test('if a seller user has completed the registration form and the company regis
     livewire(CompanyRegistrationReminder::class)
         ->call('showRegistrationForm')
         ->assertSet('activeForm', 4)
-        ->assertSee('Supply of products and services to suppliers');
+        ->assertSee(__('Supply of products and services to suppliers'));
 });
 
 test('if a buyer user has completed the registration form and the company registration form 3, then the company registration form 5 should appeared', function () {
@@ -266,7 +266,7 @@ test('if a buyer user has completed the registration form and the company regist
     livewire(CompanyRegistrationReminder::class)
         ->call('showRegistrationForm')
         ->assertSet('activeForm', 5)
-        ->assertSee('Documentation and administrative information');
+        ->assertSee(__('Documentation and administrative information'));
 });
 
 test('if the user has completed the registration form and the company registration form 4, then the company registration form 5 should appeared', function () {
@@ -296,7 +296,7 @@ test('if the user has completed the registration form and the company registrati
     livewire(CompanyRegistrationReminder::class)
         ->call('showRegistrationForm')
         ->assertSet('activeForm', 5)
-        ->assertSee('Documentation and administrative information');
+        ->assertSee(__('Documentation and administrative information'));
 });
 
 test('if the user has completed the registration form and the company registration form 5, then the company registration form 6 should appeared', function () {
@@ -330,6 +330,6 @@ test('if the user has completed the registration form and the company registrati
     livewire(CompanyRegistrationReminder::class)
         ->call('showRegistrationForm')
         ->assertSet('activeForm', 6)
-        ->assertSee('Company Logo');
+        ->assertSee(__('Company Logo'));
 });
 

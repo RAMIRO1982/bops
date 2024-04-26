@@ -33,9 +33,9 @@ it('When the "Remind me Later" button is clicked, then the form is hidden', func
     livewire(\App\Livewire\CompanyRegistrationReminder::class)
         ->call('showRegistrationForm')
         ->assertSet('activeForm', 5)
-        ->assertSee('Documentation and administrative information')
+        ->assertSee(__('Documentation and administrative information'))
         ->dispatch('remind-me-later')
-        ->assertDontSee('Documentation and administrative information');
+        ->assertDontSee(__('Documentation and administrative information'));
 });
 
 it('When the "Next" button is clicked and the form is completed, then the form 7 should be shown', function () {

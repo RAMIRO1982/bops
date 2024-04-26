@@ -24,7 +24,7 @@ it('When the user is a seller, the page title is "Supply of products and service
         actingAs($user);
 
         livewire(\App\Livewire\CompanyRegistration4::class)
-            ->assertSee('Supply of products and services to suppliers');
+            ->assertSee(__('Supply of products and services to suppliers'));
     });
 
 it('When the "Remind me Later" button is clicked, then the form is hidden', function () {
@@ -55,9 +55,9 @@ it('When the "Remind me Later" button is clicked, then the form is hidden', func
     livewire(\App\Livewire\CompanyRegistrationReminder::class)
         ->call('showRegistrationForm')
         ->assertSet('activeForm', 4)
-        ->assertSee('Supply of products and services to suppliers')
+        ->assertSee(__('Supply of products and services to suppliers'))
         ->dispatch('remind-me-later')
-        ->assertDontSee('Supply of products and services to suppliers');
+        ->assertDontSee(__('Supply of products and services to suppliers'));
 });
 
 it('When the "Next" button is clicked and the form is completed, then the form 5 should be shown', function () {

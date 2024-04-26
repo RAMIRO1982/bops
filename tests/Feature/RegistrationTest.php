@@ -40,7 +40,7 @@ class RegistrationTest extends TestCase
     public function test_registration_has_how_can_bops_help_you(): void
     {
         $this->get('/register')
-            ->assertSee('How can BOPS help you?');
+            ->assertSee(__('How can BOPS help you?'));
     }
 
     public function test_registration_screen_cannot_be_rendered_if_support_is_disabled(): void

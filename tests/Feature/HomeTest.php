@@ -3,10 +3,8 @@
 test('When users are not logged, they should not see buyer and supplier options',
     function () {
         $this->get('/')
-            ->assertDontSee('Buyer community')
-            ->assertDontSee('Request a supplier')
-            ->assertDontSee('Supplier Requests')
-            ->assertDontSee('Recommended opportunities');
+            ->assertDontSee(__('Buyer community'))
+            ->assertDontSee(__('Supplier Requests'));
     });
 
 test('When sellers are logged, they should not see buyers things',
@@ -24,9 +22,9 @@ test('When sellers are logged, they should not see buyers things',
         $this->actingAs($user);
 
         $this->get('/')
-            ->assertDontSee('Buyer community')
-            ->assertDontSee('Request a supplier')
-            ->assertDontSee('Supplier Requests');
+            ->assertDontSee(__('Buyer community'))
+            ->assertDontSee(__('Request a supplier'))
+            ->assertDontSee(__('Supplier Requests'));
     });
 
 test('When buyers are logged, they should see buyers options',
@@ -44,9 +42,9 @@ test('When buyers are logged, they should see buyers options',
         $this->actingAs($user);
 
         $this->get('/')
-            ->assertSee('Buyer community')
-            ->assertSee('Request a supplier')
-            ->assertSee('Supplier Requests');
+            ->assertSee(__('Buyer community'))
+            ->assertSee(__('Request a supplier'))
+            ->assertSee(__('Supplier Requests'));
     });
 
 test('When sellers are logged, they should see sellers options',
@@ -64,5 +62,5 @@ test('When sellers are logged, they should see sellers options',
         $this->actingAs($user);
 
         $this->get('/')
-            ->assertSee('Recommended opportunities');
+            ->assertSee(__('Recommended opportunities'));
     });

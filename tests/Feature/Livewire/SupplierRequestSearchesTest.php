@@ -19,7 +19,7 @@ it('when a supplier request number is searched, should appear above the filters'
     livewire(\App\Livewire\SupplierRequestSearches::class)
         ->call('addFilter', $supplierRequest->id, 'request_numbers', '')
         ->assertSee($supplierRequest->id)
-        ->assertSee("Remove filter");
+        ->assertSee(__('Remove filter'));
 });
 
 it('when a supplier request number is clicked to remove, the supplier request number button should be removed', function () {
@@ -53,7 +53,7 @@ it('if a date range is searched, should appear above the filters', function () {
     livewire(\App\Livewire\SupplierRequestSearches::class)
         ->call('addFilter', '22/02/2024 - 22/03/2024', 'date_ranges', '')
         ->assertSee('22/02/2024 - 22/03/2024')
-        ->assertSee("Remove filter");
+        ->assertSee(__('Remove filter'));
 });
 
 it('when a date range is clicked to remove, the date range button should be removed', function () {
@@ -86,7 +86,7 @@ it('if a segment is searched, should appear above the filters', function () {
     livewire(\App\Livewire\SupplierRequestSearches::class)
         ->call('addFilter', $segment->id, 'segments', 'Segment')
         ->assertSee($segment->name)
-        ->assertSee("Remove filter");
+        ->assertSee(__('Remove filter'));
 });
 
 it('when a segment is clicked to remove, the segment button should be removed', function () {
@@ -116,7 +116,7 @@ it('if a coverage is searched, should appear above the filters', function () {
     livewire(\App\Livewire\SupplierRequestSearches::class)
         ->call('addFilter', $coverage->id, 'coverages', 'Coverage')
         ->assertSee($coverage->coverageable->name)
-        ->assertSee("Remove filter");
+        ->assertSee(__('Remove filter'));
 });
 
 it('when a coverage is clicked to remove, the coverage button should be removed', function () {
@@ -148,7 +148,7 @@ it('if a supplier request product is searched, should appear above the filters',
     livewire(\App\Livewire\SupplierRequestSearches::class)
         ->call('addFilter', $supplierRequest->required_product, 'required_products', '')
         ->assertSee($supplierRequest->required_product)
-        ->assertSee("Remove filter");
+        ->assertSee(__('Remove filter'));
 });
 
 it('when a supplier request product is clicked to remove, the supplier request product button should be removed', function () {

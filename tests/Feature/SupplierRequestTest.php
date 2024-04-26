@@ -15,5 +15,5 @@ test('only buyers can see the supplier requests', function () {
 
     $this->actingAs($user)
         ->get('/supplier-requests')
-        ->assertSee('Supplier Requests');
+        ->assertSee(__('Supplier Requests'));
 });

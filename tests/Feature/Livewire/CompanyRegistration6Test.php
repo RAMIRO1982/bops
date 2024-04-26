@@ -37,9 +37,9 @@ it('When the "Remind me Later" button is clicked, then the form is hidden', func
     livewire(\App\Livewire\CompanyRegistrationReminder::class)
         ->call('showRegistrationForm')
         ->assertSet('activeForm', 6)
-        ->assertSee('Company Logo')
+        ->assertSee(__('Company Logo'))
         ->dispatch('remind-me-later')
-        ->assertDontSee('Company Logo');
+        ->assertDontSee(__('Company Logo'));
 });
 
 it('When the logo field is empty, and the "Finish" button is clicked, then an error message should be shown',

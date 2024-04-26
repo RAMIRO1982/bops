@@ -1,15 +1,6 @@
 <?php
 
 use App\Livewire\SupplierHomeTable;
-use App\Models\Company;
-use App\Models\Continent;
-use App\Models\Country;
-use App\Models\Employee;
-use App\Models\Foundation;
-use App\Models\Keyword;
-use App\Models\Payment;
-use App\Models\Sale;
-use App\Models\Industry;
 use Livewire\Livewire;
 
 use function Pest\Livewire\livewire;
@@ -45,7 +36,7 @@ it('Users companies should appeared on SupplierHomeTable component', function ()
     \Pest\Laravel\actingAs($supplier);
 
     Livewire::test(SupplierHomeTable::class)
-        ->assertSee('Company')
+        ->assertSee(__('Company'))
         ->assertSee($supplierRequests[0]->user->company->name)
         ->assertSee($supplierRequests[1]->user->company->name)
         ->assertSee($supplierRequests[2]->user->company->name);
@@ -65,7 +56,7 @@ it('Supplier requests dates should appeared on SupplierHomeTable component', fun
     \Pest\Laravel\actingAs($supplier);
 
     Livewire::test(SupplierHomeTable::class)
-        ->assertSee('Date')
+        ->assertSee(__('Date'))
         ->assertSee($supplierRequests[0]->created_at->diffForHumans())
         ->assertSee($supplierRequests[1]->created_at->diffForHumans())
         ->assertSee($supplierRequests[2]->created_at->diffForHumans());
@@ -85,7 +76,7 @@ it('Supplier requests product/service should appeared on SupplierHomeTable compo
     \Pest\Laravel\actingAs($supplier);
 
     Livewire::test(SupplierHomeTable::class)
-        ->assertSee('Product/Service')
+        ->assertSee(__('Product/Service'))
         ->assertSee($supplierRequests[0]->required_product)
         ->assertSee($supplierRequests[1]->required_product)
         ->assertSee($supplierRequests[2]->required_product);
@@ -109,7 +100,7 @@ it('Supplier requests segments should appeared on SupplierHomeTable component', 
     \Pest\Laravel\actingAs($supplier);
 
     Livewire::test(SupplierHomeTable::class)
-        ->assertSee('Segment')
+        ->assertSee(__('Segment'))
         ->assertSee($supplierRequests[0]->segments[0]->name)
         ->assertSee($supplierRequests[1]->segments[0]->name)
         ->assertSee($supplierRequests[2]->segments[0]->name);
@@ -133,7 +124,7 @@ it('Supplier requests activities should appeared on SupplierHomeTable component'
     \Pest\Laravel\actingAs($supplier);
 
     Livewire::test(SupplierHomeTable::class)
-        ->assertSee('Activity')
+        ->assertSee(__('Activity'))
         ->assertSee($supplierRequests[0]->activities[0]->description)
         ->assertSee($supplierRequests[1]->activities[0]->description)
         ->assertSee($supplierRequests[2]->activities[0]->description);
@@ -153,8 +144,8 @@ it('Supplier requests type should appeared on SupplierHomeTable component', func
     \Pest\Laravel\actingAs($supplier);
 
     Livewire::test(SupplierHomeTable::class)
-        ->assertSee('Coverage')
-        ->assertSee(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequests[0]->request_type])
-        ->assertSee(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequests[1]->request_type])
-        ->assertSee(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequests[2]->request_type]);
+        ->assertSee(__('Coverage'))
+        ->assertSee(__(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequests[0]->request_type]))
+        ->assertSee(__(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequests[1]->request_type]))
+        ->assertSee(__(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequests[2]->request_type]));
 });

@@ -16,7 +16,7 @@ test('see supplier request details', function () {
     \Pest\Laravel\actingAs($supplierRequest->user);
 
     \Pest\Livewire\livewire(\App\Livewire\SupplierRequestSuggestions::class, ['supplierRequest' => $supplierRequest])
-        ->assertSee('Request Details')
+        ->assertSee(__('Request Details'))
         ->assertSee($supplierRequest->required_product)
         ->assertSee($supplierRequest->coverages->first()->coverageable->name)
         ->assertSee($supplierRequest->purchase_email)
@@ -35,11 +35,11 @@ test('see supplier request suggestions', function () {
     \Pest\Laravel\actingAs($supplierRequest->user);
     \Pest\Livewire\livewire(\App\Livewire\SupplierRequestSuggestions::class, ['supplierRequest' => $supplierRequest])
         ->set('showModal', true)
-        ->assertSee('Supplier information')
+        ->assertSee(__('Supplier information'))
         ->assertSee($suggestion->company)
         ->assertSee($suggestion->email)
         ->assertSee($suggestion->phone)
-        ->assertSee(\App\Models\RequestSuggestion::getKnowTypes()[$suggestion->known])
+        ->assertSee(__(\App\Models\RequestSuggestion::getKnowTypes()[$suggestion->known]))
         ->assertSee($suggestion->website)
         ->assertSee($suggestion->description)
         ->assertSee($suggestion->user->name)
@@ -61,7 +61,7 @@ it('buyers can ask for help if they do not found suppliers', function () {
     // When visit the supplier request, the buyer can ask for help
     \Pest\Laravel\actingAs($buyer);
     \Pest\Livewire\livewire(\App\Livewire\SupplierRequestSuggestions::class, ['supplierRequest' => $supplierRequest])
-        ->assertSee('Send your request to our advisors to receive extra help')
+        ->assertSee(__('Send your request to our advisors to receive extra help'))
         ->call('askForHelp')
-        ->assertSee('One of our advisors will contact you shortly to provide you with support');
+        ->assertSee(__('One of our advisors will contact you shortly to provide you with support'));
 });

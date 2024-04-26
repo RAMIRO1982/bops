@@ -1,6 +1,5 @@
 <?php
 
-use App\Models\Sale;
 use App\Livewire\SupplierHomeFilters;
 use Livewire\Livewire;
 
@@ -22,7 +21,7 @@ it('if the supplier visit the home the industry filter appeared', function () {
     \Pest\Laravel\actingAs($supplier);
 
     livewire(SupplierHomeFilters::class)
-        ->assertSee('Industry')
+        ->assertSee(__('Industry'))
         ->assertSee($industries[0]->name)
         ->assertSee($industries[1]->name)
         ->assertSee($industries[2]->name);
@@ -42,7 +41,7 @@ it('if the supplier visit the home the segment filter appeared', function () {
     \Pest\Laravel\actingAs($supplier);
 
     livewire(SupplierHomeFilters::class)
-        ->assertSee('Segment')
+        ->assertSee(__('Segment'))
         ->assertSee($segments[0]->name)
         ->assertSee($segments[1]->name)
         ->assertSee($segments[2]->name);
@@ -64,7 +63,7 @@ it('if the supplier visit the home the location filter appeared', function () {
     \Pest\Laravel\actingAs($supplier);
 
     livewire(SupplierHomeFilters::class)
-        ->assertSee('Location')
+        ->assertSee(__('Location'))
         ->assertSee($locations[0]->name)
         ->assertSee($locations[1]->name)
         ->assertSee($locations[2]->name);
@@ -86,7 +85,7 @@ it('if the supplier visit the home the coverage filter appeared', function () {
     \Pest\Laravel\actingAs($supplier);
 
     livewire(SupplierHomeFilters::class)
-        ->assertSee('Coverage');
+        ->assertSee(__('Coverage'));
 });
 
 it('if the supplier visit the home the activity filter appeared', function () {
@@ -105,7 +104,7 @@ it('if the supplier visit the home the activity filter appeared', function () {
     \Pest\Laravel\actingAs($supplier);
 
     livewire(SupplierHomeFilters::class)
-        ->assertSee('Activity')
+        ->assertSee(__('Activity'))
         ->assertSee($activities[0]->description)
         ->assertSee($activities[1]->description)
         ->assertSee($activities[2]->description);
@@ -142,7 +141,7 @@ it('if the supplier visit the home the request type filter appeared', function (
     \Pest\Laravel\actingAs($supplier);
 
     livewire(SupplierHomeFilters::class)
-        ->assertSee('Request Type');
+        ->assertSee(__('Request Type'));
 });
 
 it('if the user has selected an industry, will appear the segments related to that industry', function () {

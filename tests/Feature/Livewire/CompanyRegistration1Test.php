@@ -24,7 +24,7 @@ it('When the user is a buyer, the page title is "Buyer Information"',
         actingAs($user);
 
         livewire(\App\Livewire\CompanyRegistration1::class)
-            ->assertSee('Buyer Information');
+            ->assertSee(__('Buyer Information'));
     });
 
 it('When the user is a seller, the page title is "Seller Information"',
@@ -45,7 +45,7 @@ it('When the user is a seller, the page title is "Seller Information"',
         actingAs($user);
 
         livewire(\App\Livewire\CompanyRegistration1::class)
-            ->assertSee('Seller Information');
+            ->assertSee(__('Seller Information'));
     });
 
 it('When the "Remind me Later" button is clicked, then the form is hidden', function () {
@@ -60,8 +60,8 @@ it('When the "Remind me Later" button is clicked, then the form is hidden', func
 
     livewire(\App\Livewire\CompanyRegistrationReminder::class)
         ->dispatch('remind-me-later')
-        ->assertDontSee('Buyer Information')
-        ->assertDontSee('Seller Information');
+        ->assertDontSee(__('Buyer Information'))
+        ->assertDontSee(__('Seller Information'));
 });
 
 it('When the "Next" button is clicked and the form is completed, then the data is stored in the database', function () {
