@@ -279,3 +279,21 @@ it('When the whatsapp field is empty, the user is a seller and the "Next" button
             ->call('save')
             ->assertHasErrors('form1.whatsapp');
     });
+
+it('see sales email helper message', function () {
+    // Given a seller
+    $needs = \App\Models\Need::factory()->create([
+        'type' => 'seller',
+    ]);
+
+    $user = \App\Models\User::factory()->create([
+        'need_id' => $needs->id,
+    ]);
+
+    // Then the sales email helper message should be shown
+    actingAs($user);
+
+    livewire(\App\Livewire\CompanyRegistration1::class)
+        ->assertSee(__('You must enter your corporate email'));
+
+});
