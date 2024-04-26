@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use App\Models\CompanyRegistrationForm;
+use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
@@ -12,6 +13,8 @@ class CompanyRegistration6 extends Component
 
     public $showModal = true;
     public $company;
+
+    #[Validate('image|max:1024')]
     public $logo;
 
     public function mount(): void
@@ -22,16 +25,14 @@ class CompanyRegistration6 extends Component
 
     public function save(): void
     {
-        $this->validate([
-            'logo' => \Illuminate\Validation\Rule::requiredIf($this->company->logo === null)
-        ]);
-
         if (isset($this->logo)) {
-            $logoName = $this->logo->store('logos');
+            if (in_array($this->logo->getClientOriginalExtension(), ['jpg', 'jpeg', 'png', 'gif'])) {
+                $logoName = $this->logo->store('logos');
 
-            $this->company->update([
-                'logo' => $logoName,
-            ]);
+                $this->company->update([
+                    'logo' => $logoName,
+                ]);
+            }
         }
 
         CompanyRegistrationForm::where('company_id', $this->company->id)->where('form', 6)->update(['completed' => true]);
