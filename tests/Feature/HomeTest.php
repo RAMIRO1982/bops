@@ -1,10 +1,12 @@
 <?php
 
-test('When users are not logged, they should not see buyer and supplier options',
+test('When users are not logged, they should not see buyer and supplier options and see request a supplier and recommended opportunities',
     function () {
         $this->get('/')
             ->assertDontSee(__('Buyer community'))
-            ->assertDontSee(__('Supplier Requests'));
+            ->assertDontSee(__('Supplier Requests'))
+            ->assertSee(__('Request a supplier'))
+            ->assertSee(__('Recommended opportunities'));
     });
 
 test('When sellers are logged, they should not see buyers things',
