@@ -26,14 +26,29 @@
                         @endforeach
                         @if(!empty($inputSearch))
                             <li class="flex items-center cursor-default justify-between gap-2 w-full px-3 py-2 text-sm bg-blue-600 text-white font-bold hover:bg-blue-500 hover:text-white">
-                                <a type="button" href="@auth # @else {{ route('login') }} @endauth"
-                                   wire:click="clearSuggestions(); $dispatch('show-supplier-request-modal')"
-                                   class="block flex items-center transition easy-in-out duration-100 px-3 py-1 text-xs">
-                                    <div>
-                                        <p>{{ __('Can\'t find what you need?') }}</p>
-                                        <p>{{ __('Try') }} <span class="underline font-bold">{{ __('Request a supplier') }}</span></p>
-                                    </div>
-                                </a>
+                                @auth
+                                    <a type="button" href="#"
+                                       wire:click="clearSuggestions(); $dispatch('show-supplier-request-modal')"
+                                       class="block flex items-center transition easy-in-out duration-100 px-3 py-1 text-xs">
+                                        <div>
+                                            <p>{{ __('Can\'t find what you need?') }}</p>
+                                            <p>{{ __('Try') }} <span class="underline font-bold">{{ __('Request a supplier') }}</span></p>
+                                        </div>
+                                    </a>
+                                @else
+                                    <x-not-logged-in-modal>
+                                        <x-slot:button>
+                                            <button type="button"
+                                               class="block flex items-center transition easy-in-out duration-100 px-3 py-1 text-xs">
+                                                <div>
+                                                    <p>{{ __('Can\'t find what you need?') }}</p>
+                                                    <p>{{ __('Try') }} <span class="underline font-bold">{{ __('Request a supplier') }}</span></p>
+                                                </div>
+                                            </button>
+                                        </x-slot:button>
+                                        <x-slot:message>{{ __('To request a supplier on the platform you must be registered') }}</x-slot:message>
+                                    </x-not-logged-in-modal>
+                                @endauth
                             </li>
                         @endif
                     </ul>

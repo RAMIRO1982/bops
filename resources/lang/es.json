@@ -181,5 +181,9 @@
     "Regards": "Saludos",
     "Go to Bops": "Ir a Bops",
     "Apply": "Aplicar",
-    "Active notifications": "Notificaciones activas"
+    "Active notifications": "Notificaciones activas",
+    "You are not logged in": "No has iniciado sesión",
+    "To access sales opportunities on the platform you must be registered": "Para acceder a oportunidades de venta en la plataforma debes estar registrado",
+    "To request a supplier on the platform you must be registered": "Para solicitar un proveedor en la plataforma debes estar registrado",
+    "To rate a company on the platform you must be registered": "Para calificar una empresa en la plataforma debes estar registrado"
 }
