@@ -51,7 +51,7 @@ class CreateNewUser implements CreatesNewUsers
             'city_id' => $input['city']['id'] ?? null,
             'company_id' => $companyId ?? $input['company_id'],
             'need_id' => $input['needs'],
-            'password' => Hash::make($input['password']),
+            'password' => $input['password'],
         ]);
 
         if(isset($company)) {
