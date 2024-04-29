@@ -97,42 +97,43 @@ class Coverage extends Model
         return '';
     }
 
-    public static function getCoveragesInsideCoverages(array $coverageIds): array
+    public static function getCoveragesWithRelatedCoverages(array $coverageIds): array
     {
-        $countryIds = $continentIds = [];
+        $cityIds = $countryIds = $continentIds = [];
         self::whereIn('id', $coverageIds)
             ->get()
-            ->each(function ($coverage) use (&$countryIds, &$continentIds) {
+            ->each(function ($coverage) use (&$cityIds, &$countryIds, &$continentIds) {
                 if ($coverage->coverageable_type === Country::class) {
                     $countryIds[] = $coverage->coverageable_id;
                 } elseif ($coverage->coverageable_type === Continent::class) {
                     $continentIds[] = $coverage->coverageable_id;
+                } elseif ($coverage->coverageable_type === City::class) {
+                    $cityIds[] = $coverage->coverageable_id;
                 }
             });
 
         $cities = City::getCitiesInCountriesAndContinents($countryIds, $continentIds);
+        $countries = Country::getRelatedCountriesToCitiesAndContinents($cityIds, $continentIds);
+        $continents = Continent::getRelatedContinentsToCitiesAndCountries($cityIds, $countryIds);
+        $relatedCoverages = self::getCoveragesByCitiesAndCountriesAndContinents($cities, $countries, $continents);
 
-        $coverageCities = self::getCoveragesByCities($cities);
-
-        $countries = Country::getCountriesInContinents($continentIds);
-
-        $coverageCountry = self::getCoveragesByCountries($countries);
-
-        return array_merge($coverageIds, $coverageCities, $coverageCountry);
+        return array_merge($coverageIds, $relatedCoverages);
     }
 
-    public static function getCoveragesByCities($cityIds): array
+    public static function getCoveragesByCitiesAndCountriesAndContinents($cities, $countries, $continents): array
     {
-        return self::whereIn('coverageable_id', $cityIds)
-            ->city()
-            ->pluck('id')
-            ->toArray();
-    }
-
-    public static function getCoveragesByCountries($countryIds): array
-    {
-        return self::whereIn('coverageable_id', $countryIds)
-            ->country()
+        return self::where(function($query) use ($cities) {
+                return $query->whereIn('coverageable_id', $cities->pluck('id')->toArray())
+                    ->city();
+            })
+            ->orWhere(function($query) use ($countries) {
+                return $query->whereIn('coverageable_id', $countries->pluck('id')->toArray())
+                    ->country();
+            })
+            ->orWhere(function($query) use ($continents) {
+                return $query->whereIn('coverageable_id', $continents->pluck('id')->toArray())
+                    ->continent();
+            })
             ->pluck('id')
             ->toArray();
     }

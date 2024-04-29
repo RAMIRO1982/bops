@@ -26,13 +26,12 @@ class Country extends Model
         return $this->belongsTo(Continent::class);
     }
 
-    /**
-     * @param  array  $continentIds
-     * @return Collection
-     */
-    public static function getCountriesInContinents(array $continentIds): Collection
+    public static function getRelatedCountriesToCitiesAndContinents(array $cityIds, array $continentIds): Collection
     {
         return self::whereIn('continent_id', $continentIds)
-            ->pluck('id');
+            ->orWhereHas('cities', function ($query) use ($cityIds) {
+                $query->whereIn('id', $cityIds);
+            })
+            ->get();
     }
 }

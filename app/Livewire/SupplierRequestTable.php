@@ -81,7 +81,7 @@ class SupplierRequestTable extends Component
                 })
                 ->when($this->coverages, function ($query) {
                     $query->whereHas('coverages', function ($query) {
-                        $query->whereIn('coverages.id', Coverage::getCoveragesInsideCoverages($this->coverages));
+                        $query->whereIn('coverages.id', Coverage::getCoveragesWithRelatedCoverages($this->coverages));
                     });
                 })
                 ->when($this->required_products, function ($query) {

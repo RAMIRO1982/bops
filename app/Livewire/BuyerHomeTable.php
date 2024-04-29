@@ -117,7 +117,7 @@ class BuyerHomeTable extends Component
                 fn($query) => $query->whereIn('city_id', $this->locations)))
             ->when($this->coverages, function ($query) {
                 $query->whereHas('coverages', function ($query) {
-                    $query->whereIn('coverages.id', Coverage::getCoveragesInsideCoverages($this->coverages));
+                    $query->whereIn('coverages.id', Coverage::getCoveragesWithRelatedCoverages($this->coverages));
                 });
             })
             ->when($this->foundations, function ($query) {
