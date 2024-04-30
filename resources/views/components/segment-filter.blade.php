@@ -76,5 +76,8 @@
         .select2-selection__rendered {
             line-height: 36px !important;
         }
+        .select2-dropdown.select2-dropdown--below {
+            width: max-content !important;
+        }
     </style>
 </div>
