@@ -9,11 +9,7 @@
         </span>
 
         <span wire:ignore>
-            <x-company-filter placeholder="{{ __('Segment') }}" filter="segments" class="Segment" autocomplete="true">
-                @foreach($segments as $segment)
-                    <option value="{{ $segment->id }}">{{ $segment->name }}</option>
-                @endforeach
-            </x-company-filter>
+            <x-segment-filter :options="$segments"/>
         </span>
 
         <span wire:ignore>
