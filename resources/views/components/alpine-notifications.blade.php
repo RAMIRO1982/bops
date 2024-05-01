@@ -14,7 +14,7 @@
         },
     }"
     @notify.window="add($event)"
-    class="fixed bottom-0 right-0 flex w-full max-w-xs flex-col space-y-4 pr-4 pb-4 sm:justify-start"
+    class="fixed top-0 right-0 flex w-full max-w-xs flex-col space-y-4 pr-4 pb-4 sm:justify-start"
     role="status"
     aria-live="polite"
 >
