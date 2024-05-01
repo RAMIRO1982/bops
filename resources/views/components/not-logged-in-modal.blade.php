@@ -30,7 +30,7 @@
                 class="relative w-full max-w-2xl overflow-y-auto rounded-xl bg-white p-12 shadow-lg"
             >
                 <!-- Title -->
-                <h2 class="text-3xl font-bold text-black font-sans text-left" :id="$id('modal-title')">{{ __('You are not logged in') }}</h2>
+                <h2 class="text-2xl font-bold text-black font-sans text-left" :id="$id('modal-title')">{{ __('You are not logged in') }}</h2>
 
                 <!-- Content -->
                 <p class="mt-2 text-gray-600 text-base font-normal text-left">{{ $message }}</p>
