@@ -14,13 +14,13 @@
 
     <x-dialog-modal wire:model.live="showModal" max-width="4xl">
         <x-slot name="title">
-            <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-100 text-center">{{ __('Notifications') }}</h2>
+            <h2 class="text-lg font-semibold text-gray-900 text-center">{{ __('Notifications') }}</h2>
         </x-slot>
         <x-slot name="content">
-            <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400 mb-5">
+            <table class="w-full text-sm text-left text-gray-500 mb-5">
                 <tbody>
                 @forelse($notifications as $notification)
-                    <tr x-data="" class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 text-center h-10 hover:bg-gray-400 hover:text-white cursor-pointer hover:fill-white">
+                    <tr x-data="" class="bg-white border-b text-center h-10 hover:bg-gray-400 hover:text-white cursor-pointer hover:fill-white">
                         @if($notification->type == \App\Notifications\SentSupplierRequest::class)
                             @php $link = route('buyer-communities.index').'?request_numbers[0]='.$notification->data['supplier_request_id'] @endphp
                         @elseif($notification->type == \App\Notifications\SentRequestSuggestion::class)
@@ -81,7 +81,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 text-center space-x-2">
+                    <tr class="bg-white border-b text-center space-x-2">
                         <td colspan="5" class="text-center">{{ __('No Notifications') }}</td>
                     </tr>
                 @endforelse
