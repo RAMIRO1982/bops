@@ -4,7 +4,7 @@
     @if($help)
         <x-help-tooltip :help="$help"/>
     @endif
-    <label {{ $attributes->merge(['class' => 'block font-medium text-sm text-gray-700']) }}>
+    <label {{ $attributes->merge(['class' => 'block font-medium text-xs md:text-sm text-gray-700 truncate']) }}>
         {{ $value ?? $slot }}
         @if($required)
             <span class="text-red-500 bold">*</span>

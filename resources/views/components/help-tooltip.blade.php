@@ -3,7 +3,7 @@
     'help'
 ])
 
-<svg viewBox="0 0 24 24" fill="none" {{ $attributes->class(['w-5 h-5 mr-1']) }} x-data="{}" x-tooltip="{{ $help }}">
+<svg viewBox="0 0 24 24" fill="none" {{ $attributes->class(['w-4 h-4 md:w-5 md:h-5 mr-1']) }} x-data="{}" x-tooltip="{{ $help }}">
     <circle cx="12" cy="12" r="9" stroke="#292929" stroke-linecap="round" stroke-linejoin="round"
             stroke-width="2"/>
     <rect height="0.01" stroke="#292929" stroke-linejoin="round" stroke-width="3" width="0.01" x="12" y="16"/>
