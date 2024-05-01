@@ -14,7 +14,7 @@
                 @endif
             </div>
 
-            <div class="hidden sm:flex sm:items-center sm:ml-4" x-data="{}">
+            <div class="flex sm:items-center sm:ml-4" x-data="{}">
                 @if(auth()->check() && auth()->user()->need->type === 'buyer')
 
                     <!-- Buyer community -->
@@ -46,7 +46,7 @@
                         <x-slot:button>
                             <button
                                 type="button"
-                                class="flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 px-4 mr-4 pb-2 pt-2.5 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)] dark:shadow-[0_4px_9px_-4px_rgba(59,113,202,0.5)] dark:hover:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:focus:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)]"
+                                class="hidden md:flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 px-4 mr-4 pb-2 pt-2.5 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)] dark:shadow-[0_4px_9px_-4px_rgba(59,113,202,0.5)] dark:hover:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:focus:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)]"
                             >
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"
                                      class="h-6 w-6 mr-2"
@@ -64,7 +64,7 @@
                     <!-- Request a supplier -->
                     <button
                         type="button"
-                        class="flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 px-4 mr-4 pb-2 pt-2.5 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)] dark:shadow-[0_4px_9px_-4px_rgba(59,113,202,0.5)] dark:hover:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:focus:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)]"
+                        class="hidden md:flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 px-4 mr-4 pb-2 pt-2.5 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)] dark:shadow-[0_4px_9px_-4px_rgba(59,113,202,0.5)] dark:hover:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:focus:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)]"
                         @click="@auth $dispatch('show-supplier-request-modal') @else window.location.href = '{{ route('login') }}' @endauth"
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"
@@ -77,14 +77,16 @@
                         <span>{{ __('Request a supplier') }}</span>
                     </button>
 
-                    @auth <livewire:supplier-request lazy /> @endauth
+                    @auth
+                        <livewire:supplier-request lazy/>
+                    @endauth
                 @endif
 
                 @if(!auth()->check())
                     <x-not-logged-in-modal>
                         <x-slot:button>
                             <button type="button"
-                                class="flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 px-4 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)] dark:shadow-[0_4px_9px_-4px_rgba(59,113,202,0.5)] dark:hover:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:focus:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)]"
+                                    class="hidden md:flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 px-4 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)] dark:shadow-[0_4px_9px_-4px_rgba(59,113,202,0.5)] dark:hover:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:focus:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)]"
                             >
                                 <svg fill="#000000" class="w-10 mr-2" viewBox="0 0 100 100">
                                     <g>
@@ -108,7 +110,7 @@
                 @elseif(auth()->user()->need->type === 'seller')
                     <!-- Recommended opportunities -->
                     <a
-                        class="flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 px-4 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)] dark:shadow-[0_4px_9px_-4px_rgba(59,113,202,0.5)] dark:hover:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:focus:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)]"
+                        class="hidden md:flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 px-4 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)] dark:shadow-[0_4px_9px_-4px_rgba(59,113,202,0.5)] dark:hover:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:focus:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)]"
                         href="{{ route('seller-opportunities.index') }}"
                         x-on:click="showLoading = true"
                     >
@@ -130,10 +132,12 @@
                     </a>
                 @endif
 
-                <div class="hidden sm:flex sm:items-center md:ml-2">
+                <div class="flex sm:items-center md:ml-2">
                     @auth
                         <livewire:show-notifications/>
+                    @endauth
 
+                    @auth
                         <!-- Settings Dropdown -->
                         <div class="relative">
                             <x-dropdown align="right" width="48">
@@ -151,7 +155,8 @@
                                                     class="inline-flex items-center px-2 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 bg-white hover:text-gray-700 focus:outline-none focus:bg-gray-50 active:bg-gray-50 transition ease-in-out duration-150">
                                                 {{ Auth::user()->name }}
 
-                                                <svg class="ml-2 -mr-0.5 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                <svg class="ml-2 -mr-0.5 h-4 w-4" xmlns="http://www.w3.org/2000/svg"
+                                                     fill="none"
                                                      viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round"
                                                           d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
@@ -169,7 +174,8 @@
                                     @if(auth()->user()->need->type === 'buyer')
                                         <div class="border-t border-gray-200"></div>
 
-                                        <x-dropdown-link href="{{ url('supplier-requests') }}" x-on:click="showLoading = true">
+                                        <x-dropdown-link href="{{ url('supplier-requests') }}"
+                                                         x-on:click="showLoading = true">
                                             {{ __('Supplier Requests') }}
                                         </x-dropdown-link>
                                     @endif
@@ -188,24 +194,34 @@
                                 </x-slot>
                             </x-dropdown>
                         </div>
-                        <!-- Hamburger -->
-                        <div class="-mr-2 flex items-center sm:hidden">
-                            <button @click="open = ! open"
-                                    class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500 transition duration-150 ease-in-out">
-                                <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
-                                    <path :class="{'hidden': open, 'inline-flex': ! open }" class="inline-flex"
-                                          stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                          d="M4 6h16M4 12h16M4 18h16"/>
-                                    <path :class="{'hidden': ! open, 'inline-flex': open }" class="hidden"
-                                          stroke-linecap="round"
-                                          stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                                </svg>
-                            </button>
-                        </div>
-                        <!-- Responsive Navigation Menu -->
-                        <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
-                            <!-- Responsive Settings Options -->
-                            <div class="pt-4 pb-1 border-t border-gray-200">
+                    @else
+                        <a href="{{ route('login') }}"
+                           class="hidden md:block ml-4 text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">{{ __('Log in') }}</a>
+
+                        @if (Route::has('register'))
+                            <a href="{{ route('register') }}"
+                               class="hidden md:block ml-4 text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">{{ __('Register') }}</a>
+                        @endif
+                    @endauth
+                    <!-- Hamburger -->
+                    <div class="-mr-2 flex items-center sm:hidden">
+                        <button @click="open = ! open"
+                                class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500 transition duration-150 ease-in-out">
+                            <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+                                <path :class="{'hidden': open, 'inline-flex': ! open }" class="inline-flex"
+                                      stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                      d="M4 6h16M4 12h16M4 18h16"/>
+                                <path :class="{'hidden': ! open, 'inline-flex': open }" class="hidden"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <!-- Responsive Navigation Menu -->
+                    <div x-show="open" x-transition class="block sm:hidden fixed top-20 bottom-0 right-0 z-[199] w-1/2 overflow-y-auto bg-black p-6 shadow-xl md:top-[4rem] h-fit">
+                        <!-- Responsive Settings Options -->
+                        <div class="pt-4 pb-1 border-t border-white">
+                            @auth
                                 <div class="flex items-center px-4">
                                     @if (Laravel\Jetstream\Jetstream::managesProfilePhotos())
                                         <div class="shrink-0 mr-3">
@@ -222,8 +238,10 @@
                                             class="font-medium text-sm text-gray-500">{{ Auth::user()->email }}</div>
                                     </div>
                                 </div>
+                            @endauth
 
-                                <div class="mt-3 space-y-1">
+                            <div class="space-y-1">
+                                @auth
                                     <!-- Account Management -->
                                     <x-responsive-nav-link href="{{ route('profile.show') }}"
                                                            :active="request()->routeIs('profile.show')">
@@ -239,18 +257,15 @@
                                             {{ __('Log Out') }}
                                         </x-responsive-nav-link>
                                     </form>
-                                </div>
+                                @else
+                                    <x-responsive-nav-link class="text-white"
+                                        href="{{ route('login') }}">{{ __('Log in') }}</x-responsive-nav-link>
+                                    <x-responsive-nav-link class="text-white"
+                                        href="{{ route('register') }}">{{ __('Register') }}</x-responsive-nav-link>
+                                @endauth
                             </div>
                         </div>
-                    @else
-                        <a href="{{ route('login') }}"
-                           class="ml-4 text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">{{ __('Log in') }}</a>
-
-                        @if (Route::has('register'))
-                            <a href="{{ route('register') }}"
-                               class="ml-4 text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">{{ __('Register') }}</a>
-                        @endif
-                    @endauth
+                    </div>
                 </div>
             </div>
         </div>
