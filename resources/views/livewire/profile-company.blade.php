@@ -221,7 +221,12 @@
             </div>
             <style>
                 .select2.select2-container.select2-container--default {
-                    width: 365px !important;
+                    width: 187px !important;
+                }
+                @media (min-width: 768px) {
+                    .select2.select2-container.select2-container--default {
+                        width: 365px !important;
+                    }
                 }
                 .select2-container--default.select2-container--disabled .select2-selection--multiple .select2-selection__choice {
                     padding-left: 5px !important;
