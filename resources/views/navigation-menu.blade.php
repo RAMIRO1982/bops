@@ -219,7 +219,8 @@
                         </button>
                     </div>
                     <!-- Responsive Navigation Menu -->
-                    <div x-cloak x-show="open" x-transition class="block sm:hidden fixed top-20 bottom-0 right-0 z-[199] w-1/2 overflow-y-auto bg-gray-100 p-6 shadow-xl md:top-[4rem] h-fit w-fit">
+                    <div x-cloak x-show="open" x-transition
+                         class="block sm:hidden fixed top-20 bottom-0 right-0 z-[199] w-1/2 overflow-y-auto bg-gray-100 p-6 shadow-xl md:top-[4rem] h-fit w-fit">
                         <!-- Responsive Settings Options -->
                         <div class="pt-4 pb-1 border-t border-gray-800">
                             @auth
@@ -231,7 +232,6 @@
                                                  alt="{{ Auth::user()->name }}"/>
                                         </div>
                                     @endif
-
                                     <div>
                                         <div
                                             class="font-medium text-base text-gray-800">{{ Auth::user()->name }}</div>
@@ -246,7 +246,14 @@
                                     <!-- Account Management -->
                                     <x-responsive-nav-link href="{{ route('profile.show') }}"
                                                            :active="request()->routeIs('profile.show')">
-                                        {{ __('Profile') }}
+                                        <p class="flex">
+                                            <svg fill="#000000" class="w-5 h-5 mt-0.5 mr-1" viewBox="0 0 24 24">
+                                                <path
+                                                    d="M11.999 1.993c-5.514.001-10 4.487-10 10.001s4.486 10 10.001 10c5.513 0 9.999-4.486 10-10 0-5.514-4.486-10-10.001-10.001zM12 19.994c-4.412 0-8.001-3.589-8.001-8s3.589-8 8-8.001C16.411 3.994 20 7.583 20 11.994c-.001 4.411-3.59 8-8 8z"/>
+                                                <path d="M12 10.994H8v2h4V16l4.005-4.005L12 7.991z"/>
+                                            </svg>
+                                            {{ __('Profile') }}
+                                        </p>
                                     </x-responsive-nav-link>
 
                                     <!-- Authentication -->
@@ -255,12 +262,21 @@
 
                                         <x-responsive-nav-link href="{{ route('logout') }}"
                                                                @click.prevent="$root.submit();">
-                                            {{ __('Log Out') }}
+                                            <p class="flex">
+                                                <svg fill="#000000" class="w-5 h-5 mt-0.5 mr-1" viewBox="0 0 24 24">
+                                                    <path
+                                                        d="M11.999 1.993c-5.514.001-10 4.487-10 10.001s4.486 10 10.001 10c5.513 0 9.999-4.486 10-10 0-5.514-4.486-10-10.001-10.001zM12 19.994c-4.412 0-8.001-3.589-8.001-8s3.589-8 8-8.001C16.411 3.994 20 7.583 20 11.994c-.001 4.411-3.59 8-8 8z"/>
+                                                    <path d="M12 10.994H8v2h4V16l4.005-4.005L12 7.991z"/>
+                                                </svg>
+                                                {{ __('Log Out') }}
+                                            </p>
                                         </x-responsive-nav-link>
                                     </form>
                                 @else
-                                    <x-responsive-nav-link href="{{ route('login') }}">{{ __('Log in') }}</x-responsive-nav-link>
-                                    <x-responsive-nav-link href="{{ route('register') }}">{{ __('Register') }}</x-responsive-nav-link>
+                                    <x-responsive-nav-link
+                                        href="{{ route('login') }}">{{ __('Log in') }}</x-responsive-nav-link>
+                                    <x-responsive-nav-link
+                                        href="{{ route('register') }}">{{ __('Register') }}</x-responsive-nav-link>
                                 @endauth
                             </div>
                         </div>
