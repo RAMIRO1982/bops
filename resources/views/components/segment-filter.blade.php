@@ -1,5 +1,6 @@
 
 <div
+    class="segment-filter"
     x-data="{
         multiple: false,
         value: '',
@@ -58,26 +59,23 @@
 >
     <select x-ref="select" class="w-32"></select>
     <style>
-        .select2-selection__arrow {
+        .segment-filter .select2-selection__arrow {
             display: none;
         }
-        .select2.select2-container.select2-container--default {
+        .segment-filter .select2.select2-container.select2-container--default {
             width: 160px !important;
             margin-right: 16px;
             margin-top: 0 !important;
         }
-        .select2-container--default .select2-selection--single {
+        .segment-filter .select2-container--default .select2-selection--single {
             height: 36px !important;
             border: 1px solid #D4D4D4 !important;
         }
-        .select2-selection__placeholder {
+        .segment-filter .select2-selection__placeholder {
             color: #6B729F !important;
         }
-        .select2-selection__rendered {
+        .segment-filter .select2-selection__rendered {
             line-height: 36px !important;
-        }
-        .select2-dropdown.select2-dropdown--below {
-            width: max-content !important;
         }
     </style>
 </div>
