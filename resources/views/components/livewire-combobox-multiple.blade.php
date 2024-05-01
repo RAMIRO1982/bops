@@ -84,9 +84,14 @@
     }
 
     .select2.select2-container.select2-container--default {
-        width: 304px !important;
+        width: 159px !important;
     }
 
+    @media (min-width: 768px) {
+        .select2.select2-container.select2-container--default {
+            width: 304px !important;
+        }
+    }
     .select2-selection.select2-selection--multiple {
         max-height: 60px !important;
         overflow-y: scroll;
