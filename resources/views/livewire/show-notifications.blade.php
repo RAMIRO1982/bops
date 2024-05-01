@@ -27,7 +27,7 @@
                             @php $link = route('supplier-requests.index').'?request_numbers[0]='.$notification->data['supplier_request_id'].'&request_suggestion_id='.$notification->data['request_suggestion_id'] @endphp
                         @endif
                         <td @click="window.location='{{$link}}'" class="text-left pt-2 pb-1 w-2/12 truncate">
-                            <p>{{ $notification->data['user'] }}</p>
+                            <p class="">{{ $notification->data['user'] }}</p>
                             <p>{{ $notification->data['company'] }}</p>
                         </td>
                         <td @click="window.location='{{$link}}'" class="text-left pl-3 w-7/12 pt-2 pb-1">
@@ -36,7 +36,7 @@
                             @elseif($notification->type == \App\Notifications\SentRequestSuggestion::class)
                                 <x-success-pill>{{ __('Supplier suggestion') }}</x-success-pill>
                             @endif
-                            {{ $notification->data['description'] }}
+                            <p class="ml-2">{{ $notification->data['description'] }}</p>
                         </td>
                         <td @click="window.location='{{$link}}'" class="text-center w-2/12 hidden md:table-cell" >{{ $notification->created_at->diffForHumans() }}</td>
                         <td class="hover:fill-black hover:stroke-2 pl-3 w-1/12" wire:click="delete('{{$notification->id}}')" wire:confirm="Are you sure you want to delete this notification?">
