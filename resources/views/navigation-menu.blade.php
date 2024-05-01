@@ -65,7 +65,7 @@
                     <!-- Request a supplier -->
                     <button
                         type="button"
-                        class="flex items-center rounded bg-transparent md:bg-gray-300 hover:bg-gray-400 text-gray-800 px-0 md:px-4 mr-0 md:mr-4 pb-2 pt-2.5 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"
+                        class="flex items-center rounded bg-transparent md:bg-gray-300 hover:bg-gray-400 text-gray-800 px-0 md:px-4 mr-0 md:mr-4 ml-1.5 md:ml-0 pb-2 pt-2.5 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"
                         @click="$dispatch('show-supplier-request-modal')"
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"
@@ -206,7 +206,7 @@
                     <!-- Hamburger -->
                     <div class="-mr-2 flex items-center sm:hidden">
                         <button @click="open = ! open"
-                                class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500 transition duration-150 ease-in-out">
+                                class="inline-flex items-center justify-center pl-1 p-2 mr-3 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500 transition duration-150 ease-in-out">
                             <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
                                 <path :class="{'hidden': open, 'inline-flex': ! open }" class="inline-flex"
                                       stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
