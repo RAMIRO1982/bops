@@ -19,7 +19,7 @@
 
                     <!-- Buyer community -->
                     <a
-                        class="flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 px-4 mr-4 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)] dark:shadow-[0_4px_9px_-4px_rgba(59,113,202,0.5)] dark:hover:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:focus:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)]"
+                        class="hidden md:flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 px-4 mr-4 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)] dark:shadow-[0_4px_9px_-4px_rgba(59,113,202,0.5)] dark:hover:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:focus:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)]"
                         href="{{ route('buyer-communities.index') }}"
                         x-on:click="showLoading = true"
                     >
@@ -139,7 +139,7 @@
 
                     @auth
                         <!-- Settings Dropdown -->
-                        <div class="relative">
+                        <div class="hidden md:block relative">
                             <x-dropdown align="right" width="48">
                                 <x-slot name="trigger">
                                     @if (Laravel\Jetstream\Jetstream::managesProfilePhotos())
@@ -203,6 +203,7 @@
                                class="hidden md:block ml-4 text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">{{ __('Register') }}</a>
                         @endif
                     @endauth
+
                     <!-- Hamburger -->
                     <div class="-mr-2 flex items-center sm:hidden">
                         <button @click="open = ! open"
@@ -218,11 +219,11 @@
                         </button>
                     </div>
                     <!-- Responsive Navigation Menu -->
-                    <div x-show="open" x-transition class="block sm:hidden fixed top-20 bottom-0 right-0 z-[199] w-1/2 overflow-y-auto bg-black p-6 shadow-xl md:top-[4rem] h-fit">
+                    <div x-cloak x-show="open" x-transition class="block sm:hidden fixed top-20 bottom-0 right-0 z-[199] w-1/2 overflow-y-auto bg-gray-100 p-6 shadow-xl md:top-[4rem] h-fit w-fit">
                         <!-- Responsive Settings Options -->
-                        <div class="pt-4 pb-1 border-t border-white">
+                        <div class="pt-4 pb-1 border-t border-gray-800">
                             @auth
-                                <div class="flex items-center px-4">
+                                <div class="flex items-center px-4 mb-3">
                                     @if (Laravel\Jetstream\Jetstream::managesProfilePhotos())
                                         <div class="shrink-0 mr-3">
                                             <img class="h-10 w-10 rounded-full object-cover"
@@ -258,10 +259,8 @@
                                         </x-responsive-nav-link>
                                     </form>
                                 @else
-                                    <x-responsive-nav-link class="text-white"
-                                        href="{{ route('login') }}">{{ __('Log in') }}</x-responsive-nav-link>
-                                    <x-responsive-nav-link class="text-white"
-                                        href="{{ route('register') }}">{{ __('Register') }}</x-responsive-nav-link>
+                                    <x-responsive-nav-link href="{{ route('login') }}">{{ __('Log in') }}</x-responsive-nav-link>
+                                    <x-responsive-nav-link href="{{ route('register') }}">{{ __('Register') }}</x-responsive-nav-link>
                                 @endauth
                             </div>
                         </div>
