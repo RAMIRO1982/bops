@@ -55,7 +55,7 @@
                 <div class="w-1/2">
                     <x-label for="request_type" value="{{ __('Request Type') }}"/>
                     <x-combo id="request_type" name="request_type" wire:model.blur="form.request_type"
-                             class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1 text-xs md:text-base h-11">
+                             class="w-full mt-1 h-11">
                         <option value="">{{ __('- Please choose an option -') }}</option>
                         @foreach(\App\Models\SupplierRequest::getRequestTypes() as $value => $requestType)
                             <option value="{{$value}}">{{ __($requestType) }}</option>
@@ -82,16 +82,16 @@
                     <div class="grid gap-6 md:grid-cols-2 mt-1">
                         <div class="flex items-center ps-4 border border-gray-200 rounded">
                             <input wire:model.blur="form.network_buyers" id="network_buyers" type="checkbox"
-                                   class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 focus:ring-2">
+                                   class="w-4 h-4 text-sky-500 bg-gray-100 border-gray-300 rounded focus:ring-sky-500 focus:ring-2">
                             <label for="network_buyers"
-                                   class="w-full py-4 ms-2 text-sm font-medium text-gray-900">{{ __('Network buyers') }}</label>
+                                   class="w-full py-4 ms-2 text-xs md:text-sm font-medium text-gray-900">{{ __('Network buyers') }}</label>
                             @error('form.network_buyers')<div><span class="text-danger">{{ $message }}</span></div> @enderror
                         </div>
                         <div class="flex items-center ps-4 border border-gray-200 rounded">
                             <input wire:model.blur="form.related_suppliers" id="related_suppliers" type="checkbox"
-                                   class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 focus:ring-2">
+                                   class="w-4 h-4 text-sky-500 bg-gray-100 border-gray-300 rounded focus:ring-sky-500 focus:ring-2">
                             <label for="related_suppliers"
-                                   class="w-full py-4 ms-2 text-sm font-medium text-gray-900">{{ __('Suppliers that may match the search') }}</label>
+                                   class="w-full py-4 ms-2 text-xs md:text-sm font-medium text-gray-900">{{ __('Suppliers that may match the search') }}</label>
                             @error('form.related_suppliers')<div><span class="text-danger">{{ $message }}</span></div>@enderror
                         </div>
                     </div>
