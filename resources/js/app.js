@@ -35,13 +35,13 @@ function restoreStar(element) {
     }
 
     if (element.getAttribute('checked') === '1') {
-        let starColor = (element.getAttribute('user-rating') === '1') ? '#38BDF8' : '#FFA41C';
+        let starColor = (element.getAttribute('user-rating') === '1') ? '#38BDF8' : '#fcf762';
         element.setAttribute('fill', starColor);
-        let borderColor = (element.getAttribute('user-rating') === '1') ? '#1095ce' : '#E5944D';
+        let borderColor = (element.getAttribute('user-rating') === '1') ? '#1095ce' : '#b2ad29';
         element.getElementsByTagName('path')[0].setAttribute('stroke', borderColor);
     } else {
         element.setAttribute('fill', 'none');
-        element.getElementsByTagName('path')[0].setAttribute('stroke', '#E5944D');
+        element.getElementsByTagName('path')[0].setAttribute('stroke', '#b2ad29');
     }
 
     restoreStar(element.previousElementSibling);

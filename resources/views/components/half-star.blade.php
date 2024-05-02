@@ -1,6 +1,6 @@
 @props([
     'starColor' => 'none',
-    'starBorderColor' => '#E5944D',
+    'starBorderColor' => '#b2ad29',
     'userRating',
     'checked',
     'rating'

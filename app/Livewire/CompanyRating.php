@@ -35,8 +35,8 @@ class CompanyRating extends Component
     {
         $companyRating = $this->company->refresh()->getRating();
         $stars = $this->userRating ?? $companyRating;
-        $starColor = isset($this->userRating) ? '#38BDF8' : '#FFA41C';
-        $starBorderColor = isset($this->userRating) ? '#1095ce' : '#E5944D';
+        $starColor = isset($this->userRating) ? '#38BDF8' : '#f4ef50';
+        $starBorderColor = isset($this->userRating) ? '#1095ce' : '#b2ad29';
 
         return view('livewire.company-rating', compact('stars', 'starColor', 'starBorderColor', 'companyRating'));
     }
