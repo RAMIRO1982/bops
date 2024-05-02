@@ -38,6 +38,7 @@ class ShowNotifications extends Component
     {
         if (\Auth::check()) {
             \Auth::user()->notifications()->where('id', $id)->delete();
+            $this->dispatch('notify', content: __('Your notification was successfully deleted.'), type: 'success');
         }
     }
 
