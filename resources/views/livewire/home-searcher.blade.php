@@ -1,5 +1,5 @@
 <div>
-    <form class="flex-1 w-44 md:w-64 mt-5 ml-3" autocomplete="off" x-data="{}">
+    <form class="flex-1 w-44 md:w-64 mt-5 ml-1 md:ml-3" autocomplete="off" x-data="{}">
         <label for="default-search"
                class="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white">Search</label>
         <div class="relative">
@@ -11,7 +11,7 @@
                 </svg>
             </div>
             <input type="text" id="default-search" wire:model="inputSearch" wire:keydown="search"
-                   class="block w-full p-3 pl-10 text-sm text-gray-900 border border-gray-300 rounded-full bg-gray-50 focus:ring-blue-500 focus:border-blue-500"
+                   class="block w-full p-2 md:p-2.5 pl-8 md:pl-10 text-sm text-gray-900 border border-gray-300 rounded-full bg-gray-50 focus:ring-blue-500 focus:border-blue-500"
                    placeholder="{{ __('Search companies') }}...">
             <div
                 class="relative rounded-md focus-within:ring-indigo-500 focus:ring-indigo-500 shadow-sm">
