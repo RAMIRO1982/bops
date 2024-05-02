@@ -75,7 +75,7 @@
                     <x-not-logged-in-modal>
                         <x-slot:button>
                             <button type="button"
-                                    class="hidden md:flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 pl-2 pr-3 py-1 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"
+                                    class="hidden md:flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 pl-2 pr-3 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"
                             >
                                 <x-recommended-opportunities-svg/>
                                 <span>{{ __('Recommended opportunities') }}</span>
@@ -85,7 +85,7 @@
                     </x-not-logged-in-modal>
                 @elseif(auth()->user()->need->type === 'seller')
                     <a
-                        class="hidden md:flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 pl-2 pr-3 py-1 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"
+                        class="hidden md:flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 pl-2 pr-3 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"
                         href="{{ route('seller-opportunities.index') }}"
                         x-on:click="showLoading = true"
                     >
