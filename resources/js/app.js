@@ -35,7 +35,7 @@ function restoreStar(element) {
     }
 
     if (element.getAttribute('checked') === '1') {
-        let starColor = (element.getAttribute('user-rating') === '1') ? '#38BDF8' : '#f2eb29';
+        let starColor = (element.getAttribute('user-rating') === '1') ? '#38BDF8' : '#f7da47';
         element.setAttribute('fill', starColor);
         let borderColor = (element.getAttribute('user-rating') === '1') ? '#1095ce' : '#938d13';
         element.getElementsByTagName('path')[0].setAttribute('stroke', borderColor);
