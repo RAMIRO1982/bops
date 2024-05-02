@@ -12,7 +12,7 @@ initTE({Select, Modal, Ripple});
 window.Select = Select;
 
 window.hoverStars = function (e) {
-    paintStar(e.target, '#2684FC');
+    paintStar(e.target, '#38BDF8');
 }
 
 window.restoreStars = function (e) {
@@ -24,7 +24,7 @@ function paintStar(element, color) {
         return;
     }
     element.setAttribute('fill', color);
-    element.getElementsByTagName('path')[0].setAttribute('stroke', 'blue');
+    element.getElementsByTagName('path')[0].setAttribute('stroke', '#1095ce');
 
     paintStar(element.previousElementSibling, color);
 }
@@ -35,9 +35,9 @@ function restoreStar(element) {
     }
 
     if (element.getAttribute('checked') === '1') {
-        let starColor = (element.getAttribute('user-rating') === '1') ? '#2684FC' : '#FFA41C';
+        let starColor = (element.getAttribute('user-rating') === '1') ? '#38BDF8' : '#FFA41C';
         element.setAttribute('fill', starColor);
-        let borderColor = (element.getAttribute('user-rating') === '1') ? 'blue' : '#E5944D';
+        let borderColor = (element.getAttribute('user-rating') === '1') ? '#1095ce' : '#E5944D';
         element.getElementsByTagName('path')[0].setAttribute('stroke', borderColor);
     } else {
         element.setAttribute('fill', 'none');

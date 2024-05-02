@@ -33,11 +33,12 @@ class CompanyRating extends Component
 
     public function render()
     {
-        $stars = $this->userRating ?? $this->company->getRating();
-        $starColor = isset($this->userRating) ? '#2684FC' : '#FFA41C';
-        $starBorderColor = isset($this->userRating) ? 'blue' : '#E5944D';
+        $companyRating = $this->company->refresh()->getRating();
+        $stars = $this->userRating ?? $companyRating;
+        $starColor = isset($this->userRating) ? '#38BDF8' : '#FFA41C';
+        $starBorderColor = isset($this->userRating) ? '#1095ce' : '#E5944D';
 
-        return view('livewire.company-rating', compact('stars', 'starColor', 'starBorderColor'));
+        return view('livewire.company-rating', compact('stars', 'starColor', 'starBorderColor', 'companyRating'));
     }
 
 }
