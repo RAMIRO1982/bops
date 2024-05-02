@@ -6,7 +6,7 @@
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
                     <a href="{{ route('home') }}" x-on:click="showLoading = true">
-                        <x-application-mark class="block h-14 w-auto"/>
+                        <x-application-mark class="block h-10 mt-1.5 md:mt-0 md:h-14 w-auto"/>
                     </a>
                 </div>
                 @if(request()->routeIs('home'))
@@ -46,8 +46,7 @@
                         <x-slot:button>
                             <button
                                 type="button"
-                                class="flex items-center rounded bg-transparent md:bg-gray-300 hover:bg-gray-400 text-gray-800 px-2 md:px-4 mr-0 md:mr-4 mt-5 md:mt-0 pb-2 pt-2.5 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"
-                                @click="$dispatch('show-supplier-request-modal')"
+                                class="hidden md:flex items-center rounded bg-transparent md:bg-gray-300 hover:bg-gray-400 text-gray-800 px-2 md:px-4 mr-0 md:mr-4 mt-5 md:mt-0 pb-2 pt-2.5 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"
                             >
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"
                                      class="h-6 w-6 mr-0 md:mr-2"
@@ -132,9 +131,7 @@
                 @endif
 
                 <div class="flex sm:items-center md:ml-2">
-                    @auth
-                        <livewire:show-notifications/>
-                    @endauth
+                    @auth <livewire:show-notifications/> @endauth
 
                     @auth
                         <!-- Settings Dropdown -->
@@ -203,10 +200,45 @@
                         @endif
                     @endauth
 
-                    <!-- Hamburger -->
                     <div class="-mr-2 flex items-center sm:hidden">
+
+                        <!-- Request a supplier -->
+                        @if(!auth()->check())
+                            <x-not-logged-in-modal>
+                                <x-slot:button>
+                                    <button type="button"
+                                        class="inline-flex items-center justify-center rounded bg-transparent hover:bg-gray-100 text-gray-800 px-2 mr-0 pb-2 pt-2.5 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"
+                                    >
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" class="h-6 w-6"
+                                             id="request-send-16px">
+                                            <path id="Path_44" data-name="Path 44"
+                                                  d="M-18,11a2,2,0,0,0,2-2,2,2,0,0,0-2-2,2,2,0,0,0-2,2A2,2,0,0,0-18,11Zm0-3a1,1,0,0,1,1,1,1,1,0,0,1-1,1,1,1,0,0,1-1-1A1,1,0,0,1-18,8Zm2.5,4h-5A2.5,2.5,0,0,0-23,14.5,1.5,1.5,0,0,0-21.5,16h7A1.5,1.5,0,0,0-13,14.5,2.5,2.5,0,0,0-15.5,12Zm1,3h-7a.5.5,0,0,1-.5-.5A1.5,1.5,0,0,1-20.5,13h5A1.5,1.5,0,0,1-14,14.5.5.5,0,0,1-14.5,15ZM-7,2.5v5A2.5,2.5,0,0,1-9.5,10h-2.793l-1.853,1.854A.5.5,0,0,1-14.5,12a.493.493,0,0,1-.191-.038A.5.5,0,0,1-15,11.5v-2a.5.5,0,0,1,.5-.5.5.5,0,0,1,.5.5v.793l1.146-1.147A.5.5,0,0,1-12.5,9h3A1.5,1.5,0,0,0-8,7.5v-5A1.5,1.5,0,0,0-9.5,1h-7A1.5,1.5,0,0,0-18,2.5v3a.5.5,0,0,1-.5.5.5.5,0,0,1-.5-.5v-3A2.5,2.5,0,0,1-16.5,0h7A2.5,2.5,0,0,1-7,2.5Zm-7.854,3.646L-12.707,4H-14.5a.5.5,0,0,1-.5-.5.5.5,0,0,1,.5-.5h3a.5.5,0,0,1,.191.038.506.506,0,0,1,.271.271A.5.5,0,0,1-11,3.5v3a.5.5,0,0,1-.5.5.5.5,0,0,1-.5-.5V4.707l-2.146,2.147A.5.5,0,0,1-14.5,7a.5.5,0,0,1-.354-.146A.5.5,0,0,1-14.854,6.146Z"
+                                                  transform="translate(23)"/>
+                                        </svg>
+                                    </button>
+                                </x-slot:button>
+                                <x-slot:message>{{ __('To request a supplier on the platform you must be registered') }}</x-slot:message>
+                            </x-not-logged-in-modal>
+                        @elseif(auth()->user()->need->type === 'buyer' && url()->current() != route('buyer-communities.index'))
+                            <button type="button"
+                                class="inline-flex items-center justify-center rounded bg-transparent hover:bg-gray-100 text-gray-800 px-2 mr-0 pb-2 pt-2.5 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"
+                                @click="$dispatch('show-supplier-request-modal')"
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" class="h-6 w-6"
+                                     id="request-send-16px">
+                                    <path id="Path_44" data-name="Path 44"
+                                          d="M-18,11a2,2,0,0,0,2-2,2,2,0,0,0-2-2,2,2,0,0,0-2,2A2,2,0,0,0-18,11Zm0-3a1,1,0,0,1,1,1,1,1,0,0,1-1,1,1,1,0,0,1-1-1A1,1,0,0,1-18,8Zm2.5,4h-5A2.5,2.5,0,0,0-23,14.5,1.5,1.5,0,0,0-21.5,16h7A1.5,1.5,0,0,0-13,14.5,2.5,2.5,0,0,0-15.5,12Zm1,3h-7a.5.5,0,0,1-.5-.5A1.5,1.5,0,0,1-20.5,13h5A1.5,1.5,0,0,1-14,14.5.5.5,0,0,1-14.5,15ZM-7,2.5v5A2.5,2.5,0,0,1-9.5,10h-2.793l-1.853,1.854A.5.5,0,0,1-14.5,12a.493.493,0,0,1-.191-.038A.5.5,0,0,1-15,11.5v-2a.5.5,0,0,1,.5-.5.5.5,0,0,1,.5.5v.793l1.146-1.147A.5.5,0,0,1-12.5,9h3A1.5,1.5,0,0,0-8,7.5v-5A1.5,1.5,0,0,0-9.5,1h-7A1.5,1.5,0,0,0-18,2.5v3a.5.5,0,0,1-.5.5.5.5,0,0,1-.5-.5v-3A2.5,2.5,0,0,1-16.5,0h7A2.5,2.5,0,0,1-7,2.5Zm-7.854,3.646L-12.707,4H-14.5a.5.5,0,0,1-.5-.5.5.5,0,0,1,.5-.5h3a.5.5,0,0,1,.191.038.506.506,0,0,1,.271.271A.5.5,0,0,1-11,3.5v3a.5.5,0,0,1-.5.5.5.5,0,0,1-.5-.5V4.707l-2.146,2.147A.5.5,0,0,1-14.5,7a.5.5,0,0,1-.354-.146A.5.5,0,0,1-14.854,6.146Z"
+                                          transform="translate(23)"/>
+                                </svg>
+                                <span class="hidden md:flex">{{ __('Request a supplier') }}</span>
+                            </button>
+
+                            <livewire:supplier-request/>
+                        @endif
+
+                        <!-- Hamburger -->
                         <button @click="open = ! open"
-                                class="inline-flex items-center justify-center pl-1 p-2 mr-3 mt-1 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500 transition duration-150 ease-in-out">
+                                class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500 transition duration-150 ease-in-out">
                             <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
                                 <path :class="{'hidden': open, 'inline-flex': ! open }" class="inline-flex"
                                       stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
