@@ -166,8 +166,8 @@
 
                     <div class="-mr-2 flex items-center sm:hidden">
 
-                        <!-- Request a supplier -->
                         @if(!auth()->check())
+                            <!-- Request a supplier -->
                             <x-not-logged-in-modal>
                                 <x-slot:button>
                                     <button type="button"
