@@ -18,8 +18,8 @@
 
             <div class="flex sm:items-center sm:ml-4" x-data="{}">
 
-                <!-- Buyer community -->
                 @if(auth()->check() && auth()->user()->need->type === 'buyer')
+                    <!-- Buyer community -->
                     <a
                         class="hidden md:flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 mr-4 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"
                         href="{{ route('buyer-communities.index') }}"
@@ -43,8 +43,8 @@
                     </a>
                 @endif
 
-                <!-- Request a supplier -->
                 @if(!auth()->check())
+                    <!-- Request a supplier -->
                     <x-not-logged-in-modal>
                         <x-slot:button>
                             <button
