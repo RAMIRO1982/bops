@@ -10,8 +10,7 @@
                 <div class="w-1/2 mr-4">
                     @if(auth()->user()->need->type == 'buyer')
                         <x-label for="purchasing_segments" value="{{ __('Purchasing Segments') }}" required="true"/>
-                        <x-livewire-combobox-multiple :options="$purchasingSegments" name="purchasing-segments"
-                                                      :selected="$form1->purchasing_segments" />
+                        <x-livewire-combobox-multiple :options="$purchasingSegments" name="purchasing-segments" :selected="$form1->purchasing_segments" :widthXs="159" :widthMd="304" />
                         <div>
                             @error('form1.purchasing_segments') <span class="text-red-500">{{ $message }}</span> @enderror
                         </div>

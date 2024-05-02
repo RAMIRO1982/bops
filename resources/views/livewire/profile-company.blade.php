@@ -47,49 +47,49 @@
 
             <div class="col-span-3">
                 <x-label for="segments" value="{{ __('Segments') }}" />
-                <x-livewire-combobox-multiple :options="$segments" :selected="$form->segments" name="segments" :disabled="auth()->id() !== auth()->user()->company->user_id" />
+                <x-livewire-combobox-multiple :options="$segments" :selected="$form->segments" :widthXs="187" :widthMd="365" name="segments" :disabled="auth()->id() !== auth()->user()->company->user_id" />
                 <x-input-error for="form.segments" class="mt-2"/>
             </div>
 
             <div class="col-span-3">
                 <x-label for="activities" value="{{ __('Activities') }}" />
-                <x-livewire-combobox-multiple :options="$activities" :selected="$form->activities" name="activities" :disabled="auth()->id() !== auth()->user()->company->user_id" />
+                <x-livewire-combobox-multiple :options="$activities" :selected="$form->activities" :widthXs="187" :widthMd="365" name="activities" :disabled="auth()->id() !== auth()->user()->company->user_id" />
                 <x-input-error for="form.activities" class="mt-2"/>
             </div>
 
             <div class="col-span-3">
                 <x-label for="locations" value="{{ __('Locations') }}" />
-                <x-livewire-combobox-multiple :options="$locations" :selected="$form->locations" name="locations" :disabled="auth()->id() !== auth()->user()->company->user_id" />
+                <x-livewire-combobox-multiple :options="$locations" :selected="$form->locations" :widthXs="187" :widthMd="365" name="locations" :disabled="auth()->id() !== auth()->user()->company->user_id" />
                 <x-input-error for="form.locations" class="mt-2"/>
             </div>
 
             <div class="col-span-3">
                 <x-label for="coverages" value="{{ __('Coverage') }}" />
-                <x-livewire-combobox-multiple :options="$coverages" :selected="$form->coverages" name="coverages" :disabled="auth()->id() !== auth()->user()->company->user_id" />
+                <x-livewire-combobox-multiple :options="$coverages" :selected="$form->coverages" :widthXs="187" :widthMd="365" name="coverages" :disabled="auth()->id() !== auth()->user()->company->user_id" />
                 <x-input-error for="form.coverages" class="mt-2"/>
             </div>
 
             <div class="col-span-3">
                 <x-label for="products" value="{{ __('Products and Services') }}"/>
-                <x-livewire-combobox-multiple :options="$products" :selected="$form->products" name="products" :disabled="auth()->id() !== auth()->user()->company->user_id" />
+                <x-livewire-combobox-multiple :options="$products" :selected="$form->products" :widthXs="187" :widthMd="365" name="products" :disabled="auth()->id() !== auth()->user()->company->user_id" />
                 <x-input-error for="form.products" class="mt-2"/>
             </div>
 
             <div class="col-span-3">
                 <x-label for="clients" value="{{ __('Clients') }}" />
-                <x-livewire-combobox-multiple :options="$clients" :selected="$form->clients" name="clients" :disabled="auth()->id() !== auth()->user()->company->user_id" />
+                <x-livewire-combobox-multiple :options="$clients" :selected="$form->clients" :widthXs="187" :widthMd="365" name="clients" :disabled="auth()->id() !== auth()->user()->company->user_id" />
                 <x-input-error for="form.clients" class="mt-2"/>
             </div>
 
             <div class="col-span-3">
                 <x-label for="certifications" value="{{ __('Certifications') }}" />
-                <x-livewire-combobox-multiple :options="$certifications" :selected="$form->certifications" name="certifications" :disabled="auth()->id() !== auth()->user()->company->user_id" />
+                <x-livewire-combobox-multiple :options="$certifications" :selected="$form->certifications" :widthXs="187" :widthMd="365" name="certifications" :disabled="auth()->id() !== auth()->user()->company->user_id" />
                 <x-input-error for="form.certifications" class="mt-2"/>
             </div>
 
             <div class="col-span-3">
                 <x-label for="payments" value="{{ __('Payment terms') }}"/>
-                <x-livewire-combobox-multiple :options="$payments" :selected="$form->payments" name="payments" :disabled="auth()->id() !== auth()->user()->company->user_id" />
+                <x-livewire-combobox-multiple :options="$payments" :selected="$form->payments" :widthXs="187" :widthMd="365" name="payments" :disabled="auth()->id() !== auth()->user()->company->user_id" />
                 <x-input-error for="form.payments" class="mt-2"/>
             </div>
 
@@ -220,14 +220,6 @@
                 </div>
             </div>
             <style>
-                .select2.select2-container.select2-container--default {
-                    width: 187px !important;
-                }
-                @media (min-width: 768px) {
-                    .select2.select2-container.select2-container--default {
-                        width: 365px !important;
-                    }
-                }
                 .select2-container--default.select2-container--disabled .select2-selection--multiple .select2-selection__choice {
                     padding-left: 5px !important;
                     border-color: black !important;

@@ -7,7 +7,7 @@
                 <div class="w-1/2 mr-4">
                     <x-label for="certifications" value="{{ __('Certifications') }}"
                              required="true"/>
-                    <x-livewire-combobox-multiple :options="$certifications" :selected="$form5->certifications"
+                    <x-livewire-combobox-multiple :options="$certifications" :selected="$form5->certifications" :widthXs="159" :widthMd="304"
                                                   name="certifications"/>
                     <div>
                         @error('form5.certifications') <span class="text-red-500">{{ $message }}</span> @enderror
@@ -33,7 +33,7 @@
                 </div>
                 <div class="w-1/2">
                     <x-label for="payments" value="{{ __('Payment terms') }}"/>
-                    <x-livewire-combobox-multiple :options="$payments" :selected="$form5->payments"
+                    <x-livewire-combobox-multiple :options="$payments" :selected="$form5->payments" :widthXs="159" :widthMd="304"
                                                   name="payments"/>
                     <div>
                         @error('form5.payments') <span class="text-red-500">{{ $message }}</span> @enderror

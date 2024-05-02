@@ -17,15 +17,14 @@
             <div class="flex mt-6">
                 <div class="w-1/2 mr-4">
                     <x-label for="products" value="{{ __('Products and Services') }}" required="true"/>
-                    <x-livewire-combobox-multiple :options="$products" :selected="$form4->products"
-                                                  name="products"/>
+                    <x-livewire-combobox-multiple :options="$products" :selected="$form4->products" name="products" :widthXs="159" :widthMd="304"/>
                     <div>
                         @error('form4.products') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="w-1/2">
                     <x-label for="clients" value="{{ __('Clients') }}" required="true"/>
-                    <x-livewire-combobox-multiple :options="$clients" :selected="$form4->clients" name="clients"/>
+                    <x-livewire-combobox-multiple :options="$clients" :selected="$form4->clients" name="clients" :widthXs="159" :widthMd="304"/>
                     <div>
                         @error('form4.clients') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>

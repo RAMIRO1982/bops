@@ -18,7 +18,7 @@
                 </div>
                 <div class="w-1/2">
                     <x-label for="coverages" value="{{ __('Coverage') }}" required="true" help="{{ __('You must enter the cities where required') }}"/>
-                    <x-livewire-combobox-multiple :options="$coverages" :selected="$form->coverages" name="coverages"/>
+                    <x-livewire-combobox-multiple :options="$coverages" :selected="$form->coverages" :widthXs="159" :widthMd="304" name="coverages"/>
                     <div>
                         @error('form.coverages') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
@@ -39,14 +39,14 @@
                     <div>
                         @error('form.segments') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
-                    <x-livewire-combobox-multiple :options="$segments" :selected="$form->segments"
+                    <x-livewire-combobox-multiple :options="$segments" :selected="$form->segments" :widthXs="159" :widthMd="304"
                                                   name="segments"/>
                 </div>
             </div>
             <div class="flex mt-6">
                 <div class="w-1/2 mr-4">
                     <x-label for="activities" value="{!! __('The supplier\'s activity') !!}"/>
-                    <x-livewire-combobox-multiple :options="$activities" :selected="$form->activities"
+                    <x-livewire-combobox-multiple :options="$activities" :selected="$form->activities" :widthXs="159" :widthMd="304"
                                                   name="activities"/>
                     <div>
                         @error('form.activities') <span class="text-red-500">{{ $message }}</span> @enderror

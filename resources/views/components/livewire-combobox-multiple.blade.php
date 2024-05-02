@@ -62,7 +62,7 @@
             });
         },
     }"
-    class="max-w-sm w-full h-11"
+    class="max-w-sm w-full h-11 {{ $name.$widthMd }} {{ $name.$widthXs }}"
 >
     <select x-ref="select" class="w-full h-11" @disabled($disabled ?? false)></select>
 </div>
@@ -83,13 +83,13 @@
         font-size: 11px !important;
     }
 
-    .select2.select2-container.select2-container--default {
-        width: 159px !important;
+    .{{ $name.$widthXs }} .select2.select2-container.select2-container--default {
+        width: {{ $widthXs }}px !important;
     }
 
     @media (min-width: 768px) {
-        .select2.select2-container.select2-container--default {
-            width: 304px !important;
+        .{{ $name.$widthMd }} .select2.select2-container.select2-container--default {
+            width: {{ $widthMd }}px !important;
         }
     }
     .select2-selection.select2-selection--multiple {
