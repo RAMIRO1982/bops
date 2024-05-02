@@ -10,7 +10,7 @@
                 <div class="w-1/2 mr-4">
                     <x-label for="required_product" value="{{ __('Required products or services') }}" required="true"/>
                     <x-input type="text" id="required_product" name="required_product"
-                             wire:model.blur="form.required_product" autocomplete="off"
+                             wire:model="form.required_product" autocomplete="off"
                              class="block mt-1 w-full"/>
                     <div>
                         @error('form.required_product') <span class="text-red-500">{{ $message }}</span> @enderror
@@ -29,13 +29,13 @@
                     <x-label for="purchase_email" value="{{ __('Contact mail') }}" help="{{ __('You must enter your corporate email') }}"
                              required="true"/>
                     <x-input type="email" id="purchase_email" name="purchase_email"
-                             wire:model.blur="form.purchase_email" class="block mt-1 w-full"/>
+                             wire:model="form.purchase_email" class="block mt-1 w-full"/>
                     <div>
                         @error('form.purchase_email') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="w-1/2">
-                    <x-label for="segment_id" value="{{ __('Supplier segment') }}" required="true"/>
+                    <x-label for="segment_id" value="{{ __('Supplier segment') }}" required="true" help="{{ __('You cannot select more than 3 segments') }}" />
                     <div>
                         @error('form.segments') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
@@ -54,7 +54,7 @@
                 </div>
                 <div class="w-1/2">
                     <x-label for="request_type" value="{{ __('Request Type') }}"/>
-                    <x-combo id="request_type" name="request_type" wire:model.blur="form.request_type"
+                    <x-combo id="request_type" name="request_type" wire:model="form.request_type"
                              class="w-full mt-1 h-11">
                         <option value="">{{ __('- Please choose an option -') }}</option>
                         @foreach(\App\Models\SupplierRequest::getRequestTypes() as $value => $requestType)
@@ -69,7 +69,7 @@
             <div class="flex mt-8">
                 <div class="w-full">
                     <x-label for="description" value="{{ __('Description') }}" required="true"/>
-                    <x-textarea id="description" name="description" wire:model.blur="form.description"
+                    <x-textarea id="description" name="description" wire:model="form.description"
                                 class="block mt-1 w-full" rows="2"/>
                     <div>
                         @error('form.description') <span class="text-danger">{{ $message }}</span> @enderror
@@ -81,17 +81,17 @@
                     <x-label value="{{ __('Tell us who will be able to see the request') }}"/>
                     <div class="grid gap-6 md:grid-cols-2 mt-1">
                         <div class="flex items-center ps-4 border border-gray-200 rounded">
-                            <input wire:model.blur="form.network_buyers" id="network_buyers" type="checkbox"
+                            <input wire:model="form.network_buyers" id="network_buyers" type="checkbox"
                                    class="w-4 h-4 text-sky-500 bg-gray-100 border-gray-300 rounded focus:ring-sky-500 focus:ring-2">
                             <label for="network_buyers"
                                    class="w-full py-4 ms-2 text-xs md:text-sm font-medium text-gray-900">{{ __('Network buyers') }}</label>
                             @error('form.network_buyers')<div><span class="text-danger">{{ $message }}</span></div> @enderror
                         </div>
                         <div class="flex items-center ps-4 border border-gray-200 rounded">
-                            <input wire:model.blur="form.related_suppliers" id="related_suppliers" type="checkbox"
+                            <input wire:model="form.related_suppliers" id="related_suppliers" type="checkbox"
                                    class="w-4 h-4 text-sky-500 bg-gray-100 border-gray-300 rounded focus:ring-sky-500 focus:ring-2">
                             <label for="related_suppliers"
-                                   class="w-full py-4 ms-2 text-xs md:text-sm font-medium text-gray-900">{{ __('Suppliers that may match the search') }}</label>
+                                   class="w-full py-4 ms-2 me-2 text-xs md:text-sm font-medium text-gray-900">{{ __('Suppliers that may match the search') }}</label>
                             @error('form.related_suppliers')<div><span class="text-danger">{{ $message }}</span></div>@enderror
                         </div>
                     </div>

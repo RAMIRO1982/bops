@@ -1,5 +1,5 @@
 <div>
-    <form class="flex-1 w-44 md:w-64 mt-6 md:mt-5 ml-1 md:ml-3" autocomplete="off" x-data="{ active: false }">
+    <form class="flex-1 w-44 md:w-64 mt-5 ml-1 md:ml-3" autocomplete="off" x-data="{}">
         <label for="default-search"
                class="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white">Search</label>
         <div class="relative group">
@@ -10,7 +10,7 @@
                           stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
                 </svg>
             </div>
-            <input type="text" id="default-search" wire:model="inputSearch" wire:keydown="search" x-on:keydown="active = true" x-on:click.outside="active = false, $el.value = ''"
+            <input type="text" id="default-search" wire:model="inputSearch" wire:keydown="search"
                    class="block w-full p-2 md:p-2.5 pl-8 md:pl-10 text-sm text-gray-900 border border-gray-300 rounded-full bg-gray-50 focus:ring-sky-500 focus:border-sky-500"
                    placeholder="{{ __('Search companies') }}...">
             <div
@@ -18,16 +18,14 @@
                 <div class="absolute left-0 max-w-xs w-full max-h-60 mt-2 z-10 origin-top-right overflow-auto bg-white rounded-md shadow-md outline-none">
                     <ul class="divide-y divide-gray-100">
                         @foreach($suggestions as $suggestion)
-                            <li :class="active ? 'flex' : 'hidden'"
-                                class="items-center cursor-default justify-between gap-2 w-full px-3 py-2 text-sm text-gray-600 hover:bg-cyan-500/10 hover:text-gray-900">
+                            <li class="flex items-center cursor-default justify-between gap-2 w-full px-3 py-2 text-sm text-gray-600 hover:bg-cyan-500/10 hover:text-gray-900">
                                 <a href="#"
                                    wire:click.prevent="setSuggestion({{ $suggestion->id }}, '{{ $suggestion->type }}')"
                                    class="block flex items-center transition easy-in-out duration-100 px-3 py-1 text-sm">{{ $suggestion->name }}</a>
                             </li>
                         @endforeach
                         @if(!empty($inputSearch))
-                            <li :class="active ? 'flex' : 'hidden'"
-                                class="items-center cursor-default justify-between gap-2 w-full px-3 py-2 text-sm bg-sky-500 text-white font-bold hover:bg-sky-600 hover:text-white">
+                            <li class="flex items-center cursor-default justify-between gap-2 w-full px-3 py-2 text-sm bg-sky-500 text-white font-bold hover:bg-sky-600 hover:text-white">
                                 @auth
                                     <a type="button" href="#"
                                        wire:click="clearSuggestions(); $dispatch('show-supplier-request-modal')"
@@ -41,7 +39,7 @@
                                     <x-not-logged-in-modal>
                                         <x-slot:button>
                                             <button type="button"
-                                               class="block flex items-center transition easy-in-out duration-100 px-3 py-1 text-xs">
+                                                class="block flex items-center transition easy-in-out duration-100 px-3 py-1 text-xs">
                                                 <div>
                                                     <p>{{ __('Can\'t find what you need?') }}</p>
                                                     <p>{{ __('Try') }} <span class="underline font-bold">{{ __('Request a supplier') }}</span></p>

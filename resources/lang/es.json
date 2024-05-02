@@ -185,5 +185,7 @@
     "You are not logged in": "No has iniciado sesión",
     "To access sales opportunities on the platform you must be registered": "Para acceder a oportunidades de venta en la plataforma debes estar registrado",
     "To request a supplier on the platform you must be registered": "Para solicitar un proveedor en la plataforma debes estar registrado",
-    "To rate a company on the platform you must be registered": "Para calificar una empresa en la plataforma debes estar registrado"
+    "To rate a company on the platform you must be registered": "Para calificar una empresa en la plataforma debes estar registrado",
+    "You cannot select more than 3 segments": "No puedes seleccionar más de 3 segmentos",
+    "Choose at least one option": "Elige al menos una opción"
 }

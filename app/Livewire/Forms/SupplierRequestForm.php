@@ -38,8 +38,8 @@ class SupplierRequestForm extends Form
         $this->withValidator(function ($validator) {
             $validator->after(function ($validator) {
                 if (!$this->network_buyers && !$this->related_suppliers) {
-                    $validator->errors()->add('network_buyers', 'Choose at least one option.');
-                    $validator->errors()->add('related_suppliers', 'Choose at least one option.');
+                    $validator->errors()->add('network_buyers', __('Choose at least one option'));
+                    $validator->errors()->add('related_suppliers', __('Choose at least one option'));
                 }
             });
         });
