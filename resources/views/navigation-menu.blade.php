@@ -21,11 +21,11 @@
                 <!-- Buyer community -->
                 @if(auth()->check() && auth()->user()->need->type === 'buyer')
                     <a
-                        class="hidden md:flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 px-4 mr-4 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"
+                        class="hidden md:flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 mr-4 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"
                         href="{{ route('buyer-communities.index') }}"
                         x-on:click="showLoading = true"
                     >
-                        <svg fill="#000000" class="w-10 mr-2" viewBox="0 0 100 100">
+                        <svg fill="#000000" class="w-10" viewBox="0 0 100 100">
                             <g>
                                 <circle cx="58.7" cy="76.7" r="2.2"/>
                                 <circle cx="69.5" cy="76.7" r="2.2"/>
@@ -75,22 +75,22 @@
                     <x-not-logged-in-modal>
                         <x-slot:button>
                             <button type="button"
-                                    class="hidden md:flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 px-4 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"
+                                    class="hidden md:flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 pl-2 pr-3 py-1 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"
                             >
                                 <x-recommended-opportunities-svg/>
-                                <span class="ml-2">{{ __('Recommended opportunities') }}</span>
+                                <span>{{ __('Recommended opportunities') }}</span>
                             </button>
                         </x-slot:button>
                         <x-slot:message>{{ __('To access sales opportunities on the platform you must be registered') }}</x-slot:message>
                     </x-not-logged-in-modal>
                 @elseif(auth()->user()->need->type === 'seller')
                     <a
-                        class="hidden md:flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 px-4 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"
+                        class="hidden md:flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 pl-2 pr-3 py-1 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"
                         href="{{ route('seller-opportunities.index') }}"
                         x-on:click="showLoading = true"
                     >
                         <x-recommended-opportunities-svg/>
-                        <span class="ml-2">{{ __('Recommended opportunities') }}</span>
+                        <span>{{ __('Recommended opportunities') }}</span>
                     </a>
                 @endif
 
