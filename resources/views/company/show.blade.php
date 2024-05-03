@@ -16,7 +16,7 @@
                             </div>
                         </div>
                         <div class="lg:order-first lg:row-span-2">
-                            <h1 class="text-4xl font-bold tracking-tight text-zinc-800 sm:text-4xl">{{ $company->name }}</h1>
+                            <h1 class="text-3xl font-bold tracking-tight text-zinc-800 sm:text-4xl">{{ $company->name }}</h1>
                             <div
                                 class="mt-6 space-y-7 text-base text-zinc-600">{{ $company->description }}</div>
 
