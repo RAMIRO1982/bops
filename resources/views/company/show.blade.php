@@ -1,10 +1,10 @@
 <x-app-layout>
     <div
-        class="relative xs:flex sm:flex xs:overflow-x-scroll md:flex md:overflow-x-auto md:justify-start sm:justify-center min-h-screen bg-dots-darker bg-center bg-gray-100 dark:bg-dots-lighter dark:bg-gray-900 selection:bg-red-500 selection:text-white">
+        class="relative xs:flex sm:flex xs:overflow-x-scroll md:flex md:overflow-x-auto md:justify-start sm:justify-center min-h-screen bg-dots-darker bg-center bg-gray-100 selection:bg-red-500 selection:text-white">
         <div class="max-w-7xl mx-auto p-6 pt-0 lg:p-8 lg:pt-4">
             <div class="relative px-4 sm:px-8 lg:px-12">
                 <div class="mx-auto max-w-2xl lg:max-w-5xl">
-                    <div class="grid grid-cols-1 gap-y-16 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-y-12">
+                    <div class="grid grid-cols-1 gap-y-2 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-y-12">
                         <div class="lg:pl-20">
                             <div class="max-w-xs px-2.5 lg:max-w-none">
                                 @if($company->logo)
@@ -16,20 +16,20 @@
                             </div>
                         </div>
                         <div class="lg:order-first lg:row-span-2">
-                            <h1 class="text-4xl font-bold tracking-tight text-zinc-800 sm:text-4xl dark:text-zinc-100">{{ $company->name }}</h1>
+                            <h1 class="text-4xl font-bold tracking-tight text-zinc-800 sm:text-4xl">{{ $company->name }}</h1>
                             <div
-                                class="mt-6 space-y-7 text-base text-zinc-600 dark:text-zinc-400">{{ $company->description }}</div>
+                                class="mt-6 space-y-7 text-base text-zinc-600">{{ $company->description }}</div>
 
-                            <dl class="mt-6 max-w-lg divide-y divide-gray-200 dark:text-white dark:divide-gray-700">
+                            <dl class="mt-6 max-w-lg divide-y divide-gray-200">
                                 @if($company->segments->count() > 0)
                                     <div class="flex flex-col py-2">
-                                        <div class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Industry') }}: <span
+                                        <div class="mb-1 text-gray-500 md:text-md ">{{ __('Industry') }}: <span
                                                 class="text-sm font-semibold text-black uppercase">{{ $company->segments()->first()->industry->name }}</span>
                                         </div>
                                     </div>
                                     <div class="flex flex-col py-2">
-                                        <dt class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Segments') }}:</dt>
-                                        <ul class="max-w-md space-y-1 list-inside dark:text-gray-400 uppercase">
+                                        <dt class="mb-1 text-gray-500 md:text-md ">{{ __('Segments') }}:</dt>
+                                        <ul class="max-w-md space-y-1 list-inside  uppercase">
                                             @foreach($company->segments as $segment)
                                                 <li class="flex items-center">
                                                     <svg xmlns="http://www.w3.org/2000/svg"
@@ -50,8 +50,8 @@
                                 @endif
                                 @if($company->activities->count() > 0)
                                     <div class="flex flex-col py-2">
-                                        <dt class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Activities') }}:</dt>
-                                        <ul class="max-w-md space-y-1 list-inside dark:text-gray-400 uppercase">
+                                        <dt class="mb-1 text-gray-500 md:text-md ">{{ __('Activities') }}:</dt>
+                                        <ul class="max-w-md space-y-1 list-inside  uppercase">
                                             @foreach($company->activities as $activity)
                                                 <li class="flex items-center">
                                                     <svg xmlns="http://www.w3.org/2000/svg"
@@ -72,8 +72,8 @@
                                 @endif
                                 @if($company->locations->count() > 0)
                                     <div class="flex flex-col py-2">
-                                        <dt class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Locations') }}:</dt>
-                                        <ul class="max-w-md space-y-1 list-inside dark:text-gray-400 uppercase">
+                                        <dt class="mb-1 text-gray-500 md:text-md ">{{ __('Locations') }}:</dt>
+                                        <ul class="max-w-md space-y-1 list-inside  uppercase">
                                             @foreach($company->locations as $location)
                                                 <li class="flex items-center">
                                                     <svg xmlns="http://www.w3.org/2000/svg"
@@ -94,8 +94,8 @@
                                 @endif
                                 @if($company->coverages->count() > 0)
                                     <div class="flex flex-col py-2">
-                                        <dt class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Coverage') }}:</dt>
-                                        <ul class="max-w-md space-y-1 list-inside dark:text-gray-400 uppercase">
+                                        <dt class="mb-1 text-gray-500 md:text-md ">{{ __('Coverage') }}:</dt>
+                                        <ul class="max-w-md space-y-1 list-inside  uppercase">
                                             @foreach($company->coverages as $coverage)
                                                 <li class="flex items-center">
                                                     <svg xmlns="http://www.w3.org/2000/svg"
@@ -117,8 +117,8 @@
                                 @endif
                                 @if($company->products->count() > 0)
                                     <div class="flex flex-col py-2">
-                                        <dt class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Products and Services') }}:</dt>
-                                        <ul class="max-w-md space-y-1 list-inside dark:text-gray-400 uppercase">
+                                        <dt class="mb-1 text-gray-500 md:text-md ">{{ __('Products and Services') }}:</dt>
+                                        <ul class="max-w-md space-y-1 list-inside  uppercase">
                                             @foreach($company->products as $product)
                                                 <li class="flex items-center">
                                                     <svg xmlns="http://www.w3.org/2000/svg"
@@ -140,8 +140,8 @@
                                 @endif
                                 @if($company->clients->count() > 0)
                                     <div class="flex flex-col py-2">
-                                        <dt class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Clients') }}:</dt>
-                                        <ul class="max-w-md space-y-1 list-inside dark:text-gray-400 uppercase">
+                                        <dt class="mb-1 text-gray-500 md:text-md ">{{ __('Clients') }}:</dt>
+                                        <ul class="max-w-md space-y-1 list-inside  uppercase">
                                             @foreach($company->clients as $client)
                                                 <li class="flex items-center">
                                                     <svg xmlns="http://www.w3.org/2000/svg"
@@ -163,8 +163,8 @@
                                 @endif
                                 @if($company->certifications->count() > 0)
                                     <div class="flex flex-col py-2">
-                                        <dt class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Certifications') }}:</dt>
-                                        <ul class="max-w-md space-y-1 list-inside dark:text-gray-400 uppercase">
+                                        <dt class="mb-1 text-gray-500 md:text-md ">{{ __('Certifications') }}:</dt>
+                                        <ul class="max-w-md space-y-1 list-inside  uppercase">
                                             @foreach($company->certifications as $certification)
                                                 <li class="flex items-center">
                                                     <svg xmlns="http://www.w3.org/2000/svg"
@@ -186,8 +186,8 @@
                                 @endif
                                 @if($company->payments->count() > 0)
                                     <div class="flex flex-col py-2">
-                                        <dt class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Payment Terms') }}:</dt>
-                                        <ul class="max-w-md space-y-1 list-inside dark:text-gray-400 uppercase">
+                                        <dt class="mb-1 text-gray-500 md:text-md ">{{ __('Payment Terms') }}:</dt>
+                                        <ul class="max-w-md space-y-1 list-inside  uppercase">
                                             @foreach($company->payments as $payment)
                                                 <li class="flex items-center">
                                                     <svg xmlns="http://www.w3.org/2000/svg"
@@ -209,52 +209,52 @@
                                 @endif
                                 @if(!empty($company->differential))
                                     <div class="flex flex-col py-2">
-                                        <dt class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Differential between the company and its competitors') }}:</dt>
+                                        <dt class="mb-1 text-gray-500 md:text-md ">{{ __('Differential between the company and its competitors') }}:</dt>
                                         <dd class="text-sm font-semibold">{{ $company->differential }}</dd>
                                     </div>
                                 @endif
                                 <div class="flex flex-col py-2">
-                                    <div class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Type of Clients') }}: <span
+                                    <div class="mb-1 text-gray-500 md:text-md ">{{ __('Type of Clients') }}: <span
                                             class="font-semibold text-black text-sm">{{ $company->type_clients }}</span>
                                     </div>
                                 </div>
                                 @if(!empty($company->foundation_year))
                                     <div class="flex flex-col py-2">
-                                        <div class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Foundation') }}: <span
+                                        <div class="mb-1 text-gray-500 md:text-md ">{{ __('Foundation') }}: <span
                                                 class="font-semibold text-black text-sm">{{ $company->foundation_year }}</span>
                                         </div>
                                     </div>
                                 @endif
                                 @if(!empty($company->tax_id))
                                     <div class="flex flex-col py-2">
-                                        <div class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Tax ID') }}: <span
+                                        <div class="mb-1 text-gray-500 md:text-md ">{{ __('Tax ID') }}: <span
                                                 class="font-semibold text-black text-sm">{{ $company->tax_id }}</span>
                                         </div>
                                     </div>
                                 @endif
                                 @if(!empty($company->address))
                                     <div class="flex flex-col py-2">
-                                        <dt class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Address') }}: <span
+                                        <dt class="mb-1 text-gray-500 md:text-md ">{{ __('Address') }}: <span
                                                 class="font-semibold text-black text-sm">{{ $company->address }}</span>
                                     </div>
                                 @endif
                                 @if(!empty($company->sales))
                                     <div class="flex flex-col py-2">
-                                        <div class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Last year sales (USD)') }}:&nbsp;<span
+                                        <div class="mb-1 text-gray-500 md:text-md ">{{ __('Last year sales (USD)') }}:&nbsp;<span
                                                 class="font-semibold text-black text-sm">{{ $company->sales }}</span>
                                         </div>
                                     </div>
                                 @endif
                                 @if(!empty($company->employees))
                                     <div class="flex flex-col py-2">
-                                        <div class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Employees') }}: <span
+                                        <div class="mb-1 text-gray-500 md:text-md ">{{ __('Employees') }}: <span
                                                 class="font-semibold text-black text-sm">{{ $company->employees }}</span>
                                         </div>
                                     </div>
                                 @endif
                                 <div class="flex flex-col py-2">
                                     <div class="flex flex-col py-2">
-                                        <div class="mb-1 text-gray-500 md:text-md dark:text-gray-400">{{ __('Company Type') }}: <span
+                                        <div class="mb-1 text-gray-500 md:text-md ">{{ __('Company Type') }}: <span
                                                 class="font-semibold text-black text-sm">{{ $company->public ? __('Public') : __('Private') }}</span>
                                         </div>
                                     </div>
@@ -266,7 +266,7 @@
                                 @if(!empty($company->website))
                                     <li class="flex">
                                         <a target="_blank" href="{{ $company->website }}"
-                                           class="group flex text-sm font-medium text-zinc-800 transition hover:text-teal-500 dark:text-zinc-200 dark:hover:text-teal-500"
+                                           class="group flex text-sm font-medium text-zinc-800 transition hover:text-teal-500"
                                         >
                                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" stroke-width="3"
                                                  fill="none"
@@ -291,7 +291,7 @@
                                     @if(!empty($seller->sales_email))
                                         <li class="mt-4 flex">
                                             <a
-                                                class="group flex text-sm font-medium text-zinc-800 transition hover:text-teal-500 dark:text-zinc-200 dark:hover:text-teal-500"
+                                                class="group flex text-sm font-medium text-zinc-800 transition hover:text-teal-500  "
                                                 href="mailto:{{ $seller->sales_email }}" title="{{ __('Sales email') }}">
                                                 <svg viewBox="0 0 24 24" aria-hidden="true"
                                                      class="h-6 w-6 flex-none fill-zinc-500 transition group-hover:fill-teal-500">
@@ -305,7 +305,7 @@
                                     @if(!empty($seller->whatsapp))
                                         <li class="mt-4 flex">
                                             <a
-                                                class="group flex text-sm font-medium text-zinc-800 transition hover:text-teal-500 dark:text-zinc-200 dark:hover:text-teal-500"
+                                                class="group flex text-sm font-medium text-zinc-800 transition hover:text-teal-500  "
                                                 href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $seller->whatsapp) }}" target="_blank">
                                                 <svg viewBox="0 0 16 16" aria-hidden="true"
                                                      class="h-6 w-6 flex-none fill-zinc-500 transition group-hover:fill-teal-500">
@@ -321,7 +321,7 @@
                                     @if(!empty($seller->phone))
                                         <li class="mt-4 flex">
                                             <a
-                                                class="group flex text-sm font-medium text-zinc-800 transition hover:text-teal-500 dark:text-zinc-200 dark:hover:text-teal-500"
+                                                class="group flex text-sm font-medium text-zinc-800 transition hover:text-teal-500  "
                                                 href="tel:{{ $seller->phone }}">
                                                 <svg viewBox="0 0 56 56" aria-hidden="true"
                                                      class="h-6 w-6 flex-none fill-zinc-500 transition group-hover:fill-teal-500">
@@ -336,7 +336,7 @@
                                 @if(!empty($company->catalog))
                                     <li class="flex mt-4">
                                         <a target="_blank" href="{{ $company->catalog }}"
-                                           class="group flex text-sm font-medium text-zinc-800 transition hover:text-teal-500 dark:text-zinc-200 dark:hover:text-teal-500"
+                                           class="group flex text-sm font-medium text-zinc-800 transition hover:text-teal-500  "
                                         >
                                             <svg
                                                 class="h-6 w-6 flex-none transition stroke-current fill-current text-zinc-500 group-hover:text-teal-500 hover:text-teal-500"
@@ -353,7 +353,7 @@
                                 @if(!empty($company->video_link))
                                     <li class="flex mt-4">
                                         <a target="_blank" href="{{ $company->video_link }}"
-                                           class="group flex text-sm font-medium text-zinc-800 transition hover:text-teal-500 dark:text-zinc-200 dark:hover:text-teal-500"
+                                           class="group flex text-sm font-medium text-zinc-800 transition hover:text-teal-500  "
                                         >
                                             <svg
                                                 class="h-6 w-6 flex-none transition stroke-current fill-current text-zinc-500 group-hover:text-teal-500 hover:text-teal-500"
@@ -381,10 +381,10 @@
                                     <div class="mb-1 text-gray-500 text-lg font-semibold text-center">{{ __('Similar companies') }}
                                     </div>
                                     <div class="w-full">
-                                        <ul class="max-w-md space-y-1 list-inside dark:text-gray-400">
+                                        <ul class="max-w-md space-y-1 list-inside ">
                                             @foreach($similarCompanies as $similarCompany)
                                                 <a href="{{ route('company.show', $similarCompany->id) }}"
-                                                   class="inline-flex items-center justify-center p-5 text-base font-medium text-gray-500 rounded-lg bg-transparent hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:bg-gray-800 dark:hover:bg-gray-700 dark:hover:text-white">
+                                                   class="inline-flex items-center justify-center p-5 text-base font-medium text-gray-500 rounded-lg bg-transparent hover:text-gray-900 hover:bg-gray-100    ">
                                                     @if($similarCompany->logo)
                                                         <img src="{{ Storage::disk('s3')->url($similarCompany->logo)  }}"
                                                              alt="logo" class="w-5 h-5 me-3"/>
