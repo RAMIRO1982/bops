@@ -24,7 +24,7 @@
                            class="inline-flex items-center justify-center p-5 text-base font-medium text-gray-500 rounded-lg bg-transparent hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:bg-gray-800 dark:hover:bg-gray-700 dark:hover:text-white">
                             @if($supplierRequest->user->company->logo)
                                 <img src="{{ Storage::disk('s3')->url($supplierRequest->user->company->logo)  }}"
-                                     alt="logo" class="w-10 h-10 me-3"/>
+                                     alt="logo" class="h-10 me-3"/>
                             @endif
                             <span class="w-full">{{ $supplierRequest->user->company->name }}</span>
                         </a>
