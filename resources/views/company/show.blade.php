@@ -4,7 +4,7 @@
         <div class="max-w-7xl mx-auto p-6 pt-0 lg:p-8 lg:pt-4">
             <div class="relative px-4 sm:px-8 lg:px-12">
                 <div class="mx-auto max-w-2xl lg:max-w-5xl">
-                    <div class="grid grid-cols-1 gap-y-2 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-y-12">
+                    <div class="grid grid-cols-1 gap-y-2 lg:grid-cols-2 lg:grid-rows-[auto_1fr] md:gap-y-4">
                         <div class="lg:pl-20">
                             <div class="max-w-xs px-2.5 lg:max-w-none">
                                 @if($company->logo)
