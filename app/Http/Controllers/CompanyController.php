@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Company;
+use Butschster\Head\Facades\Meta;
 use Illuminate\Http\Request;
 
 class CompanyController extends Controller
@@ -22,6 +23,8 @@ class CompanyController extends Controller
 
     public function show(Company $company)
     {
+        Meta::prependTitle($company->name);
+
         $company->load('activities', 'locations', 'coverages', 'payments', 'sellers', 'coverages.coverageable', 'segments', 'products', 'clients');
 
         $companySegments = $company->segments->pluck('segments.id')->toArray();

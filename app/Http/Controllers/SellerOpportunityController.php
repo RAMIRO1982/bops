@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Butschster\Head\Facades\Meta;
 use Illuminate\Http\Request;
 
 class SellerOpportunityController extends Controller
@@ -14,6 +15,7 @@ class SellerOpportunityController extends Controller
 
     public function index()
     {
+        Meta::prependTitle(__('Recommended opportunities'));
         return view('seller_opportunity.index');
     }
 

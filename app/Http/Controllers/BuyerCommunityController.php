@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Coverage;
 use App\Models\Segment;
 use App\Models\SupplierRequest;
+use Butschster\Head\Facades\Meta;
 use Illuminate\Http\Request;
 
 class BuyerCommunityController extends Controller
@@ -17,6 +18,7 @@ class BuyerCommunityController extends Controller
 
     public function index()
     {
+        Meta::prependTitle(__('Buyer community'));
         return view('buyer_community.index');
     }
 
