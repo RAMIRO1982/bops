@@ -1,5 +1,5 @@
 <div>
-    <p class="border border-gray-200 text-gray-500 p-2 rounded-md mt-5 shadow-md cursor-pointer w-1/2" wire:click="openModal">
+    <p class="border border-gray-200 text-gray-500 p-2 rounded-md shadow-md cursor-pointer w-72" wire:click="openModal">
         {{ __('Apply as a supplier') }}...</p>
     <x-dialog-modal :id="$supplierRequest->id" wire:model.live="showModal">
         <x-slot name="title">{{ __('Supplier Suggestion') }}</x-slot>
