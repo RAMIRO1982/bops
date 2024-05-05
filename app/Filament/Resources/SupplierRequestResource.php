@@ -85,6 +85,11 @@ class SupplierRequestResource extends Resource
                     ->sortable()
                     ->formatStateUsing(fn (string $state): string => $state === '1' ? 'Yes' : 'No'),
 
+                Tables\Columns\TextColumn::make('suggestions_count')
+                    ->counts('suggestions')
+                    ->label('Responses')
+                    ->sortable(),
+
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
