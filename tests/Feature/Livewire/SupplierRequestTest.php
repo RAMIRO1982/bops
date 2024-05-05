@@ -83,38 +83,6 @@ it('When the coverage field is empty, and the "Send request" button is clicked, 
             ->assertHasErrors('form.coverages');
     });
 
-it('When the purchase_email field is empty, and the "Send request" button is clicked, then an error message should be shown',
-    function () {
-        // Given a user, coverages, and activities
-        $user = \App\Models\User::factory()->create();
-
-        $coverages = \App\Models\Coverage::factory()->count(3)->create();
-        $activities = \App\Models\Activity::factory()->count(3)->create();
-        $segment = \App\Models\Segment::factory()->create();
-
-        // When the "Send request" button is clicked and the form is completed, then an error message should be shown
-        actingAs($user);
-
-        livewire(\App\Livewire\SupplierRequest::class)
-            ->set('showModal', true)
-            ->set('form.required_product', 'Some product')
-            ->assertSet('form.required_product', 'Some product')
-            ->set('form.coverages', [$coverages[0]->id])
-            ->assertSet('form.coverages', [$coverages[0]->id])
-            ->set('form.purchase_email', '')
-            ->assertSet('form.purchase_email', '')
-            ->set('form.segments', [$segment->id])
-            ->assertSet('form.segments', [$segment->id])
-            ->set('form.activities', [$activities[0]->id])
-            ->assertSet('form.activities', [$activities[0]->id])
-            ->set('form.request_type', 'regular_purchase')
-            ->assertSet('form.request_type', 'regular_purchase')
-            ->set('form.description', 'Some description')
-            ->assertSet('form.description', 'Some description')
-            ->call('save')
-            ->assertHasErrors('form.purchase_email');
-    });
-
 it('When the segments field is empty, and the "Send request" button is clicked, then an error message should be shown',
     function () {
         // Given a user, coverages, and activities

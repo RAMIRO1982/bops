@@ -26,8 +26,7 @@
             </div>
             <div class="flex mt-8">
                 <div class="w-1/2 mr-4">
-                    <x-label for="purchase_email" value="{{ __('Contact mail') }}" help="{{ __('You must enter your corporate email') }}"
-                             required="true"/>
+                    <x-label for="purchase_email" value="{{ __('Send proposals to email') }}" help="{{ __('You must enter the corporate email where you will receive the proposals for your supplier request') }}"/>
                     <x-input type="email" id="purchase_email" name="purchase_email"
                              wire:model="form.purchase_email" class="block mt-1 w-full"/>
                     <div>

@@ -18,7 +18,7 @@ class SupplierRequestForm extends Form
     #[Rule('required')]
     public $coverages = [];
 
-    #[Rule(['required', 'email'])]
+    #[Rule(['nullable', 'email'])]
     public $purchase_email;
 
     #[Rule(['required', 'array'])]
