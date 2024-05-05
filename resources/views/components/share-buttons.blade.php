@@ -1,6 +1,12 @@
+@php
+    $shortURLObject = app(\AshAllenDesign\ShortURL\Classes\Builder::class)
+        ->destinationUrl($link)
+        ->make();
+@endphp
+
 <div {{ $attributes->class(['flex items-center justify-center space-x-3']) }}>
     <button class="btn-copy-link"
-            x-on:click="navigator.clipboard.writeText('{{ $link }}'); $dispatch('notify', { content: '{{ __('Link copied to clipboard.') }}', type: 'success'})"
+            x-on:click="navigator.clipboard.writeText('{{ $shortURLObject->default_short_url }}'); $dispatch('notify', { content: '{{ __('Link copied to clipboard.') }}', type: 'success'})"
             x-tooltip="{{ __('Copy link') }}">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-8" viewBox="0 0 24 24" fill="none">
             <path fill-rule="evenodd" clip-rule="evenodd"
@@ -9,7 +15,7 @@
         </svg>
     </button>
     <a
-        href="whatsapp://send?text={{ $message }}: {{ $link }}" target="_blank" x-tooltip="{{ __('Share on whatsapp') }}">
+        href="whatsapp://send?text={{ $message }}: {{ $shortURLObject->default_short_url }}" target="_blank" x-tooltip="{{ __('Share on whatsapp') }}">
         <svg viewBox="0 0 16 16" aria-hidden="true"
              class="w-6 flex-none">
             <path
@@ -19,7 +25,7 @@
         </svg>
     </a>
     <a
-        href="mailto:?subject={{ $message }}&body={{ $link }}" target="_blank" x-tooltip="{{ __('Share by email') }}">
+        href="mailto:?subject={{ $message }}&body={{ $shortURLObject->default_short_url }}" target="_blank" x-tooltip="{{ __('Share by email') }}">
         <svg xmlns="http://www.w3.org/2000/svg" fill="#000000" class="w-6 flex-none" viewBox="0 0 32 32">
             <title/>
             <g id="mail">

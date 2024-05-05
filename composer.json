@@ -10,6 +10,7 @@
     "require": {
         "php": "^8.2",
         "abr4xas/clarity-laravel": "^1.0",
+        "ashallendesign/short-url": "^8.0",
         "butschster/meta-tags": "^3.1",
         "filament/filament": "^3.0-stable",
         "filament/notifications": "^3.1",
