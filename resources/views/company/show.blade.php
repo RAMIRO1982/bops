@@ -306,7 +306,7 @@
                                         <li class="mt-4 flex">
                                             <a
                                                 class="group flex text-sm font-medium text-zinc-800 transition hover:text-teal-500  "
-                                                href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $seller->whatsapp) }}" target="_blank">
+                                                href="whatsapp://send?phone={{ preg_replace('/[^0-9]/', '', $seller->whatsapp) }}&text={{ __('Hello! I saw your contact on BOPS') }}" target="_blank">
                                                 <svg viewBox="0 0 16 16" aria-hidden="true"
                                                      class="h-6 w-6 flex-none fill-zinc-500 transition group-hover:fill-teal-500">
                                                     <path
