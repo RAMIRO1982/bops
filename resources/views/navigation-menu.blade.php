@@ -178,7 +178,7 @@
                                 </x-slot:button>
                                 <x-slot:message>{{ __('To request a supplier on the platform you must be registered') }}</x-slot:message>
                             </x-not-logged-in-modal>
-                        @elseif(auth()->user()->need->type === 'buyer' && url()->current() != route('buyer-communities.index'))
+                        @elseif(auth()->user()->need->type === 'buyer')
                             <button type="button"
                                 class="inline-flex items-center justify-center rounded bg-transparent hover:bg-gray-100 text-gray-800 px-2 mr-0 pb-2 pt-2.5 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"
                                 @click="$dispatch('show-supplier-request-modal')"
@@ -202,7 +202,7 @@
                     </div>
                     <!-- Responsive Navigation Menu -->
                     <div x-cloak x-show="open" x-transition
-                         class="block sm:hidden fixed top-20 bottom-0 right-0 z-[199] w-1/2 overflow-y-auto bg-gray-100 p-6 shadow-xl md:top-[4rem] h-fit w-fit">
+                         class="block sm:hidden fixed top-20 bottom-0 right-0 z-[199] overflow-y-auto bg-gray-100 p-6 shadow-xl md:top-[4rem] h-fit w-fit">
                         <!-- Responsive Settings Options -->
                         <div class="pt-4 pb-1 border-t border-gray-800">
                             @auth
@@ -237,6 +237,36 @@
                                             {{ __('Profile') }}
                                         </p>
                                     </x-responsive-nav-link>
+
+                                    @if(auth()->user()->need->type === 'seller')
+                                        <!-- Seller opportunities -->
+                                        <x-responsive-nav-link href="{{ route('seller-opportunities.index') }}"
+                                                               :active="request()->routeIs('seller-opportunities.index')">
+                                            <div class="flex items-center justify-left">
+                                                <svg fill="{{ request()->routeIs('seller-opportunities.index') ? 'rgb(67,56,202, 1)' : '#000000' }}" class="w-5 h-5 mt-0.5 mr-1" viewBox="0 0 24 24">
+                                                    <path
+                                                        d="M11.999 1.993c-5.514.001-10 4.487-10 10.001s4.486 10 10.001 10c5.513 0 9.999-4.486 10-10 0-5.514-4.486-10-10.001-10.001zM12 19.994c-4.412 0-8.001-3.589-8.001-8s3.589-8 8-8.001C16.411 3.994 20 7.583 20 11.994c-.001 4.411-3.59 8-8 8z"/>
+                                                    <path d="M12 10.994H8v2h4V16l4.005-4.005L12 7.991z"/>
+                                                </svg>
+                                                <div>{{ __('Recommended opportunities') }}</div>
+                                            </div>
+                                        </x-responsive-nav-link>
+                                    @endif
+
+                                    @if(auth()->user()->need->type === 'buyer')
+                                        <!-- Buyer community -->
+                                        <x-responsive-nav-link href="{{ route('buyer-communities.index') }}"
+                                            :active="request()->routeIs('buyer-communities.index')">
+                                            <div class="flex items-center justify-left">
+                                                <svg fill="{{ request()->routeIs('buyer-communities.index') ? 'rgb(67,56,202, 1)' : '#000000' }}" class="w-5 h-5 mt-0.5 mr-1" viewBox="0 0 24 24">
+                                                    <path
+                                                        d="M11.999 1.993c-5.514.001-10 4.487-10 10.001s4.486 10 10.001 10c5.513 0 9.999-4.486 10-10 0-5.514-4.486-10-10.001-10.001zM12 19.994c-4.412 0-8.001-3.589-8.001-8s3.589-8 8-8.001C16.411 3.994 20 7.583 20 11.994c-.001 4.411-3.59 8-8 8z"/>
+                                                    <path d="M12 10.994H8v2h4V16l4.005-4.005L12 7.991z"/>
+                                                </svg>
+                                                <div>{{ __('Buyer community') }}</div>
+                                            </div>
+                                        </x-responsive-nav-link>
+                                    @endif
 
                                     <!-- Authentication -->
                                     <form method="POST" action="{{ route('logout') }}" x-data>

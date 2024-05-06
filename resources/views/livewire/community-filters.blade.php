@@ -1,6 +1,6 @@
 <div>
-    <h2 class="text-lg font-bold mb-4 text-gray-600">{{ __('Search for supplier request by:') }}</h2>
-    <ul class="space-y-2 w-56">
+    <h2 class="hidden md:block text-lg font-bold mb-4 text-gray-600">{{ __('Search for supplier request by:') }}</h2>
+    <ul class="hidden md:block space-y-2 w-56">
         <div class="mb-2">
             <span wire:ignore>
                 <x-company-filter placeholder="{{ __('Segment') }}" filter="segments" class="Segment" autocomplete="true">
@@ -27,7 +27,7 @@
     </ul>
     <button
         @click="$dispatch('clear-filters')"
-        class="w-40 bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 rounded inline-flex items-center font-medium text-xs uppercase transition ease-in-out duration-150 h-9 mt-4">
+        class="hidden md:inline-flex w-40 bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 rounded items-center font-medium text-xs uppercase transition ease-in-out duration-150 h-9 mt-4">
         <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
              class="fill-current w-6 h-6 mr-2"
              id="Layer_1" viewBox="0 0 328.498 328.498" xml:space="preserve">

@@ -5,13 +5,13 @@
             <h1 class="text-lg text-center font-bold p-2 text-gray-700 uppercase bg-gray-300 ml-2 rounded-lg">{{ __('Buyer community') }}</h1>
             <div class="container mx-auto mt-4 px-4 flex w-full">
                 <!-- Filter Section -->
-                <div class="w-1/4">
+                <div class="w-0 md:w-1/4">
                     <livewire:community-filters lazy/>
                     <livewire:community-searches/>
                 </div>
 
                 <!-- Post List -->
-                <div class="w-3/4 ml-4">
+                <div class="w-full md:w-3/4 ml-0 md:ml-4">
                     <livewire:buyer-community-table/>
                 </div>
             </div>

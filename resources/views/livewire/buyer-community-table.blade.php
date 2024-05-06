@@ -4,38 +4,40 @@
         @forelse($supplierRequests as $supplierRequest)
             <!-- Sample Post -->
             <div class="bg-white p-4 rounded-md shadow" wire:key="{{$supplierRequest->id}}">
-                <div class="flex items-center mb-2">
+                <div class="flex items-center">
                     <img src="{{ $supplierRequest->user->profile_photo_url }}"
-                         alt="{{ $supplierRequest->user->name }}" class="rounded-full mr-2 w-10 h-10">
+                         alt="{{ $supplierRequest->user->name }}" class="hidden md:block rounded-full mr-2 w-10 h-10">
                     <div>
-                        <h2 class="font-bold text-base">{{ $supplierRequest->user->name }} <span class="font-thin text-xs">{{ '<'.$supplierRequest->user->email.'>' }}</span></h2>
+                        <h2 class="font-bold text-sm md:text-base">{{ $supplierRequest->user->name }} <span class="font-thin text-xs">{{ '<'.$supplierRequest->user->email.'>' }}</span></h2>
                         <p class="text-xs text-gray-500">
                             <span>{{ $supplierRequest->user->company->name }}</span>
                             @if(isset($supplierRequest->user->department))
-                                <span class="ml-1 mr-1">|</span>{{ $supplierRequest->user->department->name }}
+                                <span class="hidden md:inline">&nbsp;|&nbsp;{{ $supplierRequest->user->department->name }}</span>
                             @endif
                             @if(isset($supplierRequest->user->position))
-                                <span class="ml-1 mr-1">|</span>{{ $supplierRequest->user->position->name }}
+                                <span>&nbsp;|&nbsp;{{ $supplierRequest->user->position->name }}</span>
                             @endif
-                            <span class="ml-1 mr-1">|</span>{{ $supplierRequest->created_at->diffForHumans() }}
+                            <span>&nbsp;|&nbsp;{{ $supplierRequest->created_at->diffForHumans() }}</span>
                         </p>
                     </div>
                 </div>
+                <div class="flex flex-wrap items-center justify-left mt-2">
                 @php
                     $supplierRequest->segments->each(function ($segment) {
-                        echo '<span class="bg-blue-100 text-blue-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded-full dark:bg-blue-900 dark:text-blue-300">' . $segment->name . '</span>';
+                        echo '<span class="bg-blue-100 text-blue-800 text-xs font-medium me-2 px-2.5 py-0.5 mb-1 rounded-full">' . $segment->name . '</span>';
                     });
                     $supplierRequest->activities->each(function ($activity) {
-                        echo '<span class="bg-blue-100 text-blue-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded-full dark:bg-blue-900 dark:text-blue-300">' . $activity->description . '</span>';
+                        echo '<span class="bg-blue-100 text-blue-800 text-xs font-medium me-2 px-2.5 py-0.5 mb-1 rounded-full">' . $activity->description . '</span>';
                     });
                 @endphp
-                <p class="text-gray-800 font-medium mt-4">
+                </div>
+                <p class="text-gray-800 text-xs md:text-base font-semibold mt-3">
                     {{ $supplierRequest->required_product }}
                     @if($supplierRequest->coverages->count() > 0)
                         {{ __('in').' '.implode(', ', $supplierRequest->coverages->map(fn ($coverage) => $coverage->getCustomName())->toArray()) }}
                     @endif
                 </p>
-                <p class="text-gray-700 mt-2">
+                <p class="text-gray-700 mt-2 text-xs md:text-base">
                     @if(!empty($supplierRequest->request_type) && isset(\App\Models\SupplierRequest::getRequestTypes()[$supplierRequest->request_type]))
                         @if($supplierRequest->request_type == 'urgent_purchase')
                             <x-danger-pill>{{ __(\App\Models\SupplierRequest::getRequestTypes()[$supplierRequest->request_type]) }}</x-danger-pill>

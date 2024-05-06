@@ -4,7 +4,7 @@
         ->make();
 @endphp
 
-<div {{ $attributes->class(['flex items-center justify-center space-x-3']) }}>
+<div {{ $attributes->class(['flex items-center justify-center space-x-2 md:space-x-3']) }}>
     <button class="btn-copy-link"
             x-on:click="navigator.clipboard.writeText('{{ $shortURLObject->default_short_url }}'); $dispatch('notify', { content: '{{ __('Link copied to clipboard.') }}', type: 'success'})"
             x-tooltip="{{ __('Copy link') }}">
