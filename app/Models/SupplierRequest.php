@@ -2,11 +2,13 @@
 
 namespace App\Models;
 
+use AshAllenDesign\ShortURL\Models\ShortURL;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\DB;
 
 class SupplierRequest extends Model
 {
@@ -62,5 +64,20 @@ class SupplierRequest extends Model
     public static function getRequestTypes(): array
     {
         return self::REQUEST_TYPE;
+    }
+
+    public static function getShortUrl($url): string
+    {
+        $shortUrl = ShortURL::where('destination_url', $url)->first();
+
+        if ($shortUrl) {
+            return $shortUrl->default_short_url;
+        }
+
+        $shortURLObject = app(\AshAllenDesign\ShortURL\Classes\Builder::class)
+            ->destinationUrl($url)
+            ->make();
+
+        return $shortURLObject->default_short_url;
     }
 }
