@@ -25,10 +25,8 @@ class SellerCommunitySuggestion extends Component
         $this->dispatch('notify', content: __('Your application was sent successfully.'), type: 'success');
     }
 
-    #[On('show-supplier-request-modal')]
     public function openModal(): void
     {
-        $this->render();
         $this->showModal = true;
     }
 

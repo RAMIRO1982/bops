@@ -292,7 +292,7 @@
                                         <li class="mt-4 flex">
                                             <a
                                                 class="group flex text-sm font-medium text-zinc-800 transition hover:text-teal-500  "
-                                                href="mailto:{{ $seller->sales_email }}" title="{{ __('Sales email') }}">
+                                                href="mailto:{{ $seller->sales_email }}?subject={{ __('Hello! I saw your contact on BOPS') }}" title="{{ __('Sales email') }}">
                                                 <svg viewBox="0 0 24 24" aria-hidden="true"
                                                      class="h-6 w-6 flex-none fill-zinc-500 transition group-hover:fill-teal-500">
                                                     <path fill-rule="evenodd"

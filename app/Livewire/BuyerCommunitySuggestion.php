@@ -25,7 +25,6 @@ class BuyerCommunitySuggestion extends Component
         $this->dispatch('notify', content: __('Your suggestion has been sent successfully.'), type: 'success');
     }
 
-    #[On('show-supplier-request-modal')]
     public function openModal(): void
     {
         $this->showModal = true;

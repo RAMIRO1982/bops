@@ -57,7 +57,7 @@
                         </x-slot:button>
                         <x-slot:message>{{ __('To request a supplier on the platform you must be registered') }}</x-slot:message>
                     </x-not-logged-in-modal>
-                @elseif(auth()->user()->need->type === 'buyer' && url()->current() != route('buyer-communities.index'))
+                @elseif(auth()->user()->need->type === 'buyer')
                     <button
                         type="button"
                         class="hidden md:flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 mt-0 pb-2 pt-2.5 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"
