@@ -1,4 +1,4 @@
-<div>
+<div class="hidden md:block">
     <h2 class="text-lg font-bold mb-4 text-gray-600">{{ __('Search for supplier request by:') }}</h2>
     <div class="space-y-2 w-80">
         <div class="animate-pulse flex space-x-4 mr-24">
