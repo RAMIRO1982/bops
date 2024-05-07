@@ -71,6 +71,7 @@
             });
         },
     }"
+    x-cloak
     class="max-w-sm w-full h-11"
 >
     <input type="hidden" name="{{ $name }}" id="{{ $name }}" value="{{ implode(',', $selected) }}">
