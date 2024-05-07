@@ -1,8 +1,8 @@
 <div>
     <div class="relative overflow-x-auto shadow-md sm:rounded-lg">
-        <table class="w-full text-sm text-center text-gray-500 dark:text-gray-400 table-fixed">
+        <table class="w-full text-sm text-center text-gray-500 table-fixed">
             <thead
-                class="text-xs text-gray-700 uppercase bg-gray-300 dark:bg-gray-700 dark:text-gray-400">
+                class="text-xs text-gray-700 uppercase bg-gray-300">
             <tr>
                 <th scope="col" class="hidden md:table-cell py-3 w-36">{{ __('Request Number') }}</th>
                 <th scope="col" class="hidden md:table-cell py-3 w-36">{{ __('Date') }}</th>
@@ -14,7 +14,7 @@
             </thead>
             <tbody>
             @forelse($supplierRequests as $i => $supplierRequest)
-                <tr class="border-b dark:bg-gray-800 dark:border-gray-700 {{ $i % 2 ? 'bg-white ' : 'bg-gray-50' }}"
+                <tr class="border-b {{ $i % 2 ? 'bg-white ' : 'bg-gray-50' }}"
                     wire:key="{{ $supplierRequest->id }}">
                     <td class="hidden md:table-cell py-2 font-medium text-gray-900">{{ $supplierRequest->id }}</td>
                     <td class="hidden md:table-cell py-2">{{ $supplierRequest->created_at->format('d/m/Y') }}</td>
