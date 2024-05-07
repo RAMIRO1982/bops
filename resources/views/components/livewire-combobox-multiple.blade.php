@@ -62,7 +62,7 @@
             });
         },
     }"
-    class="max-w-sm w-full h-11 {{ $name.$widthMd }} {{ $name.$widthXs }}"
+    class="max-w-sm w-full h-11 {{ $name.$widthMd }} {{ isset($widthXs) ? $name.$widthXs : $name }}"
 >
     <select x-ref="select" class="w-full h-11" @disabled($disabled ?? false)></select>
 </div>
@@ -83,9 +83,15 @@
         font-size: 11px !important;
     }
 
-    .{{ $name.$widthXs }} .select2.select2-container.select2-container--default {
-        width: {{ $widthXs }}px !important;
-    }
+    @if(isset($widthXs))
+        .{{ $name.$widthXs }} .select2.select2-container.select2-container--default {
+            width: {{ $widthXs }}px !important;
+        }
+    @else
+        .{{ $name }} .select2.select2-container.select2-container--default {
+            width: 100% !important;
+        }
+    @endif
 
     @media (min-width: 768px) {
         .{{ $name.$widthMd }} .select2.select2-container.select2-container--default {

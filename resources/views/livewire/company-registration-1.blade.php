@@ -6,11 +6,11 @@
             <x-slot name="title">{{ __('Seller Information') }}</x-slot>
         @endif
         <x-slot name="content">
-            <div class="flex">
-                <div class="w-1/2 mr-4">
+            <div class="md:flex">
+                <div class="w-full md:w-1/2 mb-6 md:mb-0 md:mr-4">
                     @if(auth()->user()->need->type == 'buyer')
                         <x-label for="purchasing_segments" value="{{ __('Purchasing Segments') }}" required="true"/>
-                        <x-livewire-combobox-multiple :options="$purchasingSegments" name="purchasing-segments" :selected="$form1->purchasing_segments" :widthXs="159" :widthMd="304" />
+                        <x-livewire-combobox-multiple :options="$purchasingSegments" name="purchasing-segments" :selected="$form1->purchasing_segments" :widthMd="304" />
                         <div>
                             @error('form1.purchasing_segments') <span class="text-red-500">{{ $message }}</span> @enderror
                         </div>
@@ -23,7 +23,7 @@
                         </div>
                     @endif
                 </div>
-                <div class="w-1/2">
+                <div class="w-full md:w-1/2">
                     @if(auth()->user()->need->type == 'buyer')
                         <x-label for="position_id" value="{{ __('Position') }}"/>
                         <x-combo id="position_id" wire:model="form1.position_id"
@@ -45,8 +45,8 @@
                     @endif
                 </div>
             </div>
-            <div class="flex mt-6">
-                <div class="w-1/2 mr-4">
+            <div class="md:flex mt-4 md:mt-6">
+                <div class="w-full md:w-1/2 md:mr-4">
                     @if(auth()->user()->need->type == 'buyer')
                         <x-label for="department_id" value="{{ __('Department') }}"/>
                         <x-combo id="department_id" wire:model="form1.department_id"
@@ -68,7 +68,7 @@
                     @endif
                 </div>
                 @if(auth()->user()->need->type == 'seller')
-                    <div class="w-1/2">
+                    <div class="w-full md:w-1/2 mt-4 md:mt-0">
                         <x-label for="position_id" value="{{ __('Position') }}"/>
                         <x-combo id="position_id" wire:model="form1.position_id"
                                   class="block mt-1 w-full">
@@ -84,7 +84,7 @@
             </div>
             @if(auth()->user()->need->type == 'seller')
                 <div class="flex mt-6">
-                    <div class="w-1/2">
+                    <div class="w-full md:w-1/2">
                         <x-label for="department_id" value="{{ __('Department') }}"/>
                         <x-combo id="department_id" wire:model="form1.department_id"
                                   class="block mt-1 w-full">
