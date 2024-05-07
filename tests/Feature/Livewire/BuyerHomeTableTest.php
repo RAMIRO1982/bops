@@ -61,8 +61,8 @@ it('see the company that has the industry I searched it', function () {
 
     // When I search an industry, I should see the company details that has the industry in the search results
     Livewire::test(BuyerHomeTable::class)
-        ->set('addFilter', $fakeBops->segments[0]->industry_id, 'industries')
-        ->assertSet('addFilter', $fakeBops->segments[0]->industry_id, 'industries')
+        ->call('addFilter', $fakeBops->segments[0]->industry_id, 'industries')
+        ->assertSet('industries', [$fakeBops->segments[0]->industry_id])
         ->assertSee($fakeBops->name);
 });
 

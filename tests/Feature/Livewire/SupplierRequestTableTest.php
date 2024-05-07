@@ -1,17 +1,5 @@
 <?php
 
-use App\Livewire\CompanyTable;
-use App\Models\Company;
-use App\Models\Continent;
-use App\Models\Country;
-use App\Models\Employee;
-use App\Models\Foundation;
-use App\Models\Keyword;
-use App\Models\Payment;
-use App\Models\Sale;
-use App\Models\Industry;
-use Livewire\Livewire;
-
 use function Pest\Livewire\livewire;
 
 it('given a the supplier request and the supplier request owner, the supplier request should appear on the table list', function () {
@@ -46,7 +34,7 @@ it('when a supplier request id is searched, the correct supplier request should 
 
     // When a supplier request id is searched, the correct supplier request should appear on the table list
     livewire(\App\Livewire\SupplierRequestTable::class)
-        ->set('addFilter', $loggedUserSupplierRequest->id, 'request_numbers')
+        ->call('addFilter', $loggedUserSupplierRequest->id, 'request_numbers')
         ->assertSee($loggedUserSupplierRequest->required_product)
         ->assertDontSee($otherSupplierRequest->required_product);
 });
@@ -65,7 +53,7 @@ it('when a date range is searched, the correct supplier request should appear on
 
     // When a date range is searched, the correct supplier request should appear on the table list
     livewire(\App\Livewire\SupplierRequestTable::class)
-        ->set('addFilter', \Carbon\Carbon::now()->subDay()->format('d/m/Y').' - '. \Carbon\Carbon::now()->format('d/m/Y'), 'date_ranges')
+        ->call('addFilter', \Carbon\Carbon::now()->subDay()->format('d/m/Y').' - '. \Carbon\Carbon::now()->format('d/m/Y'), 'date_ranges')
         ->assertSee($loggedUserSupplierRequest->required_product)
         ->assertDontSee($otherSupplierRequest->required_product);
 });
@@ -87,7 +75,7 @@ it('when a segment is searched, the correct supplier request should appear on th
 
     // When a segment is searched, the correct supplier request should appear on the table list
     livewire(\App\Livewire\SupplierRequestTable::class)
-        ->set('addFilter', $loggedUserSupplierRequest->segment_id, 'segments')
+        ->call('addFilter', $segments[0]->id, 'segments')
         ->assertSee($segments[0]->name)
         ->assertDontSee($segments[1]->name);
 });
@@ -109,7 +97,7 @@ it('when a coverage is searched, the correct supplier request should appear on t
 
     // When a coverage is searched, the correct supplier request should appear on the table list
     livewire(\App\Livewire\SupplierRequestTable::class)
-        ->set('addFilter', $coverage->id, 'coverages')
+        ->call('addFilter', $coverage->id, 'coverages')
         ->assertSee($loggedUserSupplierRequest->required_product)
         ->assertDontSee($otherSupplierRequest->required_product);
 });
@@ -129,7 +117,7 @@ it('when a supplier request required_product is searched, the correct supplier r
 
     // When a required_product is searched, the correct supplier request should appear on the table list
     livewire(\App\Livewire\SupplierRequestTable::class)
-        ->set('addFilter', $loggedUserSupplierRequest->required_product, 'required_products')
+        ->call('addFilter', $loggedUserSupplierRequest->required_product, 'required_products')
         ->assertSee($loggedUserSupplierRequest->required_product)
         ->assertDontSee($otherSupplierRequest->required_product);
 });
