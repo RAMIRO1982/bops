@@ -97,12 +97,23 @@ class Company extends Model
         return $this->belongsToMany(Client::class);
     }
 
+    public function ratings(): HasMany
+    {
+        return $this->hasMany(Rating::class);
+    }
+
+    public function companyRegistrationForms(): HasMany
+    {
+        return $this->hasMany(CompanyRegistrationForm::class)->orderBy('form');
+    }
+
     public function sellers(): HasMany
     {
         return $this->hasMany(User::class)->whereHas('need', function ($query) {
             $query->where('type', 'seller');
         });
     }
+
     public function scopeSearch($query, $name)
     {
         if (!empty($name)) {
@@ -110,11 +121,6 @@ class Company extends Model
         }
 
         return $query;
-    }
-
-    public function ratings(): HasMany
-    {
-        return $this->hasMany(Rating::class);
     }
 
     /**
@@ -169,11 +175,6 @@ class Company extends Model
         }
 
         $this->attributes['multinational'] = $value;
-    }
-
-    public function companyRegistrationForms(): HasMany
-    {
-        return $this->hasMany(CompanyRegistrationForm::class)->orderBy('form');
     }
 
     public function getActiveRegistrationForm(): int|null
