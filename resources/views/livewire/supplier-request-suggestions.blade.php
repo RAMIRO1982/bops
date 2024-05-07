@@ -25,13 +25,12 @@
                         </clipPath>
                     </defs>
                 </svg>
-
             </div>
         </x-slot>
 
         <x-slot name="content">
-            <div class="grid grid-cols-2 gap-2">
-                <div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                <div class="hidden md:block">
                     <p class="text-lg text-gray-600 font-bold text-center mb-3 bg-gray-300">{{ __('Request Details') }}</p>
                     <div class="pr-2 text-left overflow-y-auto h-96">
                         <p class="text-base text-gray-600 font-bold text-center mt-2">{{ auth()->user()->name }}
@@ -67,7 +66,7 @@
                         </ul>
                     </div>
                 </div>
-                <div class="text-left border-l pl-2">
+                <div class="text-left border-l-0 md:border-l pl-0 md:pl-2">
                     <p class="text-lg text-gray-600 font-bold text-center mb-3 bg-gray-300">{{ __('Supplier information') }}</p>
                     <div class="overflow-y-auto h-96 overflow-x-clip">
                         @foreach($suggestions as $suggestion)
@@ -98,16 +97,16 @@
                                             class="font-bold ml-1">{{ $suggestion->description }}</span></li>
                                 @endif
                                 <div class="mt-3">
-                                    <p class="text-sm text-gray-600 dark:text-gray-400">{{ __('Suggested By') }}</p>
+                                    <p class="text-sm text-gray-600">{{ __('Suggested By') }}</p>
                                     <div class="flex items">
                                         <div class="flex items">
                                             <img src="{{ $suggestion->user->profile_photo_url }}"
                                                  class="w-8 h-8 rounded-full object-cover"
                                                  alt="{{ $suggestion->user->name }}">
                                             <div class="ml-2">
-                                                <p class="text-sm font-semibold text-gray-900 dark:text-gray-100">{{ $suggestion->user->name }}
+                                                <p class="text-sm font-semibold text-gray-900">{{ $suggestion->user->name }}
                                                     - {{ $suggestion->user->company->name }}</p>
-                                                <p class="text-xs text-gray-500 dark:text-gray-400">{{ $suggestion->created_at->diffForHumans() }}</p>
+                                                <p class="text-xs text-gray-500">{{ $suggestion->created_at->diffForHumans() }}</p>
                                             </div>
                                         </div>
                                     </div>
@@ -128,7 +127,7 @@
                     class="group block max-w-xl mx-auto rounded-lg pt-2 pr-4 pb-2 pl-4 bg-white ring-1 ring-slate-900/5 shadow-lg space-y-3 hover:bg-sky-500 hover:ring-sky-500 cursor-pointer">
                     <div class="flex items-center space-x-3">
                         <svg id="Layer_1" viewBox="0 0 512 512" xml:space="preserve"
-                             class="w-10 stroke-sky-500 group-hover:stroke-white">
+                             class="w-10 stroke-sky-500 group-hover:stroke-white hidden md:flex">
                             <path style="fill:#C3E678;"
                                   d="M469.779,109.899H42.221c-18.891,0-34.205,15.314-34.205,34.205v171.023  c0,18.891,15.314,34.205,34.205,34.205h153.936l-0.003,0.003l47.757,47.757c6.678,6.68,17.507,6.68,24.186,0l47.757-47.757  l-0.003-0.003h153.928c18.891,0,34.205-15.314,34.205-34.205V144.103C503.983,125.213,488.669,109.899,469.779,109.899z"/>
                             <path
