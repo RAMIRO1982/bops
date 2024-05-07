@@ -32,7 +32,7 @@
                 })
         },
     }"
-    class="max-w-xs w-full"
+    class="w-full"
 >
     <div x-combobox x-model="selected" name="{{ $name }}">
         <div class="mt-1 relative rounded-md focus-within:ring-2 focus-within:ring-indigo-500">
@@ -41,7 +41,7 @@
                     x-combobox:input
                     :display-value="option => option.name"
                     @change="query = $event.target.value;"
-                    class="border-none p-0 focus:outline-none focus:ring-0 w-full"
+                    class="border-none p-0 focus:outline-none focus:ring-0 w-full text-xs md:text-base"
                     placeholder="{{ __('- Please choose an option -') }}"
                 />
                 <button x-combobox:button class="absolute inset-y-0 right-0 flex items-center pr-2">

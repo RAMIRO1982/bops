@@ -7,8 +7,8 @@
         <form method="POST" action="{{ route('register') }}" autocomplete="off">
             @csrf
 
-            <div class="flex mt-4">
-                <div class="w-1/2 mr-4">
+            <div class="md:flex md:mt-4">
+                <div class="w-full md:w-1/2 mb-4 md:mb-0 md:mr-4">
                     <x-label for="name" value="{{ __('Name') }}" required="true"/>
                     <x-input id="name" type="text" name="name" :value="old('name')" autofocus
                              class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1 block"/>
@@ -16,7 +16,7 @@
                         @error('name') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
-                <div class="w-1/2">
+                <div class="w-full md:w-1/2">
                     <x-label for="email" value="{{ __('Email') }}" required="true" help="{{ __('You must enter your personal email') }}"/>
                     <x-input id="email" type="text" name="email" :value="old('email')"
                              class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1 block"/>
@@ -26,8 +26,8 @@
                 </div>
             </div>
 
-            <div class="flex mt-4">
-                <div class="w-1/2 mr-4">
+            <div class="md:flex mt-4">
+                <div class="w-full md:w-1/2 mb-4 md:mb-0 md:mr-4">
                     <x-label for="city" value="{{ __('City') }}"/>
                     @php $cities = \App\Models\City::orderBy('name')->get()->toArray() @endphp
                     <x-basic-alpine-dropdown-with-searcher :options="$cities" name="city" :value="old('city')"/>
@@ -35,7 +35,7 @@
                         @error('city') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
-                <div class="w-1/2">
+                <div class="w-full md:w-1/2">
                     <x-label for="company" value="{{ __('Company') }}" required="true"/>
                     <livewire:company-registration :company_id="old('company_id')" :company_name="old('company_name')"/>
                     <div>
@@ -46,8 +46,8 @@
 
             <livewire:industry-segments-registration :industry_id="old('industry_id')"/>
 
-            <div class="flex mt-4">
-                <div class="w-1/2">
+            <div class="flex mt-4 md:mr-4">
+                <div class="w-full md:w-1/2">
                     <x-label for="needs" value="{{ __('How can BOPS help you?') }}" required="true"/>
                     <x-combo id="needs" name="needs" class="w-full">
                         <option value="">{{ __('- Please choose an option -') }}</option>
@@ -63,8 +63,8 @@
                 </div>
             </div>
 
-            <div class="flex mt-4">
-                <div class="w-1/2 mr-4">
+            <div class="md:flex mt-4">
+                <div class="w-full md:w-1/2 mb-4 md:mb-0 md:mr-4">
                     <x-label for="password" value="{{ __('Password') }}" required="true"/>
                     <x-input id="password" type="password" name="password"
                              class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1 block"/>
@@ -73,7 +73,7 @@
                     </div>
                 </div>
 
-                <div class="w-1/2">
+                <div class="w-full md:w-1/2">
                     <x-label for="password_confirmation" value="{{ __('Confirm Password') }}" required="true"/>
                     <x-input id="password_confirmation" type="password" name="password_confirmation"
                              class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1 block"/>

@@ -95,7 +95,13 @@
     }
 
     .select2.select2-container.select2-container--default {
-        width: 304px !important;
+        width: 100% !important;
+    }
+
+    @media (min-width: 768px) {
+        .select2.select2-container.select2-container--default {
+            width: 304px !important;
+        }
     }
 </style>
 @push('js')
