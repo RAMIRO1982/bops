@@ -70,7 +70,7 @@
                     <p class="text-lg text-gray-600 font-bold text-center mb-3 bg-gray-300">{{ __('Supplier information') }}</p>
                     <div class="overflow-y-auto h-96 overflow-x-clip">
                         @foreach($suggestions as $suggestion)
-                            <ul class="list-disc mt-3 space-y-3 pl-5">
+                            <ul class="list-disc my-3 space-y-3 pl-5">
                                 @if(!empty($suggestion->company))
                                     <li>{{ __('Company') }}:<span
                                             class="font-bold ml-1">{{ $suggestion->company }}</span></li>
