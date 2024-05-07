@@ -10,7 +10,7 @@
     <x-dialog-modal :id="$supplierRequest->id" wire:model.live="showModal" max-width="4xl">
         <x-slot name="title">
             <div class="flex justify-end">
-                <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6 m-2 cursor-pointer" wire:click="hideModal({{ !is_null(request('request_suggestion_id')) }})">
+                <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6 m-2 cursor-pointer" wire:click="hideModal('{{ !is_null(request('request_suggestion_id')) }}')">
                     <g clip-path="url(#clip0_429_11081)">
                         <circle cx="12" cy="11.9999" r="9" stroke="#292929" stroke-width="2.5" stroke-linecap="round"
                                 stroke-linejoin="round"/>
