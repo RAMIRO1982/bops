@@ -54,7 +54,7 @@
                 <div class="w-1/2">
                     <x-label for="request_type" value="{{ __('Request Type') }}"/>
                     <x-combo id="request_type" name="request_type" wire:model="form.request_type"
-                             class="w-full mt-1 h-11">
+                             class="w-full mt-1">
                         <option value="">{{ __('- Please choose an option -') }}</option>
                         @foreach(\App\Models\SupplierRequest::getRequestTypes() as $value => $requestType)
                             <option value="{{$value}}">{{ __($requestType) }}</option>
