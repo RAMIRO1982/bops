@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use App\Models\RequestSuggestion;
+use Illuminate\Routing\Route;
 use Livewire\Component;
 use Livewire\WithoutUrlPagination;
 use Livewire\WithPagination;
@@ -45,9 +46,12 @@ class SupplierRequestSuggestions extends Component
         $this->showModal = true;
     }
 
-    public function hideModal(): void
+    public function hideModal($refresh = false): void
     {
         $this->showModal = false;
+        if($refresh) {
+            $this->redirect(route('supplier-requests.index'));
+        }
     }
 
     public function askForHelp(): void
