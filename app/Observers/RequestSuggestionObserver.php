@@ -14,7 +14,7 @@ class RequestSuggestionObserver
             'website' => $requestSuggestion->website,
         ]);
 
-        \Notification::send($requestSuggestion->supplierRequest->user, new \App\Notifications\SentRequestSuggestion($requestSuggestion));
+        \Notification::send([$requestSuggestion->supplierRequest->user], new \App\Notifications\SentRequestSuggestion($requestSuggestion));
     }
 
     public function updated(RequestSuggestion $requestSuggestion): void
