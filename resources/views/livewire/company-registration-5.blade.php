@@ -7,7 +7,7 @@
                 <div class="w-full md:w-1/2 md:mr-4">
                     <x-label for="certifications" value="{{ __('Certifications') }}"
                              required="true"/>
-                    <x-livewire-combobox-multiple :options="$certifications" :selected="$form5->certifications" :widthMd="304"
+                    <x-livewire-combobox-multiple :options="$certifications" :selected="$form5->certifications"
                                                   name="certifications"/>
                     <div>
                         @error('form5.certifications') <span class="text-red-500">{{ $message }}</span> @enderror
