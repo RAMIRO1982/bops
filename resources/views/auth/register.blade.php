@@ -6,8 +6,7 @@
 
         <form method="POST" action="{{ route('register') }}" autocomplete="off">
             @csrf
-
-            <div class="md:flex md:mt-4">
+            <div class="md:flex">
                 <div class="w-full md:w-1/2 mb-4 md:mb-0 md:mr-4">
                     <x-label for="name" value="{{ __('Name') }}" required="true"/>
                     <x-input id="name" type="text" name="name" :value="old('name')" autofocus
