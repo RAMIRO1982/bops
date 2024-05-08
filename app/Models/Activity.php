@@ -19,4 +19,9 @@ class Activity extends Model
     {
         return $this->belongsToMany(Company::class);
     }
+
+    public function supplierRequests(): BelongsToMany
+    {
+        return $this->belongsToMany(SupplierRequest::class);
+    }
 }

@@ -30,6 +30,10 @@ class SupplierRequestObserver
         $supplierRequest->suggestions()->each(function ($suggestion) {
             $suggestion->delete();
         });
+
+        $supplierRequest->segments()->detach();
+        $supplierRequest->coverages()->detach();
+        $supplierRequest->activities()->detach();
     }
 
     public function deleted(SupplierRequest $supplierRequest): void
