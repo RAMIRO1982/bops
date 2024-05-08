@@ -159,9 +159,11 @@
             <x-input-error for="department_id" class="mt-2"/>
         </div>
 
-        @if(auth()->user()->need->type === 'buyer')
-            <livewire:purchasing-segments>
-        @endif
+        <div class="col-span-full">
+            @if(auth()->user()->need->type === 'buyer')
+                <livewire:purchasing-segments>
+            @endif
+        </div>
     </x-slot>
 
     <x-slot name="actions">

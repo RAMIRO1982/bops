@@ -33,8 +33,7 @@
                 </div>
                 <div class="w-full md:w-1/2 mt-4 md:mt-0">
                     <x-label for="payments" value="{{ __('Payment terms') }}"/>
-                    <x-livewire-combobox-multiple :options="$payments" :selected="$form5->payments" :widthXs="159" :widthMd="304"
-                                                  name="payments"/>
+                    <x-livewire-combobox-multiple :options="$payments" :selected="$form5->payments" name="payments"/>
                     <div>
                         @error('form5.payments') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>

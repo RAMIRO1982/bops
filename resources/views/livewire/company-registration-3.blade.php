@@ -16,7 +16,7 @@
             <div class="md:flex mt-6 mb-3">
                 <div class="w-full md:w-1/2 md:mr-4">
                     <x-label for="locations" value="{{ __('Location') }}" required="true"/>
-                    <x-livewire-combobox-multiple :options="$locations" :selected="$form3->locations" name="locations" :widthXs="159" :widthMd="304"/>
+                    <x-livewire-combobox-multiple :options="$locations" :selected="$form3->locations" name="locations"/>
                     <div>
                         @error('form3.locations') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
@@ -24,7 +24,7 @@
                 <div class="w-full mt-6 md:mt-0 md:w-1/2">
                     <x-label for="coverages" value="{{ __('Coverage') }}"
                              :required="auth()->user()->need->type == 'seller'"/>
-                    <x-livewire-combobox-multiple :options="$coverages" :selected="$form3->coverages" name="coverages" :widthXs="159" :widthMd="304"/>
+                    <x-livewire-combobox-multiple :options="$coverages" :selected="$form3->coverages" name="coverages"/>
                     <div>
                         @error('form3.coverages') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>

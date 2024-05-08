@@ -29,7 +29,7 @@
                 <x-input-error for="form.public" class="mt-2"/>
             </div>
 
-            <div class="col-span-3">
+            <div class="col-span-full md:col-span-3">
                 <x-label for="industry" value="{{ __('Industry') }}" />
                 <x-combo id="industry" wire:model="form.industry" wire:change="updateSegments"
                     class="block mt-1 w-full" autocomplete="off"
@@ -45,55 +45,55 @@
                 <x-input-error for="form.industry" class="mt-2"/>
             </div>
 
-            <div class="col-span-3">
+            <div class="col-span-full md:col-span-3">
                 <x-label for="segments" value="{{ __('Segments') }}" />
-                <x-livewire-combobox-multiple :options="$segments" :selected="$form->segments" :widthXs="187" :widthMd="365" name="segments" :disabled="auth()->id() !== auth()->user()->company->user_id" />
+                <x-livewire-combobox-multiple :options="$segments" :selected="$form->segments" name="segments" :disabled="auth()->id() !== auth()->user()->company->user_id" />
                 <x-input-error for="form.segments" class="mt-2"/>
             </div>
 
-            <div class="col-span-3">
+            <div class="col-span-full md:col-span-3">
                 <x-label for="activities" value="{{ __('Activities') }}" />
-                <x-livewire-combobox-multiple :options="$activities" :selected="$form->activities" :widthXs="187" :widthMd="365" name="activities" :disabled="auth()->id() !== auth()->user()->company->user_id" />
+                <x-livewire-combobox-multiple :options="$activities" :selected="$form->activities" name="activities" :disabled="auth()->id() !== auth()->user()->company->user_id" />
                 <x-input-error for="form.activities" class="mt-2"/>
             </div>
 
-            <div class="col-span-3">
+            <div class="col-span-full md:col-span-3">
                 <x-label for="locations" value="{{ __('Locations') }}" />
-                <x-livewire-combobox-multiple :options="$locations" :selected="$form->locations" :widthXs="187" :widthMd="365" name="locations" :disabled="auth()->id() !== auth()->user()->company->user_id" />
+                <x-livewire-combobox-multiple :options="$locations" :selected="$form->locations" name="locations" :disabled="auth()->id() !== auth()->user()->company->user_id" />
                 <x-input-error for="form.locations" class="mt-2"/>
             </div>
 
-            <div class="col-span-3">
+            <div class="col-span-full md:col-span-3">
                 <x-label for="coverages" value="{{ __('Coverage') }}" />
                 <x-livewire-combobox-multiple :options="$coverages" :selected="$form->coverages" :widthXs="187" :widthMd="365" name="coverages" :disabled="auth()->id() !== auth()->user()->company->user_id" />
                 <x-input-error for="form.coverages" class="mt-2"/>
             </div>
 
-            <div class="col-span-3">
+            <div class="col-span-full md:col-span-3">
                 <x-label for="products" value="{{ __('Products and Services') }}"/>
                 <x-livewire-combobox-multiple :options="$products" :selected="$form->products" :widthXs="187" :widthMd="365" name="products" :disabled="auth()->id() !== auth()->user()->company->user_id" />
                 <x-input-error for="form.products" class="mt-2"/>
             </div>
 
-            <div class="col-span-3">
+            <div class="col-span-full md:col-span-3">
                 <x-label for="clients" value="{{ __('Clients') }}" />
                 <x-livewire-combobox-multiple :options="$clients" :selected="$form->clients" :widthXs="187" :widthMd="365" name="clients" :disabled="auth()->id() !== auth()->user()->company->user_id" />
                 <x-input-error for="form.clients" class="mt-2"/>
             </div>
 
-            <div class="col-span-3">
+            <div class="col-span-full md:col-span-3">
                 <x-label for="certifications" value="{{ __('Certifications') }}" />
                 <x-livewire-combobox-multiple :options="$certifications" :selected="$form->certifications" :widthXs="187" :widthMd="365" name="certifications" :disabled="auth()->id() !== auth()->user()->company->user_id" />
                 <x-input-error for="form.certifications" class="mt-2"/>
             </div>
 
-            <div class="col-span-3">
+            <div class="col-span-full md:col-span-3">
                 <x-label for="payments" value="{{ __('Payment terms') }}"/>
                 <x-livewire-combobox-multiple :options="$payments" :selected="$form->payments" :widthXs="187" :widthMd="365" name="payments" :disabled="auth()->id() !== auth()->user()->company->user_id" />
                 <x-input-error for="form.payments" class="mt-2"/>
             </div>
 
-            <div class="col-span-4">
+            <div class="col-span-full md:col-span-4">
                 <x-label for="website" value="{{ __('Website') }}"/>
                 <x-input id="website" type="text" class="mt-1 block w-full" wire:model="form.website" autocomplete="off"
                     :disabled="auth()->id() !== auth()->user()->company->user_id"
@@ -102,7 +102,7 @@
                 <x-input-error for="form.website" class="mt-2"/>
             </div>
 
-            <div class="col-span-2 mt-8">
+            <div class="col-span-full md:col-span-1 md:mt-8">
                 <x-label for="multinational" value="{{ __('Multinational') }}:" class="w-fit block float-left mr-2"/>
                 <x-checkbox id="multinational" wire:model="form.multinational" class="block float-left mt-0.5"
                     :disabled="auth()->id() !== auth()->user()->company->user_id"
@@ -162,7 +162,7 @@
                 <x-input-error for="form.tax_id" class="mt-2"/>
             </div>
 
-            <div class="col-span-3">
+            <div class="col-span-full">
                 <x-label for="address" value="{{ __('Address') }}"/>
                 <x-input id="address" type="text" class="mt-1 block w-full" wire:model="form.address"
                     :disabled="auth()->id() !== auth()->user()->company->user_id"
@@ -200,10 +200,10 @@
             <div class="col-span-6">
                 <x-label for="logo" value="{{ __('Logo') }}"/>
                 @if ($form->logo)
-                    <img src="{{ $form->logo->temporaryUrl() }}" alt="logo" class="h-24 w-24 mb-4"/>
+                    <img src="{{ $form->logo->temporaryUrl() }}" alt="logo" class="w-24 mb-4"/>
                 @elseif(auth()->user()->company->logo)
                     <img src="{{ Storage::disk('s3')->url(auth()->user()->company->logo) }}" alt="logo"
-                         class="h-24 w-24 mb-4"/>
+                         class="w-24 mb-4"/>
                 @endif
                 <input type="file" wire:model="form.logo" @disabled(auth()->id() !== auth()->user()->company->user_id) />
                 <div wire:loading wire:target="form.logo">

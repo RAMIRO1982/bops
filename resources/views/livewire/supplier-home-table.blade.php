@@ -1,4 +1,4 @@
-<div class="my-4">
+<div class="mb-4">
     <div class="flex">
         <div class="relative overflow-x-auto shadow-md sm:rounded-lg">
             <table class="w-full text-sm text-center text-gray-500 dark:text-gray-400 table-fixed">
