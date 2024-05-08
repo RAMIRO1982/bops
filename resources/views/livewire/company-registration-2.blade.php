@@ -41,15 +41,15 @@
                 </div>
             </div>
 
-            <div class="flex mt-7">
-                <div class="w-1/2 mr-4">
+            <div class="md:flex mt-6">
+                <div class="w-full md:w-1/2 md:mr-4">
                     <x-label for="activity" value="{{ __('Activity') }}" required="true"/>
                     <x-livewire-combobox-multiple :options="$activities" :selected="$form2->activities" name="activities" />
                     <div>
                         @error('form2.activities') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
-                <div class="w-1/2">
+                <div class="w-1/2 mt-8 md:mt-0">
                     <x-label for="type_clients" value="{{ __('Type of Clients') }}" required="true"/>
                     <x-combo id="type_clients" name="type_clients" wire:model="form2.type_clients"
                              class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1"
