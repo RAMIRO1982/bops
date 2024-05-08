@@ -3,17 +3,17 @@
         <x-slot name="title">{{ __('Documentation and administrative information') }}</x-slot>
 
         <x-slot name="content">
-            <div class="flex">
-                <div class="w-1/2 mr-4">
+            <div class="md:flex">
+                <div class="w-full md:w-1/2 md:mr-4">
                     <x-label for="certifications" value="{{ __('Certifications') }}"
                              required="true"/>
-                    <x-livewire-combobox-multiple :options="$certifications" :selected="$form5->certifications" :widthXs="159" :widthMd="304"
+                    <x-livewire-combobox-multiple :options="$certifications" :selected="$form5->certifications" :widthMd="304"
                                                   name="certifications"/>
                     <div>
                         @error('form5.certifications') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
-                <div class="w-1/2">
+                <div class="w-1/2 mt-6 md:mt-0">
                     <x-label for="sales" value="{{ __('Last year sales (USD)') }}"/>
                     <x-input id="sales" name="sales" wire:model="form5.sales"
                              class="block mt-1 w-full" type="number" />
@@ -22,7 +22,7 @@
                     </div>
                 </div>
             </div>
-            <div class="flex mt-8">
+            <div class="md:flex mt-4 md:mt-8">
                 <div class="w-1/2 mr-4">
                     <x-label for="employees" value="{{ __('Number of employees') }}"/>
                     <x-input id="employees" name="employees" wire:model="form5.employees"
@@ -31,7 +31,7 @@
                         @error('form5.employees') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
-                <div class="w-1/2">
+                <div class="w-full md:w-1/2 mt-4 md:mt-0">
                     <x-label for="payments" value="{{ __('Payment terms') }}"/>
                     <x-livewire-combobox-multiple :options="$payments" :selected="$form5->payments" :widthXs="159" :widthMd="304"
                                                   name="payments"/>
@@ -40,7 +40,7 @@
                     </div>
                 </div>
             </div>
-            <div class="flex mt-8">
+            <div class="flex mt-6 mr-4">
                 <div class="w-1/2">
                     <x-label for="public" value="{{ __('Company type') }}"/>
                     <x-combo id="public" name="public" wire:model="form5.public"
