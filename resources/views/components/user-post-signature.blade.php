@@ -1,0 +1,18 @@
+<div class="flex items-center">
+    <img src="{{ $post->user->profile_photo_url }}"
+         alt="{{ $post->user->name }}" class="hidden md:block rounded-full mr-2 w-10 h-10">
+    <div>
+        <h2 class="font-bold text-sm md:text-base">{{ $post->user->name }} <span
+                    class="font-thin text-xs">{{ '<'.$post->user->email.'>' }}</span></h2>
+        <p class="text-xs text-gray-500">
+            <span>{{ $post->user->company->name }}&nbsp;|&nbsp;</span>
+            @if(isset($post->user->department))
+                <span class="hidden md:inline-block">{{ $post->user->department->name }}&nbsp;|&nbsp;</span>
+            @endif
+            @if(isset($post->user->position))
+                <span class="inline-block">{{ $post->user->position->name }}&nbsp;|&nbsp;</span>
+            @endif
+            <span class="inline-block">{{ $post->created_at->diffForHumans() }}</span>
+        </p>
+    </div>
+</div>

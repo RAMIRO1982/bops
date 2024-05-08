@@ -98,27 +98,7 @@
                                 @endif
                                 <div class="mt-3">
                                     <p class="text-sm text-gray-600">{{ __('Suggested By') }}</p>
-                                    <div class="flex items">
-                                        <div class="flex items">
-                                            <img src="{{ $suggestion->user->profile_photo_url }}"
-                                                 class="w-8 h-8 rounded-full object-cover"
-                                                 alt="{{ $suggestion->user->name }}">
-
-                                            <div class="ml-2">
-                                                <p class="text-sm font-semibold text-gray-900">{{ $suggestion->user->name }}</p>
-                                                <p class="text-xs text-gray-500">
-                                                    <span>{{ $suggestion->user->company->name }}&nbsp;|&nbsp;</span>
-                                                    @if(isset($suggestion->user->department))
-                                                        <span class="hidden md:inline-block">{{ $suggestion->user->department->name }}&nbsp;|&nbsp;</span>
-                                                    @endif
-                                                    @if(isset($suggestion->user->position))
-                                                        <span class="hidden md:inline-block">{{ $suggestion->user->position->name }}&nbsp;|&nbsp;</span>
-                                                    @endif
-                                                    <span class="inline-block">{{ $suggestion->created_at->diffForHumans() }}</span>
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </div>
+                                    <x-user-post-signature :post="$suggestion"/>
                                 </div>
                             </ul>
                         @endforeach
