@@ -38,6 +38,10 @@ input[data-te-select-input-filter-ref], input[data-te-select-input-filter-ref]:h
     width: max-content !important;
 }
 
+.select2.select2-container.select2-container--default {
+    width: 100% !important;
+}
+
 *::selection {
     background-color: #38BDF8 !important;
 }

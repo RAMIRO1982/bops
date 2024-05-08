@@ -6,8 +6,8 @@
             @if(isset($successMessage))
                 <div class="bg-green-200 rounded rounded-lg px-2 py-1 text-center">{{ $successMessage }}</div>
             @endif
-            <div class="flex">
-                <div class="w-1/2 mr-4">
+            <div class="md:flex">
+                <div class="w-full md:w-1/2 md:mr-4">
                     <x-label for="required_product" value="{{ __('Required products or services') }}" required="true"/>
                     <x-input type="text" id="required_product" name="required_product"
                              wire:model="form.required_product" autocomplete="off"
@@ -16,16 +16,16 @@
                         @error('form.required_product') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
-                <div class="w-1/2">
+                <div class="w-full md:w-1/2 mt-6 md:mt-0">
                     <x-label for="coverages" value="{{ __('Coverage') }}" required="true" help="{{ __('You must enter the cities where required') }}"/>
-                    <x-livewire-combobox-multiple :options="$coverages" :selected="$form->coverages" :widthXs="159" :widthMd="304" name="coverages"/>
+                    <x-livewire-combobox-multiple :options="$coverages" :selected="$form->coverages" name="coverages"/>
                     <div>
                         @error('form.coverages') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
             </div>
-            <div class="flex mt-8">
-                <div class="w-1/2 mr-4">
+            <div class="md:flex mt-8">
+                <div class="w-full md:w-1/2 md:mr-4">
                     <x-label for="purchase_email" value="{{ __('Send proposals to email') }}" help="{{ __('You must enter the corporate email where you will receive the proposals for your supplier request') }}"/>
                     <x-input type="email" id="purchase_email" name="purchase_email"
                              wire:model="form.purchase_email" class="block mt-1 w-full"/>
@@ -33,30 +33,28 @@
                         @error('form.purchase_email') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
-                <div class="w-1/2">
+                <div class="w-full md:w-1/2 mt-6 md:mt-0">
                     <x-label for="segment_id" value="{{ __('Supplier segment') }}" required="true" help="{{ __('You cannot select more than 3 segments') }}" />
                     <div>
                         @error('form.segments') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
-                    <x-livewire-combobox-multiple :options="$segments" :selected="$form->segments" :widthXs="159" :widthMd="304"
-                                                  name="segments"/>
+                    <x-livewire-combobox-multiple :options="$segments" :selected="$form->segments" name="segments"/>
                 </div>
             </div>
-            <div class="flex mt-6">
-                <div class="w-1/2 mr-4">
+            <div class="md:flex mt-8">
+                <div class="w-full md:w-1/2 md:mr-4">
                     <x-label for="activities" value="{!! __('The supplier\'s activity') !!}"/>
-                    <x-livewire-combobox-multiple :options="$activities" :selected="$form->activities" :widthXs="159" :widthMd="304"
-                                                  name="activities"/>
+                    <x-livewire-combobox-multiple :options="$activities" :selected="$form->activities" name="activities"/>
                     <div>
                         @error('form.activities') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
-                <div class="w-1/2">
+                <div class="w-full md:w-1/2 mt-8 md:mt-0">
                     <x-label for="request_type" value="{{ __('Request Type') }}"/>
                     <x-combo id="request_type" name="request_type" wire:model="form.request_type"
                              class="w-full mt-1">
                         <option value="">{{ __('- Please choose an option -') }}</option>
-                        @foreach(\App\Models\SupplierRequest::getRequestTypes() as $value => $requestType)
+                        @foreach(\App\Models\SupplierRequest::REQUEST_TYPE as $value => $requestType)
                             <option value="{{$value}}">{{ __($requestType) }}</option>
                         @endforeach
                     </x-combo>
@@ -65,7 +63,7 @@
                     </div>
                 </div>
             </div>
-            <div class="flex mt-8">
+            <div class="flex mt-6">
                 <div class="w-full">
                     <x-label for="description" value="{{ __('Description') }}" required="true"/>
                     <x-textarea id="description" name="description" wire:model="form.description"
@@ -78,7 +76,7 @@
             <div class="mt-6">
                 <div class="w-full">
                     <x-label value="{{ __('Tell us who will be able to see the request') }}"/>
-                    <div class="grid gap-6 md:grid-cols-2 mt-1">
+                    <div class="grid gap-4 md:grid-cols-2 mt-1">
                         <div class="flex items-center ps-4 border border-gray-200 rounded">
                             <input wire:model="form.network_buyers" id="network_buyers" type="checkbox"
                                    class="w-4 h-4 text-sky-500 bg-gray-100 border-gray-300 rounded focus:ring-sky-500 focus:ring-2">
