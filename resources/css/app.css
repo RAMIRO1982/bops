@@ -34,6 +34,10 @@ input[data-te-select-input-filter-ref], input[data-te-select-input-filter-ref]:h
     border-color: #38BDF8 !important;
 }
 
+.select2-container--open .select2-dropdown--below {
+    width: max-content !important;
+}
+
 *::selection {
     background-color: #38BDF8 !important;
 }
