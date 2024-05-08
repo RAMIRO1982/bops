@@ -50,17 +50,6 @@ return new class extends Migration {
             $table->foreignId('experience_id')->nullable()->constrained();
         });
 
-        \App\Models\Foundation::all()->each(function ($foundation) {
-            $experienceId = DB::table('experiences')->insertGetId([
-                'detail' => $foundation->description,
-                'order' => $foundation->order,
-            ]);
-
-            $foundation->companies->each(function ($company) use ($experienceId) {
-                $company->update(['experience_id' => $experienceId]);
-            });
-        });
-
         Schema::table('companies', function (Blueprint $table) {
             $table->dropForeign(['foundation_id']);
             $table->dropColumn('foundation_id');
