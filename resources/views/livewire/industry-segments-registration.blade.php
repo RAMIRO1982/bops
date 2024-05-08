@@ -1,5 +1,5 @@
-<div class="md:flex mt-4" x-data="" id="serviceSegmentBlock" style="{{ is_null(old('company_id')) ? '' : 'display:none' }}">
-    <div class="w-full md:w-1/2 mb-4 md:mb-0 md:mr-4">
+<div class="flex mt-4" x-data="" id="serviceSegmentBlock" style="{{ is_null(old('company_id')) ? '' : 'display:none' }}">
+    <div class="w-1/2 mr-4">
         <x-label for="industry_id" value="{{ __('Industry') }}"/>
         <span wire:ignore>
             <x-simple-combo-with-autocomple :placeholder="__('- Please choose an option -')" name="industry_id" :value="old('industry_id')">
@@ -12,7 +12,7 @@
             @error('industry_id') <span class="text-red-500">{{ $message }}</span> @enderror
         </div>
     </div>
-    <div class="w-full md:w-1/2">
+    <div class="w-1/2">
         <x-label for="segments" value="{{ __('Segments') }}"/>
         <x-multiple-combo :options="$segmentOptions" name="segments"
                           :selected="is_null(old('segments')) ? [] : explode(',', old('segments'))" />

@@ -26,8 +26,8 @@
                 </div>
             </div>
 
-            <div class="md:flex mt-4">
-                <div class="w-full md:w-1/2 mb-4 md:mb-0 md:mr-4">
+            <div class="flex mt-4">
+                <div class="w-1/2 mr-4">
                     <x-label for="city" value="{{ __('City') }}"/>
                     @php $cities = \App\Models\City::orderBy('name')->get()->toArray() @endphp
                     <x-basic-alpine-dropdown-with-searcher :options="$cities" name="city" :value="old('city')"/>
@@ -35,7 +35,7 @@
                         @error('city') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
-                <div class="w-full md:w-1/2">
+                <div class="w-1/2">
                     <x-label for="company" value="{{ __('Company') }}" required="true"/>
                     <livewire:company-registration :company_id="old('company_id')" :company_name="old('company_name')"/>
                     <div>
@@ -63,8 +63,8 @@
                 </div>
             </div>
 
-            <div class="md:flex mt-4">
-                <div class="w-full md:w-1/2 mb-4 md:mb-0 md:mr-4">
+            <div class="flex mt-4">
+                <div class="w-1/2 mr-4">
                     <x-label for="password" value="{{ __('Password') }}" required="true"/>
                     <x-input id="password" type="password" name="password"
                              class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1 block"/>
@@ -72,8 +72,7 @@
                         @error('password') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
-
-                <div class="w-full md:w-1/2">
+                <div class="w-1/2">
                     <x-label for="password_confirmation" value="{{ __('Confirm Password') }}" required="true"/>
                     <x-input id="password_confirmation" type="password" name="password_confirmation"
                              class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1 block"/>
