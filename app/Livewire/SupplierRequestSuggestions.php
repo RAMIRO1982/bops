@@ -28,7 +28,10 @@ class SupplierRequestSuggestions extends Component
     {
         $suggestions = [];
         if($this->showModal) {
-            $suggestions = RequestSuggestion::with('user.company')
+            $suggestions = RequestSuggestion::with([
+                'user' => function ($user) {
+                    $user->with('company', 'department', 'position');
+                }])
                 ->where('supplier_request_id', $this->supplierRequest->id)
                 ->when(request('request_suggestion_id'), function($query) {
                     return $query->orderByRaw("id = ".request('request_suggestion_id')." DESC");

@@ -103,10 +103,19 @@
                                             <img src="{{ $suggestion->user->profile_photo_url }}"
                                                  class="w-8 h-8 rounded-full object-cover"
                                                  alt="{{ $suggestion->user->name }}">
+
                                             <div class="ml-2">
-                                                <p class="text-sm font-semibold text-gray-900">{{ $suggestion->user->name }}
-                                                    - {{ $suggestion->user->company->name }}</p>
-                                                <p class="text-xs text-gray-500">{{ $suggestion->created_at->diffForHumans() }}</p>
+                                                <p class="text-sm font-semibold text-gray-900">{{ $suggestion->user->name }}</p>
+                                                <p class="text-xs text-gray-500">
+                                                    <span>{{ $suggestion->user->company->name }}&nbsp;|&nbsp;</span>
+                                                    @if(isset($suggestion->user->department))
+                                                        <span class="hidden md:inline-block">{{ $suggestion->user->department->name }}&nbsp;|&nbsp;</span>
+                                                    @endif
+                                                    @if(isset($suggestion->user->position))
+                                                        <span class="hidden md:inline-block">{{ $suggestion->user->position->name }}&nbsp;|&nbsp;</span>
+                                                    @endif
+                                                    <span class="inline-block">{{ $suggestion->created_at->diffForHumans() }}</span>
+                                                </p>
                                             </div>
                                         </div>
                                     </div>
@@ -142,8 +151,8 @@
                                 d="M401.37,170.291h-25.653c-9.136,0-16.568,7.432-16.568,16.568v94.063c0,4.427,3.589,8.017,8.017,8.017  c4.427,0,8.017-3.589,8.017-8.017v-26.188h26.188c23.28,0,42.221-18.941,42.221-42.221S424.65,170.291,401.37,170.291z   M401.37,238.701h-26.188v-51.841c0-0.295,0.239-0.534,0.534-0.534h25.653c14.44,0,26.188,11.748,26.188,26.188  C427.557,226.952,415.809,238.701,401.37,238.701z"/>
                         </svg>
                         <div class="text-center">
-                            <p class="text-slate-500 group-hover:text-white text-sm">{{ __('Still can\'t find the provider you need?') }}</p>
-                            <p class="text-slate-500 group-hover:text-white text-sm">{{ __('Send your request to our advisors to receive extra help') }}</p>
+                            <p class="text-slate-500 group-hover:text-white text-xs md:text-sm">{{ __('Still can\'t find the provider you need?') }}</p>
+                            <p class="text-slate-500 group-hover:text-white text-xs md:text-sm">{{ __('Send your request to our advisors to receive extra help') }}</p>
                         </div>
                         <x-button
                             class="text-slate-900 group-hover:text-white text-sm font-semibold uppercase">{{ __('Click here') }}</x-button>

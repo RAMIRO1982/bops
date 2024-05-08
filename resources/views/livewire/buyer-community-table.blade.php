@@ -10,14 +10,14 @@
                     <div>
                         <h2 class="font-bold text-sm md:text-base">{{ $supplierRequest->user->name }} <span class="font-thin text-xs">{{ '<'.$supplierRequest->user->email.'>' }}</span></h2>
                         <p class="text-xs text-gray-500">
-                            <span>{{ $supplierRequest->user->company->name }}</span>
+                            <span>{{ $supplierRequest->user->company->name }}&nbsp;|&nbsp;</span>
                             @if(isset($supplierRequest->user->department))
-                                <span class="hidden md:inline">&nbsp;|&nbsp;{{ $supplierRequest->user->department->name }}</span>
+                                <span class="hidden md:inline-block">{{ $supplierRequest->user->department->name }}&nbsp;|&nbsp;</span>
                             @endif
                             @if(isset($supplierRequest->user->position))
-                                <span>&nbsp;|&nbsp;{{ $supplierRequest->user->position->name }}</span>
+                                <span class="inline-block">{{ $supplierRequest->user->position->name }}&nbsp;|&nbsp;</span>
                             @endif
-                            <span>&nbsp;|&nbsp;{{ $supplierRequest->created_at->diffForHumans() }}</span>
+                            <span class="inline-block">{{ $supplierRequest->created_at->diffForHumans() }}</span>
                         </p>
                     </div>
                 </div>
