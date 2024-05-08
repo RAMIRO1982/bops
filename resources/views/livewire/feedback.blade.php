@@ -16,8 +16,8 @@
             </div>
         </x-slot>
         <x-slot name="content">
-            <div class="flex">
-                <div class="w-1/2 mr-4">
+            <div class="md:flex">
+                <div class="w-full md:w-1/2 md:mr-4">
                     <x-label for="subject" value="{{ __('I want to talk to BOPS to notify that:') }}" required="true"/>
                     <x-combo id="subject" name="subject" wire:model="subject"
                              class="w-full mt-1 h-auto md:h-11">
@@ -30,7 +30,7 @@
                         @error('subject')<span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
-                <div class="w-1/2">
+                <div class="w-full md:w-1/2 mt-6 md:mt-0">
                     <x-label for="email" value="{{ __('Contact mail') }}" required="true"/>
                     <x-input type="email" id="email" name="email"
                              wire:model="email" class="block mt-1 w-full"/>
@@ -39,7 +39,7 @@
                     </div>
                 </div>
             </div>
-            <div class="flex mt-8">
+            <div class="flex mt-6">
                 <div class="w-full">
                     <x-label for="description" value="{{ __('Description') }}" required="true"/>
                     <x-textarea id="description" name="description" wire:model="description"

@@ -6,9 +6,9 @@
             <div class="flex">
                 <div class="w-1/2">
                     @if ($logo)
-                        @error('logo') @else <img src="{{ $logo->temporaryUrl() }}" alt="logo" class="h-24 w-24 mb-4"/> @enderror
+                        @error('logo') @else <img src="{{ $logo->temporaryUrl() }}" alt="logo" class="h-24 mb-4"/> @enderror
                     @elseif($company->logo)
-                        <img src="{{ Storage::disk('s3')->url($company->logo)  }}" alt="logo" class="h-24 w-24 mb-4"/>
+                        <img src="{{ Storage::disk('s3')->url($company->logo)  }}" alt="logo" class="h-24 mb-4"/>
                     @endif
 
                     <input type="file" wire:model="logo"/>
