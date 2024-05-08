@@ -26,15 +26,15 @@
                     </div>
                 </div>
             </div>
-            <div class="flex mt-6">
-                <div class="w-1/2 mr-4">
+            <div class="md:flex mt-6">
+                <div class="w-full md:w-1/2 md:mr-4">
                     <x-label for="email" value="{{ __('Contact mail') }}" required="true" help="{{ __('You must enter your corporate email') }}"/>
                     <x-input id="email" name="email" wire:model="form.email" class="block mt-1 w-full"/>
                     <div>
                         @error('form.email') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
-                <div class="w-1/2">
+                <div class="w-1/2 mt-6 md:mt-0">
                     <x-label for="known" value="{{ __('How did you know it?') }}"/>
                     <x-combo id="known" name="known" wire:model="form.known"
                              class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1">
