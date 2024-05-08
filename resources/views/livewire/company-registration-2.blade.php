@@ -14,8 +14,8 @@
                 </div>
             </div>
 
-            <div class="flex mt-4">
-                <div class="w-1/2 mr-4">
+            <div class="mt-4">
+                <div class="w-full">
                     <x-label for="industry" value="{{ __('Industry') }}" required="true"/>
                     <x-combo id="industry" wire:model="form2.industry" wire:change="updateSegments"
                               class="block mt-1 w-full">
@@ -29,9 +29,12 @@
                         @error('form2.industry') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
-                <div class="w-1/2">
+            </div>
+
+            <div class="flex mt-4">
+                <div class="w-full">
                     <x-label for="Segments" value="{{ __('Segments') }}" required="true"/>
-                    <x-livewire-combobox-multiple :options="$segments" :selected="$form2->segments" name="segments" :widthXs="159" :widthMd="304"/>
+                    <x-livewire-combobox-multiple :options="$segments" :selected="$form2->segments" name="segments"/>
                     <div>
                         @error('form2.segments') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
@@ -41,7 +44,7 @@
             <div class="flex mt-7">
                 <div class="w-1/2 mr-4">
                     <x-label for="activity" value="{{ __('Activity') }}" required="true"/>
-                    <x-livewire-combobox-multiple :options="$activities" :selected="$form2->activities" name="activities" :widthXs="159" :widthMd="304"/>
+                    <x-livewire-combobox-multiple :options="$activities" :selected="$form2->activities" name="activities" />
                     <div>
                         @error('form2.activities') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
