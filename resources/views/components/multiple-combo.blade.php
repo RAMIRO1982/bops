@@ -72,7 +72,7 @@
         },
     }"
     x-cloak
-    class="max-w-sm w-full h-11"
+    class="w-full h-11"
 >
     <input type="hidden" name="{{ $name }}" id="{{ $name }}" value="{{ implode(',', $selected) }}">
     <select x-ref="select" class="w-full h-11"></select>
@@ -96,12 +96,6 @@
 
     .select2.select2-container.select2-container--default {
         width: 100% !important;
-    }
-
-    @media (min-width: 768px) {
-        .select2.select2-container.select2-container--default {
-            width: 304px !important;
-        }
     }
 </style>
 @push('js')
