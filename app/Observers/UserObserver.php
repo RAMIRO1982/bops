@@ -21,6 +21,7 @@ class UserObserver
         $user->purchasingSegments()->detach();
         Rating::where('user_id', $user->id)->delete();
         $user->supplierRequests()->each(fn($supplierRequest) => $supplierRequest->delete());
+        $user->requestSuggestions()->each(fn($requestSuggestion) => $requestSuggestion->delete());
         $user->ownerCompanies()->each(fn($company) => $company->update(['user_id' => null]));
     }
 

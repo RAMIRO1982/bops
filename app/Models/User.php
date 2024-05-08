@@ -84,6 +84,11 @@ class User extends Authenticatable implements FilamentUser
         return $this->hasMany(SupplierRequest::class);
     }
 
+    public function requestSuggestions(): HasMany
+    {
+        return $this->hasMany(RequestSuggestion::class);
+    }
+
     public function company(): BelongsTo
     {
         return $this->belongsTo(Company::class);

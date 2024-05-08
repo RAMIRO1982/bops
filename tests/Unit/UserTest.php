@@ -2,6 +2,7 @@
 
 namespace Tests\Unit;
 
+use App\Models\RequestSuggestion;
 use App\Models\Segment;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -10,20 +11,22 @@ uses(RefreshDatabase::class);
 
 it('When a user can be deleted', function () {
 
-    // Given a user with a purchasing segment, rating, supplier request and company
+    // Given a user with a purchasing segment, rating, supplier request, company and request suggestion
     $user = User::factory()->create();
-    $segment = Segment::factory()->create();
-    $user->purchasingSegments()->attach($segment->id);
+    $user->purchasingSegments()->attach(Segment::factory()->create()->id);
 
     \App\Models\Rating::factory()->create([
-        'user_id' => $user->id,
-        'rating' => 5
+        'user_id' => $user->id
     ]);
 
     \App\Models\SupplierRequest::factory()->create([
         'user_id' => $user->id
     ]);
 
+    RequestSuggestion::factory()->create([
+        'user_id' => $user->id
+    ]);
+    
     $user->company->update([
         'user_id' => $user->id
     ]);
