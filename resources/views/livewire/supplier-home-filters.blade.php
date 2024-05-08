@@ -1,5 +1,5 @@
 <div>
-    <div class="flex items-center mb-4">
+    <div class="hidden md:flex md:items-center md:mb-4">
         <span wire:ignore>
             <x-company-filter placeholder="{{ __('Industry') }}" filter="industries" class="Industry" autocomplete="true">
                 @foreach($industries as $industry)

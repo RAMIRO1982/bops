@@ -1,5 +1,5 @@
 <div>
-    <div class="inline-block items-center">
+    <div class="hidden md:inline-block items-center">
         @foreach($companies as $company)
             <x-remove-filter :element-id="$company->id" :element-name="$company->name" filter="companies"
                                      class="Company"/>

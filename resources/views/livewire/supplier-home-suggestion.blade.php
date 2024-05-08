@@ -12,55 +12,36 @@
         <x-slot name="content">
             <!-- Supplier request -->
             <div class="bg-white p-4 rounded-md border shadow mb-5 text-left">
-                <div class="flex items-center mb-1">
-                    <img src="{{ $supplierRequest->user->profile_photo_url }}"
-                         alt="{{ $supplierRequest->user->name }}" class="rounded-full mr-2 w-10 h-10">
-                    <div>
-                        <h2 class="font-bold text-base">{{ $supplierRequest->user->name }} <span class="font-thin text-xs">{{ '<'.$supplierRequest->user->email.'>' }}</span></h2>
-                        <p class="text-xs text-gray-500">
-                            <span>{{ $supplierRequest->user->company->name }}</span>
-                            @if(isset($supplierRequest->user->department))
-                                <span class="ml-1 mr-1">|</span>{{ $supplierRequest->user->department->name }}
-                            @endif
-                            @if(isset($supplierRequest->user->position))
-                                <span class="ml-1 mr-1">|</span>{{ $supplierRequest->user->position->name }}
-                            @endif
-                            <span class="ml-1 mr-1">|</span>{{ $supplierRequest->created_at->diffForHumans() }}
-                        </p>
-                    </div>
+                <x-user-post-signature :post="$supplierRequest"/>
+                <div class="flex flex-wrap items-center justify-left mt-2">
+                    @foreach($supplierRequest->segments as $segment)
+                        <x-primary-pill>{{ $segment->name }}</x-primary-pill>
+                    @endforeach
+                    @foreach($supplierRequest->activities as $activity)
+                        <x-primary-pill>{{ $activity->description }}</x-primary-pill>
+                    @endforeach
                 </div>
-                @php
-                    $supplierRequest->segments->each(function ($segment) {
-                        echo '<span class="bg-blue-100 text-blue-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded-full dark:bg-blue-900 dark:text-blue-300">' . $segment->name . '</span>';
-                    });
-                    $supplierRequest->activities->each(function ($activity) {
-                        echo '<span class="bg-blue-100 text-blue-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded-full dark:bg-blue-900 dark:text-blue-300">' . $activity->description . '</span>';
-                    });
-                @endphp
-                <p class="text-gray-800 text-sm font-bold mt-4">
+                <p class="text-gray-800 text-sm font-bold mt-3">
                     {{ $supplierRequest->required_product }}
                     @if($supplierRequest->coverages->count() > 0)
                         {{ __('in').' '.implode(', ', $supplierRequest->coverages->map(fn ($coverage) => $coverage->getCustomName())->toArray()) }}
                     @endif
                 </p>
-                <p class="text-gray-700 mt-3">
-                    @if(!empty($supplierRequest->request_type) && isset(\App\Models\SupplierRequest::getRequestTypes()[$supplierRequest->request_type]))
+                <p class="text-gray-700 mt-2 text-xs md:text-base">
+                    @if(!empty($supplierRequest->request_type) && isset(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type]))
                         @if($supplierRequest->request_type == 'urgent_purchase')
-                            <x-danger-pill>{{ __(\App\Models\SupplierRequest::getRequestTypes()[$supplierRequest->request_type]) }}</x-danger-pill>
+                            <x-danger-pill>{{ __(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type]) }}</x-danger-pill>
                         @endif
                         @if($supplierRequest->request_type == 'priority_purchase')
-                            <x-warning-pill>{{ __(\App\Models\SupplierRequest::getRequestTypes()[$supplierRequest->request_type]) }}</x-warning-pill>
+                            <x-warning-pill>{{ __(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type]) }}</x-warning-pill>
                         @endif
                         @if(!in_array($supplierRequest->request_type, ['urgent_purchase', 'priority_purchase']))
-                            <x-info-pill>{{ __(\App\Models\SupplierRequest::getRequestTypes()[$supplierRequest->request_type]) }}</x-info-pill>
+                            <x-info-pill>{{ __(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type]) }}</x-info-pill>
                         @endif
                     @endif
                     {{ $supplierRequest->description }}
                 </p>
             </div>
-            @if(isset($successMessage))
-                <div class="bg-green-200 rounded rounded-lg px-2 py-1 text-center">{{ $successMessage }}</div>
-            @endif
             <div class="flex">
                 <div class="w-1/2 mr-4">
                     <x-label for="company" value="{{ __('Company') }}" required="true"/>
@@ -79,15 +60,15 @@
                     </div>
                 </div>
             </div>
-            <div class="flex mt-6">
-                <div class="w-1/2 mr-4">
+            <div class="block md:flex mt-6">
+                <div class="w-full md:w-1/2 md:mr-4">
                     <x-label for="email" value="{{ __('Contact mail') }}" required="true" help="{{ __('You must enter your corporate email') }}"/>
                     <x-input id="email" name="email" wire:model.blur="form.email" class="block mt-1 w-full"/>
                     <div>
                         @error('form.email') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
-                <div class="w-1/2">
+                <div class="w-full md:w-1/2 mt-6 md:mt-0">
                     <x-label for="website" value="{!! __('Website') !!}"/>
                     <x-input id="website" name="website" wire:model.blur="form.website" class="block mt-1 w-full"/>
                     <div>
@@ -95,7 +76,7 @@
                     </div>
                 </div>
             </div>
-            <div class="flex mt-6">
+            <div class="block md:flex mt-6">
                 <div class="w-full">
                     <x-label for="description" value="{{ __('Description') }}"/>
                     <x-textarea id="description" name="description" wire:model.blur="form.description"

@@ -1,73 +1,75 @@
-<div>
-    <div class="relative overflow-x-auto shadow-md sm:rounded-lg">
-        <table class="w-full text-xs md:text-sm text-center text-gray-500 table-fixed">
-            <thead
-                class="text-xs text-gray-700 uppercase bg-gray-300">
-            <tr>
-                <th scope="col" class="px-6 py-3 w-52 md:w-60">{{ __('Company') }}</th>
-                <th scope="col" class="hidden md:table-cell px-6 py-3 w-60">{{ __('Description') }}</th>
-                <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Industry') }}</th>
-                <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Segment') }}</th>
-                <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Location') }}</th>
-                <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Coverage') }}</th>
-                <th scope="col" class="w-full md:w-fit"></th>
-            </tr>
-            </thead>
-            <tbody>
-            @forelse($suppliers as $i => $supplier)
-                <tr class="border-b {{ $i % 2 ? 'bg-white ' : 'bg-gray-50' }}" wire:key="{{ $supplier->id }}">
-                    <td class="px-1 py-1 md:px-6 md:py-4 mr-5 font-medium text-gray-900 whitespace-nowrap truncate capitalize">
-                        <a href="{{ route('company.show', $supplier->id) }}"
-                           class="inline-flex items-center justify-center p-2 md:p-5 font-medium text-gray-500 rounded-lg bg-transparent hover:text-gray-900 hover:bg-gray-100">
-                            @if($supplier->logo)
-                                <img src="{{ Storage::disk('s3')->url($supplier->logo)  }}" alt="logo" class="hidden md:block h-10 me-3"/>
-                            @endif
-                            <span class="w-full">{{ $supplier->name }}</span>
-                        </a>
-                    </td>
-                    <td class="hidden md:table-cell px-6 py-4 ml-6 overflow-auto">{!! $supplier->description !!}</td>
-                    <td class="hidden md:table-cell px-6 py-4 text-left">
-                        @if($supplier->segments->count())
-                            {{ $supplier->segments->first()->industry->name }}
-                        @endif
-                    </td>
-                    <td class="hidden md:table-cell px-6 py-4 text-left">
-                        <ul class="list-disc">
-                            @foreach($supplier->segments as $segment)
-                                <li>{{ $segment->name }}</li>
-                            @endforeach
-                        </ul>
-                    </td>
-                    <td class="hidden md:table-cell px-6 py-4 text-left">
-                        <ul class="list-disc text-left">
-                            @foreach($supplier->locations as $city)
-                                <li>{{ $city->getNameWithCountry() }}</li>
-                            @endforeach
-                        </ul>
-                    </td>
-                    <td class="hidden md:table-cell px-6 py-4 text-left">
-                        <ul class="list-disc text-left">
-                            @foreach($supplier->coverages as $coverage)
-                                <li>{{ $coverage->getCustomName() }}</li>
-                            @endforeach
-                        </ul>
-                    </td>
-                    <td class="px-3 py-3">
-                        <livewire:company-rating :userRatings="$userRatings" :company="$supplier" wire:key="{{ $supplier->id }}"/>
-                    </td>
-                </tr>
-            @empty
+<div class="my-4">
+    <div class="flex">
+        <div class="relative overflow-x-auto shadow-md sm:rounded-lg">
+            <table class="w-full text-xs md:text-sm text-center text-gray-500 table-fixed">
+                <thead
+                    class="text-xs text-gray-700 uppercase bg-gray-300">
                 <tr>
-                    <td colspan="6" class="px-6 py-4 text-center">{{ __('No results found.') }}</td>
+                    <th scope="col" class="px-6 py-3 w-52 md:w-60">{{ __('Company') }}</th>
+                    <th scope="col" class="hidden md:table-cell px-6 py-3 w-60">{{ __('Description') }}</th>
+                    <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Industry') }}</th>
+                    <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Segment') }}</th>
+                    <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Location') }}</th>
+                    <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Coverage') }}</th>
+                    <th scope="col" class="w-full md:w-fit"></th>
                 </tr>
-            @endforelse
-            </tbody>
-        </table>
-        <div class="px-6 py-5">
-            {{ $suppliers->links() }}
+                </thead>
+                <tbody>
+                @forelse($suppliers as $i => $supplier)
+                    <tr class="border-b {{ $i % 2 ? 'bg-white ' : 'bg-gray-50' }}" wire:key="{{ $supplier->id }}">
+                        <td class="px-1 py-1 md:px-6 md:py-4 mr-5 font-medium text-gray-900 whitespace-nowrap truncate capitalize">
+                            <a href="{{ route('company.show', $supplier->id) }}"
+                               class="inline-flex items-center justify-center p-2 md:p-5 font-medium text-gray-500 rounded-lg bg-transparent hover:text-gray-900 hover:bg-gray-100">
+                                @if($supplier->logo)
+                                    <img src="{{ Storage::disk('s3')->url($supplier->logo)  }}" alt="logo" class="hidden md:block h-10 me-3"/>
+                                @endif
+                                <span class="w-full">{{ $supplier->name }}</span>
+                            </a>
+                        </td>
+                        <td class="hidden md:table-cell px-6 py-4 ml-6 overflow-auto">{!! $supplier->description !!}</td>
+                        <td class="hidden md:table-cell px-6 py-4 text-left">
+                            @if($supplier->segments->count())
+                                {{ $supplier->segments->first()->industry->name }}
+                            @endif
+                        </td>
+                        <td class="hidden md:table-cell px-6 py-4 text-left">
+                            <ul class="list-disc">
+                                @foreach($supplier->segments as $segment)
+                                    <li>{{ $segment->name }}</li>
+                                @endforeach
+                            </ul>
+                        </td>
+                        <td class="hidden md:table-cell px-6 py-4 text-left">
+                            <ul class="list-disc text-left">
+                                @foreach($supplier->locations as $city)
+                                    <li>{{ $city->getNameWithCountry() }}</li>
+                                @endforeach
+                            </ul>
+                        </td>
+                        <td class="hidden md:table-cell px-6 py-4 text-left">
+                            <ul class="list-disc text-left">
+                                @foreach($supplier->coverages as $coverage)
+                                    <li>{{ $coverage->getCustomName() }}</li>
+                                @endforeach
+                            </ul>
+                        </td>
+                        <td class="px-3 py-3">
+                            <livewire:company-rating :userRatings="$userRatings" :company="$supplier" wire:key="{{ $supplier->id }}"/>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="6" class="px-6 py-4 text-center">{{ __('No results found.') }}</td>
+                    </tr>
+                @endforelse
+                </tbody>
+            </table>
+            <div class="px-6 py-5">
+                {{ $suppliers->links() }}
+            </div>
         </div>
-    </div>
-    <div wire:loading>
-        <x-loading-page/>
+        <div wire:loading>
+            <x-loading-page/>
+        </div>
     </div>
 </div>

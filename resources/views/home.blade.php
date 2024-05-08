@@ -4,25 +4,17 @@
     @endif
     <div
         class="relative xs:flex sm:flex xs:overflow-x-scroll md:flex md:overflow-x-auto md:justify-start sm:justify-center min-h-fit bg-dots-darker bg-center bg-gray-100 selection:bg-red-500 selection:text-white">
-        <div class="max-w-7xl mx-auto p-6 pt-0 lg:p-8 lg:pt-4">
+        <div class="max-w-7xl mx-auto px-6 md:px-8 pt-0 md:pt-4">
             @if(auth()->check() && auth()->user()->isSupplier())
-                <div class="text-2xl font-bold">{{ __('Look for active sales opportunities by:') }}</div>
+                <div class="hidden md:block text-2xl font-bold my-0">{{ __('Look for active sales opportunities by:') }}</div>
             @endif
             <livewire:home-searches/>
             @if(!auth()->check() || auth()->user()->isBuyer())
                 <livewire:buyer-home-filters lazy />
-                <div class="mt-0 md:mt-4">
-                    <div class="flex">
-                        <livewire:buyer-home-table/>
-                    </div>
-                </div>
+                <livewire:buyer-home-table/>
             @elseif(auth()->user()->isSupplier())
                 <livewire:supplier-home-filters lazy />
-                <div class="mt-0 md:mt-4">
-                    <div class="flex">
-                        <livewire:supplier-home-table/>
-                    </div>
-                </div>
+                <livewire:supplier-home-table/>
             @endif
         </div>
     </div>
