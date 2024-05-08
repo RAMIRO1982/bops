@@ -6,28 +6,35 @@
             <x-slot name="title">{{ __('Seller Information') }}</x-slot>
         @endif
         <x-slot name="content">
-            <div class="md:flex">
-                <div class="w-full md:w-1/2 mb-6 md:mb-0 md:mr-4">
-                    @if(auth()->user()->need->type == 'buyer')
+            @if(auth()->user()->need->type == 'buyer')
+                <div class="flex">
+                    <div class="w-full">
                         <x-label for="purchasing_segments" value="{{ __('Purchasing Segments') }}" required="true"/>
-                        <x-livewire-combobox-multiple :options="$purchasingSegments" name="purchasing-segments" :selected="$form1->purchasing_segments" :widthMd="304" />
+                        <x-livewire-combobox-multiple :options="$purchasingSegments" name="purchasing-segments" :selected="$form1->purchasing_segments" />
                         <div>
                             @error('form1.purchasing_segments') <span class="text-red-500">{{ $message }}</span> @enderror
                         </div>
-                    @else
+                    </div>
+                </div>
+            @else
+                <div class="flex">
+                    <div class="w-full">
                         <x-label for="sales_email" value="{{ __('Sales Email') }}" required="true" help="{{ __('You must enter your corporate email') }}"/>
                         <x-input type="email" id="sales_email" name="sales_email" wire:model="form1.sales_email"
                                  class="block mt-1 w-full" />
                         <div>
                             @error('form1.sales_email') <span class="text-red-500">{{ $message }}</span> @enderror
                         </div>
-                    @endif
+                    </div>
                 </div>
-                <div class="w-full md:w-1/2">
-                    @if(auth()->user()->need->type == 'buyer')
+            @endif
+
+            @if(auth()->user()->need->type == 'buyer')
+                <div class="flex mt-6">
+                    <div class="w-1/2 mr-4">
                         <x-label for="position_id" value="{{ __('Position') }}"/>
                         <x-combo id="position_id" wire:model="form1.position_id"
-                                  class="block mt-1 w-full">
+                                 class="block mt-1 w-full">
                             <option value="">{{ __('- Please choose an option -') }}</option>
                             @foreach($positions as $position)
                                 <option
@@ -35,19 +42,8 @@
                                 </option>
                             @endforeach
                         </x-combo>
-                    @else
-                        <x-label for="whatsapp" value="{{ __('Whatsapp') }}" required="true"/>
-                        <x-input id="whatsapp" name="whatsapp" wire:model="form1.whatsapp" class="block mt-1 w-full"
-                                 />
-                        <div>
-                            @error('form1.whatsapp') <span class="text-red-500">{{ $message }}</span> @enderror
-                        </div>
-                    @endif
-                </div>
-            </div>
-            <div class="md:flex mt-4 md:mt-6">
-                <div class="w-full md:w-1/2 md:mr-4">
-                    @if(auth()->user()->need->type == 'buyer')
+                    </div>
+                    <div class="w-1/2">
                         <x-label for="department_id" value="{{ __('Department') }}"/>
                         <x-combo id="department_id" wire:model="form1.department_id"
                                   class="block mt-1 w-full">
@@ -58,20 +54,32 @@
                                 </option>
                             @endforeach
                         </x-combo>
-                    @else
+                    </div>
+                </div>
+            @else
+                <div class="flex mt-4">
+                    <div class="w-1/2 mr-4">
+                        <x-label for="whatsapp" value="{{ __('Whatsapp') }}" required="true"/>
+                        <x-input id="whatsapp" name="whatsapp" wire:model="form1.whatsapp" class="block mt-1 w-full"
+                        />
+                        <div>
+                            @error('form1.whatsapp') <span class="text-red-500">{{ $message }}</span> @enderror
+                        </div>
+                    </div>
+                    <div class="w-1/2">
                         <x-label for="phone" value="{{ __('Phone') }}"/>
                         <x-input id="phone" name="phone" wire:model="form1.phone" class="block mt-1 w-full"
-                                 />
+                        />
                         <div>
                             @error('form1.phone') <span class="text-red-500">{{ $message }}</span> @enderror
                         </div>
-                    @endif
+                    </div>
                 </div>
-                @if(auth()->user()->need->type == 'seller')
-                    <div class="w-full md:w-1/2 mt-4 md:mt-0">
+                <div class="flex mt-4">
+                    <div class="w-1/2 mr-4">
                         <x-label for="position_id" value="{{ __('Position') }}"/>
                         <x-combo id="position_id" wire:model="form1.position_id"
-                                  class="block mt-1 w-full">
+                                 class="block mt-1 w-full">
                             <option value="">{{ __('- Please choose an option -') }}</option>
                             @foreach($positions as $position)
                                 <option
@@ -80,11 +88,7 @@
                             @endforeach
                         </x-combo>
                     </div>
-                @endif
-            </div>
-            @if(auth()->user()->need->type == 'seller')
-                <div class="flex mt-6">
-                    <div class="w-full md:w-1/2">
+                    <div class="w-1/2">
                         <x-label for="department_id" value="{{ __('Department') }}"/>
                         <x-combo id="department_id" wire:model="form1.department_id"
                                   class="block mt-1 w-full">

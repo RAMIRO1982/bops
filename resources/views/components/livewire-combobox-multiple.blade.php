@@ -62,7 +62,7 @@
             });
         },
     }"
-    class="max-w-sm w-full h-11 {{ $name.$widthMd }} {{ isset($widthXs) ? $name.$widthXs : $name }}"
+    class="w-full h-11 {{ isset($widthMd) ? $name.$widthMd : $name }} {{ isset($widthXs) ? $name.$widthXs : $name }}"
 >
     <select x-ref="select" class="w-full h-11" @disabled($disabled ?? false)></select>
 </div>
@@ -94,9 +94,15 @@
     @endif
 
     @media (min-width: 768px) {
-        .{{ $name.$widthMd }} .select2.select2-container.select2-container--default {
-            width: {{ $widthMd }}px !important;
-        }
+        @if(isset($widthMd))
+            .{{ $name.$widthMd }} .select2.select2-container.select2-container--default {
+                width: {{ $widthMd }}px !important;
+            }
+        @else
+            .{{ $name }} .select2.select2-container.select2-container--default {
+                width: 100% !important;
+            }
+        @endif
     }
     .select2-selection.select2-selection--multiple {
         max-height: 60px !important;
