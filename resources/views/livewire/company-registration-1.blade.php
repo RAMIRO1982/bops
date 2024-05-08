@@ -18,7 +18,7 @@
                 </div>
             @else
                 <div class="flex">
-                    <div class="w-full">
+                    <div class="w-full md:w-1/2">
                         <x-label for="sales_email" value="{{ __('Sales Email') }}" required="true" help="{{ __('You must enter your corporate email') }}"/>
                         <x-input type="email" id="sales_email" name="sales_email" wire:model="form1.sales_email"
                                  class="block mt-1 w-full" />
