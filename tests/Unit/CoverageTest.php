@@ -1,10 +1,10 @@
 <?php
 
 test('a coverage can be deleted', function () {
-    // Given we have a coverage related to a company
+    // Given we have a coverage related to a company and a supplier request
     $coverage = \App\Models\Coverage::factory()->create();
-    $company = \App\Models\Company::factory()->create();
-    $company->coverages()->attach($coverage);
+    $coverage->companies()->attach(\App\Models\Company::factory()->create());
+    $coverage->supplierRequests()->attach(\App\Models\SupplierRequest::factory()->create());
 
     // When we delete the coverage
     $coverage->delete();
@@ -12,6 +12,7 @@ test('a coverage can be deleted', function () {
     // Then the coverage should be deleted from the database
     $this->assertDatabaseMissing('coverages', ['id' => $coverage->id]);
     $this->assertDatabaseMissing('company_coverage', ['coverage_id' => $coverage->id]);
+    $this->assertDatabaseMissing('coverage_supplier_request', ['coverage_id' => $coverage->id]);
 });
 
 it('method getCoveragesWithRelatedCoverages return Argentina and Sudamerica if the user choose General Pico', function () {

@@ -30,6 +30,11 @@ class Coverage extends Model
         return $this->belongsToMany(Company::class);
     }
 
+    public function supplierRequests(): BelongsToMany
+    {
+        return $this->belongsToMany(SupplierRequest::class);
+    }
+
     public function scopeCountry(Builder $query): Builder
     {
         return $query->where('coverageable_type', Country::class);

@@ -9,5 +9,6 @@ class CoverageObserver
     public function deleting(Coverage $coverage): void
     {
         $coverage->companies()->detach();
+        $coverage->supplierRequests()->detach();
     }
 }
