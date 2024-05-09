@@ -20,7 +20,7 @@
                 <div class="w-full md:w-1/2 md:mr-4">
                     <x-label for="subject" value="{{ __('I want to talk to BOPS to notify that:') }}" required="true"/>
                     <x-combo id="subject" name="subject" wire:model="subject"
-                             class="w-full mt-1 h-auto md:h-11">
+                             class="w-full mt-1">
                         <option value="">{{ __('- Please choose an option -') }}</option>
                         @foreach(\App\Models\Feedback::SUBJECTS as $value => $subject)
                             <option value="{{$value}}">{{ __($subject) }}</option>

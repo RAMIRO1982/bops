@@ -1,9 +1,9 @@
 <div class="mb-4">
     <div class="flex">
         <div class="relative overflow-x-auto shadow-md sm:rounded-lg">
-            <table class="w-full text-sm text-center text-gray-500 dark:text-gray-400 table-fixed">
+            <table class="w-full text-sm text-center text-gray-500 table-fixed">
                 <thead
-                    class="text-xs text-gray-700 uppercase bg-gray-300 dark:bg-gray-700 dark:text-gray-400">
+                    class="text-xs text-gray-700 uppercase bg-gray-300">
                 <tr>
                     <th scope="col" class="hidden md:table-cell px-6 py-3 w-52 md:w-60">{{ __('Company') }}</th>
                     <th scope="col" class="hidden md:table-cell px-6 py-3">{{ __('Date') }}</th>
@@ -17,15 +17,15 @@
                 </thead>
                 <tbody>
                 @forelse($supplierRequests as $i => $supplierRequest)
-                    <tr class="border-b dark:bg-gray-800 dark:border-gray-700 {{ $i % 2 ? 'bg-white ' : 'bg-gray-50' }}"
+                    <tr class="border-b {{ $i % 2 ? 'bg-white ' : 'bg-gray-50' }}"
                         wire:key="{{ $supplierRequest->id }}">
-                        <td class="hidden md:table-cell px-6 py-4 mr-5 font-medium text-gray-900 whitespace-nowrap dark:text-white truncate capitalize"
+                        <td class="hidden md:table-cell px-6 py-4 mr-5 font-medium text-gray-900 whitespace-nowrap capitalize"
                             title="{{ $supplierRequest->user->company->name }}">
                             <a href="{{ route('company.show', $supplierRequest->user->company_id) }}"
-                               class="inline-flex items-center justify-center p-5 text-base font-medium text-gray-500 rounded-lg bg-transparent hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:bg-gray-800 dark:hover:bg-gray-700 dark:hover:text-white">
+                               class="inline-flex items-center justify-center p-5 text-base font-medium text-gray-500 rounded-lg bg-transparent hover:text-gray-900 hover:bg-gray-100">
                                 @if($supplierRequest->user->company->logo)
                                     <img src="{{ Storage::disk('s3')->url($supplierRequest->user->company->logo)  }}"
-                                         alt="logo" class="hidden md:block h-10 me-3"/>
+                                         alt="logo" class="hidden md:block h-10 me-1"/>
                                 @endif
                                 <span class="w-full">{{ $supplierRequest->user->company->name }}</span>
                             </a>

@@ -17,11 +17,11 @@
                 <tbody>
                 @forelse($suppliers as $i => $supplier)
                     <tr class="border-b {{ $i % 2 ? 'bg-white ' : 'bg-gray-50' }}" wire:key="{{ $supplier->id }}">
-                        <td class="px-1 py-1 md:px-6 md:py-4 mr-5 font-medium text-gray-900 whitespace-nowrap truncate capitalize">
+                        <td class="px-1 py-1 md:px-6 md:py-4 mr-5 font-medium text-gray-900 whitespace-nowrap capitalize">
                             <a href="{{ route('company.show', $supplier->id) }}"
                                class="inline-flex items-center justify-center p-2 md:p-5 font-medium text-gray-500 rounded-lg bg-transparent hover:text-gray-900 hover:bg-gray-100">
                                 @if($supplier->logo)
-                                    <img src="{{ Storage::disk('s3')->url($supplier->logo)  }}" alt="logo" class="hidden md:block h-10 me-3"/>
+                                    <img src="{{ Storage::disk('s3')->url($supplier->logo)  }}" alt="logo" class="hidden md:block h-10 me-1"/>
                                 @endif
                                 <span class="w-full">{{ $supplier->name }}</span>
                             </a>

@@ -5,6 +5,7 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\FeedbackResource\Pages;
 use App\Models\Feedback;
 use Filament\Forms\Components\Placeholder;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
@@ -30,7 +31,7 @@ class FeedbackResource extends Resource
                 TextInput::make('subject')
                     ->required(),
 
-                TextInput::make('description')
+                Textarea::make('description')
                     ->required(),
 
                 TextInput::make('email')
