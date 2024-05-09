@@ -13,9 +13,18 @@ it('see livewire company search component', function () {
 
 it('companies can be searched', function () {
 
-    Company::factory()->create(['name' => 'Bops 01']);
-    Company::factory()->create(['name' => 'Bops 02']);
-    Company::factory()->create(['name' => 'Lalal']);
+    Company::factory()->create([
+        'name' => 'Bops 01',
+        'confirmed' => 1
+    ]);
+    Company::factory()->create([
+        'name' => 'Bops 02',
+        'confirmed' => 1
+    ]);
+    Company::factory()->create([
+        'name' => 'Lalal',
+        'confirmed' => 1
+    ]);
 
     livewire(CompanyRegistration::class)
         ->set('company_name', 'Bops')
@@ -26,9 +35,20 @@ it('companies can be searched', function () {
 
 it('company can be selected in the dropdown', function () {
 
-    $selectedCompany = Company::factory()->create(['name' => 'Bops 01']);
-    Company::factory()->create(['name' => 'Bops 02']);
-    Company::factory()->create(['name' => 'Lalal']);
+    $selectedCompany = Company::factory()->create([
+        'name' => 'Bops 01',
+        'confirmed' => 1
+    ]);
+
+    Company::factory()->create([
+        'name' => 'Bops 02',
+        'confirmed' => 1
+    ]);
+
+    Company::factory()->create([
+        'name' => 'Lalal',
+        'confirmed' => 1
+    ]);
 
     livewire(CompanyRegistration::class)
         ->set('company_name', 'Bops')
@@ -37,4 +57,23 @@ it('company can be selected in the dropdown', function () {
         ->call('setCompany', $selectedCompany->id, $selectedCompany->name)
         ->assertSet('company_id', $selectedCompany->id)
         ->assertSet('company_name', $selectedCompany->name);
+});
+
+it('only confirmed companies can be searched', function () {
+
+    Company::factory()->create([
+        'name' => 'Bops 01',
+        'confirmed' => 1
+    ]);
+
+    Company::factory()->create([
+        'name' => 'Bops 02',
+        'confirmed' => 0
+    ]);
+
+    livewire(CompanyRegistration::class)
+        ->set('company_name', 'Bops')
+        ->call('search')
+        ->assertSee('Bops 01')
+        ->assertDontSee('Bops 02');
 });
