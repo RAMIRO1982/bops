@@ -11,12 +11,23 @@ class SupplierRequestObserver
 {
     public function created(SupplierRequest $supplierRequest): void
     {
-        $users = User::where('id', '!=', \Auth::id())
-            ->whereHas('need', function ($need) {
-                $need->where('type', 'seller');
-            })->get();
-
         if($supplierRequest->related_suppliers == 1) {
+
+            $users = User::where('id', '!=', \Auth::id())
+                ->whereHas('need', function ($need) {
+                    $need->where('type', 'seller');
+                })->get();
+
+            Notification::send($users, new SentSupplierRequest($supplierRequest));
+        }
+
+        if($supplierRequest->network_buyers == 1) {
+
+            $users = User::where('id', '!=', \Auth::id())
+                ->whereHas('need', function ($need) {
+                    $need->where('type', 'buyer');
+                })->get();
+
             Notification::send($users, new SentSupplierRequest($supplierRequest));
         }
     }
