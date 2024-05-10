@@ -2,7 +2,6 @@
 
 namespace App\Livewire;
 
-use App\Notifications\SentSupplierRequest;
 use Livewire\Component;
 use Livewire\WithoutUrlPagination;
 use Livewire\WithPagination;
