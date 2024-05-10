@@ -20,7 +20,7 @@
             </x-company-filter>
         </span>
 
-        <span wire:ignore>
+        <span wire:ignore class="hidden lg:block">
             <x-company-filter placeholder="{{ __('Coverage') }}" filter="coverages" class="Coverage" autocomplete="true">
                 @foreach($coverages as $coverage)
                     <option value="{{ $coverage->id }}">{{ $coverage->getCustomName() }}</option>
@@ -28,7 +28,7 @@
             </x-company-filter>
         </span>
 
-        <span wire:ignore>
+        <span wire:ignore class="hidden lg:block">
             <x-company-filter placeholder="{{ __('Activity') }}" filter="activities" class="Activity" autocomplete="true">
                 @foreach($activities as $activity)
                     <option value="{{ $activity->id }}">{{ $activity->description }}</option>
@@ -37,7 +37,7 @@
         </span>
 
         <button @click="otherFilters=!otherFilters"
-                class="w-40 bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 rounded inline-flex items-center mr-4 font-medium text-xs uppercase transition ease-in-out duration-150 h-9">
+                class="hidden lg:flex w-40 bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 rounded inline-flex items-center mr-4 font-medium text-xs uppercase transition ease-in-out duration-150 h-9">
             <svg :class="{'hidden' : otherFilters === true}"
                  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
                  class="fill-current w-6 h-6 mr-2">

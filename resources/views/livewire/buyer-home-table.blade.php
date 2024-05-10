@@ -6,11 +6,11 @@
                     class="text-xs text-gray-700 uppercase bg-gray-300">
                 <tr>
                     <th scope="col" class="px-6 py-3 w-52 md:w-60">{{ __('Company') }}</th>
-                    <th scope="col" class="hidden md:table-cell px-6 py-3 w-60">{{ __('Description') }}</th>
-                    <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Industry') }}</th>
+                    <th scope="col" class="hidden lg:table-cell px-6 py-3 w-60">{{ __('Description') }}</th>
+                    <th scope="col" class="hidden md:table-cell px-6 py-3">{{ __('Industry') }}</th>
                     <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Segment') }}</th>
-                    <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Location') }}</th>
-                    <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Coverage') }}</th>
+                    <th scope="col" class="hidden lg:table-cell px-6 py-3 text-left">{{ __('Location') }}</th>
+                    <th scope="col" class="hidden lg:table-cell px-6 py-3 text-left">{{ __('Coverage') }}</th>
                     <th scope="col" class="w-full md:w-fit"></th>
                 </tr>
                 </thead>
@@ -21,12 +21,12 @@
                             <a href="{{ route('company.show', $supplier->id) }}"
                                class="inline-flex items-center justify-center p-2 md:p-5 font-medium text-gray-500 rounded-lg bg-transparent hover:text-gray-900 hover:bg-gray-100">
                                 @if($supplier->logo)
-                                    <img src="{{ Storage::disk('s3')->url($supplier->logo)  }}" alt="logo" class="hidden md:block h-8 me-1"/>
+                                    <img src="{{ Storage::disk('s3')->url($supplier->logo)  }}" alt="logo" class="hidden lg:block h-8 me-1"/>
                                 @endif
                                 <span class="w-full">{{ $supplier->name }}</span>
                             </a>
                         </td>
-                        <td class="hidden md:table-cell px-6 py-4 ml-6 overflow-auto">{!! $supplier->description !!}</td>
+                        <td class="hidden lg:table-cell px-6 py-4 ml-6 overflow-auto">{!! $supplier->description !!}</td>
                         <td class="hidden md:table-cell px-6 py-4 text-left">
                             @if($supplier->segments->count())
                                 {{ $supplier->segments->first()->industry->name }}
@@ -39,14 +39,14 @@
                                 @endforeach
                             </ul>
                         </td>
-                        <td class="hidden md:table-cell px-6 py-4 text-left">
+                        <td class="hidden lg:table-cell px-6 py-4 text-left">
                             <ul class="list-disc text-left">
                                 @foreach($supplier->locations as $city)
                                     <li>{{ $city->getNameWithCountry() }}</li>
                                 @endforeach
                             </ul>
                         </td>
-                        <td class="hidden md:table-cell px-6 py-4 text-left">
+                        <td class="hidden lg:table-cell px-6 py-4 text-left">
                             <ul class="list-disc text-left">
                                 @foreach($supplier->coverages as $coverage)
                                     <li>{{ $coverage->getCustomName() }}</li>
@@ -59,7 +59,8 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="7" class="px-6 py-4 text-center font-bold uppercase">{{ __('No results found.') }}</td>
+                        <td colspan="4" class="px-6 py-4 text-center font-bold uppercase hidden md:table-cell lg:hidden">{{ __('No results found.') }}</td>
+                        <td colspan="7" class="px-6 py-4 text-center font-bold uppercase table-cell md:hidden lg:table-cell">{{ __('No results found.') }}</td>
                     </tr>
                 @endforelse
                 </tbody>
