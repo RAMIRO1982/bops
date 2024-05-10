@@ -112,7 +112,7 @@
         <!-- Phone -->
         <div class="col-span-3">
             <x-label for="phone" value="{{ __('Phone') }}"/>
-            <x-input id="phone" type="text" class="mt-1 block w-full" wire:model="state.phone" required
+            <x-input id="phone" type="text" class="mt-1 block w-full" wire:model="state.phone"
                      autocomplete="phone"/>
             <x-input-error for="phone" class="mt-2"/>
         </div>
@@ -135,7 +135,6 @@
         <div class="col-span-3">
             <x-label for="position_id" value="{{ __('Company Position') }}"/>
             <x-combo id="position_id" type="text" class="mt-1 block w-full" wire:model="state.position_id"
-                     required
                      autocomplete="position_id">
                 <option value="">Select a position</option>
                 @foreach(\App\Models\Position::orderBy('name')->get() as $position)
@@ -149,7 +148,6 @@
         <div class="col-span-3">
             <x-label for="department_id" value="{{ __('Company Department') }}"/>
             <x-combo id="department_id" type="text" class="mt-1 block w-full" wire:model="state.department_id"
-                     required
                      autocomplete="department_id">
                 <option value="">Select a department</option>
                 @foreach(\App\Models\Department::orderBy('name')->get() as $department)
