@@ -9,7 +9,7 @@
                             <div class="max-w-xs px-2.5 lg:max-w-none">
                                 @if($company->logo)
                                     <img alt="" loading="lazy" decoding="async" data-nimg="1"
-                                         class="rounded-2xl w-full"
+                                         class="rounded-2xl w-52 -ml-2"
                                          src="{{ Storage::disk('s3')->url($company->logo)  }}"
                                          style="color: transparent;"/>
                                 @endif
