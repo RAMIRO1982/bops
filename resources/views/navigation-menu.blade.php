@@ -6,7 +6,7 @@
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
                     <a href="{{ route('home') }}" x-on:click="showLoading = true">
-                        <x-application-mark class="block h-10 md:h-14 w-auto"/>
+                        <x-application-mark class="block h-10 md:h-12 lg:h-14 w-auto"/>
                     </a>
                 </div>
 
