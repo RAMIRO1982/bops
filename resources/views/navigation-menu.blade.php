@@ -49,7 +49,7 @@
                         <x-slot:button>
                             <button
                                 type="button"
-                                class="hidden md:flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 mr-4 mt-0 pb-2 pt-2.5 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"
+                                class="hidden md:flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 mr-4 mt-0 py-1 lg:py-2 text-xs font-medium uppercase leading-tight transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"
                             >
                                 <x-request-supplier-svg/>
                                 <span class="flex ml-2">{{ __('Request a supplier') }}</span>
