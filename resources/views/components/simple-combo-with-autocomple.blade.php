@@ -22,10 +22,14 @@
             $el.querySelector('[data-te-select-input-ref]').classList.add('md:text-base')
             $el.querySelector('[data-te-select-input-ref]').classList.add('md:h-10')
             $el.querySelector('[data-te-select-input-ref]').classList.add('border-gray-300')
+            $el.querySelector('[data-te-select-input-ref]').classList.add('dark:placeholder:text-gray-300')
+            $el.querySelector('[data-te-select-input-ref]').classList.add('dark:text-gray-300')
+
             $el.querySelector('[data-te-select-clear-btn-ref]').classList.remove('right-9')
             $el.querySelector('[data-te-select-clear-btn-ref]').classList.add('right-3')
             $el.querySelector('[data-te-select-clear-btn-ref]').classList.add('h-10.5')
             $el.querySelector('[data-te-select-clear-btn-ref]').style.display = 'none'
+
 
 
             this.$refs.filter.addEventListener('valueChange.te.select', (e) => {
