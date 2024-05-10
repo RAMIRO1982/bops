@@ -1,4 +1,4 @@
-<svg fill="#374151" class="w-10" viewBox="0 0 100 100">
+<svg fill="#374151" class="md:w-16 lg:w-10" viewBox="0 0 100 100">
     <g>
         <circle cx="58.7" cy="76.7" r="2.2"/>
         <circle cx="69.5" cy="76.7" r="2.2"/>
