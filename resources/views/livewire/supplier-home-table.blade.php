@@ -7,12 +7,12 @@
                 <tr>
                     <th scope="col" class="hidden md:table-cell px-6 py-3 w-52 md:w-60">{{ __('Company') }}</th>
                     <th scope="col" class="hidden md:table-cell px-6 py-3">{{ __('Date') }}</th>
-                    <th scope="col" class="px-6 py-3 w-52 md:w-60">{{ __('Product/Service') }}</th>
+                    <th scope="col" class="px-6 py-3 w-full md:w-60">{{ __('Product/Service') }}</th>
                     <th scope="col" class="hidden md:table-cell px-6 py-3">{{ __('Segment') }}</th>
                     <th scope="col" class="hidden md:table-cell px-6 py-3">{{ __('Coverage') }}</th>
                     <th scope="col" class="hidden md:table-cell px-6 py-3">{{ __('Activity') }}</th>
                     <th scope="col" class="hidden md:table-cell px-6 py-3">{{ __('Request Type') }}</th>
-                    <th scope="col" class="w-14 md:w-20">{{ __('Apply') }}</th>
+                    <th scope="col" class="w-16 md:w-20">{{ __('Apply') }}</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -25,7 +25,7 @@
                                class="inline-flex items-center justify-center p-5 text-base font-medium text-gray-500 rounded-lg bg-transparent hover:text-gray-900 hover:bg-gray-100">
                                 @if($supplierRequest->user->company->logo)
                                     <img src="{{ Storage::disk('s3')->url($supplierRequest->user->company->logo)  }}"
-                                         alt="logo" class="hidden md:block h-10 me-1"/>
+                                         alt="logo" class="hidden md:block h-8 me-1"/>
                                 @endif
                                 <span class="w-full">{{ $supplierRequest->user->company->name }}</span>
                             </a>
@@ -58,13 +58,13 @@
                                 {{ __(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type]) }}
                             @endif
                         </td>
-                        <td class="px-5 py-3">
+                        <td class="px-5 py-3 w-full">
                             <livewire:supplier-home-suggestion :supplierRequest="$supplierRequest" :key="$supplierRequest->id" />
                         </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="7" class="px-6 py-4">{{ __('No results found.') }}</td>
+                        <td colspan="8" class="px-6 py-4 font-bold uppercase">{{ __('No results found.') }}</td>
                     </tr>
                 @endforelse
                 </tbody>

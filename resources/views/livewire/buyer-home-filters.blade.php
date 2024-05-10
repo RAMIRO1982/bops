@@ -1,5 +1,5 @@
 <div>
-    <div class="hidden md:flex md:items-center md:mb-4">
+    <div class="hidden md:flex md:items-center md:mb-2">
         <span wire:ignore>
             <x-company-filter placeholder="{{ __('Industry') }}" filter="industries" class="Industry" autocomplete="true">
                 @foreach($industries as $industry)
@@ -98,7 +98,7 @@
             <span>{{ __('Remove filter') }}</span>
         </button>
     </div>
-    <div x-cloak x-show="otherFilters" class="mt-2 flex" x-transition.duration.500ms>
+    <div x-cloak x-show="otherFilters" class="my-2 flex" x-transition.duration.500ms>
         <span wire:ignore>
         <x-company-filter placeholder="{{ __('Company Type') }}" filter="company_types">
             <option value="1">{{ __('Public') }}</option>

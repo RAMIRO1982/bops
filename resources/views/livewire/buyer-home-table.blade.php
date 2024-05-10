@@ -21,7 +21,7 @@
                             <a href="{{ route('company.show', $supplier->id) }}"
                                class="inline-flex items-center justify-center p-2 md:p-5 font-medium text-gray-500 rounded-lg bg-transparent hover:text-gray-900 hover:bg-gray-100">
                                 @if($supplier->logo)
-                                    <img src="{{ Storage::disk('s3')->url($supplier->logo)  }}" alt="logo" class="hidden md:block h-10 me-1"/>
+                                    <img src="{{ Storage::disk('s3')->url($supplier->logo)  }}" alt="logo" class="hidden md:block h-8 me-1"/>
                                 @endif
                                 <span class="w-full">{{ $supplier->name }}</span>
                             </a>
@@ -59,7 +59,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" class="px-6 py-4 text-center">{{ __('No results found.') }}</td>
+                        <td colspan="7" class="px-6 py-4 text-center font-bold uppercase">{{ __('No results found.') }}</td>
                     </tr>
                 @endforelse
                 </tbody>
