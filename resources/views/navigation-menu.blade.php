@@ -49,7 +49,7 @@
                         <x-slot:button>
                             <button
                                 type="button"
-                                class="hidden md:flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 mr-4 mt-0 py-0 lg:py-2 text-xs font-medium uppercase leading-tight transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"
+                                class="hidden md:flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 mr-4 mt-0 py-0 lg:py-2 md:w-36 lg:w-auto text-xs font-medium uppercase leading-tight transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"
                             >
                                 <x-request-supplier-svg/>
                                 <span class="flex ml-2">{{ __('Request a supplier') }}</span>
@@ -75,7 +75,7 @@
                     <x-not-logged-in-modal>
                         <x-slot:button>
                             <button type="button"
-                                    class="hidden md:flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 md:px-1 lg:px-3 py-0.5 lg:py-0 md:w-40 lg:w-full text-xs font-medium uppercase leading-tight transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"
+                                    class="hidden md:flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 md:px-1 lg:pl-1 lg:pr-2.5 py-0.5 lg:py-0 md:w-40 lg:w-full text-xs font-medium uppercase leading-tight transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"
                             >
                                 <x-recommended-opportunities-svg/>
                                 <span class="md:text-left lg:text-center md:ml-2 lg:ml-0">{{ __('Recommended opportunities') }}</span>
