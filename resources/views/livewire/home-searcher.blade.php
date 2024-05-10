@@ -1,7 +1,7 @@
 <div>
     <form class="flex-1 w-44 md:w-52 lg:w-64 mt-6 md:mt-5 ml-1 md:ml-2 lg:ml-3" autocomplete="off" x-data="{}">
         <label for="default-search"
-               class="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white">Search</label>
+               class="mb-2 text-sm font-medium text-gray-900 sr-only">Search</label>
         <div class="relative group">
             <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
                 <svg class="w-4 h-4 text-gray-500 group-hover:text-sky-600" aria-hidden="true"
