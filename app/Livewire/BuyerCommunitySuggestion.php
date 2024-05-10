@@ -2,7 +2,7 @@
 
 namespace App\Livewire;
 
-use App\Livewire\Forms\SupplierSuggestionForm;
+use App\Livewire\Forms\BuyerSuggestionForm;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -11,7 +11,7 @@ class BuyerCommunitySuggestion extends Component
     public $supplierRequest;
     public $showModal = false;
 
-    public SupplierSuggestionForm $form;
+    public BuyerSuggestionForm $form;
 
     public function mount(): void
     {
