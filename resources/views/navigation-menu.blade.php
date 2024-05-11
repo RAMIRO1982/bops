@@ -95,7 +95,8 @@
                 @endif
 
                 <div class="flex sm:items-center md:ml-2">
-                    @auth <livewire:show-notifications/> @endauth
+                    @auth <livewire:bell/> @endauth
+                    @auth <livewire:show-notifications lazy /> @endauth
 
                     @auth
                         <!-- Settings Dropdown -->
