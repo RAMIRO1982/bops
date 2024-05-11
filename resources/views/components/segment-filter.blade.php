@@ -72,7 +72,7 @@
             border: 1px solid #D4D4D4 !important;
         }
         .segment-filter .select2-selection__placeholder {
-            color: #6B729F !important;
+            color: #6B7280 !important;
         }
         .segment-filter .select2-selection__rendered {
             line-height: 36px !important;
