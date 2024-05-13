@@ -17,9 +17,7 @@ class FoundationObserver
 
     public function deleting(Foundation $foundation): void
     {
-        $foundation->searchConditions()->each(function ($searchCondition) {
-            $searchCondition->delete();
-        });
+        $foundation->searchConditions->each->delete();
     }
 
     public function deleted(Foundation $foundation): void

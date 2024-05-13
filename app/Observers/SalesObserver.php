@@ -17,7 +17,7 @@ class SalesObserver
 
     public function deleting(Sale $sale): void
     {
-        $sale->searchConditions()->each(fn ($condition) => $condition->delete());
+        $sale->searchConditions->each->delete();
     }
 
     public function deleted(Sale $sale): void

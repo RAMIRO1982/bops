@@ -17,9 +17,7 @@ class IndustryObserver
 
     public function deleting(Industry $industry): void
     {
-        $industry->segments()->each(function ($segment) {
-            $segment->delete();
-        });
+        $industry->segments->each->delete();
     }
 
     public function deleted(Industry $industry): void
