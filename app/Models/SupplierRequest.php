@@ -30,7 +30,6 @@ class SupplierRequest extends Model
     CONST REQUEST_TYPE = [
         'bidding_process' => 'Bidding process',
         'market_quotation' => 'Market price quotation',
-        'priority_purchase' => 'Priority purchase',
         'regular_purchase' => 'Regular purchase',
         'supplier_prospecting' => 'Supplier prospecting',
         'urgent_purchase' => 'Urgent purchase',

@@ -18,11 +18,7 @@
         @if(!empty($supplierRequest->request_type) && isset(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type]))
             @if($supplierRequest->request_type == 'urgent_purchase')
                 <x-danger-pill>{{ __(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type]) }}</x-danger-pill>
-            @endif
-            @if($supplierRequest->request_type == 'priority_purchase')
-                <x-warning-pill>{{ __(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type]) }}</x-warning-pill>
-            @endif
-            @if(!in_array($supplierRequest->request_type, ['urgent_purchase', 'priority_purchase']))
+            @else
                 <x-info-pill>{{ __(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type]) }}</x-info-pill>
             @endif
         @endif

@@ -53,7 +53,6 @@ class SupplierRequestResource extends Resource
                 Forms\Components\Select::make('request_type')
                     ->options([
                         'urgent_purchase' => 'Urgent purchase',
-                        'priority_purchase' => 'Priority purchase',
                         'regular_purchase' => 'Regular purchase',
                         'supplier_prospecting' => 'Supplier prospecting',
                         'market_quotation' => 'Market price quotation',
