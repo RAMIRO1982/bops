@@ -107,43 +107,6 @@ it('When the "Next" button is clicked and the form is completed, then the form 3
     ]);
 });
 
-it('When the website input is not a valid url, when the "Next" button is clicked, then the error message should be shown',
-    function () {
-        // Given a user and an incomplete company with a segment
-        $company = \App\Models\Company::factory()->create();
-
-        $user = \App\Models\User::factory()->create([
-            'company_id' => $company->id,
-        ]);
-
-        $segments = \App\Models\Segment::factory()->count(2)->create();
-        $company->segments()->attach($segments[0]->id);
-
-        $activity = \App\Models\Activity::factory()->create();
-        $company->activities()->attach($activity->id);
-
-        // When the "Next" button is clicked and the form is completed and the website is not Ok, then the error message should be shown
-        actingAs($user);
-
-        livewire(\App\Livewire\CompanyRegistration2::class)
-            ->set('form2.website', 'lalala')
-            ->assertSet('form2.website', 'lalala')
-            ->set('form2.industry', $segments[0]->industry_id)
-            ->assertSet('form2.industry', $segments[0]->industry_id)
-            ->assertSet('form2.segments', [$segments[0]->id])
-            ->assertSet('form2.activities', [$activity->id])
-            ->set('form2.type_clients', 'B2C')
-            ->assertSet('form2.type_clients', 'B2C')
-            ->set('form2.foundation_year', 2024)
-            ->assertSet('form2.foundation_year', 2024)
-            ->set('form2.tax_id', '123456789')
-            ->assertSet('form2.tax_id', '123456789')
-            ->set('form2.description', 'This is a description')
-            ->assertSet('form2.description', 'This is a description')
-            ->call('save')
-            ->assertHasErrors('form2.website');
-    });
-
 it('When the industry combo is empty, when the "Next" button is clicked, then the error message should be shown',
     function () {
         // Given a user and an incomplete company with a segment

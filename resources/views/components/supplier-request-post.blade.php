@@ -1,6 +1,8 @@
-<div class="bg-white p-4 rounded-md shadow" wire:key="{{$supplierRequest->id}}">
-    <x-user-post-signature :post="$supplierRequest" :email="false" />
-    <p class="text-gray-800 text-xs md:text-base font-semibold my-2">
+<div {{ $attributes->merge(['class' => 'bg-white p-4 rounded-md shadow']) }} wire:key="{{$supplierRequest->id}}">
+    @if(!isset($user) || $user)
+        <x-user-post-signature :post="$supplierRequest" :email="false" class="-ml-1" />
+    @endif
+    <p class="text-left text-gray-800 text-xs md:text-base font-semibold my-2">
         {{ $supplierRequest->required_product }}
         @if($supplierRequest->coverages->count() > 0)
             {{ __('in').' '.implode(', ', $supplierRequest->coverages->map(fn ($coverage) => $coverage->getCustomName())->toArray()) }}
@@ -35,10 +37,12 @@
         </div>
     @endif
 
-    <p class="text-gray-700 mt-2 text-xs md:text-sm">
+    <p class="text-left text-gray-700 mt-2 text-xs md:text-sm">
         <span class="font-semibold mr-1">{{ __('Search details') }}:</span>{{ $supplierRequest->description }}
     </p>
-    <div class="flex items-center justify-between mt-5">
-        {{  $footer }}
-    </div>
+    @if(isset($footer))
+        <div class="flex items-center justify-between mt-5">
+            {{  $footer }}
+        </div>
+    @endif
 </div>

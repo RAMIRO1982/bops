@@ -1,4 +1,4 @@
-<div class="flex items-center">
+<div {{ $attributes->merge(['class' => 'flex items-center text-left']) }}>
     <img src="{{ $post->user->profile_photo_url }}"
          alt="{{ $post->user->name }}" class="hidden md:block rounded-full mr-2 w-10 h-10">
     <div>
