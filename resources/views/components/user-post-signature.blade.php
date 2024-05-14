@@ -2,8 +2,12 @@
     <img src="{{ $post->user->profile_photo_url }}"
          alt="{{ $post->user->name }}" class="hidden md:block rounded-full mr-2 w-10 h-10">
     <div>
-        <h2 class="font-bold text-sm md:text-base">{{ $post->user->name }} <span
-                    class="font-thin text-xs">{{ '<'.$post->user->email.'>' }}</span></h2>
+        <h2 class="font-bold text-sm md:text-base">
+            {{ $post->user->name }}
+            @if(!isset($email) || $email)
+                <span class="font-thin text-xs">{{ '<'.$post->user->email.'>' }}</span>
+            @endif
+        </h2>
         <p class="text-xs text-gray-500">
             <span>{{ $post->user->company->name }}&nbsp;|&nbsp;</span>
             @if(isset($post->user->department))
