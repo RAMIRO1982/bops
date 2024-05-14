@@ -10,7 +10,7 @@
             @endif
             <div class="flex">
                 <div class="w-1/2 mr-4">
-                    <x-label for="company" value="{{ __('Company') }}" required="true"/>
+                    <x-label for="company" value="{{ __('Recommended supplier') }}" required="true"/>
                     <x-input id="company" name="company" wire:model="form.company" autocomplete="off"
                              class="block mt-1 w-full"/>
                     <div>
@@ -18,7 +18,7 @@
                     </div>
                 </div>
                 <div class="w-1/2">
-                    <x-label for="phone" value="{{ __('Phone') }}" required="true"/>
+                    <x-label for="phone" value="{{ __('Supplier\'s phone/WhatsApp') }}" required="true"/>
                     <x-input id="phone" name="phone" wire:model="form.phone" autocomplete="off"
                              class="block mt-1 w-full"/>
                     <div>
@@ -28,7 +28,7 @@
             </div>
             <div class="md:flex mt-6">
                 <div class="w-full md:w-1/2 md:mr-4">
-                    <x-label for="email" value="{{ __('Contact mail') }}" required="true" help="{{ __('You must enter your corporate email') }}"/>
+                    <x-label for="email" value="{{ __('Supplier email') }}" />
                     <x-input id="email" name="email" wire:model="form.email" class="block mt-1 w-full"/>
                     <div>
                         @error('form.email') <span class="text-red-500">{{ $message }}</span> @enderror
@@ -50,7 +50,7 @@
             </div>
             <div class="flex mt-6">
                 <div class="w-full">
-                    <x-label for="website" value="{!! __('Website') !!}"/>
+                    <x-label for="website" value="{!! __('Supplier website') !!}"/>
                     <x-input id="website" name="website" wire:model="form.website" class="block mt-1 w-full"/>
                     <div>
                         @error('form.website') <span class="text-red-500">{{ $message }}</span> @enderror
@@ -59,7 +59,7 @@
             </div>
             <div class="flex mt-6">
                 <div class="w-full">
-                    <x-label for="description" value="{{ __('Description') }}"/>
+                    <x-label for="description" value="{{ __('Comments') }}"/>
                     <x-textarea id="description" name="description" wire:model="form.description"
                                 class="block mt-1 w-full" rows="2"/>
                     <div>

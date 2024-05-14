@@ -216,5 +216,10 @@
     "Share by email": "Compartir por email",
     "You must enter the corporate email where you will receive the proposals for your supplier request": "Debes ingresar el correo corporativo donde recibirás las propuestas para tu solicitud de proveedor",
     "Send proposals to email": "Enviar propuestas al correo",
-    "Try to Request a supplier": "Intenta Solicitar un proveedor"
+    "Try to Request a supplier": "Intenta Solicitar un proveedor",
+    "Recommended supplier": "Proveedor recomendado",
+    "Supplier's phone/WhatsApp": "Teléfono/WhatsApp del proveedor",
+    "Supplier email": "Email del proveedor",
+    "Supplier website": "Sitio web del proveedor",
+    "Comments": "Comentarios"
 }
