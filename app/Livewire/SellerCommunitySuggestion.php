@@ -10,7 +10,7 @@ class SellerCommunitySuggestion extends Component
 {
     public $supplierRequest;
     public $showModal = false;
-
+    public $sentApplication = false;
     public SupplierSuggestionForm $form;
 
     public function mount(): void
@@ -21,8 +21,12 @@ class SellerCommunitySuggestion extends Component
     public function save(): void
     {
         $this->form->save();
-        $this->showModal = false;
-        $this->dispatch('notify', content: __('Your application was sent successfully.'), type: 'success');
+        if(empty($this->supplierRequest->purchase_email)) {
+            $this->showModal = false;
+            $this->dispatch('notify', content: __('Your application was sent successfully.'), type: 'success');
+        } else {
+            $this->sentApplication = true;
+        }
     }
 
     public function openModal(): void
