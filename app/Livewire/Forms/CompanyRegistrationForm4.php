@@ -12,10 +12,7 @@ class CompanyRegistrationForm4 extends Form
 {
     public Company $company;
 
-    #[Validate(['nullable'])]
     public $differential;
-
-    #[Validate(['nullable', 'url'])]
     public $video_link;
     public $catalog;
 

@@ -12,8 +12,8 @@ class CompanyRegistrationForm2 extends Form
 {
     public Company $company;
 
-    #[Validate(['nullable', 'url'])]
     public $website = '';
+    public $tax_id;
 
     #[Validate(['required'])]
     public $industry;
@@ -26,7 +26,6 @@ class CompanyRegistrationForm2 extends Form
 
     #[Validate(['required'])]
     public $type_clients;
-    public $tax_id;
 
     #[Validate(['nullable', 'integer', 'min:1500', 'max:2050', new FoundationYearRule()])]
     public $foundation_year;

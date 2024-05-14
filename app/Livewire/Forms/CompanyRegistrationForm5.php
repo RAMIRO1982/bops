@@ -11,6 +11,9 @@ class CompanyRegistrationForm5 extends Form
 {
     public Company $company;
 
+    public $payments;
+    public $public;
+
     #[Validate(['required'])]
     public $certifications;
 
@@ -19,9 +22,6 @@ class CompanyRegistrationForm5 extends Form
 
     #[Validate(['integer'])]
     public $employees;
-    public $payments;
-
-    public $public;
 
     public function setCompany(Company $company): void
     {

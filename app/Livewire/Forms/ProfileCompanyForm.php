@@ -21,9 +21,6 @@ class ProfileCompanyForm extends Form
     #[Rule(['boolean'])]
     public $multinational = '';
 
-    #[Rule(['nullable', 'url'])]
-    public $website = '';
-
     #[Rule(['nullable'])]
     public $type_clients = '';
 
@@ -45,12 +42,12 @@ class ProfileCompanyForm extends Form
     #[Rule(['nullable'])]
     public $differential = '';
 
-    #[Rule(['nullable', 'url'])]
-    public $video_link = '';
 
     #[Rule(['nullable'])]
     public $logo = '';
 
+    public $website = '';
+    public $video_link = '';
     public $industry = '';
     public $segments = [];
     public $activities = [];

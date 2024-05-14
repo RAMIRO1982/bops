@@ -21,8 +21,6 @@ class SupplierSuggestionForm extends Form
     public $email;
 
     public $known;
-
-    #[Rule('nullable', 'url')]
     public $website;
     public $description;
 
