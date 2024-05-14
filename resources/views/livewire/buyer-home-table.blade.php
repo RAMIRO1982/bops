@@ -59,8 +59,46 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="4" class="px-6 py-4 text-center font-bold uppercase hidden md:table-cell lg:hidden">{{ __('No results found.') }}</td>
-                        <td colspan="7" class="px-6 py-4 text-center font-bold uppercase table-cell md:hidden lg:table-cell">{{ __('No results found.') }}</td>
+                        <td colspan="4" class="px-6 py-4 text-center font-bold hidden md:table-cell lg:hidden">
+                            <div class="uppercase">{{ __('No results found.') }}</div>
+                            <div>
+                                @auth
+                                    <x-button type="button" class="bg-sky-500 hover:bg-sky-600 text-white mt-2 !tracking-normal !capitalize !text-sm"
+                                              x-data="{}" x-on:click="$dispatch('show-supplier-request-modal')">
+                                        {{ __('Try to Request a supplier') }}
+                                    </x-button>
+                                @else
+                                    <x-not-logged-in-modal>
+                                        <x-slot:button>
+                                            <x-button type="button" class="bg-sky-500 hover:bg-sky-600 text-white mt-2 !tracking-normal !capitalize !text-sm">
+                                                {{ __('Try to Request a supplier') }}
+                                            </x-button>
+                                        </x-slot:button>
+                                        <x-slot:message>{{ __('To request a supplier on the platform you must be registered') }}</x-slot:message>
+                                    </x-not-logged-in-modal>
+                                @endauth
+                            </div>
+                        </td>
+                        <td colspan="7" class="px-6 py-4 text-center font-bold table-cell md:hidden lg:table-cell">
+                            <div class="uppercase">{{ __('No results found.') }}</div>
+                            <div>
+                                @auth
+                                    <x-button type="button" class="bg-sky-500 hover:bg-sky-600 text-white mt-2 !tracking-normal !capitalize !text-sm"
+                                              x-data="{}" x-on:click="$dispatch('show-supplier-request-modal')">
+                                        {{ __('Try to Request a supplier') }}
+                                    </x-button>
+                                @else
+                                    <x-not-logged-in-modal>
+                                        <x-slot:button>
+                                            <x-button type="button" class="bg-sky-500 hover:bg-sky-600 text-white mt-2 !tracking-normal !capitalize !text-sm">
+                                                {{ __('Try to Request a supplier') }}
+                                            </x-button>
+                                        </x-slot:button>
+                                        <x-slot:message>{{ __('To request a supplier on the platform you must be registered') }}</x-slot:message>
+                                    </x-not-logged-in-modal>
+                                @endauth
+                            </div>
+                        </td>
                     </tr>
                 @endforelse
                 </tbody>
