@@ -1,28 +1,42 @@
 <div class="bg-white p-4 rounded-md shadow" wire:key="{{$supplierRequest->id}}">
-    <x-user-post-signature :post="$supplierRequest"/>
-    <div class="flex flex-wrap items-center justify-left mt-2">
-        @foreach($supplierRequest->segments as $segment)
-            <x-primary-pill>{{ $segment->name }}</x-primary-pill>
-        @endforeach
-        @foreach($supplierRequest->activities as $activity)
-            <x-primary-pill>{{ $activity->description }}</x-primary-pill>
-        @endforeach
-    </div>
-    <p class="text-gray-800 text-xs md:text-base font-semibold mt-3">
+    <x-user-post-signature :post="$supplierRequest" :email="false" />
+    <p class="text-gray-800 text-xs md:text-base font-semibold my-2">
         {{ $supplierRequest->required_product }}
         @if($supplierRequest->coverages->count() > 0)
             {{ __('in').' '.implode(', ', $supplierRequest->coverages->map(fn ($coverage) => $coverage->getCustomName())->toArray()) }}
         @endif
     </p>
-    <p class="text-gray-700 mt-2 text-xs md:text-base">
-        @if(!empty($supplierRequest->request_type) && isset(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type]))
+    @if($supplierRequest->activities->count() > 0)
+        <div class="flex flex-wrap items-center justify-left my-1">
+            <div class="text-sm mb-1 mr-1">{{ __('Seeking') }}</div>
+            @foreach($supplierRequest->activities as $activity)
+                <x-primary-pill>{{ $activity->description }}</x-primary-pill>
+            @endforeach
+        </div>
+    @endif
+
+    @if($supplierRequest->segments->count() > 0)
+        <div class="flex flex-wrap items-center justify-left my-1">
+            <div class="text-sm mb-1 mr-1">{{ __('in the categories of') }}</div>
+            @foreach($supplierRequest->segments as $segment)
+                <x-primary-pill>{{ $segment->name }}</x-primary-pill>
+            @endforeach
+        </div>
+    @endif
+
+    @if(!empty($supplierRequest->request_type) && isset(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type]))
+        <div class="flex flex-wrap items-center justify-left my-1">
+            <div class="text-sm mb-1 mr-1">{{ __('for') }}</div>
             @if($supplierRequest->request_type == 'urgent_purchase')
                 <x-danger-pill>{{ __(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type]) }}</x-danger-pill>
             @else
                 <x-info-pill>{{ __(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type]) }}</x-info-pill>
             @endif
-        @endif
-        {{ $supplierRequest->description }}
+        </div>
+    @endif
+
+    <p class="text-gray-700 mt-2 text-xs md:text-sm">
+        <span class="font-semibold mr-1">{{ __('Search details') }}:</span>{{ $supplierRequest->description }}
     </p>
     <div class="flex items-center justify-between mt-5">
         {{  $footer }}
