@@ -1,5 +1,5 @@
 <div>
-    <button class="mt-5 md:mt-0 ml-0 md:ml-4 inline-block relative h-10 w-9" wire:poll.visible x-data="{}"
+    <button class="mt-5 md:mt-0 inline-block relative h-10 w-9" wire:poll.visible x-data="{}"
             wire:click="showNotifications" x-tooltip="{{ __('Active notifications') }}">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-7 text-gray-700" fill="none"
              viewBox="0 0 24 24" stroke="currentColor">

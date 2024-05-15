@@ -17,12 +17,12 @@
                 @endif
             </div>
 
-            <div class="flex sm:items-center sm:ml-4" x-data="{}">
+            <div class="flex sm:items-center sm:ml-4 space-x-4" x-data="{}">
 
                 @if(auth()->check() && auth()->user()->need->type === 'buyer')
                     <!-- Buyer community -->
                     <a
-                        class="hidden md:flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 mr-4 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"
+                        class="hidden md:flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 pl-2 pr-3 w-fit text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"
                         href="{{ route('buyer-communities.index') }}"
                         x-on:click="showLoading = true"
                     >
@@ -50,7 +50,7 @@
                         <x-slot:button>
                             <button
                                 type="button"
-                                class="hidden md:flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 lg:mr-4 mt-0 py-0 lg:py-2 md:w-36 lg:w-auto text-xs font-medium uppercase leading-tight transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"
+                                class="hidden md:flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 mt-0 py-2 w-fit text-xs font-medium uppercase leading-tight transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"
                             >
                                 <x-request-supplier-svg/>
                                 <span class="flex ml-2">{{ __('Request a supplier') }}</span>
@@ -61,22 +61,22 @@
                 @elseif(auth()->user()->need->type === 'buyer')
                     <button
                         type="button"
-                        class="hidden md:flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 mt-0 pb-2 pt-2.5 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"
+                        class="hidden md:flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 mt-0 py-2 w-fit text-xs font-medium uppercase leading-tight transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"
                         @click="$dispatch('show-supplier-request-modal')"
                     >
                         <x-request-supplier-svg/>
                         <span class="flex ml-2">{{ __('Request a supplier') }}</span>
                     </button>
 
-                    <livewire:supplier-request/>
+                    <livewire:supplier-request />
                 @endif
 
                 @if(!auth()->check())
                     <!-- Recommended opportunities -->
-                    <x-not-logged-in-modal>
+                    <x-not-logged-in-modal class="hidden lg:flex ">
                         <x-slot:button>
                             <button type="button"
-                                    class="hidden lg:flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 md:px-1 lg:pl-1 lg:pr-2.5 py-0.5 lg:py-0 md:w-40 lg:w-full text-xs font-medium uppercase leading-tight transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"
+                                    class="hidden lg:flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 md:px-1 lg:pl-1 lg:pr-2.5 py-0.5 lg:py-0 w-fit text-xs font-medium uppercase leading-tight transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"
                             >
                                 <x-recommended-opportunities-svg/>
                                 <span class="md:text-left lg:text-center md:ml-2 lg:ml-0">{{ __('Recommended opportunities') }}</span>
@@ -86,7 +86,7 @@
                     </x-not-logged-in-modal>
                 @elseif(auth()->user()->need->type === 'seller')
                     <a
-                        class="hidden md:flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"
+                        class="hidden lg:flex items-center rounded bg-gray-300 hover:bg-gray-400 text-gray-800 md:px-1 lg:pl-1 lg:pr-2.5 py-0.5 lg:py-0 md:w-40 lg:w-fit text-xs font-medium uppercase leading-tight transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"
                         href="{{ route('seller-opportunities.index') }}"
                         x-on:click="showLoading = true"
                     >
@@ -95,7 +95,7 @@
                     </a>
                 @endif
 
-                <div class="flex sm:items-center md:ml-2">
+                <div class="flex sm:items-center">
                     @auth <livewire:bell/> @endauth
                     @auth <livewire:show-notifications lazy /> @endauth
 

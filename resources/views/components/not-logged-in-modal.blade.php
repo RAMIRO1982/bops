@@ -1,4 +1,4 @@
-<div x-data="{ open: false }" class="flex justify-center">
+<div x-data="{ open: false }" {{ $attributes->merge(['class' => 'flex justify-center']) }}>
     <!-- Trigger -->
     <span x-on:click="open = true">
         {{ $button }}

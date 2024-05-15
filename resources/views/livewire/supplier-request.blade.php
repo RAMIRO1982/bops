@@ -1,4 +1,4 @@
-<div>
+<div class="!ml-0">
     <x-dialog-modal id="supplier-request" wire:model.live="showModal">
         <x-slot name="title">{{ __('Supplier request') }}</x-slot>
 
