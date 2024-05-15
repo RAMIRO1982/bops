@@ -4,7 +4,6 @@ namespace App\Notifications;
 
 use App\Models\SupplierRequest;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 use Illuminate\Support\HtmlString;
@@ -30,8 +29,7 @@ class SentSupplierRequest extends Notification
      */
     public function via(object $notifiable): array
     {
-//        return ['mail', 'database'];
-        return ['database'];
+        return ['mail', 'database'];
     }
 
     /**
@@ -40,6 +38,7 @@ class SentSupplierRequest extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         $mailMessage = (new MailMessage())
+            ->subject(__('New Supplier Request'))
             ->greeting(__('Hello').' '.$notifiable->name.'!')
             ->line(__('A buyer has published a supplier request and you may be interested in it.'))
             ->with(new HtmlString("<b>".__('Required products or services').":</b> ".$this->supplierRequest->required_product));
@@ -50,8 +49,7 @@ class SentSupplierRequest extends Notification
 
         return $mailMessage
             ->with(new HtmlString("<b>".__('Description').":</b> ".$this->supplierRequest->description))
-            ->action(__('Go to Bops'), env('APP_URL'))
-            ->line(__('Thank you for using Bops!'));
+            ->action(__('View supplier request'), SupplierRequest::getShortUrl(route('buyer-communities.index').'?request_numbers[0]='.$this->supplierRequest->id));
     }
 
     /**

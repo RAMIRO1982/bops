@@ -245,5 +245,7 @@
     "Edit Profile": "Editar perfil",
     "Resend Verification Email": "Reenviar correo de verificación",
     "Before continuing, could you verify your email address by clicking on the link we just emailed to you? If you didn't receive the email, we will gladly send you another.": "Antes de continuar, ¿podrías verificar tu dirección de correo electrónico haciendo clic en el enlace que acabamos de enviarte? Si no recibiste el correo electrónico, con gusto te enviaremos otro.",
-    "A new verification link has been sent to the email address you provided in your profile settings.": "Se ha enviado un nuevo link de verificación al correo electrónico que proporcionaste."
+    "A new verification link has been sent to the email address you provided in your profile settings.": "Se ha enviado un nuevo link de verificación al correo electrónico que proporcionaste.",
+    "New Supplier Request": "Nueva solicitud de proveedor",
+    "View supplier request": "Ver solicitud de proveedor"
 }
