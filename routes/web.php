@@ -2,6 +2,10 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\CompanyController;
+use App\Http\Controllers\SupplierRequestController;
+use App\Http\Controllers\BuyerCommunityController;
+use App\Http\Controllers\SellerOpportunityController;
 
 /*
 |--------------------------------------------------------------------------
@@ -14,27 +18,21 @@ use App\Http\Controllers\HomeController;
 |
 */
 
-Route::get('/', [HomeController::class, 'index'])
-    ->name('home');
-
-Route::get('companies/{company}', [\App\Http\Controllers\CompanyController::class, 'show'])
-    ->name('company.show');
-
-Route::get('supplier-requests', [\App\Http\Controllers\SupplierRequestController::class, 'index'])
-    ->name('supplier-requests.index');
-
-Route::get('buyer-community', [\App\Http\Controllers\BuyerCommunityController::class, 'index'])
-    ->name('buyer-communities.index');
-
-Route::get('seller-opportunities', [\App\Http\Controllers\SellerOpportunityController::class, 'index'])
-    ->name('seller-opportunities.index');
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::middleware([
-    'auth:sanctum',
-    config('jetstream.auth_session'),
-    'verified',
+    'auth:sanctum', config('jetstream.auth_session'), 'verified'
 ])->group(function () {
-    Route::get('/dashboard', function () {
-        return view('dashboard');
-    })->name('dashboard');
+
+    Route::get('companies/{company}', [CompanyController::class, 'show'])
+        ->name('company.show');
+
+    Route::get('supplier-requests', [SupplierRequestController::class, 'index'])
+        ->name('supplier-requests.index');
+
+    Route::get('buyer-community', [BuyerCommunityController::class, 'index'])
+        ->name('buyer-communities.index');
+
+    Route::get('seller-opportunities', [SellerOpportunityController::class, 'index'])
+        ->name('seller-opportunities.index');
 });
