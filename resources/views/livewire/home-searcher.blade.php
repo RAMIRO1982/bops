@@ -10,7 +10,7 @@
                           stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
                 </svg>
             </div>
-            <input type="text" id="default-search" wire:model="inputSearch" wire:keydown="search"
+            <input type="search" id="default-search" wire:model="inputSearch" wire:keydown="search" @search="$wire.search"
                    class="block w-full p-2 md:p-2.5 pl-8 md:pl-10 text-sm text-gray-900 border border-gray-300 rounded-full bg-gray-50 focus:ring-sky-500 focus:border-sky-500 group-hover:border-sky-500 transition-colors duration-300"
                    placeholder="{{ __('Search companies') }}...">
             <div
@@ -26,12 +26,12 @@
                             </li>
                         @endforeach
                         @if(!empty($inputSearch))
-                            <li class="flex items-center cursor-default justify-between gap-2 w-full px-3 py-2 text-sm bg-sky-500 text-white font-bold hover:bg-sky-600 hover:text-white">
+                            <li class="flex items-center cursor-default justify-center gap-2 w-full px-3 py-2 text-sm bg-sky-500 text-white font-bold hover:bg-sky-600 hover:text-white">
                                 @auth
                                     <a type="button" href="#"
                                        wire:click="clearSuggestions(); $dispatch('show-supplier-request-modal')"
                                        class="block flex items-center transition easy-in-out duration-100 px-3 py-1 text-xs">
-                                        <div>
+                                        <div class="text-center">
                                             <p>{{ __('Can\'t find what you need?') }}</p>
                                             <p>{{ __('Try') }} <span
                                                     class="underline font-bold">{{ __('Request a supplier') }}</span>
