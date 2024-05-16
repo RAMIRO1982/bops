@@ -21,8 +21,8 @@
                         wire:key="{{ $supplierRequest->id }}">
                         <td class="hidden md:table-cell px-6 py-4 mr-5 font-medium text-gray-900 whitespace-nowrap capitalize"
                             title="{{ $supplierRequest->user->company->name }}">
-                            <a href="{{ route('company.show', $supplierRequest->user->company_id) }}"
-                               class="inline-flex items-center justify-center p-5 text-base font-medium text-gray-500 rounded-lg bg-transparent hover:text-gray-900 hover:bg-gray-100">
+                            <a href="{{ route('company.show', $supplierRequest->user->company_id) }}" wire:navigate
+                               class="inline-flex items-center justify-center p-5 text-base font-medium text-gray-500 rounded-lg bg-transparent hover:text-gray-900 hover:bg-gray-100 transition-colors duration-300">
                                 @if($supplierRequest->user->company->logo)
                                     <img src="{{ Storage::disk('s3')->url($supplierRequest->user->company->logo)  }}"
                                          alt="logo" class="hidden md:block h-8 me-1"/>
