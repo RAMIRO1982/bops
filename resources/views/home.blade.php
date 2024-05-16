@@ -9,7 +9,7 @@
                 <div class="hidden md:block text-2xl font-bold my-0">{{ __('Look for active sales opportunities by:') }}</div>
             @endif
             <livewire:home-searches/>
-            @if(!auth()->check() || auth()->user()->isBuyer())
+            @if(auth()->guest() || auth()->user()->isBuyer())
                 <livewire:buyer-home-filters lazy />
                 <livewire:buyer-home-table/>
             @elseif(auth()->user()->isSupplier())

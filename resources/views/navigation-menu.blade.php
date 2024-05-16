@@ -44,7 +44,7 @@
                     </a>
                 @endif
 
-                @if(!auth()->check())
+                @if(auth()->guest())
                     <!-- Request a supplier -->
                     <x-not-logged-in-modal>
                         <x-slot:button>
@@ -71,7 +71,7 @@
                     <livewire:supplier-request />
                 @endif
 
-                @if(!auth()->check())
+                @if(auth()->guest())
                     <!-- Recommended opportunities -->
                     <x-not-logged-in-modal class="hidden lg:flex ">
                         <x-slot:button>
@@ -168,7 +168,7 @@
 
                     <div class="-mr-2 flex items-center sm:hidden">
 
-                        @if(!auth()->check())
+                        @if(auth()->guest())
                             <!-- Request a supplier -->
                             <x-not-logged-in-modal>
                                 <x-slot:button>
