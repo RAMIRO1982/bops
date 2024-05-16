@@ -111,3 +111,19 @@ it('a company can be deleted', function () {
         'company_id' => $company->id
     ]);
 });
+
+test('a company has a unique slug', function () {
+    // Given company
+    $company = \App\Models\Company::factory()->create();
+
+    // When a company then it should have a slug
+    $this->assertEquals($company->slug, \Illuminate\Support\Str::slug($company->name));
+
+    // When a company with the same name is created
+    $company2 = \App\Models\Company::factory()->create([
+        'name' => $company->name
+    ]);
+
+    // Then the company should have a different slug
+    $this->assertNotEquals($company->slug, $company2->slug);
+});

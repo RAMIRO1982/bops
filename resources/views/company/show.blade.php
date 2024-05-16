@@ -335,7 +335,7 @@
                                     <div class="w-full">
                                         <ul class="max-w-md space-y-1 list-inside ">
                                             @foreach($similarCompanies as $similarCompany)
-                                                <a href="{{ route('company.show', $similarCompany->id) }}"
+                                                <a href="{{ route('company.show', $similarCompany) }}"
                                                    class="inline-flex items-center justify-center p-5 text-base font-medium text-gray-500 rounded-lg bg-transparent hover:text-gray-900 hover:bg-gray-100    ">
                                                     @if($similarCompany->logo)
                                                         <img src="{{ Storage::disk('s3')->url($similarCompany->logo)  }}"

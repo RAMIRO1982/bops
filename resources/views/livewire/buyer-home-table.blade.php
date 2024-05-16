@@ -18,7 +18,7 @@
                 @forelse($suppliers as $i => $supplier)
                     <tr class="border-b {{ $i % 2 ? 'bg-white ' : 'bg-gray-50' }}" wire:key="{{ $supplier->id }}">
                         <td class="px-1 py-1 md:px-6 md:py-4 mr-5 font-medium text-gray-900 whitespace-nowrap capitalize">
-                            <a href="{{ route('company.show', $supplier->id) }}"
+                            <a href="{{ route('company.show', $supplier) }}"
                                class="inline-flex items-center justify-center p-2 md:p-5 font-medium text-gray-500 rounded-lg bg-transparent hover:text-gray-900 hover:bg-gray-100 transition-colors duration-300">
                                 @if($supplier->logo)
                                     <img src="{{ Storage::disk('s3')->url($supplier->logo)  }}" alt="logo" class="hidden lg:block h-8 me-1"/>

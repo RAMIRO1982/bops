@@ -7,6 +7,18 @@ use App\Models\User;
 
 class CompanyObserver
 {
+    public function creating(Company $company): void
+    {
+        $uniqueSlug = \Str::slug($company->name);
+        $i = 1;
+        while (Company::where('slug', $uniqueSlug)->exists()) {
+            $uniqueSlug = \Str::slug($company->name) . '-' . $i;
+            $i++;
+        }
+
+        $company->slug = $company->slug ?? $uniqueSlug;
+    }
+
     public function created(Company $company): void
     {
         $company->companyRegistrationForms()->createMany([
