@@ -1,4 +1,3 @@
-<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css"/>
 <div
     x-data="{
         value: ['{{ \Carbon\Carbon::now()->subMonth()->format('d/m/Y') }}', '{{ \Carbon\Carbon::now()->format('d/m/Y') }}'],

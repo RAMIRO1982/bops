@@ -37,9 +37,9 @@
 
                 <!-- Buttons -->
                 <div class="mt-8 flex space-x-6 justify-center">
-                    <a href="{{ route('login') }}" wire:navigate
+                    <a href="{{ route('login') }}" x-on:click="showLoading = true"
                             class="rounded-md border border-gray-200 bg-gray-300 hover:bg-gray-400 text-gray-800 px-5 py-2 font-semibold text-sm md:text-base w-fit">{{ __('Log in') }}</a>
-                    <a href="{{ route('register') }}"
+                    <a href="{{ route('register') }}" x-on:click="showLoading = true"
                             class="rounded-md border border-gray-200 bg-gray-300 hover:bg-gray-400 text-gray-800 px-5 py-2 font-semibold text-sm md:text-base w-fit">{{ __('Register') }}</a>
                 </div>
             </div>
