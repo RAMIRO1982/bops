@@ -20,14 +20,14 @@
                             <div
                                 class="mt-6 space-y-7 text-base text-zinc-600">{{ $company->description }}</div>
 
-                            <dl class="mt-6 max-w-lg divide-y divide-gray-200">
+                            <dl class="mt-4 max-w-lg divide-y divide-gray-200">
                                 @if($company->segments->count() > 0)
-                                    <div class="flex flex-col py-2">
+                                    <div class="flex flex-col py-1.5 border-t border-gray-200">
                                         <div class="mb-1 text-gray-500 md:text-md ">{{ __('Industry') }}: <span
                                                 class="text-sm font-semibold text-black uppercase">{{ $company->segments()->first()->industry->name }}</span>
                                         </div>
                                     </div>
-                                    <div class="flex flex-col py-2">
+                                    <div class="flex flex-col pt-1.5 pb-2">
                                         <dt class="mb-1 text-gray-500 md:text-md ">{{ __('Segments') }}:</dt>
                                         <ul class="max-w-md space-y-1 list-inside  uppercase">
                                             @foreach($company->segments as $segment)
@@ -49,7 +49,7 @@
                                     </div>
                                 @endif
                                 @if($company->activities->count() > 0)
-                                    <div class="flex flex-col py-2">
+                                    <div class="flex flex-col pt-1.5 pb-2">
                                         <dt class="mb-1 text-gray-500 md:text-md ">{{ __('Activities') }}:</dt>
                                         <ul class="max-w-md space-y-1 list-inside  uppercase">
                                             @foreach($company->activities as $activity)
@@ -71,7 +71,7 @@
                                     </div>
                                 @endif
                                 @if($company->locations->count() > 0)
-                                    <div class="flex flex-col py-2">
+                                    <div class="flex flex-col pt-1.5 pb-2">
                                         <dt class="mb-1 text-gray-500 md:text-md ">{{ __('Locations') }}:</dt>
                                         <ul class="max-w-md space-y-1 list-inside  uppercase">
                                             @foreach($company->locations as $location)
@@ -93,7 +93,7 @@
                                     </div>
                                 @endif
                                 @if($company->coverages->count() > 0)
-                                    <div class="flex flex-col py-2">
+                                    <div class="flex flex-col pt-1.5 pb-2">
                                         <dt class="mb-1 text-gray-500 md:text-md ">{{ __('Coverage') }}:</dt>
                                         <ul class="max-w-md space-y-1 list-inside  uppercase">
                                             @foreach($company->coverages as $coverage)
@@ -116,7 +116,7 @@
                                     </div>
                                 @endif
                                 @if($company->products->count() > 0)
-                                    <div class="flex flex-col py-2">
+                                    <div class="flex flex-col pt-1.5 pb-2">
                                         <dt class="mb-1 text-gray-500 md:text-md ">{{ __('Products and Services') }}:</dt>
                                         <ul class="max-w-md space-y-1 list-inside  uppercase">
                                             @foreach($company->products as $product)
@@ -139,7 +139,7 @@
                                     </div>
                                 @endif
                                 @if($company->clients->count() > 0)
-                                    <div class="flex flex-col py-2">
+                                    <div class="flex flex-col pt-1.5 pb-2">
                                         <dt class="mb-1 text-gray-500 md:text-md ">{{ __('Clients') }}:</dt>
                                         <ul class="max-w-md space-y-1 list-inside  uppercase">
                                             @foreach($company->clients as $client)
@@ -162,7 +162,7 @@
                                     </div>
                                 @endif
                                 @if($company->certifications->count() > 0)
-                                    <div class="flex flex-col py-2">
+                                    <div class="flex flex-col pt-1.5 pb-2">
                                         <dt class="mb-1 text-gray-500 md:text-md ">{{ __('Certifications') }}:</dt>
                                         <ul class="max-w-md space-y-1 list-inside  uppercase">
                                             @foreach($company->certifications as $certification)
@@ -185,7 +185,7 @@
                                     </div>
                                 @endif
                                 @if($company->payments->count() > 0)
-                                    <div class="flex flex-col py-2">
+                                    <div class="flex flex-col pt-1.5 pb-2">
                                         <dt class="mb-1 text-gray-500 md:text-md ">{{ __('Payment Terms') }}:</dt>
                                         <ul class="max-w-md space-y-1 list-inside  uppercase">
                                             @foreach($company->payments as $payment)
@@ -208,55 +208,53 @@
                                     </div>
                                 @endif
                                 @if(!empty($company->differential))
-                                    <div class="flex flex-col py-2">
+                                    <div class="flex flex-col pt-1.5 pb-2">
                                         <dt class="mb-1 text-gray-500 md:text-md ">{{ __('Differential between the company and its competitors') }}:</dt>
                                         <dd class="text-sm font-semibold">{{ $company->differential }}</dd>
                                     </div>
                                 @endif
-                                <div class="flex flex-col py-2">
+                                <div class="flex flex-col pt-1.5 pb-2">
                                     <div class="mb-1 text-gray-500 md:text-md ">{{ __('Type of Clients') }}: <span
                                             class="font-semibold text-black text-sm">{{ $company->type_clients }}</span>
                                     </div>
                                 </div>
                                 @if(!empty($company->foundation_year))
-                                    <div class="flex flex-col py-2">
+                                    <div class="flex flex-col pt-1.5 pb-2">
                                         <div class="mb-1 text-gray-500 md:text-md ">{{ __('Foundation') }}: <span
                                                 class="font-semibold text-black text-sm">{{ $company->foundation_year }}</span>
                                         </div>
                                     </div>
                                 @endif
                                 @if(!empty($company->tax_id))
-                                    <div class="flex flex-col py-2">
+                                    <div class="flex flex-col pt-1.5 pb-2">
                                         <div class="mb-1 text-gray-500 md:text-md ">{{ __('Tax ID') }}: <span
                                                 class="font-semibold text-black text-sm">{{ $company->tax_id }}</span>
                                         </div>
                                     </div>
                                 @endif
                                 @if(!empty($company->address))
-                                    <div class="flex flex-col py-2">
+                                    <div class="flex flex-col pt-1.5 pb-2">
                                         <dt class="mb-1 text-gray-500 md:text-md ">{{ __('Address') }}: <span
                                                 class="font-semibold text-black text-sm">{{ $company->address }}</span>
                                     </div>
                                 @endif
                                 @if(!empty($company->sales))
-                                    <div class="flex flex-col py-2">
+                                    <div class="flex flex-col pt-1.5 pb-2">
                                         <div class="mb-1 text-gray-500 md:text-md ">{{ __('Last year sales (USD)') }}:&nbsp;<span
                                                 class="font-semibold text-black text-sm">{{ $company->sales }}</span>
                                         </div>
                                     </div>
                                 @endif
                                 @if(!empty($company->employees))
-                                    <div class="flex flex-col py-2">
+                                    <div class="flex flex-col pt-1.5 pb-2">
                                         <div class="mb-1 text-gray-500 md:text-md ">{{ __('Employees') }}: <span
                                                 class="font-semibold text-black text-sm">{{ $company->employees }}</span>
                                         </div>
                                     </div>
                                 @endif
-                                <div class="flex flex-col py-2">
-                                    <div class="flex flex-col py-2">
-                                        <div class="mb-1 text-gray-500 md:text-md ">{{ __('Company Type') }}: <span
-                                                class="font-semibold text-black text-sm">{{ $company->public ? __('Public') : __('Private') }}</span>
-                                        </div>
+                                <div class="flex flex-col pt-1.5 pb-2">
+                                    <div class="mb-1 text-gray-500 md:text-md ">{{ __('Company Type') }}: <span
+                                            class="font-semibold text-black text-sm">{{ $company->public ? __('Public') : __('Private') }}</span>
                                     </div>
                                 </div>
                             </dl>
