@@ -25,7 +25,7 @@ class CompanyController extends Controller
     {
         Meta::prependTitle($company->name);
 
-        $company->load('activities', 'locations', 'coverages', 'payments', 'sellers', 'coverages.coverageable', 'segments', 'products', 'clients');
+        $company->load('activities', 'locations', 'coverages', 'payments', 'coverages.coverageable', 'segments', 'products', 'clients');
 
         $companySegments = $company->segments->pluck('segments.id')->toArray();
         $companyLocations = $company->locations->pluck('cities.id')->toArray();
