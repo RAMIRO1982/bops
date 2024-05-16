@@ -6,7 +6,7 @@ test('only sellers can see the seller community page', function () {
         ->assertRedirect('/login');
 
     $needs = \App\Models\Need::factory()->create([
-        'type' => 'buyer',
+        'type' => 'seller',
     ]);
 
     $user = \App\Models\User::factory()->create([
@@ -15,5 +15,5 @@ test('only sellers can see the seller community page', function () {
 
     $this->actingAs($user)
         ->get(route('seller-opportunities.index'))
-        ->assertSee('Latest requests');
+        ->assertSee(__('Latest requests'));
 });

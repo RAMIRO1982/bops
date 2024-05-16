@@ -18,21 +18,23 @@ use App\Http\Controllers\SellerOpportunityController;
 |
 */
 
-Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/', HomeController::class)->name('home');
 
 Route::middleware([
     'auth:sanctum', config('jetstream.auth_session'), 'verified'
 ])->group(function () {
 
-    Route::get('companies/{company}', [CompanyController::class, 'show'])
-        ->name('company.show');
+    Route::get('companies/{company}', CompanyController::class)->name('company.show');
 
-    Route::get('supplier-requests', [SupplierRequestController::class, 'index'])
-        ->name('supplier-requests.index');
+    Route::get('supplier-requests', SupplierRequestController::class)
+        ->name('supplier-requests.index')
+        ->middleware('buyer');
 
-    Route::get('buyer-community', [BuyerCommunityController::class, 'index'])
-        ->name('buyer-communities.index');
+    Route::get('buyer-community', BuyerCommunityController::class)
+        ->name('buyer-communities.index')
+        ->middleware('buyer');
 
-    Route::get('seller-opportunities', [SellerOpportunityController::class, 'index'])
-        ->name('seller-opportunities.index');
+    Route::get('seller-opportunities', SellerOpportunityController::class)
+        ->name('seller-opportunities.index')
+        ->middleware('seller');
 });

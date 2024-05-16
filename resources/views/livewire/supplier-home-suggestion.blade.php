@@ -66,7 +66,7 @@
                     <p class="text-left font-black mt-2 -mb-2">{{ __('The applicant has authorized the sending of proposals via email, once you click on Send you will see the email to which you can send more information about your company') }}.</p>
                 @endif
             @else
-                <div class="text-center">
+                <div class="text-left">
                     <p class="text-base">{{ __('Your contact information has been shared with the buyer, to finalize your application, the buyer requests to receive proposals and additional information from your company in the email') }}: <span class="font-bold">{{ $supplierRequest->purchase_email }}</span></p>
                 </div>
             @endif
