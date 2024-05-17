@@ -7,8 +7,9 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 use Illuminate\Support\HtmlString;
+use Illuminate\Contracts\Queue\ShouldQueue;
 
-class SentSupplierRequest extends Notification
+class SentSupplierRequest extends Notification implements ShouldQueue
 {
     use Queueable;
 

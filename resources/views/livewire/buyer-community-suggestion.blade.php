@@ -18,7 +18,7 @@
                     </div>
                 </div>
                 <div class="w-1/2">
-                    <x-label for="phone" value="{{ __('Supplier\'s phone/WhatsApp') }}" required="true"/>
+                    <x-label for="phone" value="{!! __('Supplier\'s phone/WhatsApp') !!}" required="true"/>
                     <x-input id="phone" name="phone" wire:model="form.phone" autocomplete="off"
                              class="block mt-1 w-full"/>
                     <div>
