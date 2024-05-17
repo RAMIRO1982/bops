@@ -16,7 +16,9 @@ class SupplierRequestObserver
             $users = User::where('id', '!=', \Auth::id())
                 ->whereHas('need', function ($need) {
                     $need->where('type', 'seller');
-                })->get();
+                })
+                ->whereIn('email', ['ramirorimoldi@gmail.com', 'andresf.rojasl@gmail.com'])
+                ->get();
 
             Notification::send($users, new SentSupplierRequest($supplierRequest));
         }
@@ -26,7 +28,9 @@ class SupplierRequestObserver
             $users = User::where('id', '!=', \Auth::id())
                 ->whereHas('need', function ($need) {
                     $need->where('type', 'buyer');
-                })->get();
+                })
+                ->whereIn('email', ['ramirorimoldi@gmail.com', 'andresf.rojasl@gmail.com'])
+                ->get();
 
             Notification::send($users, new SentSupplierRequest($supplierRequest));
         }
