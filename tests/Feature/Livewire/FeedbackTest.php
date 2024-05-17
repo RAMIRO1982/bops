@@ -1,10 +1,7 @@
 <?php
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use function Pest\Laravel\actingAs;
 use function Pest\Livewire\livewire;
-
-uses(RefreshDatabase::class);
 
 it('When the "Cancel" button is clicked, then the modal is hidden', function () {
     // Given a user

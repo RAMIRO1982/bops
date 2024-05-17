@@ -1,10 +1,7 @@
 <?php
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use function Pest\Laravel\actingAs;
 use function Pest\Livewire\livewire;
-
-uses(RefreshDatabase::class);
 
 it('When the user is a buyer, the page title is "Buyer Information"',
     function () {
@@ -19,7 +16,6 @@ it('When the user is a buyer, the page title is "Buyer Information"',
             'company_id' => $company->id,
             'need_id' => $needs->id,
         ]);
-
 
         actingAs($user);
 

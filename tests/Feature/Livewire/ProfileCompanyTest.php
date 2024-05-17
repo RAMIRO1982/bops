@@ -1,10 +1,7 @@
 <?php
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use function Pest\Laravel\actingAs;
 use function Pest\Livewire\livewire;
-
-uses(RefreshDatabase::class);
 
 it('When the user is the company owner, then he should be able to change the company name', function () {
     // Given a user and a company

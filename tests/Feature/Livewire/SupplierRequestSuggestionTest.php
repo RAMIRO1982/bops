@@ -1,9 +1,5 @@
 <?php
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
-
-uses(RefreshDatabase::class);
-
 test('see supplier request details', function () {
     $supplierRequest = \App\Models\SupplierRequest::factory()->create();
 

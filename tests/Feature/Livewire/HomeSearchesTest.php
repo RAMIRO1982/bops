@@ -2,10 +2,7 @@
 
 use App\Models\Keyword;
 use App\Livewire\HomeSearches;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use function Pest\Livewire\livewire;
-
-uses(RefreshDatabase::class);
 
 it('if the user searched a company, we can see it under the filters', function () {
     // Given 3 companies

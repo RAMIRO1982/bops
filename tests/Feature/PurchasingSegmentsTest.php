@@ -1,9 +1,5 @@
 <?php
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
-
-uses(RefreshDatabase::class);
-
 it('can add purchasing segments', function () {
     // Given we have a buyer and a segment
     $needs = \App\Models\Need::factory()->create([

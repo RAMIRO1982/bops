@@ -1,11 +1,7 @@
 <?php
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use function Pest\Laravel\actingAs;
 use function Pest\Livewire\livewire;
-
-uses(RefreshDatabase::class);
-
 
 it('When the "Remind me Later" button is clicked, then the form is hidden', function () {
     // Given a user that has completed the user registration form and the company registration form 2

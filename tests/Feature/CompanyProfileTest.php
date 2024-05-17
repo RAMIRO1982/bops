@@ -1,7 +1,5 @@
 <?php
 
-uses(\Illuminate\Foundation\Testing\RefreshDatabase::class);
-
 it('a logged user can see a company details', function () {
     // Given a logged user
     $user = \App\Models\User::factory()->create();

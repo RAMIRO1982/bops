@@ -1,7 +1,6 @@
 <?php
 
 use function Pest\Livewire\livewire;
-uses(\Illuminate\Foundation\Testing\RefreshDatabase::class);
 
 it('given supplier requests, the supplier request should appear on the list', function () {
 

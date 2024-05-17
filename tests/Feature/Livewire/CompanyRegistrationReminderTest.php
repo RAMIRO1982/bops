@@ -2,12 +2,9 @@
 
 use App\Livewire\CompanyRegistrationReminder;
 use App\Models\{Company, User};
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use function Pest\Livewire\livewire;
 use function Pest\Laravel\actingAs;
-
-uses(RefreshDatabase::class);
 
 it('when the user has an incomplete registration form and the user registration_reminder is more than 24 hours then the reminder modal should be shown',
     function () {

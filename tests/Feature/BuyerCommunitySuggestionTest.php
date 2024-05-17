@@ -1,9 +1,5 @@
 <?php
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
-
-uses(RefreshDatabase::class);
-
 it('buyer can suggest supplier request', function () {
     // Given we have a buyer and a supplier request
     $needs = \App\Models\Need::factory()->create([

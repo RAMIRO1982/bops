@@ -1,11 +1,7 @@
 <?php
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use function Pest\Laravel\actingAs;
 use function Pest\Livewire\livewire;
-
-uses(RefreshDatabase::class);
-
 
 it('When the form is shown for the first time, the industry and segments fields should have values', function () {
     // Given a user and an incomplete company with a segment

@@ -5,9 +5,6 @@ namespace Tests\Unit;
 use App\Models\RequestSuggestion;
 use App\Models\Segment;
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-
-uses(RefreshDatabase::class);
 
 it('When a user can be deleted', function () {
 
@@ -26,7 +23,7 @@ it('When a user can be deleted', function () {
     RequestSuggestion::factory()->create([
         'user_id' => $user->id
     ]);
-    
+
     $user->company->update([
         'user_id' => $user->id
     ]);

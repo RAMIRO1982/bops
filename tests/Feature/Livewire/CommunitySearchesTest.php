@@ -1,9 +1,6 @@
 <?php
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use function Pest\Livewire\livewire;
-
-uses(RefreshDatabase::class);
 
 it('if a segment is searched, should appear under the filters', function () {
 

@@ -1,9 +1,5 @@
 <?php
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
-
-uses(RefreshDatabase::class);
-
 test('given a request suggestion, a link to the suggestion should be shown', function () {
     // Given we have a buyer that made a supplier request and a suggestion to that request
     $needs = \App\Models\Need::factory()->create([

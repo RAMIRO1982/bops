@@ -1,9 +1,5 @@
 <?php
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
-
-uses(RefreshDatabase::class);
-
 it('the seller can see the buyer email in the supplier request details after press send button', function () {
     // Given we have a supplier request and a seller
     $supplierRequest = \App\Models\SupplierRequest::factory()->create();

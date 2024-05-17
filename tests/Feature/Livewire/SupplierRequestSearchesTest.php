@@ -1,9 +1,6 @@
 <?php
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use function Pest\Livewire\livewire;
-
-uses(RefreshDatabase::class);
 
 it('when a supplier request number is searched, should appear above the filters', function () {
 
