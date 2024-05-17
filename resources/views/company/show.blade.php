@@ -263,7 +263,7 @@
                             <ul role="list">
                                 @if(!empty($company->website))
                                     <li class="flex">
-                                        <a target="_blank" href="{{ $company->website }}"
+                                        <a target="_blank" href="{{ addHttpIfNeeded($company->website) }}"
                                            class="group flex text-sm font-medium text-zinc-800 transition hover:text-teal-500"
                                         >
                                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" stroke-width="3"
@@ -287,7 +287,7 @@
                                 @endif
                                 @if(!empty($company->catalog))
                                     <li class="flex mt-4">
-                                        <a target="_blank" href="{{ $company->catalog }}"
+                                        <a target="_blank" href="{{ addHttpIfNeeded($company->catalog) }}"
                                            class="group flex text-sm font-medium text-zinc-800 transition hover:text-teal-500  "
                                         >
                                             <svg
@@ -304,7 +304,7 @@
                                 @endif
                                 @if(!empty($company->video_link))
                                     <li class="flex mt-4">
-                                        <a target="_blank" href="{{ $company->video_link }}"
+                                        <a target="_blank" href="{{ addHttpIfNeeded($company->video_link) }}"
                                            class="group flex text-sm font-medium text-zinc-800 transition hover:text-teal-500  "
                                         >
                                             <svg
