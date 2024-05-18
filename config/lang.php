@@ -1,5 +1,5 @@
 <?php
 
 return [
-    'default' => env('APP_LOCALE', 'es'),
+    'default' => env('APP_LOCALE', 'en'),
 ];

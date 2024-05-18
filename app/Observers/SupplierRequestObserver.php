@@ -32,6 +32,7 @@ class SupplierRequestObserver
                 ->whereIn('email', ['ramirorimoldi@gmail.com', 'andresf.rojasl@gmail.com'])
                 ->get();
 
+            Notification::locale(config('app.lang.default'));
             Notification::send($users, new SentSupplierRequest($supplierRequest));
         }
     }
