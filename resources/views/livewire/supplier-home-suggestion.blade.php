@@ -17,7 +17,7 @@
 
         <x-slot name="content">
             @if($sentApplication === false)
-                <x-supplier-request-post class="mb-5 border -mt-2 pt-1" :supplierRequest="$supplierRequest" :user="false"/>
+                <x-supplier-request-post class="-mt-2 mb-4 border pt-2" :supplierRequest="$supplierRequest" />
                 <div class="flex">
                     <div class="w-1/2 mr-4">
                         <x-label for="company" value="{{ __('Company') }}" required="true"/>
