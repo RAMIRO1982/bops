@@ -4,6 +4,7 @@ namespace App\Observers;
 
 use App\Models\Company;
 use App\Models\RequestSuggestion;
+use Illuminate\Support\Facades\Notification;
 
 class RequestSuggestionObserver
 {
@@ -14,7 +15,8 @@ class RequestSuggestionObserver
             'website' => $requestSuggestion->website,
         ]);
 
-        \Notification::send($requestSuggestion->supplierRequest->user, new \App\Notifications\SentRequestSuggestion($requestSuggestion));
+        Notification::locale(config('app.lang.default'));
+        Notification::send($requestSuggestion->supplierRequest->user, new \App\Notifications\SentRequestSuggestion($requestSuggestion));
     }
 
     public function updated(RequestSuggestion $requestSuggestion): void
