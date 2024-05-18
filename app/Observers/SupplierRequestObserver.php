@@ -11,6 +11,8 @@ class SupplierRequestObserver
 {
     public function created(SupplierRequest $supplierRequest): void
     {
+        $notification = Notification::locale(config('app.lang.default'));
+
         if($supplierRequest->related_suppliers == 1) {
 
             $users = User::where('id', '!=', \Auth::id())
@@ -20,7 +22,7 @@ class SupplierRequestObserver
                 ->whereIn('email', ['ramirorimoldi@gmail.com', 'andresf.rojasl@gmail.com'])
                 ->get();
 
-            Notification::send($users, new SentSupplierRequest($supplierRequest));
+            $notification->send($users, new SentSupplierRequest($supplierRequest));
         }
 
         if($supplierRequest->network_buyers == 1) {
@@ -32,8 +34,7 @@ class SupplierRequestObserver
                 ->whereIn('email', ['ramirorimoldi@gmail.com', 'andresf.rojasl@gmail.com'])
                 ->get();
 
-            Notification::locale(config('app.lang.default'));
-            Notification::send($users, new SentSupplierRequest($supplierRequest));
+            $notification->send($users, new SentSupplierRequest($supplierRequest));
         }
     }
 
