@@ -14,12 +14,10 @@ class BuyerSuggestionForm extends Form
     #[Rule('required')]
     public $company;
 
-    #[Rule('required')]
-    public $phone;
-
     #[Rule(['nullable', 'email'])]
     public $email;
 
+    public $phone;
     public $known;
     public $website;
     public $description;
