@@ -17,7 +17,6 @@ use Illuminate\Support\Facades\Hash;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Jetstream\HasProfilePhoto;
 use Laravel\Sanctum\HasApiTokens;
-use Ramsey\Collection\Collection;
 
 class User extends Authenticatable implements FilamentUser, MustVerifyEmail
 {
@@ -127,7 +126,9 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
 
     public function canAccessPanel(Panel $panel): bool
     {
-        return in_array($this->email, User::where('admin', true)->get()->pluck('email')->toArray());
+//        return str_ends_with($this->email, '@yourdomain.com') && $this->hasVerifiedEmail();
+        return in_array($this->email, ['ramirorimoldi@gmail.com', 'andresf.rojasl@gmail.com']);
+//        return in_array($this->email, User::where('admin', true)->get()->pluck('email')->toArray());
     }
 
     public function receivedSupplierRequests(): \Illuminate\Database\Eloquent\Collection
