@@ -36,13 +36,7 @@ test('when the state is static, do not change color on hover and not rate on cli
 
     // Users cannot rate a company
     \Pest\Livewire\livewire(\App\Livewire\CompanyRating::class, ['company' => $company, 'static' => true])
-        ->assertSet('static', true)
-        ->call('rate', 5);
-
-    $this->assertDatabaseMissing('reviews', [
-        'company_id' => $company->id,
-        'user_id' => $user->id,
-    ]);
+        ->assertSet('static', true);
 });
 
 test('widget big or small', function () {

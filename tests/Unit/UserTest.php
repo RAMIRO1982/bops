@@ -12,7 +12,7 @@ it('When a user can be deleted', function () {
     $user = User::factory()->create();
     $user->purchasingSegments()->attach(Segment::factory()->create()->id);
 
-    \App\Models\Rating::factory()->create([
+    \App\Models\Review::factory()->create([
         'user_id' => $user->id
     ]);
 
@@ -36,7 +36,7 @@ it('When a user can be deleted', function () {
         'user_id' => $user->id,
     ]);
 
-    $this->assertDatabaseMissing('ratings', [
+    $this->assertDatabaseMissing('reviews', [
         'user_id' => $user->id,
     ]);
 

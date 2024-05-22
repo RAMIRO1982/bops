@@ -98,11 +98,6 @@ class Company extends Model
         return $this->belongsToMany(Client::class);
     }
 
-    public function ratings(): HasMany
-    {
-        return $this->hasMany(Rating::class);
-    }
-
     public function companyRegistrationForms(): HasMany
     {
         return $this->hasMany(CompanyRegistrationForm::class)->orderBy('form');

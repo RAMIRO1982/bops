@@ -16,8 +16,7 @@
                                 <div class="flex flex-row">
                                     <span x-data="{}"
                                           x-on:click="$dispatch('show-reviews', { companyId: {{ $company->id }} })">
-                                        <livewire:company-rating :userRatings="$userRatings" :$company
-                                                                 :showUserRating="true" :static="false"/>
+                                        <livewire:company-rating :$company :showUserRating="true" :static="false"/>
                                     </span>
 
                                     @if(auth()->check() && !auth()->user()->leftReview($company->id))

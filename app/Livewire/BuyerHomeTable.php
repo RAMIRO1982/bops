@@ -6,7 +6,6 @@ use App\Models\Company;
 use App\Models\Coverage;
 use App\Models\Employee;
 use App\Models\Foundation;
-use App\Models\Rating;
 use App\Models\Sale;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -93,7 +92,7 @@ class BuyerHomeTable extends Component
 
     public function render()
     {
-        $suppliers = Company::with('ratings', 'segments.industry', 'locations.country', 'coverages.coverageable')
+        $suppliers = Company::with('segments.industry', 'locations.country', 'coverages.coverageable')
             ->where('confirmed', 1)
             ->when($this->companies, function ($query) {
                 $query->whereIn('id', $this->companies);
@@ -199,13 +198,6 @@ class BuyerHomeTable extends Component
                 fn($query) => $query->whereIn('activities.id', $this->activities)))
             ->paginate(5);
 
-        $userRatings = collect();
-        if(auth()->check()) {
-            $userRatings = Rating::whereIn('company_id', $suppliers->pluck('id'))
-                ->where('user_id', auth()->id())
-                ->get();
-        }
-
-        return view('livewire.buyer-home-table', compact('suppliers', 'userRatings'));
+        return view('livewire.buyer-home-table', compact('suppliers'));
     }
 }

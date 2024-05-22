@@ -2,7 +2,6 @@
 
 namespace App\Livewire;
 
-use App\Models\Rating;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -27,14 +26,6 @@ class CompanyRating extends Component
         $this->review = $review;
         $this->user = $user;
         $this->showUserRating = $showUserRating;
-    }
-
-    public function rate($rating): void
-    {
-        Rating::updateOrInsert(
-            ['company_id' => $this->company->id, 'user_id' => auth()->id()],
-            ['rating' => $rating]
-        );
     }
 
     #[On('refresh-rating')]

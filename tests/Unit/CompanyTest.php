@@ -66,7 +66,7 @@ it('a company can be deleted', function () {
     $company->challenges()->attach(\App\Models\Challenge::factory()->create());
     $company->products()->attach(\App\Models\Product::factory()->create());
     $company->clients()->attach(\App\Models\Client::factory()->create());
-    \App\Models\Rating::factory()->create([
+    \App\Models\Review::factory()->create([
         'company_id' => $company->id
     ]);
     \App\Models\User::factory()->create([
@@ -107,7 +107,7 @@ it('a company can be deleted', function () {
     $this->assertDatabaseMissing('client_company', [
         'company_id' => $company->id
     ]);
-    $this->assertDatabaseMissing('ratings', [
+    $this->assertDatabaseMissing('reviews', [
         'company_id' => $company->id
     ]);
 });

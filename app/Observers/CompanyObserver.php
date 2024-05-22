@@ -47,7 +47,7 @@ class CompanyObserver
         $company->products()->detach();
         $company->clients()->detach();
         $company->companyRegistrationForms()->each(fn ($form) => $form->delete());
-        $company->ratings()->each(fn ($rating) => $rating->delete());
+        $company->reviews()->each(fn ($rating) => $rating->delete());
         User::where('company_id', $company->id)->get()->each(fn ($user) => $user->delete());
     }
 

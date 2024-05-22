@@ -2,7 +2,7 @@
 
 namespace App\Observers;
 
-use App\Models\Rating;
+use App\Models\Review;
 use App\Models\User;
 
 class UserObserver
@@ -19,7 +19,7 @@ class UserObserver
     public function deleting(User $user): void
     {
         $user->purchasingSegments()->detach();
-        Rating::where('user_id', $user->id)->delete();
+        Review::where('user_id', $user->id)->delete();
         $user->supplierRequests->each->delete();
         $user->requestSuggestions->each->delete();
         $user->ownerCompanies()->each(fn($company) => $company->update(['user_id' => null]));
