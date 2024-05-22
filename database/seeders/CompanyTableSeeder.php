@@ -8,8 +8,6 @@ use App\Models\Challenge;
 use App\Models\City;
 use App\Models\Client;
 use App\Models\Company;
-use App\Models\Continent;
-use App\Models\Country;
 use App\Models\Coverage;
 use App\Models\Employee;
 use App\Models\Foundation;
@@ -18,8 +16,8 @@ use App\Models\Keyword;
 use App\Models\Need;
 use App\Models\Payment;
 use App\Models\Product;
-use App\Models\Rating;
 use App\Models\RequestSuggestion;
+use App\Models\Review;
 use App\Models\Sale;
 use App\Models\Segment;
 use App\Models\SupplierRequest;
@@ -35,12 +33,14 @@ class CompanyTableSeeder extends Seeder
     {
         $companies = Company::factory()
             ->count(8)
-            ->create();
+            ->create([
+                'confirmed' => true,
+            ]);
 
         $needs = Need::factory()->count(2)->create();
         $cities = City::factory()->count(2)->create();
 
-        $users = User::factory()->count(3)->create([
+        $users = User::factory()->count(10)->create([
             'company_id' => $companies[0]->id,
             'need_id' => $needs[0]->id,
             'city_id' => $cities[0]->id,
@@ -53,7 +53,7 @@ class CompanyTableSeeder extends Seeder
         $users[0]->update([
             'name' => 'Ramiro Rimoldi',
             'email' => 'ramirorimoldi@gmail.com',
-            'password' => bcrypt('password'),
+            'password' => 'password'
         ]);
 
         $supplierRequests = SupplierRequest::factory()->count(8)->create([
@@ -70,8 +70,7 @@ class CompanyTableSeeder extends Seeder
         $companies->each(function ($company, $i) use ($users, $cities, $supplierRequests) {
 
             $users->each(function ($user) use ($company) {
-                Rating::create([
-                    'rating' => rand(1, 5),
+                Review::factory()->create([
                     'user_id' => $user->id,
                     'company_id' => $company->id,
                 ]);

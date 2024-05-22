@@ -115,6 +115,11 @@ class Company extends Model
         });
     }
 
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class);
+    }
+
     public function scopeSearch($query, $name)
     {
         if (!empty($name)) {
@@ -127,20 +132,36 @@ class Company extends Model
     /**
      * @return float|int
      */
-    public function getRating(): int|float
+    public function getRating($type = 'general'): int|float
     {
-        $ratings = $this->ratings();
-
-        $totalCompanyRating = 0;
-        $ratings->each(function ($rating) use (&$totalCompanyRating) {
-            $totalCompanyRating += $rating->rating;
-        });
-
-        if ($ratings->count() > 0) {
-            return $totalCompanyRating / $ratings->count();
+        $reviews = $this->reviews;
+        if($reviews->count() === 0) {
+            return 0;
         }
 
-        return 0;
+        if ($type === 'product_service') {
+            return number_format($reviews->avg('product_service_rating'), 1, '.', '');
+        }
+
+        if ($type === 'punctuality') {
+            return number_format($reviews->avg('punctuality'), 1, '.', '');
+        }
+
+        if ($type === 'communication') {
+            return number_format($reviews->avg('communication'), 1, '.', '');
+        }
+
+        if ($type === 'value_for_money') {
+            return number_format($reviews->avg('value_for_money'), 1, '.', '');
+        }
+
+        if ($type === 'customer_support') {
+            return number_format($reviews->avg('customer_support'), 1, '.', '');
+        }
+
+        $rating = ($reviews->avg('product_service_rating') + $reviews->avg('punctuality') + $reviews->avg('communication') + $reviews->avg('value_for_money') + $reviews->avg('customer_support')) / 5;
+
+        return number_format($rating, 1, '.', '');
     }
 
     function setFoundationYearAttribute($value): void
@@ -184,5 +205,29 @@ class Company extends Model
             ->where('completed', false)
             ->whereIn('user_type', ['any', auth()->user()->need->type])
             ->first()?->form;
+    }
+
+    public function getCustomerSupportRating() {
+        return number_format($this->reviews()->avg('customer_support'), 1, '.', '');
+    }
+
+    public function getValueForMoneyRating()
+    {
+        return number_format($this->reviews()->avg('value_for_money'), 1, '.', '');
+    }
+
+    public function getCommunicationRating()
+    {
+        return number_format($this->reviews()->avg('communication'), 1, '.', '');
+    }
+
+    public function getPunctualityRating()
+    {
+        return number_format($this->reviews()->avg('punctuality'), 1, '.', '');
+    }
+
+    public function getProductServiceRating()
+    {
+        return number_format($this->reviews()->avg('product_service_rating'), 1, '.', '');
     }
 }

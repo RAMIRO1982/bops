@@ -85,3 +85,16 @@ test('When sellers are logged, they should see buttons to see request details an
         $this->get('/')
             ->assertSee(__('Apply'));
     });
+
+test('When a guest visit the homepage, should see the company rating', function () {
+    // Given a company
+    $company = \App\Models\Company::factory()->create([
+        'confirmed' => 1
+    ]);
+
+    // When a guest visit the homepage, should see the company rating
+    $this->get('/')
+        ->assertSee($company->getRating())
+        ->assertSee($company->reviews()->count())
+        ->assertSee(__('reviews'));
+});

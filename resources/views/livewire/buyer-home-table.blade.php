@@ -21,7 +21,8 @@
                             <a href="{{ route('company.show', $supplier) }}"
                                class="inline-flex items-center justify-center p-2 md:p-5 font-medium text-gray-500 rounded-lg bg-transparent hover:text-gray-900 hover:bg-gray-100 transition-colors duration-300">
                                 @if($supplier->logo)
-                                    <img src="{{ Storage::disk('s3')->url($supplier->logo)  }}" alt="logo" class="hidden lg:block h-8 me-1"/>
+                                    <img src="{{ Storage::disk('s3')->url($supplier->logo)  }}" alt="logo"
+                                         class="hidden lg:block h-8 me-1"/>
                                 @endif
                                 <span class="w-full">{{ $supplier->name }}</span>
                             </a>
@@ -53,8 +54,11 @@
                                 @endforeach
                             </ul>
                         </td>
-                        <td class="px-3 py-3">
-                            <livewire:company-rating :userRatings="$userRatings" :company="$supplier" wire:key="{{ $supplier->id }}"/>
+                        <td class="px-3 py-3" x-data="{}"
+                            x-on:click="$dispatch('show-reviews', { companyId: {{ $supplier->id }} })">
+                            <livewire:company-rating :company="$supplier" :rating="$supplier->getRating()"
+                                                     :reviews="$supplier->reviews()->count()" :static="true"
+                                                     :showUserRating="true" wire:key="{{ $supplier->id }}"/>
                         </td>
                     </tr>
                 @empty
@@ -63,14 +67,16 @@
                             <div class="uppercase">{{ __('No results found.') }}</div>
                             <div>
                                 @auth
-                                    <x-button type="button" class="bg-sky-500 hover:bg-sky-600 text-white mt-2 !tracking-normal !capitalize !text-sm"
+                                    <x-button type="button"
+                                              class="bg-sky-500 hover:bg-sky-600 text-white mt-2 !tracking-normal !capitalize !text-sm"
                                               x-data="{}" x-on:click="$dispatch('show-supplier-request-modal')">
                                         {{ __('Try to Request a supplier') }}
                                     </x-button>
                                 @else
                                     <x-not-logged-in-modal>
                                         <x-slot:button>
-                                            <x-button type="button" class="bg-sky-500 hover:bg-sky-600 text-white mt-2 !tracking-normal !capitalize !text-sm">
+                                            <x-button type="button"
+                                                      class="bg-sky-500 hover:bg-sky-600 text-white mt-2 !tracking-normal !capitalize !text-sm">
                                                 {{ __('Try to Request a supplier') }}
                                             </x-button>
                                         </x-slot:button>
@@ -83,14 +89,16 @@
                             <div class="uppercase">{{ __('No results found.') }}</div>
                             <div>
                                 @auth
-                                    <x-button type="button" class="bg-sky-500 hover:bg-sky-600 text-white mt-2 !tracking-normal !capitalize !text-sm"
+                                    <x-button type="button"
+                                              class="bg-sky-500 hover:bg-sky-600 text-white mt-2 !tracking-normal !capitalize !text-sm"
                                               x-data="{}" x-on:click="$dispatch('show-supplier-request-modal')">
                                         {{ __('Try to Request a supplier') }}
                                     </x-button>
                                 @else
                                     <x-not-logged-in-modal>
                                         <x-slot:button>
-                                            <x-button type="button" class="bg-sky-500 hover:bg-sky-600 text-white mt-2 !tracking-normal !capitalize !text-sm">
+                                            <x-button type="button"
+                                                      class="bg-sky-500 hover:bg-sky-600 text-white mt-2 !tracking-normal !capitalize !text-sm">
                                                 {{ __('Try to Request a supplier') }}
                                             </x-button>
                                         </x-slot:button>
@@ -101,6 +109,7 @@
                         </td>
                     </tr>
                 @endforelse
+                <livewire:company-reviews/>
                 </tbody>
             </table>
             <div class="px-6 py-5">

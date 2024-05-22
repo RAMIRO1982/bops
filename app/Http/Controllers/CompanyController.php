@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Company;
+use App\Models\Rating;
 use Butschster\Head\Facades\Meta;
 
 class CompanyController extends Controller
@@ -26,6 +27,13 @@ class CompanyController extends Controller
             ->limit(5)
             ->get();
 
-        return view('company.show', compact('company', 'similarCompanies'));
+        $userRatings = collect();
+        if(auth()->check()) {
+            $userRatings = Rating::whereIn('company_id', [$company->id])
+                ->where('user_id', auth()->id())
+                ->get();
+        }
+
+        return view('company.show', compact('company', 'similarCompanies', 'userRatings'));
     }
 }

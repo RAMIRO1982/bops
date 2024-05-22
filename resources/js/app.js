@@ -34,7 +34,7 @@ function restoreStar(element) {
         return;
     }
 
-    if (element.getAttribute('checked') === '1') {
+    if (element.getAttribute('checked') === 'true') {
         let starColor = (element.getAttribute('user-rating') === '1') ? '#38BDF8' : '#f7da47';
         element.setAttribute('fill', starColor);
         let borderColor = (element.getAttribute('user-rating') === '1') ? '#1095ce' : '#938d13';

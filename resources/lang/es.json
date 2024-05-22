@@ -250,6 +250,13 @@
     "View supplier request": "Ver solicitud de proveedor",
     "New response to your supplier request": "Nueva respuesta a tu solicitud de proveedor",
     "A user has suggested a supplier for your request. To see it, you can follow the following link:": "Un usuario te ha sugerido un proveedor en tu solicitud. Para verlo, puedes seguir el siguiente enlace:",
-    "View supplier suggestion": "Ver sugerencia de proveedor"
-
+    "View supplier suggestion": "Ver sugerencia de proveedor",
+    "Product/service compliance with requirements": "Conformidad del producto/servicio con los requisitos",
+    "On-time delivery": "Puntualidad en la entrega",
+    "Clear communication": "Comunicación clara",
+    "Value for money": "Relación calidad-precio",
+    "Customer support": "Atención al cliente",
+    "Product/service purchased": "Producto/servicio adquirido",
+    "Enter supplier rating": "Ingresar calificación de proveedor",
+    "Enter a rating!": "¡Ingresa una calificación!"
 }

@@ -2,23 +2,28 @@
 
 namespace App\Livewire;
 
-use App\Models\Company;
 use App\Models\Rating;
 use Livewire\Component;
 
 class CompanyRating extends Component
 {
-    public $userRating = null;
-    public $company;
+    public $company = null;
+    public $static = false;
+    public $widget = 'small';
+    public $type = 'general';
+    public $review = true;
+    public $user = null;
+    public $showUserRating = false;
 
-    public function mount(Company $company, $userRatings = null): void
+    public function mount($company = null, $static = false, $widget = 'small', $type = 'general', $review = true, $user = null, $showUserRating = false): void
     {
-        if(isset($userRatings)) {
-            $userRating = $userRatings->where('company_id', $company->id)->first();
-            $this->userRating = $userRating?->rating;
-        }
-
         $this->company = $company;
+        $this->static = $static;
+        $this->widget = $widget;
+        $this->type = $type;
+        $this->review = $review;
+        $this->user = $user;
+        $this->showUserRating = $showUserRating;
     }
 
     public function rate($rating): void
@@ -27,18 +32,28 @@ class CompanyRating extends Component
             ['company_id' => $this->company->id, 'user_id' => auth()->id()],
             ['rating' => $rating]
         );
-
-        $this->userRating = $rating;
     }
 
     public function render()
     {
-        $companyRating = $this->company->refresh()->getRating();
-        $stars = $this->userRating ?? $companyRating;
-        $starColor = isset($this->userRating) ? '#38BDF8' : '#f7da47';
-        $starBorderColor = isset($this->userRating) ? '#1095ce' : '#938d13';
+        $companyRating = 0;
+        $userRating = null;
 
-        return view('livewire.company-rating', compact('stars', 'starColor', 'starBorderColor', 'companyRating'));
+        if(isset($this->company)) {
+            if(isset($this->user)) {
+                $companyRating = $this->user->getRating($this->company->id);
+            } else {
+                $companyRating = $this->company->getRating($this->type);
+            }
+        }
+
+        if($this->showUserRating && auth()->check()) {
+            $userRating = auth()->user()->getRating($this->company->id, $this->type);
+        }
+
+        $stars = $userRating ?? $companyRating;
+
+        return view('livewire.company-rating', compact('stars', 'companyRating', 'userRating'));
     }
 
 }

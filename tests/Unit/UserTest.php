@@ -62,3 +62,20 @@ it('user can be administrators', function () {
     // Then the user can access to the admin panel
     expect($user->admin)->toBeTrue();
 });
+
+it('leftReview method returns if the user left a review to a company', function () {
+    // Given a user, a company and a review
+    $user = User::factory()->create();
+    $company = \App\Models\Company::factory()->create();
+
+    \App\Models\Review::factory()->create([
+        'user_id' => $user->id,
+        'company_id' => $company->id
+    ]);
+
+    // When we call getReview method
+    $userReview = $user->leftReview($company->id);
+
+    // Then it should return the review of the user
+    $this->assertTrue($userReview);
+});

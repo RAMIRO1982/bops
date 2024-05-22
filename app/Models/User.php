@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
@@ -171,7 +170,23 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
     public function password(): Attribute
     {
         return Attribute::make(
-            set: fn (string $value) => Hash::make($value),
+            set: fn(string $value) => Hash::make($value),
         );
+    }
+
+    public function leftReview($companyId): bool
+    {
+        return Review::where('company_id', $companyId)
+            ->where('user_id', $this->id)
+            ->exists();
+    }
+
+    public function getRating($companyId): float|null
+    {
+        $review = Review::where('company_id', $companyId)
+            ->where('user_id', $this->id)
+            ->first();
+
+        return $review?->getRating();
     }
 }
