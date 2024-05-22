@@ -20,7 +20,7 @@
 
                                         <x-full-star starColor='#f7da47' :$rating checked="true" :userRating="false"
                                                      starBorderColor='#938d13' @click="$refs.ratingInput.click()"
-                                                     active="true"/>
+                                                     active="true" class="cursor-pointer"/>
                                     </span>
                                 @else
                                     <span x-data="{}">
@@ -30,7 +30,7 @@
 
                                         <x-full-star starColor="none" :$rating checked="false" starBorderColor="#938d13"
                                                      :userRating="false" @click="$refs.ratingInput.click()"
-                                                     active="true"/>
+                                                     active="true" class="cursor-pointer"/>
                                     </span>
                                 @endif
                             @endfor
@@ -50,7 +50,7 @@
 
                                         <x-full-star starColor='#f7da47' :$rating checked="true" :userRating="false"
                                                      starBorderColor='#938d13' @click="$refs.ratingInput.click()"
-                                                     active="true"/>
+                                                     active="true" class="cursor-pointer"/>
                                     </span>
                                 @else
                                     <span x-data="{}">
@@ -60,7 +60,7 @@
 
                                         <x-full-star starColor="none" :$rating checked="false" starBorderColor="#938d13"
                                                      :userRating="false" @click="$refs.ratingInput.click()"
-                                                     active="true"/>
+                                                     active="true" class="cursor-pointer"/>
                                     </span>
                                 @endif
                             @endfor
@@ -80,7 +80,7 @@
 
                                         <x-full-star starColor='#f7da47' :$rating checked="true" :userRating="false"
                                                      starBorderColor='#938d13' @click="$refs.ratingInput.click()"
-                                                     active="true"/>
+                                                     active="true" class="cursor-pointer"/>
                                     </span>
                                 @else
                                     <span x-data="{}">
@@ -90,7 +90,7 @@
 
                                         <x-full-star starColor="none" :$rating checked="false" starBorderColor="#938d13"
                                                      :userRating="false" @click="$refs.ratingInput.click()"
-                                                     active="true"/>
+                                                     active="true" class="cursor-pointer"/>
                                     </span>
                                 @endif
                             @endfor
@@ -110,7 +110,7 @@
 
                                         <x-full-star starColor='#f7da47' :$rating checked="true" :userRating="false"
                                                      starBorderColor='#938d13' @click="$refs.ratingInput.click()"
-                                                     active="true"/>
+                                                     active="true" class="cursor-pointer"/>
                                     </span>
                                 @else
                                     <span x-data="{}">
@@ -120,7 +120,7 @@
 
                                         <x-full-star starColor="none" :$rating checked="false" starBorderColor="#938d13"
                                                      :userRating="false" @click="$refs.ratingInput.click()"
-                                                     active="true"/>
+                                                     active="true" class="cursor-pointer"/>
                                     </span>
                                 @endif
                             @endfor
