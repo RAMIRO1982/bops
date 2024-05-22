@@ -13,17 +13,23 @@
                                          src="{{ Storage::disk('s3')->url($company->logo)  }}"
                                          style="color: transparent;"/>
                                 @endif
-                                <div class="flex flex-row" x-data="{}"
-                                     x-on:click="$dispatch('show-reviews', { companyId: {{ $company->id }} })">
-                                    <livewire:company-rating :userRatings="$userRatings" :$company :showUserRating="true"/>
+                                <div class="flex flex-row">
+                                    <span x-data="{}"
+                                          x-on:click="$dispatch('show-reviews', { companyId: {{ $company->id }} })">
+                                        <livewire:company-rating :userRatings="$userRatings" :$company
+                                                                 :showUserRating="true" :static="false"/>
+                                    </span>
+
                                     @if(auth()->check() && !auth()->user()->leftReview($company->id))
-                                        <x-button type="button"
+                                        <x-button type="button" x-data="" x-on:click="$dispatch('rate-company', {companyId: {{ $company->id }} })"
+                                                  @refresh-rating.window="location.reload()"
                                                   class="bg-sky-500 hover:bg-sky-600 text-white !tracking-normal !normal-case !text-sm ml-4 !py-0 !px-2 h-8"
                                         >{{ __('Enter a rating!') }}</x-button>
                                     @endauth
                                 </div>
 
-                                <livewire:company-reviews :$company/>
+                                <livewire:company-reviews/>
+                                <livewire:rate-company/>
                             </div>
                         </div>
                         <div class="lg:order-first lg:row-span-2">

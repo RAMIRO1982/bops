@@ -57,7 +57,7 @@
                         <td class="px-3 py-3" x-data="{}"
                             x-on:click="$dispatch('show-reviews', { companyId: {{ $supplier->id }} })">
                             <livewire:company-rating :company="$supplier" :rating="$supplier->getRating()"
-                                                     :reviews="$supplier->reviews()->count()" :static="true"
+                                                     :reviews="$supplier->reviews()->count()" :static="false"
                                                      :showUserRating="true" wire:key="{{ $supplier->id }}"/>
                         </td>
                     </tr>
@@ -110,6 +110,7 @@
                     </tr>
                 @endforelse
                 <livewire:company-reviews/>
+                <livewire:rate-company/>
                 </tbody>
             </table>
             <div class="px-6 py-5">

@@ -1,15 +1,22 @@
 <div>
-    <x-dialog-modal wire:model.live="showModal" class="bg-cyan-100">
+    <x-dialog-modal wire:model.live="showModal" class="bg-cyan-100" maxWidth="3xl">
         <x-slot name="content">
             <div class="container">
 
                 <!-- RATINGS -->
-                <div class="flex justify-between space-x-16">
+                <div class="flex justify-between space-x-20">
 
                     <!-- OVERALL RATING -->
-                    <div>
+                    <div class="flex flex-col">
                         @if(isset($company))
-                            <livewire:company-rating :company="$company" :static="true" widget="big"/>
+                            <div class="flex justify-center">
+                                <livewire:company-rating :company="$company" :static="true" widget="big"/></div>
+                            @if(auth()->check() && !auth()->user()->leftReview($company->id))
+                                <div class="flex justify-center items-center mt-4">
+                                    <x-button type="button" x-data="" x-on:click="$dispatch('close-company-reviews-modal'); $dispatch('rate-company', {companyId: {{ $company->id }}})"
+                                              class="bg-sky-500 hover:bg-sky-600 text-white !tracking-normal !px-1.5">{{ __('Enter supplier rating') }}</x-button>
+                                </div>
+                            @endif
                         @endif
                     </div>
 
@@ -46,16 +53,12 @@
                                     <livewire:company-rating :$company :static="true" type="customer_support"/>
                                 </div>
                             </div>
-                            @if(auth()->check() && !auth()->user()->leftReview($company->id))
-                                <x-button type="button"
-                                          class="bg-sky-500 hover:bg-sky-600 text-white !tracking-normal">{{ __('Enter supplier rating') }}</x-button>
-                            @endauth
                         @endif
                     </div>
                 </div>
 
                 <!-- REVIEWS -->
-                <div class="reviews mt-4 max-h-45vh overflow-y-scroll  border-t-2 border-gray-500">
+                <div class="reviews mt-3 max-h-45vh overflow-y-scroll  border-t-2 border-gray-500">
                     @foreach($reviews as $review)
                         <div class="border-t border-gray-200 py-4" wire:key="$review->id">
                             <x-user-post-signature :post="$review" :email="false" :$company/>

@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use App\Models\Rating;
+use Livewire\Attributes\On;
 use Livewire\Component;
 
 class CompanyRating extends Component
@@ -14,6 +15,8 @@ class CompanyRating extends Component
     public $review = true;
     public $user = null;
     public $showUserRating = false;
+
+    protected $listeners = ['refreshCompanyReview' => '$refresh'];
 
     public function mount($company = null, $static = false, $widget = 'small', $type = 'general', $review = true, $user = null, $showUserRating = false): void
     {
@@ -32,6 +35,15 @@ class CompanyRating extends Component
             ['company_id' => $this->company->id, 'user_id' => auth()->id()],
             ['rating' => $rating]
         );
+    }
+
+    #[On('refresh-rating')]
+    public function refreshRating($companyId): void
+    {
+        if($this->company->id == $companyId) {
+            $this->dispatch('refreshCompanyReview')->self();
+        }
+
     }
 
     public function render()

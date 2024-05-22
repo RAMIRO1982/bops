@@ -20,17 +20,19 @@ window.restoreStars = function (e) {
 }
 
 function paintStar(element, color) {
-    if (element === null) {
+    if (element === null || element.getAttribute('active') === 'no') {
         return;
     }
     element.setAttribute('fill', color);
-    element.getElementsByTagName('path')[0].setAttribute('stroke', '#1095ce');
+    if(element.getElementsByTagName('path')[0] !== undefined) {
+        element.getElementsByTagName('path')[0].setAttribute('stroke', '#1095ce');
+    }
 
     paintStar(element.previousElementSibling, color);
 }
 
 function restoreStar(element) {
-    if (element === null) {
+    if (element === null || element.getAttribute('active') === 'no') {
         return;
     }
 
@@ -38,10 +40,14 @@ function restoreStar(element) {
         let starColor = (element.getAttribute('user-rating') === '1') ? '#38BDF8' : '#f7da47';
         element.setAttribute('fill', starColor);
         let borderColor = (element.getAttribute('user-rating') === '1') ? '#1095ce' : '#938d13';
-        element.getElementsByTagName('path')[0].setAttribute('stroke', borderColor);
+        if(element.getElementsByTagName('path')[0] !== undefined) {
+            element.getElementsByTagName('path')[0].setAttribute('stroke', borderColor);
+        }
     } else {
         element.setAttribute('fill', 'none');
-        element.getElementsByTagName('path')[0].setAttribute('stroke', '#938d13');
+        if(element.getElementsByTagName('path')[0] !== undefined) {
+            element.getElementsByTagName('path')[0].setAttribute('stroke', '#938d13');
+        }
     }
 
     restoreStar(element.previousElementSibling);

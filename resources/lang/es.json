@@ -258,5 +258,11 @@
     "Customer support": "Atención al cliente",
     "Product/service purchased": "Producto/servicio adquirido",
     "Enter supplier rating": "Ingresar calificación de proveedor",
-    "Enter a rating!": "¡Ingresa una calificación!"
+    "Enter a rating!": "¡Ingresa una calificación!",
+    "Rate the supplier": "Calificar al proveedor",
+    "What product or service did you purchase from the company?": "¿Qué producto o servicio adquiriste de la empresa?",
+    "Enter a review of the company": "Ingresa una reseña de la empresa",
+    "Submit rating": "Enviar calificación",
+    "The product/service description is required": "La descripción del producto/servicio es requerida",
+    "Company rated successfully": "Empresa calificada exitosamente"
 }

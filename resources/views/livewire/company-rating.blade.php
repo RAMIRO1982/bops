@@ -1,4 +1,4 @@
-<div @class(['flex flex-row-reverse', 'cursor-pointer' => $static])>
+<div @class(['flex flex-row-reverse', 'cursor-default' => $static, 'cursor-pointer' => !$static])>
     <div class="flex flex-col">
         <div @class(['flex', 'flex-row' => $widget === 'small', 'flex-col' => $widget === 'big' ])>
             @if($companyRating > 0)
@@ -21,7 +21,7 @@
                                      :userRating="isset($userRating)"/>
                     @else
                         <x-full-star starColor="none" :$rating checked="false" starBorderColor="#938d13"
-                                     :userRating="isset($userRating)" />
+                                     :userRating="isset($userRating)"/>
                     @endif
                 @endfor
             </div>

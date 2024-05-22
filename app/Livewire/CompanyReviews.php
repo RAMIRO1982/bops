@@ -25,6 +25,12 @@ class CompanyReviews extends Component
         $this->perPage = 4;
     }
 
+    #[On('close-company-reviews-modal')]
+    public function closeModal(): void
+    {
+        $this->showModal = false;
+    }
+
     public function render()
     {
         $company = null;
@@ -33,6 +39,7 @@ class CompanyReviews extends Component
             $company = Company::find($this->companyId);
             $reviews = Review::with('user')
                 ->where('company_id', $this->companyId)
+                ->orderBy('created_at', 'desc')
                 ->cursorPaginate($this->perPage);
         }
 
