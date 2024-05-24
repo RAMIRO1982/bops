@@ -98,3 +98,18 @@ test('When a guest visit the homepage, should see the company rating', function 
         ->assertSee($company->reviews()->count())
         ->assertSee(__('reviews'));
 });
+
+test('users can see the messages icon', function () {
+
+    $this->get('/')
+        ->assertDontSee(__('Messages'));
+
+    // Given we have a logged user
+    $user = \App\Models\User::factory()->create();
+
+    $this->actingAs($user);
+
+    // When the user visit the homepage
+    $this->get('/')
+        ->assertSee(__('Messages'));
+});

@@ -79,3 +79,17 @@ it('leftReview method returns if the user left a review to a company', function 
     // Then it should return the review of the user
     $this->assertTrue($userReview);
 });
+
+test('unreadMessages method should return the user unread messages', function () {
+    // Given a user with unread messages
+    $user = User::factory()->create();
+    \App\Models\Message::factory()->count(3)->create([
+        'user_id' => $user->id
+    ]);
+
+    // When we call the unreadMessages method
+    $unreadMessages = $user->unreadMessages()->count();
+
+    // Then it should return the number of unread messages
+    $this->assertEquals(3, $unreadMessages);
+});

@@ -189,4 +189,9 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
 
         return $review?->getRating();
     }
+
+    public function unreadMessages(): HasMany
+    {
+        return $this->hasMany(Message::class)->whereNull('read_at');
+    }
 }
