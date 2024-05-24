@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 36 36"
      fill="{{ $starColor }}" checked="{{ $checked }}" user-rating="{{ $userRating }}"
-     {{ $attributes->class(['w-5 h-5']) }}
-     preserveAspectRatio="xMidYMid meet" x-data="{}" x-on:mouseenter="hoverStars"
+     {{ $attributes->class(['w-5 h-5']) }} preserveAspectRatio="xMidYMid meet" x-data="{}" x-on:mouseenter="hoverStars"
      x-on:mouseleave="restoreStars"  active="{{ $active ?? 'no' }}"
 >
     <path class=" clr-i-solid clr-i-solid-path-1"

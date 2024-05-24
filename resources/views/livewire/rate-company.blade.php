@@ -7,152 +7,113 @@
 
                 <!-- RATINGS -->
                 <div class="flex flex-col mx-24 space-y-4">
+
+                    <!-- Product/service compliance with requirements -->
                     <div class="flex justify-between gap-10">
                         <div class="text-base font-bold">{{ __('Product/service compliance with requirements') }}</div>
-                        <div class="flex flex-row items-center">
-                            <div class="mr-1">{{ $form->product_service_rating }}</div>
+                        <div class="flex flex-row items-center font-bold" x-data="{ product_service_rating: 0 }">
+                            <div class="mr-1" x-text="product_service_rating"></div>
                             @for($rating = 0; $rating < 5; $rating++)
-                                @if(($form->product_service_rating - $rating) >= 1)
-                                    <span x-data="{}">
-                                        <input wire:model.live="form.product_service_rating" type="radio"
-                                               x-ref="ratingInput" name="product_service_rating" class="hidden"
-                                               value="{{ $rating + 1 }}"/>
-
-                                        <x-full-star starColor='#f7da47' :$rating checked="true" :userRating="false"
-                                                     starBorderColor='#938d13' @click="$refs.ratingInput.click()"
-                                                     active="true" class="cursor-pointer"/>
-                                    </span>
-                                @else
-                                    <span x-data="{}">
-                                        <input wire:model.live="form.product_service_rating" type="radio"
-                                               x-ref="ratingInput" name="product_service_rating" class="hidden"
-                                               value="{{ $rating + 1 }}"/>
-
-                                        <x-full-star starColor="none" :$rating checked="false" starBorderColor="#938d13"
-                                                     :userRating="false" @click="$refs.ratingInput.click()"
-                                                     active="true" class="cursor-pointer"/>
-                                    </span>
-                                @endif
+                                @php
+                                    $starColor = ($form->product_service_rating - $rating) >= 1 ? '#f7da47' : 'none';
+                                    $checked = ($form->product_service_rating - $rating) >= 1 ? 'true' : 'false';
+                                @endphp
+                                <span x-on:click="product_service_rating = {{ $rating + 1 }}" x-data="{}">
+                                    <input wire:model.live="form.product_service_rating" type="radio"
+                                           x-ref="ratingInput" name="product_service_rating" class="hidden"
+                                           value="{{ $rating + 1 }}"/>
+                                    <x-full-star :$starColor :$rating :$checked :userRating="false" :active="true"
+                                                 starBorderColor='#938d13' @click="$refs.ratingInput.click()"
+                                                 class="cursor-pointer"/>
+                                </span>
                             @endfor
                         </div>
                     </div>
 
+                    <!-- On-time delivery -->
                     <div class="flex justify-between">
                         <div class="text-base font-bold">{{ __('On-time delivery') }}</div>
-                        <div class="flex flex-row items-center">
-                            <div class="mr-1">{{ $form->punctuality }}</div>
+                        <div class="flex flex-row items-center font-bold" x-data="{ punctuality: 0 }">
+                            <div class="mr-1" x-text="punctuality"></div>
                             @for($rating = 0; $rating < 5; $rating++)
-                                @if(($form->punctuality - $rating) >= 1)
-                                    <span x-data="{}">
-                                        <input wire:model.live="form.punctuality" type="radio"
-                                               x-ref="ratingInput" name="punctuality" class="hidden"
-                                               value="{{ $rating + 1 }}"/>
-
-                                        <x-full-star starColor='#f7da47' :$rating checked="true" :userRating="false"
-                                                     starBorderColor='#938d13' @click="$refs.ratingInput.click()"
-                                                     active="true" class="cursor-pointer"/>
-                                    </span>
-                                @else
-                                    <span x-data="{}">
-                                        <input wire:model.live="form.punctuality" type="radio"
-                                               x-ref="ratingInput" name="punctuality" class="hidden"
-                                               value="{{ $rating + 1 }}"/>
-
-                                        <x-full-star starColor="none" :$rating checked="false" starBorderColor="#938d13"
-                                                     :userRating="false" @click="$refs.ratingInput.click()"
-                                                     active="true" class="cursor-pointer"/>
-                                    </span>
-                                @endif
+                                @php
+                                    $starColor = ($form->punctuality - $rating) >= 1 ? '#f7da47' : 'none';
+                                    $checked = ($form->punctuality - $rating) >= 1 ? 'true' : 'false';
+                                @endphp
+                                <span x-on:click="punctuality = {{ $rating + 1 }}" x-data="{}">
+                                    <input wire:model.live="form.punctuality" type="radio"
+                                           x-ref="ratingInput" name="punctuality" class="hidden"
+                                           value="{{ $rating + 1 }}"/>
+                                    <x-full-star :$starColor :$rating :$checked :userRating="false" :active="true"
+                                                 starBorderColor='#938d13' @click="$refs.ratingInput.click()"
+                                                 class="cursor-pointer"/>
+                                </span>
                             @endfor
                         </div>
                     </div>
 
+                    <!-- Clear communication -->
                     <div class="flex justify-between">
                         <div class="text-base font-bold">{{ __('Clear communication') }}</div>
-                        <div class="flex flex-row items-center">
-                            <div class="mr-1">{{ $form->communication }}</div>
+                        <div class="flex flex-row items-center font-bold" x-data="{ communication: 0 }">
+                            <div class="mr-1" x-text="communication"></div>
                             @for($rating = 0; $rating < 5; $rating++)
-                                @if(($form->communication - $rating) >= 1)
-                                    <span x-data="{}">
-                                        <input wire:model.live="form.communication" type="radio"
-                                               x-ref="ratingInput" name="communication" class="hidden"
-                                               value="{{ $rating + 1 }}"/>
-
-                                        <x-full-star starColor='#f7da47' :$rating checked="true" :userRating="false"
-                                                     starBorderColor='#938d13' @click="$refs.ratingInput.click()"
-                                                     active="true" class="cursor-pointer"/>
-                                    </span>
-                                @else
-                                    <span x-data="{}">
-                                        <input wire:model.live="form.communication" type="radio"
-                                               x-ref="ratingInput" name="communication" class="hidden"
-                                               value="{{ $rating + 1 }}"/>
-
-                                        <x-full-star starColor="none" :$rating checked="false" starBorderColor="#938d13"
-                                                     :userRating="false" @click="$refs.ratingInput.click()"
-                                                     active="true" class="cursor-pointer"/>
-                                    </span>
-                                @endif
+                                @php
+                                    $starColor = ($form->communication - $rating) >= 1 ? '#f7da47' : 'none';
+                                    $checked = ($form->communication - $rating) >= 1 ? 'true' : 'false';
+                                @endphp
+                                <span x-on:click="communication = {{ $rating + 1 }}" x-data="{}">
+                                    <input wire:model.live="form.communication" type="radio"
+                                           x-ref="ratingInput" name="communication" class="hidden"
+                                           value="{{ $rating + 1 }}"/>
+                                    <x-full-star :$starColor :$rating :$checked :userRating="false" :active="true"
+                                                 starBorderColor='#938d13' @click="$refs.ratingInput.click()"
+                                                 class="cursor-pointer"/>
+                                </span>
                             @endfor
                         </div>
                     </div>
 
+                    <!-- Value for money -->
                     <div class="flex justify-between space-x-12">
                         <div class="text-base font-bold">{{ __('Value for money') }}</div>
-                        <div class="flex flex-row items-center">
-                            <div class="mr-1">{{ $form->value_for_money }}</div>
+                        <div class="flex flex-row items-center font-bold" x-data="{ value_for_money: 0 }">
+                            <div class="mr-1" x-text="value_for_money"></div>
                             @for($rating = 0; $rating < 5; $rating++)
-                                @if(($form->value_for_money - $rating) >= 1)
-                                    <span x-data="{}">
-                                        <input wire:model.live="form.value_for_money" type="radio"
-                                               x-ref="ratingInput" name="value_for_money" class="hidden"
-                                               value="{{ $rating + 1 }}"/>
-
-                                        <x-full-star starColor='#f7da47' :$rating checked="true" :userRating="false"
-                                                     starBorderColor='#938d13' @click="$refs.ratingInput.click()"
-                                                     active="true" class="cursor-pointer"/>
-                                    </span>
-                                @else
-                                    <span x-data="{}">
-                                        <input wire:model.live="form.value_for_money" type="radio"
-                                               x-ref="ratingInput" name="value_for_money" class="hidden"
-                                               value="{{ $rating + 1 }}"/>
-
-                                        <x-full-star starColor="none" :$rating checked="false" starBorderColor="#938d13"
-                                                     :userRating="false" @click="$refs.ratingInput.click()"
-                                                     active="true" class="cursor-pointer"/>
-                                    </span>
-                                @endif
+                                @php
+                                    $starColor = ($form->value_for_money - $rating) >= 1 ? '#f7da47' : 'none';
+                                    $checked = ($form->value_for_money - $rating) >= 1 ? 'true' : 'false';
+                                @endphp
+                                <span x-on:click="value_for_money = {{ $rating + 1 }}" x-data="{}">
+                                    <input wire:model.live="form.value_for_money" type="radio"
+                                           x-ref="ratingInput" name="value_for_money" class="hidden"
+                                           value="{{ $rating + 1 }}"/>
+                                    <x-full-star :$starColor :$rating :$checked :userRating="false" :active="true"
+                                                 starBorderColor='#938d13' @click="$refs.ratingInput.click()"
+                                                 class="cursor-pointer"/>
+                                </span>
                             @endfor
                         </div>
                     </div>
 
+                    <!-- Customer support -->
                     <div class="flex justify-between space-x-12">
                         <div class="text-base font-bold">{{ __('Customer support') }}</div>
-                        <div class="flex flex-row items-center">
-                            <div class="mr-1">{{ $form->customer_support }}</div>
+                        <div class="flex flex-row items-center font-bold" x-data="{ customer_support: 0 }">
+                            <div class="mr-1" x-text="customer_support"></div>
                             @for($rating = 0; $rating < 5; $rating++)
-                                @if(($form->customer_support - $rating) >= 1)
-                                    <span x-data="{}">
-                                        <input wire:model.live="form.customer_support" type="radio"
-                                               x-ref="ratingInput" name="customer_support" class="hidden"
-                                               value="{{ $rating + 1 }}"/>
-
-                                        <x-full-star starColor='#f7da47' :$rating checked="true" :userRating="false"
-                                                     starBorderColor='#938d13' @click="$refs.ratingInput.click()"
-                                                     active="true"/>
-                                    </span>
-                                @else
-                                    <span x-data="{}">
-                                        <input wire:model.live="form.customer_support" type="radio"
-                                               x-ref="ratingInput" name="customer_support" class="hidden"
-                                               value="{{ $rating + 1 }}"/>
-
-                                        <x-full-star starColor="none" :$rating checked="false" starBorderColor="#938d13"
-                                                     :userRating="false" @click="$refs.ratingInput.click()"
-                                                     active="true"/>
-                                    </span>
-                                @endif
+                                @php
+                                    $starColor = ($form->customer_support - $rating) >= 1 ? '#f7da47' : 'none';
+                                    $checked = ($form->customer_support - $rating) >= 1 ? 'true' : 'false';
+                                @endphp
+                                <span x-on:click="customer_support = {{ $rating + 1 }}" x-data="{}">
+                                    <input wire:model.live="form.customer_support" type="radio"
+                                           x-ref="ratingInput" name="customer_support" class="hidden"
+                                           value="{{ $rating + 1 }}"/>
+                                    <x-full-star :$starColor :$rating :$checked :userRating="false" :active="true"
+                                                 starBorderColor='#938d13' @click="$refs.ratingInput.click()"
+                                                 class="cursor-pointer"/>
+                                </span>
                             @endfor
                         </div>
                     </div>
