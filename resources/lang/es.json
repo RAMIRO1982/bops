@@ -264,5 +264,9 @@
     "Enter a review of the company": "Ingresa una reseña de la empresa",
     "Submit rating": "Enviar calificación",
     "The product/service description is required": "La descripción del producto/servicio es requerida",
-    "Company rated successfully": "Empresa calificada exitosamente"
+    "Company rated successfully": "Empresa calificada exitosamente",
+    "Send message to whoever recommended": "Enviar mensaje a quien recomendó",
+    "Select a chat to start talking": "Selecciona un chat para empezar a hablar",
+    "Received messages": "Mensajes recibidos",
+    "Contact": "Contactar"
 }

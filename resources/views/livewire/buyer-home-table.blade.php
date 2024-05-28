@@ -18,14 +18,21 @@
                 @forelse($suppliers as $i => $supplier)
                     <tr class="border-b {{ $i % 2 ? 'bg-white ' : 'bg-gray-50' }}" wire:key="{{ $supplier->id }}">
                         <td class="px-1 py-1 md:px-6 md:py-4 mr-5 font-medium text-gray-900 whitespace-nowrap capitalize">
-                            <a href="{{ route('company.show', $supplier) }}"
-                               class="inline-flex items-center justify-center p-2 md:p-5 font-medium text-gray-500 rounded-lg bg-transparent hover:text-gray-900 hover:bg-gray-100 transition-colors duration-300">
-                                @if($supplier->logo)
-                                    <img src="{{ Storage::disk('s3')->url($supplier->logo)  }}" alt="logo"
-                                         class="hidden lg:block h-8 me-1"/>
+                            <div class="flex flex-col justify-center items-center">
+                                <a href="{{ route('company.show', $supplier) }}"
+                                   class="inline-flex items-center justify-center px-4 py-2 font-medium text-gray-500 rounded-lg bg-transparent hover:text-gray-900 hover:bg-gray-100 transition-colors duration-300">
+                                    @if($supplier->logo)
+                                        <img src="{{ Storage::disk('s3')->url($supplier->logo)  }}" alt="logo"
+                                             class="hidden lg:block h-8 me-1"/>
+                                    @endif
+                                    <span class="w-full w-fit overflow-x-clip">{{ $supplier->name }}</span>
+                                </a>
+                                @if(isset($supplier->user_id))
+                                    <x-button class="mt-1.5">
+                                        <a href="{{ route('chat.open', [$supplier->user_id]) }}">{{ __('Contact') }}</a>
+                                    </x-button>
                                 @endif
-                                <span class="w-full">{{ $supplier->name }}</span>
-                            </a>
+                            </div>
                         </td>
                         <td class="hidden lg:table-cell px-6 py-4 ml-6 overflow-auto">{!! $supplier->description !!}</td>
                         <td class="hidden md:table-cell px-6 py-4 text-left">

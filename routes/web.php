@@ -36,4 +36,10 @@ Route::middleware([
     Route::get('seller-opportunities', SellerOpportunityController::class)
         ->name('seller-opportunities.index')
         ->middleware('seller');
+
+    Route::get('chat',  [\App\Http\Controllers\ChatController::class, 'index'])
+        ->name('chat.index');
+
+    Route::get('chat/open/{user}', [\App\Http\Controllers\ChatController::class, 'open'])
+        ->name('chat.open');
 });

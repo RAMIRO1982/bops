@@ -357,3 +357,26 @@ it('see the company that has the activities selected', function () {
         ->assertSee($fakeBops->name)
         ->assertDontSee($fakeCompany2->name);
 });
+
+test('under each company, should appear a contact button', function () {
+    // Given 3 companies and a logged buyer
+    $company = \App\Models\Company::factory()->create([
+        'confirmed' => 1,
+        'user_id' => \App\Models\User::factory()->create()->id
+    ]);
+
+    $needs = \App\Models\Need::factory()->create([
+        'type' => 'buyer'
+    ]);
+
+    $buyer = \App\Models\User::factory()->create([
+        'need_id' => $needs->id
+    ]);
+
+    \Pest\Laravel\actingAs($buyer);
+
+    // When the buyer visit the home page, should see a contact button under each company
+    livewire(BuyerHomeTable::class)
+        ->assertSee(__('Contact'))
+        ->assertSee(route('chat.open', [$company->user_id]));
+});
