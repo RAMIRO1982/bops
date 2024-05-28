@@ -1,7 +1,7 @@
 <div>
-    <button class="flex flex-col justify-center items-center mt-5 md:mt-0 px-3 py-0.5 bg-blue-500 hover:bg-blue-600 text-white rounded" wire:poll.visible x-data="{}"
-            wire:click="showMessages">
-        <div class="inline-block relative mr-1">
+    <a class="flex flex-col justify-center items-center mt-5 md:mt-0 px-3 py-0.5 bg-blue-500 hover:bg-blue-600 text-white rounded"
+       href="{{ route('chat.index') }}">
+        <div class="inline-block relative mr-1" wire:poll.visible>
             <svg xmlns="http://www.w3.org/2000/svg" class="h-6" viewBox="0 0 24 24" fill="none">
                 <path d="M8 10H8.01" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 <path d="M12 10H12.01" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -11,10 +11,10 @@
             @if($unreadMessages > 0)
                 <span class="absolute top-0 -right-3.5 block h-4 w-4 rounded-full ring-2 ring-red-500 bg-red-600">
                 <span
-                    class="text-white text-xs absolute font-bold ml-[-8px] text-center w-4">{{ ($unreadMessages > 99) ? 99 : $unreadMessages }}</span>
+                    class="text-white text-xs absolute font-bold ml-[-1px] text-center w-4">{{ ($unreadMessages > 99) ? 99 : $unreadMessages }}</span>
             </span>
             @endif
         </div>
         <div class="-mt-1 text-xs font-bold">{{ __('Messages') }}</div>
-    </button>
+    </a>
 </div>

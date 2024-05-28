@@ -10,11 +10,7 @@ class MessageNotification extends Component
 
     public function showMessages(): void
     {
-        $this->dispatch('show-messages')->to(ShowMessages::class);
-
-        if (\Auth::check()) {
-            \Auth::user()->unreadMessages()->update(['read_at' => now()]);
-        }
+        $this->redirect(route('chat.index'));
     }
 
     public function render()
