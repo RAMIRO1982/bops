@@ -61,3 +61,17 @@ it('buyers can ask for help if they do not found suppliers', function () {
         ->call('askForHelp')
         ->assertSee(__('One of our advisors will contact you shortly to provide you with support'));
 });
+
+test('user should see "Send message to whoever recommended" button under the user who recommended', function () {
+    $supplierRequest = \App\Models\SupplierRequest::factory()->create();
+
+    $suggestion = \App\Models\RequestSuggestion::factory()->create([
+        'supplier_request_id' => $supplierRequest->id
+    ]);
+
+    \Pest\Laravel\actingAs($supplierRequest->user);
+    \Pest\Livewire\livewire(\App\Livewire\SupplierRequestSuggestions::class, ['supplierRequest' => $supplierRequest])
+        ->set('showModal', true)
+        ->assertSee(__('Send message to whoever recommended'))
+        ->assertSee(route('chat.open', [$suggestion->user_id]));
+});
