@@ -392,6 +392,11 @@
                                     </li>
                                 @endif
                             </ul>
+                            @if(auth()->check() && isset($company->user_id))
+                                <x-button class="mt-4">
+                                    <a href="{{ route('chat.open', [$company->user_id]) }}">{{ __('Contact') }}</a>
+                                </x-button>
+                            @endif
                             @if(count($similarCompanies) > 0)
                                 <div class="mt-10 flex border border-gray-400 rounded p-2 grid grid-cols-1">
                                     <div class="mb-1 text-gray-500 text-lg font-semibold text-center">{{ __('Similar companies') }}

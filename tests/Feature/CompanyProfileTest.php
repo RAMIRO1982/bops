@@ -26,3 +26,22 @@ test('When a guest visit the company profile, should see the company rating', fu
         ->assertSee($company->reviews()->count())
         ->assertSee(__('reviews'));
 });
+
+test('only logged user, should see a contact button', function () {
+    // Given a companies
+    $company = \App\Models\Company::factory()->create([
+        'confirmed' => 1,
+        'user_id' => \App\Models\User::factory()->create()->id
+    ]);
+
+    // When a guest visit the company profile, should not see the contact button
+    $this->get(route('company.show', $company))
+        ->assertDontSee(route('chat.open', [$company->user_id]));
+
+    // When a user visit the company profile, should see a contact button
+    $user = \App\Models\User::factory()->create();
+
+    $this->actingAs($user)
+        ->get(route('company.show', $company))
+        ->assertSee(route('chat.open', [$company->user_id]));
+});
