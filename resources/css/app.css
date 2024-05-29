@@ -45,3 +45,17 @@ input[data-te-select-input-filter-ref], input[data-te-select-input-filter-ref]:h
 *::selection {
     background-color: #38BDF8 !important;
 }
+
+.page-with-footer-height {
+    height: calc(100vh - 85px - 81px);
+}
+
+.chat-list {
+    height: calc(100vh - 279px);
+    overflow-y: auto;
+}
+
+.chat-messages {
+    height: calc(100vh - 303px);
+    overflow-y: auto;
+}

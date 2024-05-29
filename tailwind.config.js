@@ -18,9 +18,6 @@ export default {
         extend: {
             fontFamily: {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
-            },
-            maxHeight: {
-                '45vh': '45vh',
             }
         },
     },
