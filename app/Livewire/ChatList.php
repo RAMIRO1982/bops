@@ -9,7 +9,7 @@ class ChatList extends Component
 {
     public function selectChat($chatId): void
     {
-        $this->dispatch('chat-selected', $chatId)->to(\App\Livewire\Chat::class);
+        $this->dispatch('chat-selected', $chatId)->to(\App\Livewire\ChatBox::class);
     }
 
     public function render()

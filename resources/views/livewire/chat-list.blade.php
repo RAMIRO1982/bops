@@ -1,32 +1,38 @@
 <div>
     <div class="chat-list overflow-y-scroll">
         @foreach ($chats as $chat)
-            <div class="flex items-center w-full hover:bg-gray-50 cursor-pointer" wire:click="selectChat({{ $chat->id }})">
-                <div class="p-3">
-                    <img src="{{ $chat->getRecipient()->profile_photo_url }}" alt=""
-                         class="rounded-full w-10 border border-[#7F9CF5]">
-                </div>
-                <div class="flex justify-between w-[80%]">
-                    <div class="flex flex-col">
-                        <h3 class="text-md text-gray-700 font-sans font-normal">{{ $chat->getRecipient()->name }}</h3>
+            <div class="flex justify-start hover:bg-gray-50 cursor-pointer w-full"
+                 wire:click="selectChat({{ $chat->id }})">
+                <img src="{{ $chat->getRecipient()->profile_photo_url }}" alt=""
+                     class="ml-4 mr-2 mt-4 rounded-full w-10 h-10 border border-[#7F9CF5]">
+                <div class="flex justify-start border-b border-gray-200 w-full py-2">
+                    <div class="flex flex-col w-full" wire:poll.visible>
+                        <div class="flex justify-between items-center w-full mt-1">
+                            <h3 class="text-md text-gray-700 font-sans font-normal">{{ $chat->getRecipient()->name }}</h3>
+                            @if($chat->messages->last())
+                                <p class="text-xs font-sans text-gray-500 font-light mr-2">{{ $chat->messages->last()->created_at->diffForHumans() }}</p>
+                            @endif
+                        </div>
                         @if($chat->messages->last())
-                            <p class="text-md text-gray-500 font-sans font-normal flex items-center">
-                                <svg viewBox="0 0 18 18" width="18" height="18" class="">
-                                    <path fill="#7BCCEE"
-                                          d="m17.394 5.035-.57-.444a.434.434 0 0 0-.609.076l-6.39 8.198a.38.38 0 0 1-.577.039l-.427-.388a.381.381 0 0 0-.578.038l-.451.576a.497.497 0 0 0 .043.645l1.575 1.51a.38.38 0 0 0 .577-.039l7.483-9.602a.436.436 0 0 0-.076-.609zm-4.892 0-.57-.444a.434.434 0 0 0-.609.076l-6.39 8.198a.38.38 0 0 1-.577.039l-2.614-2.556a.435.435 0 0 0-.614.007l-.505.516a.435.435 0 0 0 .007.614l3.887 3.8a.38.38 0 0 0 .577-.039l7.483-9.602a.435.435 0 0 0-.075-.609z"></path>
-                                </svg>
-                                <span class="inline-block">{{ Str::substr($chat->messages->last()->message, 0, 20).'...' }}</span>
-                            </p>
+                            <div class="flex flex-row justify-start w-full text-md text-gray-500 font-sans font-normal">
+                                <div class="w-6 mt-1">
+                                    @if(isset($chat->messages->last()->read_at))
+                                        <svg viewBox="0 0 18 18" class="w-5 h-5">
+                                            <path fill="#7BCCEE"
+                                                  d="m17.394 5.035-.57-.444a.434.434 0 0 0-.609.076l-6.39 8.198a.38.38 0 0 1-.577.039l-.427-.388a.381.381 0 0 0-.578.038l-.451.576a.497.497 0 0 0 .043.645l1.575 1.51a.38.38 0 0 0 .577-.039l7.483-9.602a.436.436 0 0 0-.076-.609zm-4.892 0-.57-.444a.434.434 0 0 0-.609.076l-6.39 8.198a.38.38 0 0 1-.577.039l-2.614-2.556a.435.435 0 0 0-.614.007l-.505.516a.435.435 0 0 0 .007.614l3.887 3.8a.38.38 0 0 0 .577-.039l7.483-9.602a.435.435 0 0 0-.075-.609z"></path>
+                                        </svg>
+                                    @else
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+                                            <path d="M4 12.6111L8.92308 17.5L20 6.5" class="stroke-2" stroke="#8696A0" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    @endif
+                                </div>
+                                <div class="w-full mr-3">{{ $chat->messages->last()->message }}</div>
+                            </div>
                         @endif
                     </div>
-                    @if($chat->messages->last())
-                        <div class="last-chat">
-                            <p class="text-xs font-sans text-gray-500 font-light">{{ $chat->messages->last()->created_at->diffForHumans() }}</p>
-                        </div>
-                    @endif
                 </div>
             </div>
-            <hr class="w-[85%] float-right">
         @endforeach
     </div>
 </div>
