@@ -2,14 +2,15 @@
 
 namespace Database\Factories;
 
-use App\Models\Message;
+use App\Models\Chat;
+use App\Models\ChatMessage;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Carbon;
 
-class MessageFactory extends Factory
+class ChatMessageFactory extends Factory
 {
-    protected $model = Message::class;
+    protected $model = ChatMessage::class;
 
     public function definition(): array
     {
@@ -17,6 +18,7 @@ class MessageFactory extends Factory
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
             'user_id' => User::factory(),
+            'chat_id' => Chat::factory(),
             'message' => $this->faker->sentence,
         ];
     }
