@@ -26,6 +26,7 @@ class ChatBox extends Component
     public function loadChat($chatId): void
     {
         $this->chatId = $chatId;
+        $this->dispatch('chat-message-sent');
     }
 
     public function sendMessage(): void
@@ -37,7 +38,6 @@ class ChatBox extends Component
         ]);
 
         $this->newMessage = '';
-
         $this->dispatch('chat-message-sent');
     }
 

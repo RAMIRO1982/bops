@@ -1,5 +1,4 @@
-<div class="h-full" x-data="{}"
-    x-init="$nextTick(() => { if($refs.lastMessage !== undefined) { $refs.lastMessage.scrollIntoView() } })">
+<div class="h-full">
     @if(isset($chat))
         <div class="right-upper bg-[#F0F2F5] flex justify-between items-center px-4 py-[0.60rem]">
             <div class="flex items-center w-full cursor-pointer">
@@ -10,7 +9,8 @@
                 </div>
             </div>
         </div>
-        <div class="right-middle chat-messages scroll-smooth"
+        <div class="right-middle chat-messages scroll-smooth" x-data="{}"
+             x-init="$nextTick(() => { if($refs.lastMessage !== undefined) { $refs.lastMessage.scrollIntoView() } })"
              @chat-message-sent.window="$nextTick(() => { if($refs.lastMessage !== undefined) { $refs.lastMessage.scrollIntoView() } })">
             <div class="flex flex-col items-start space-y-2 p-4" wire:poll.visible>
                 @if($messages->hasMorePages())
@@ -55,7 +55,7 @@
                             <div @if($index === count($messages) - 1) x-ref="lastMessage" @endif
                                 @class(['px-2 py-1.5 rounded-lg shadow-sm text-gray-700 rounded-lg text-sm', 'bg-[#D9FDD3]' => $message->user_id === auth()->id(), 'bg-white' => $message->user_id !== auth()->id()])>
                                 {{ $message->message }}
-                                <div class="text-xs text-gray-500 mr-2 text-right">{{ $message->created_at->format('H:i') }}</div>
+                                <div class="text-xs text-gray-500 text-right">{{ $message->created_at->format('H:i') }}</div>
                             </div>
                         </div>
                     </div>
@@ -69,7 +69,7 @@
                    id="">
         </div>
     @else
-        <div class="flex justify-center items-center mt-10">
+        <div class="flex justify-center items-center h-full">
             <div class="text-2xl bg-white rounded-lg px-5 py-3">{{ __('Select a chat to start talking') }}...</div>
         </div>
     @endif
