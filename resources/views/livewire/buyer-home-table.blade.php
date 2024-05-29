@@ -27,7 +27,7 @@
                                     @endif
                                     <span class="w-full w-fit overflow-x-clip">{{ $supplier->name }}</span>
                                 </a>
-                                @if(isset($supplier->user_id))
+                                @if(auth()->check() && isset($supplier->user_id))
                                     <x-button class="mt-1.5">
                                         <a href="{{ route('chat.open', [$supplier->user_id]) }}">{{ __('Contact') }}</a>
                                     </x-button>

@@ -358,13 +358,19 @@ it('see the company that has the activities selected', function () {
         ->assertDontSee($fakeCompany2->name);
 });
 
-test('under each company, should appear a contact button', function () {
-    // Given 3 companies and a logged buyer
+test('a user should see, under each company, a contact button', function () {
+    // Given a company
     $company = \App\Models\Company::factory()->create([
         'confirmed' => 1,
         'user_id' => \App\Models\User::factory()->create()->id
     ]);
 
+    // When the guest visit the home page, should not see a contact button under each company
+    livewire(BuyerHomeTable::class)
+        ->assertDontSee(__('Contact'))
+        ->assertDontSee(route('chat.open', [$company->user_id]));
+
+    // Given a logged buyer
     $needs = \App\Models\Need::factory()->create([
         'type' => 'buyer'
     ]);
