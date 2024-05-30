@@ -10,10 +10,12 @@
             </div>
         </div>
         <div class="right-middle chat-messages scroll-smooth" x-data="{}"
-             x-init="$nextTick(() => { if($refs.lastMessage !== undefined) { $refs.lastMessage.scrollIntoView() } })"
-             @chat-message-sent.window="$nextTick(() => { if($refs.lastMessage !== undefined) { $refs.lastMessage.scrollIntoView() } })">
+            x-init="@if($autoScroll) $nextTick(() => { if($refs.lastMessage !== undefined) { $refs.lastMessage.scrollIntoView() } }) @endif"
+            @chat-scroll-to-top.window="$nextTick(() => { if($refs.firstMessage !== undefined) { $refs.firstMessage.scrollIntoView() } })"
+            @chat-scroll-to-bottom.window="$nextTick(() => { if($refs.lastMessage !== undefined) { $refs.lastMessage.scrollIntoView() } })"
+        >
             <div class="flex flex-col items-start space-y-2 p-4" wire:poll.visible>
-                @if($messages->hasMorePages())
+                @if(isset($this->chatMessageId) || $messages->hasMorePages())
                     <div
                         class="flex flex-row items-center bg-white hover:bg-gray-100 hover:border-gray-400 px-2 py-1 border border-gray-300 rounded-lg cursor-pointer"
                         wire:click="loadMore">
@@ -45,14 +47,12 @@
                     @if(!isset($sortedMessages[$index-1]) || !$message->created_at->isSameDay($sortedMessages[$index-1]->created_at))
                         <div class="mx-auto bg-white px-3 py-1 border border-gray-300 rounded-lg mx-2 text-gray-500 text-sm">{{ $message->created_at->format('d/m/Y') }}</div>
                     @endif
-                    @php
-                        if($message->user_id !== auth()->id() && !isset($message->read_at)) {
-                            $message->update(['read_at' => now()]);
-                        }
-                    @endphp
+                    @if($message->user_id !== auth()->id() && !isset($message->read_at))
+                        @php $message->update(['read_at' => now()]) @endphp
+                    @endif
                     <div @class(['w-full flex mt-2 mb-2', 'justify-end' => $message->user_id === auth()->id(),  'justify-start' => $message->user_id !== auth()->id() ])>
                         <div class="flex items-center">
-                            <div @if($index === count($messages) - 1) x-ref="lastMessage" @endif
+                            <div @if($index === count($messages) - 1) x-ref="lastMessage" @endif @if(isset($chatMessageId) &&  $chatMessageId == $message->id) x-ref="firstMessage" @endif
                                 @class(['px-2 py-1.5 rounded-lg shadow-sm text-gray-700 rounded-lg text-sm', 'bg-[#D9FDD3]' => $message->user_id === auth()->id(), 'bg-white' => $message->user_id !== auth()->id()])>
                                 {{ $message->message }}
                                 <div class="text-xs text-gray-500 text-right">{{ $message->created_at->format('H:i') }}</div>

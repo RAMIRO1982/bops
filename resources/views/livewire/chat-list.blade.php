@@ -1,5 +1,5 @@
 <div>
-    <div class="chat-list overflow-y-scroll">
+    <div class="chat-list overflow-y-scroll" wire:poll.visible>
         @foreach ($chats as $chat)
             <div class="flex justify-start hover:bg-gray-50 cursor-pointer w-full"
                  wire:click="selectChat({{ $chat->id }})">

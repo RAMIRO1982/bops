@@ -15,18 +15,34 @@ class ChatBox extends Component
 
     public $newMessage = '';
     public $chatId = null;
-    public $perPage = 20;
+    public $chatMessageId = null;
+    public $perPage = 10;
+    public $autoScroll = true;
 
-    public function mount($chatId = null): void
+    public function mount($chatId = null, $chatMessageId = null): void
     {
         $this->chatId = $chatId;
+        $this->chatMessageId = $chatMessageId;
     }
 
     #[On('chat-selected')]
     public function loadChat($chatId): void
     {
         $this->chatId = $chatId;
-        $this->dispatch('chat-message-sent');
+        $this->chatMessageId = null;
+        $this->perPage = 10;
+        $this->autoScroll = true;
+        $this->dispatch('chat-scroll-to-bottom');
+    }
+
+    #[On('show-chat-message')]
+    public function showChatMessage($messageId): void
+    {
+        $this->chatMessageId = $messageId;
+        $this->chatId = ChatMessage::find($messageId)->chat_id;
+        $this->perPage = 10;
+        $this->autoScroll = false;
+        $this->dispatch('chat-scroll-to-top');
     }
 
     public function sendMessage(): void
@@ -38,15 +54,21 @@ class ChatBox extends Component
         ]);
 
         $this->newMessage = '';
-        $this->dispatch('chat-message-sent');
+        $this->chatMessageId = null;
+        $this->autoScroll = true;
+        $this->dispatch('chat-scroll-to-bottom');
     }
 
     public function render()
     {
         if (isset($this->chatId)) {
-            $chat = Chat::with('users')->find($this->chatId);
+            $chat = Chat::with('users', 'messages')->find($this->chatId);
             $messages = ChatMessage::with('user')
                 ->where('chat_id', $this->chatId)
+                ->when($this->chatMessageId, function ($query) use ($chat) {
+                    $query->where('id', '>=', $this->chatMessageId);
+                    $this->perPage = $chat->messages()->where('id', '>=', $this->chatMessageId)->count();
+                })
                 ->orderBy('created_at', 'desc')
                 ->cursorPaginate($this->perPage);
         }
@@ -59,6 +81,8 @@ class ChatBox extends Component
 
     public function loadMore(): void
     {
+        $this->autoScroll = false;
+        $this->chatMessageId = null;
         $this->perPage += 10;
     }
 }

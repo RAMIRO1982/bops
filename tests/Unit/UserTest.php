@@ -81,10 +81,22 @@ it('leftReview method returns if the user left a review to a company', function 
 });
 
 test('unreadMessages method should return the user unread messages', function () {
-    // Given a user with unread messages
+    // Given two users with unread messages
     $user = User::factory()->create();
-    \App\Models\Message::factory()->count(3)->create([
+    $recipient = User::factory()->create();
+
+    $chat = \App\Models\Chat::factory()->create();
+    $chat->users()->attach([$user->id, $recipient->id]);
+
+    $userMessage = \App\Models\ChatMessage::factory()->create([
+        'chat_id' => $chat->id,
         'user_id' => $user->id
+    ]);
+
+    \App\Models\ChatMessage::factory()->count(3)->create([
+        'chat_id' => $chat->id,
+        'user_id' => $recipient->id,
+        'read_at' => null
     ]);
 
     // When we call the unreadMessages method

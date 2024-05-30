@@ -15,9 +15,10 @@ class ChatList extends Component
     public function render()
     {
         $chats = Chat::with('users', 'messages')
-            ->whereHas('messages', function ($query) {
-                $query->where('user_id', auth()->id());
+            ->whereHas('users', function ($query) {
+                $query->where('users.id', auth()->id());
             })
+            ->has('messages')
             ->orderBy('updated_at', 'desc')
             ->get();
 

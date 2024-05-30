@@ -30,7 +30,8 @@ class ChatSearcher extends Component
             return;
         }
 
-        $this->messages = ChatMessage::where('message', 'like', "%{$this->inputSearch}%")
+        $this->messages = ChatMessage::with('chat.users')
+            ->where('message', 'like', "%{$this->inputSearch}%")
             ->whereHas('chat.users', function ($query) {
                 $query->where('users.id', auth()->id());
             })

@@ -5,6 +5,8 @@ namespace Database\Seeders;
 use App\Models\Activity;
 use App\Models\Certification;
 use App\Models\Challenge;
+use App\Models\Chat;
+use App\Models\ChatMessage;
 use App\Models\City;
 use App\Models\Client;
 use App\Models\Company;
@@ -48,6 +50,32 @@ class CompanyTableSeeder extends Seeder
 
         SupplierRequest::factory()->count(3)->create([
             'user_id' => $users[1]->id,
+        ]);
+
+        $chat = Chat::factory()->create();
+        $chat->users()->attach([$users[0]->id, $users[1]->id]);
+        ChatMessage::factory()->count(3)->create([
+            'chat_id' => $chat->id,
+            'user_id' => $users[0]->id,
+            'created_at' => now()->subMinutes(3),
+        ]);
+
+        ChatMessage::factory()->count(3)->create([
+            'chat_id' => $chat->id,
+            'user_id' => $users[1]->id,
+            'created_at' => now()->subMinutes(2),
+        ]);
+
+        ChatMessage::factory()->count(3)->create([
+            'chat_id' => $chat->id,
+            'user_id' => $users[0]->id,
+            'created_at' => now()->subMinutes(1),
+        ]);
+
+        ChatMessage::factory()->count(3)->create([
+            'chat_id' => $chat->id,
+            'user_id' => $users[1]->id,
+            'created_at' => now(),
         ]);
 
         $users[0]->update([
