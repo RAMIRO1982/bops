@@ -28,7 +28,7 @@ test('When a guest visit the company profile, should see the company rating', fu
 });
 
 test('only logged user, should see a contact button', function () {
-    // Given a companies
+    // Given a company
     $company = \App\Models\Company::factory()->create([
         'confirmed' => 1,
         'user_id' => \App\Models\User::factory()->create()->id
@@ -44,4 +44,21 @@ test('only logged user, should see a contact button', function () {
     $this->actingAs($user)
         ->get(route('company.show', $company))
         ->assertSee(route('chat.open', [$company->user_id]));
+});
+
+test('a user cannot see the Contact button if he is the responsible of the company', function () {
+
+    // Given a user and company, and the user is the responsible for the company
+    $user = \App\Models\User::factory()->create();
+
+    $company = \App\Models\Company::factory()->create([
+        'confirmed' => 1,
+        'user_id' => $user->id
+    ]);
+
+    // When a user visit the company profile, should not see a contact button
+
+    $this->actingAs($user)
+        ->get(route('company.show', $company))
+        ->assertDontSee(route('chat.open', [$company->user_id]));
 });

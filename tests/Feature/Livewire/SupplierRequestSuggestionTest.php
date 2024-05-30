@@ -62,11 +62,19 @@ it('buyers can ask for help if they do not found suppliers', function () {
         ->assertSee(__('One of our advisors will contact you shortly to provide you with support'));
 });
 
-test('user should see "Send message to whoever recommended" button under the user who recommended', function () {
+test('a buyer should see "Send message to whoever recommended" button under the user who recommended', function () {
+
+    // Given a supplier request and a suggestion
     $supplierRequest = \App\Models\SupplierRequest::factory()->create();
 
+    $needs = \App\Models\Need::factory()->create(['type' => 'buyer']);
+    $buyer = \App\Models\User::factory()->create([
+        'need_id' => $needs->id
+    ]);
+
     $suggestion = \App\Models\RequestSuggestion::factory()->create([
-        'supplier_request_id' => $supplierRequest->id
+        'supplier_request_id' => $supplierRequest->id,
+        'user_id' => $buyer->id
     ]);
 
     \Pest\Laravel\actingAs($supplierRequest->user);
@@ -74,4 +82,29 @@ test('user should see "Send message to whoever recommended" button under the use
         ->set('showModal', true)
         ->assertSee(__('Send message to whoever recommended'))
         ->assertSee(route('chat.open', [$suggestion->user_id]));
+});
+
+test('user should not see "Send message to whoever recommended" button under the user who recommended if he is that user', function () {
+
+    $needs = \App\Models\Need::factory()->create(['type' => 'buyer']);
+    $buyer = \App\Models\User::factory()->create([
+        'need_id' => $needs->id
+    ]);
+
+    // Given a supplier request and a suggestion
+    $supplierRequest = \App\Models\SupplierRequest::factory()->create([
+        'user_id' => $buyer->id
+    ]);
+
+
+    $suggestion = \App\Models\RequestSuggestion::factory()->create([
+        'supplier_request_id' => $supplierRequest->id,
+        'user_id' => $buyer->id
+    ]);
+
+    \Pest\Laravel\actingAs($supplierRequest->user);
+    \Pest\Livewire\livewire(\App\Livewire\SupplierRequestSuggestions::class, ['supplierRequest' => $supplierRequest])
+        ->set('showModal', true)
+        ->assertDontSee(__('Send message to whoever recommended'))
+        ->assertDontSee(route('chat.open', [$suggestion->user_id]));
 });

@@ -392,7 +392,7 @@
                                     </li>
                                 @endif
                             </ul>
-                            @if(auth()->check() && isset($company->user_id))
+                            @if(auth()->check() && isset($company->user_id) && $company->user_id != auth()->id())
                                 <x-button class="mt-4">
                                     <a href="{{ route('chat.open', [$company->user_id]) }}">{{ __('Contact') }}</a>
                                 </x-button>

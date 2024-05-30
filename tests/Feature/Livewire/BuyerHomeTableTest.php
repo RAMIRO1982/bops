@@ -386,3 +386,27 @@ test('a user should see, under each company, a contact button', function () {
         ->assertSee(__('Contact'))
         ->assertSee(route('chat.open', [$company->user_id]));
 });
+
+test('a user should not see, under it own company, a contact button', function () {
+    // Given a user and company and the user is the responsible for the company
+    // Given a logged buyer
+    $needs = \App\Models\Need::factory()->create([
+        'type' => 'buyer'
+    ]);
+
+    $buyer = \App\Models\User::factory()->create([
+        'need_id' => $needs->id
+    ]);
+
+    $company = \App\Models\Company::factory()->create([
+        'confirmed' => 1,
+        'user_id' => $buyer->id
+    ]);
+
+    \Pest\Laravel\actingAs($buyer);
+
+    // When the user visit the home page, should not see a contact button under the company
+    livewire(BuyerHomeTable::class)
+        ->assertDontSee(__('Contact'))
+        ->assertDontSee(route('chat.open', [$company->user_id]));
+});

@@ -99,7 +99,7 @@
                                 <div class="mt-3">
                                     <p class="text-sm text-gray-600">{{ __('Suggested By') }}</p>
                                     <x-user-post-signature :post="$suggestion"/>
-                                    @if(isset($suggestion->user_id) && $suggestion->user->need->type === 'buyer')
+                                    @if(isset($suggestion->user_id) && $suggestion->user->need->type === 'buyer' && auth()->check() && auth()->user()->id !== $suggestion->user_id)
                                         <x-button class="mt-1.5">
                                             <a href="{{ route('chat.open', [$suggestion->user_id]) }}">{{ __('Send message to whoever recommended') }}</a>
                                         </x-button>
