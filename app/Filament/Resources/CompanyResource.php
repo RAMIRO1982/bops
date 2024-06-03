@@ -168,9 +168,8 @@ class CompanyResource extends Resource
                     ->searchable()
                     ->sortable(),
 
-                Tables\Columns\TextColumn::make('confirmed')
-                    ->sortable()
-                    ->formatStateUsing(fn (string $state): string => $state === '1' ? 'Yes' : 'No'),
+                Tables\Columns\ToggleColumn::make('confirmed')
+                    ->sortable(),
 
                 Tables\Columns\ImageColumn::make('logo')
                     ->disk('s3'),
