@@ -2,16 +2,17 @@
 
 use function Pest\Livewire\livewire;
 
+beforeEach(function () {
+    $this->user = \App\Models\User::factory()->create();
+    \Pest\Laravel\actingAs($this->user);
+});
+
 it('given supplier requests, the supplier request should appear on the list', function () {
 
     // Given a user and 2 supplier requests
-    $user = \App\Models\User::factory()->create();
-
     $supplierRequests = \App\Models\SupplierRequest::factory()->count(2)->create([
         'network_buyers' => true
     ]);
-
-    \Pest\Laravel\actingAs($user);
 
     // the supplier request should appear in the livewire component
     livewire(\App\Livewire\BuyerCommunityTable::class)
@@ -22,8 +23,6 @@ it('given supplier requests, the supplier request should appear on the list', fu
 it('when a date range is searched, the correct supplier request should appear on the table list', function () {
 
     // Given a user and 2 supplier requests
-    $user = \App\Models\User::factory()->create();
-
     $todaySupplierRequest = \App\Models\SupplierRequest::factory()->create([
         'network_buyers' => true,
     ]);
@@ -32,8 +31,6 @@ it('when a date range is searched, the correct supplier request should appear on
         'created_at' => \Carbon\Carbon::now()->subDay()->format('Y-m-d H:i:s'),
         'network_buyers' => true,
     ]);
-
-    \Pest\Laravel\actingAs($user);
 
     // When a date range is searched, the correct supplier request should appear on the table list
     livewire(\App\Livewire\BuyerCommunityTable::class)
@@ -46,7 +43,6 @@ it('when a date range is searched, the correct supplier request should appear on
 it('when a segment is searched, the correct supplier request should appear on the table list', function () {
 
     // Given a user and 2 supplier requests
-    $user = \App\Models\User::factory()->create();
     $segment = \App\Models\Segment::factory()->create();
 
     $supplierRequest1 = \App\Models\SupplierRequest::factory()->create([
@@ -57,8 +53,6 @@ it('when a segment is searched, the correct supplier request should appear on th
     $supplierRequest2 = \App\Models\SupplierRequest::factory()->create([
         'network_buyers' => true,
     ]);
-
-    \Pest\Laravel\actingAs($user);
 
     // When a segment is searched, the correct supplier request should appear on the table list
     livewire(\App\Livewire\BuyerCommunityTable::class)
@@ -71,19 +65,17 @@ it('when a segment is searched, the correct supplier request should appear on th
 it('when a coverage is searched, the correct supplier request should appear on the table list', function () {
 
     // Given a user and 2 supplier requests
-    $user = \App\Models\User::factory()->create();
     $coverage = \App\Models\Coverage::factory()->create();
 
     $supplierRequest1 = \App\Models\SupplierRequest::factory()->create([
         'network_buyers' => true,
     ]);
+
     $supplierRequest1->coverages()->attach($coverage->id);
 
     $supplierRequest2 = \App\Models\SupplierRequest::factory()->create([
         'network_buyers' => true,
     ]);
-
-    \Pest\Laravel\actingAs($user);
 
     // When a coverage is searched, the correct supplier request should appear on the table list
     livewire(\App\Livewire\BuyerCommunityTable::class)
@@ -96,7 +88,6 @@ it('when a coverage is searched, the correct supplier request should appear on t
 it('When the clean filters button is clicked, no filter is set', function () {
 
     // Given a user and 2 supplier requests
-    $user = \App\Models\User::factory()->create();
     $coverage = \App\Models\Coverage::factory()->create();
     $segment = \App\Models\Segment::factory()->create();
 
@@ -109,8 +100,6 @@ it('When the clean filters button is clicked, no filter is set', function () {
     \App\Models\SupplierRequest::factory()->create([
         'network_buyers' => true,
     ]);
-
-    \Pest\Laravel\actingAs($user);
 
     // When the clean filters button is clicked, no filter is set
     livewire(\App\Livewire\BuyerCommunityTable::class)
