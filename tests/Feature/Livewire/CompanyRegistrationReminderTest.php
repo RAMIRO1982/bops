@@ -15,7 +15,7 @@ it('when the user has an incomplete registration form and the user registration_
 
         // Then the reminder modal should be shown
         actingAs($user)
-            ->get(route('home'))
+            ->get(route('dashboard'))
             ->assertSee(__('Complete your company information'))
             ->assertDontSee(__('Buyer Information'))
             ->assertDontSee(__('Seller Information'))
@@ -58,7 +58,7 @@ test('if the user has completed all the registration forms, then the reminder sh
 
     // Then the reminder modal should be hidden
     actingAs($user)
-        ->get(route('home'))
+        ->get(route('dashboard'))
         ->assertDontSee(__('Complete your company information'))
         ->assertDontSee(__('Buyer Information'))
         ->assertDontSee(__('Seller Information'))
@@ -78,7 +78,7 @@ it('when the "Yes, sure!" button is clicked, then the reminder modal should be h
 
         // Then the reminder modal should be shown
         actingAs($user)
-            ->get(route('home'))
+            ->get(route('dashboard'))
             ->assertSee(__('Complete your company information'));
 
         // Then the reminder modal should be hidden
@@ -95,7 +95,7 @@ it('when registration_reminder is less than 24 hours, then the reminder modal sh
 
         // Then the reminder modal should be hidden
         actingAs($user)
-            ->get(route('home'))
+            ->get(route('dashboard'))
             ->assertDontSee(__('Complete your company information'));
     });
 
@@ -105,9 +105,9 @@ it('when the "Remind me Later" button is clicked, the modal should be hidden for
             'registration_reminder' => Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
         ]);
 
-        // When visiting the home page
+        // When visiting the dashboard page
         actingAs($user)
-            ->get(route('home'))
+            ->get(route('dashboard'))
             ->assertSee(__('Complete your company information'));
 
         // Then the modal should be hidden for the next 24 hours
@@ -128,9 +128,9 @@ it('when the "Yes, sure!" button is clicked, the user registration form should b
             'need_id' => $needs->id,
         ]);
 
-        // When visiting the home page
+        // When visiting the dashboard page
         actingAs($user)
-            ->get(route('home'))
+            ->get(route('dashboard'))
             ->assertSee(__('Complete your company information'));
 
         // Then the active_registration_form should be shown
@@ -152,9 +152,9 @@ test('if the user registration form needs to be completed, then it should appear
         'registration_reminder' => Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
     ]);
 
-    // When visiting the home page
+    // When visiting the dashboard page
     actingAs($user)
-        ->get(route('home'))
+        ->get(route('dashboard'))
         ->assertSee(__('Complete your company information'));
 
     // Then the user registration form should be shown

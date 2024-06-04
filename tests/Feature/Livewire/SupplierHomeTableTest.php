@@ -18,7 +18,7 @@ it('home page has the SupplierHomeTable component on the page', function () {
 
     // When suppliers visit the homepage, they should see the SupplierHomeTable component
     \Pest\Laravel\actingAs($supplier)
-        ->get('/')
+        ->get(route('dashboard'))
         ->assertSeeLivewire(SupplierHomeTable::class);
 });
 

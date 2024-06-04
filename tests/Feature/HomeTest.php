@@ -2,7 +2,7 @@
 
 test('When users are not logged, they should not see buyer and supplier options and see request a supplier and recommended opportunities',
     function () {
-        $this->get('/')
+        $this->get(route('dashboard'))
             ->assertDontSee(__('Buyer community'))
             ->assertDontSee(__('Supplier Requests'))
             ->assertSee(__('Request a supplier'))
@@ -23,7 +23,7 @@ test('When sellers are logged, they should not see buyers things',
 
         $this->actingAs($user);
 
-        $this->get('/')
+        $this->get(route('dashboard'))
             ->assertDontSee(__('Buyer community'))
             ->assertDontSee(__('Request a supplier'))
             ->assertDontSee(__('Supplier Requests'));
@@ -43,7 +43,7 @@ test('When buyers are logged, they should see buyers options',
 
         $this->actingAs($user);
 
-        $this->get('/')
+        $this->get(route('dashboard'))
             ->assertSee(__('Buyer community'))
             ->assertSee(__('Request a supplier'))
             ->assertSee(__('Supplier Requests'));
@@ -63,7 +63,7 @@ test('When sellers are logged, they should see sellers options',
 
         $this->actingAs($user);
 
-        $this->get('/')
+        $this->get(route('dashboard'))
             ->assertSee(__('Recommended opportunities'));
     });
 
@@ -82,7 +82,7 @@ test('When sellers are logged, they should see buttons to see request details an
 
         $this->actingAs($user);
 
-        $this->get('/')
+        $this->get(route('dashboard'))
             ->assertSee(__('Apply'));
     });
 
@@ -93,7 +93,7 @@ test('When a guest visit the homepage, should see the company rating', function 
     ]);
 
     // When a guest visit the homepage, should see the company rating
-    $this->get('/')
+    $this->get(route('dashboard'))
         ->assertSee($company->getRating())
         ->assertSee($company->reviews()->count())
         ->assertSee(__('reviews'));
@@ -101,7 +101,7 @@ test('When a guest visit the homepage, should see the company rating', function 
 
 test('users can see the messages icon', function () {
 
-    $this->get('/')
+    $this->get(route('dashboard'))
         ->assertDontSee(__('Messages'));
 
     // Given we have a logged user
@@ -110,6 +110,6 @@ test('users can see the messages icon', function () {
     $this->actingAs($user);
 
     // When the user visit the homepage
-    $this->get('/')
+    $this->get(route('dashboard'))
         ->assertSee(__('Messages'));
 });

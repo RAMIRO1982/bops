@@ -11,7 +11,8 @@ it('HomeSearcher renders successfully', function () {
 });
 
 it('HomeSearcher is on the page', function () {
-    get(route('home'))->assertSeeLivewire(HomeSearcher::class);
+    get(route('dashboard'))
+        ->assertSeeLivewire(HomeSearcher::class);
 });
 
 it('see the searched company', function () {

@@ -6,13 +6,13 @@
 
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
-                    <a href="{{ route('home') }}" x-on:click="showLoading = true">
+                    <a href="{{ route('dashboard') }}" x-on:click="showLoading = true">
                         <x-application-mark class="block h-10 md:h-12 lg:h-14 w-auto"/>
                     </a>
                 </div>
 
                 <!-- Home Searcher -->
-                @if(request()->routeIs('home'))
+                @if(request()->routeIs('dashboard'))
                     <livewire:home-searcher/>
                 @endif
             </div>

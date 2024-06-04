@@ -14,7 +14,6 @@ use Livewire\Livewire;
 
 use function Pest\Livewire\livewire;
 
-
 it('renders successfully', function () {
     Livewire::test(BuyerHomeTable::class)
         ->assertStatus(200);
@@ -22,9 +21,8 @@ it('renders successfully', function () {
 
 it('has the component on the page', function () {
     // When I visit the home page, I should see the search component
-    \Pest\Laravel\get('/')
+    \Pest\Laravel\get(route('dashboard'))
         ->assertSeeLivewire(BuyerHomeTable::class);
-
 });
 
 it('see companies on the list', function () {
