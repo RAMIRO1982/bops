@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\HomeController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\SupplierRequestController;
 use App\Http\Controllers\BuyerCommunityController;
@@ -18,7 +18,12 @@ use App\Http\Controllers\SellerOpportunityController;
 |
 */
 
-Route::get('/', HomeController::class)->name('home');
+Route::get('/', function () {
+    return view('home');
+})->name('home');
+
+Route::get('dashboard', DashboardController::class)->name('dashboard');
+
 Route::get('companies/{company:slug}', CompanyController::class)->name('company.show');
 
 Route::middleware([

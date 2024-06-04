@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-class HomeController extends Controller
+class DashboardController extends Controller
 {
     public function __invoke()
     {
-        return view('home');
+        return view('dashboard');
     }
 }

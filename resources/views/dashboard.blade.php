@@ -1,15 +1,21 @@
 <x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Dashboard') }}
-        </h2>
-    </x-slot>
-
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg">
-                <x-welcome />
-            </div>
+    @if(auth()->check())
+        @livewire('company-registration-reminder')
+    @endif
+    <div
+        class="relative xs:flex sm:flex xs:overflow-x-scroll md:flex md:overflow-x-auto md:justify-start sm:justify-center min-h-fit bg-dots-darker bg-center bg-gray-100 selection:bg-red-500 selection:text-white">
+        <div class="max-w-7xl mx-auto px-6 md:px-8 pt-2">
+            @if(auth()->check() && auth()->user()->isSupplier())
+                <div class="hidden md:block text-2xl font-bold my-0">{{ __('Look for active sales opportunities by:') }}</div>
+            @endif
+            <livewire:home-searches/>
+            @if(auth()->guest() || auth()->user()->isBuyer())
+                <livewire:buyer-home-filters lazy />
+                <livewire:buyer-home-table/>
+            @elseif(auth()->user()->isSupplier())
+                <livewire:supplier-home-filters lazy />
+                <livewire:supplier-home-table/>
+            @endif
         </div>
     </div>
 </x-app-layout>
