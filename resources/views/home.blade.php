@@ -82,22 +82,12 @@
                                 style="display: none;"
                                 class="absolute left-0 mt-2 w-52 rounded-md bg-white shadow-md"
                             >
-                                <a x-on:click="
-                                        findSuppliers=true;
-                                        getClients=false;
-                                        $nextTick(() => {
-                                            setTimeout(() => { $refs.findSuppliers.scrollIntoView({ behavior: 'smooth' }) }, 100)
-                                        })"
+                                <a href="{{ route('supplier_solutions') }}"
                                    class="flex items-center gap-2 w-full first-of-type:rounded-t-md last-of-type:rounded-b-md px-4 py-2.5 text-left text-sm hover:bg-gray-50 disabled:text-gray-500 cursor-pointer">
                                     {{ __('To Find Suppliers') }}
                                 </a>
 
-                                <a x-on:click="
-                                        findSuppliers=false;
-                                        getClients=true;
-                                        $nextTick(() => {
-                                            setTimeout(() => { $refs.getClients.scrollIntoView({ behavior: 'smooth' }) }, 100)
-                                        })"
+                                <a href="{{ route('client_solutions') }}"
                                    class="flex items-center gap-2 w-full first-of-type:rounded-t-md last-of-type:rounded-b-md px-4 py-2.5 text-left text-sm hover:bg-gray-50 disabled:text-gray-500 cursor-pointer">
                                     {{ __('To Get Clients') }}
                                 </a>
@@ -169,22 +159,12 @@
                                     style="display: none;"
                                     class="absolute left-0 mt-2 w-52 rounded-md bg-white shadow-md"
                                 >
-                                    <a x-on:click="
-                                        findSuppliers=true;
-                                        getClients=false;
-                                        $nextTick(() => {
-                                            setTimeout(() => { $refs.findSuppliers.scrollIntoView({ behavior: 'smooth' }) }, 100)
-                                        })"
+                                    <a href="{{ route('supplier_solutions') }}"
                                        class="flex items-center gap-2 w-full first-of-type:rounded-t-md last-of-type:rounded-b-md px-4 py-2.5 text-left text-sm hover:bg-gray-50 disabled:text-gray-500 cursor-pointer">
                                         {{ __('To Find Suppliers') }}
                                     </a>
 
-                                    <a x-on:click="
-                                        findSuppliers=false;
-                                        getClients=true;
-                                        $nextTick(() => {
-                                            setTimeout(() => { $refs.getClients.scrollIntoView({ behavior: 'smooth' }) }, 100)
-                                        })"
+                                    <a href="{{ route('client_solutions') }}"
                                        class="flex items-center gap-2 w-full first-of-type:rounded-t-md last-of-type:rounded-b-md px-4 py-2.5 text-left text-sm hover:bg-gray-50 disabled:text-gray-500 cursor-pointer">
                                         {{ __('To Get Clients') }}
                                     </a>
@@ -357,7 +337,7 @@
                     </div>
                 </div>
                 <div class="flex justify-center mt-12">
-                    <x-button class="!text-xl">{{ __('Start now') }}</x-button>
+                    <x-button class="!text-xl" x-on:click="location.href='{{ route('supplier_solutions') }}'">{{ __('Start now') }}</x-button>
                 </div>
             </div>
             <div x-cloak x-ref="getClients" x-show="getClients == true" x-transition>
@@ -449,7 +429,7 @@
                     </div>
                 </div>
                 <div class="flex justify-center mt-12">
-                    <x-button class="!text-xl">{{ __('Start now') }}</x-button>
+                    <x-button class="!text-xl" x-on:click="location.href='{{ route('client_solutions') }}'">{{ __('Start now') }}</x-button>
                 </div>
             </div>
         </div>

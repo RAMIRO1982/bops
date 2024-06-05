@@ -22,6 +22,14 @@ Route::get('/', function () {
     return view('home');
 })->name('home');
 
+Route::get('/supplier_solutions', function () {
+    return view('supplier_solutions');
+})->name('supplier_solutions');
+
+Route::get('/client_solutions', function () {
+    return view('client_solutions');
+})->name('client_solutions');
+
 Route::get('dashboard', DashboardController::class)->name('dashboard');
 
 Route::get('companies/{company:slug}', CompanyController::class)->name('company.show');
