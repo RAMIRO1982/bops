@@ -4,7 +4,9 @@ namespace App\Filament\Resources\CompanyResource\Pages;
 
 use App\Filament\Resources\CompanyResource;
 use Filament\Actions;
+use Filament\Resources\Components\Tab;
 use Filament\Resources\Pages\ListRecords;
+use Illuminate\Database\Eloquent\Builder;
 
 class ListCompanies extends ListRecords
 {
@@ -14,6 +16,15 @@ class ListCompanies extends ListRecords
     {
         return [
             Actions\CreateAction::make(),
+        ];
+    }
+
+    public function getTabs(): array
+    {
+        return [
+            'all' => Tab::make(),
+            'Not Confirmed' => Tab::make()
+                ->modifyQueryUsing(fn (Builder $query) => $query->where('confirmed', false))
         ];
     }
 }

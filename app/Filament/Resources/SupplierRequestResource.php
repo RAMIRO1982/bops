@@ -80,7 +80,7 @@ class SupplierRequestResource extends Resource
                     ->sortable(),
 
                 Tables\Columns\TextColumn::make('sos')
-                    ->label('SOS')
+                    ->label('Help')
                     ->sortable()
                     ->formatStateUsing(fn (string $state): string => $state === '1' ? 'Yes' : 'No'),
 
