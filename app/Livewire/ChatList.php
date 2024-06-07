@@ -14,7 +14,12 @@ class ChatList extends Component
 
     public function render()
     {
-        $chats = Chat::with('users', 'messages')
+        $chats = Chat::with([
+                'messages',
+                'users' => function ($users) {
+                    $users->with('position', 'company');
+                }
+            ])
             ->whereHas('users', function ($query) {
                 $query->where('users.id', auth()->id());
             })

@@ -8,7 +8,15 @@
                 <div class="flex justify-start border-b border-gray-200 w-full py-2">
                     <div class="flex flex-col w-full" wire:poll.visible>
                         <div class="flex justify-between items-center w-full mt-1">
-                            <h3 class="text-md text-gray-700 font-sans font-normal">{{ $chat->getRecipient()->name }}</h3>
+                            <h3 class="text-md text-gray-700 font-sans font-normal">
+                                <p>{{ $chat->getRecipient()->name }}</p>
+                                <p class="text-xs text-gray-500">
+                                    @if(isset($chat->getRecipient()->position))
+                                        <span>&nbsp;{{ $chat->getRecipient()->position->name }}</span>
+                                    @endif
+                                    <span>{{ __('from') }} {{ $chat->getRecipient()->company->name }}</span>
+                                </p>
+                            </h3>
                             @if($chat->messages->last())
                                 <p class="text-xs font-sans text-gray-500 font-light mr-2">{{ $chat->messages->last()->created_at->diffForHumans() }}</p>
                             @endif

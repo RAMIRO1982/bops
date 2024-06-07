@@ -24,6 +24,8 @@ test('show the chat list', function () {
     // When the user should see the last message
     \Pest\Livewire\livewire(\App\Livewire\ChatList::class)
         ->assertSee($chat->getRecipient()->name)
+        ->assertSee($chat->getRecipient()->position->name)
+        ->assertSee($chat->getRecipient()->company->name)
         ->assertDontSee($firstMessage->message)
         ->assertDontSee($firstMessage->created_at->diffForHumans())
         ->assertSee($lastMessage->message)
