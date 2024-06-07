@@ -12,7 +12,7 @@
                                 <p>{{ $chat->getRecipient()->name }}</p>
                                 <p class="text-xs text-gray-500">
                                     @if(isset($chat->getRecipient()->position))
-                                        <span>&nbsp;{{ $chat->getRecipient()->position->name }}</span>
+                                        <span>{{ $chat->getRecipient()->position->name }}</span>
                                     @endif
                                     <span>{{ __('from') }} {{ $chat->getRecipient()->company->name }}</span>
                                 </p>
