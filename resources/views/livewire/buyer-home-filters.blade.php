@@ -1,77 +1,78 @@
 <div>
     <div class="hidden md:flex md:items-center md:mb-2">
-        <span wire:ignore>
-            <x-company-filter placeholder="{{ __('Industry') }}" filter="industries" class="Industry" autocomplete="true">
-                @foreach($industries as $industry)
-                    <option value="{{ $industry->id }}">{{ $industry->name }}</option>
-                @endforeach
-            </x-company-filter>
-        </span>
+        <div class="flex flex-row">
+            <span wire:ignore>
+                <x-company-filter placeholder="{{ __('Industry') }}" filter="industries" class="Industry" autocomplete="true">
+                    @foreach($industries as $industry)
+                        <option value="{{ $industry->id }}">{{ $industry->name }}</option>
+                    @endforeach
+                </x-company-filter>
+            </span>
 
-        <span wire:ignore>
-            <x-segment-filter :options="$segments"/>
-        </span>
+                <span wire:ignore>
+                <x-segment-filter :options="$segments"/>
+            </span>
 
-        <span wire:ignore>
-            <x-company-filter placeholder="{{ __('Location') }}" filter="locations" class="City" autocomplete="true">
-                @foreach($locations as $city)
-                    <option value="{{ $city->id }}">{{ $city->name }}</option>
-                @endforeach
-            </x-company-filter>
-        </span>
+                <span wire:ignore>
+                <x-company-filter placeholder="{{ __('Location') }}" filter="locations" class="City" autocomplete="true">
+                    @foreach($locations as $city)
+                        <option value="{{ $city->id }}">{{ $city->name }}</option>
+                    @endforeach
+                </x-company-filter>
+            </span>
 
-        <span wire:ignore class="hidden lg:block">
-            <x-company-filter placeholder="{{ __('Coverage') }}" filter="coverages" class="Coverage" autocomplete="true">
-                @foreach($coverages as $coverage)
-                    <option value="{{ $coverage->id }}">{{ $coverage->getCustomName() }}</option>
-                @endforeach
-            </x-company-filter>
-        </span>
+                <span wire:ignore class="hidden lg:block">
+                <x-company-filter placeholder="{{ __('Coverage') }}" filter="coverages" class="Coverage" autocomplete="true">
+                    @foreach($coverages as $coverage)
+                        <option value="{{ $coverage->id }}">{{ $coverage->getCustomName() }}</option>
+                    @endforeach
+                </x-company-filter>
+            </span>
 
-        <span wire:ignore class="hidden lg:block">
-            <x-company-filter placeholder="{{ __('Activity') }}" filter="activities" class="Activity" autocomplete="true">
-                @foreach($activities as $activity)
-                    <option value="{{ $activity->id }}">{{ $activity->description }}</option>
-                @endforeach
-            </x-company-filter>
-        </span>
+                <span wire:ignore class="hidden lg:block">
+                <x-company-filter placeholder="{{ __('Activity') }}" filter="activities" class="Activity" autocomplete="true">
+                    @foreach($activities as $activity)
+                        <option value="{{ $activity->id }}">{{ $activity->description }}</option>
+                    @endforeach
+                </x-company-filter>
+            </span>
+        </div>
 
-        <button @click="otherFilters=!otherFilters"
-                class="hidden lg:flex w-40 bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 rounded inline-flex items-center mr-4 font-medium text-xs uppercase transition ease-in-out duration-150 h-9">
-            <svg :class="{'hidden' : otherFilters === true}"
-                 xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                 class="fill-current w-6 h-6 mr-2">
-                <path
-                    d="M8 7C8.55228 7 9 7.44772 9 8V16C9 16.5523 8.55228 17 8 17C7.44772 17 7 16.5523 7 16V8C7 7.44772 7.44772 7 8 7Z"
-                    fill="#000000"/>
-                <path
-                    d="M17 16V8C17 7.44772 16.5523 7 16 7C15.4477 7 15 7.44772 15 8V16C15 16.5523 15.4477 17 16 17C16.5523 17 17 16.5523 17 16Z"
-                    fill="#000000"/>
-                <path fill-rule="evenodd" clip-rule="evenodd"
-                      d="M6.44444 2C3.98985 2 2 3.98985 2 6.44444V17.5556C2 20.0102 3.98985 22 6.44444 22H17.5556C20.0102 22 22 20.0102 22 17.5556V6.44444C22 3.98985 20.0102 2 17.5556 2H6.44444ZM17.5556 4H6.44444C5.09442 4 4 5.09442 4 6.44444V17.5556C4 18.9056 5.09442 20 6.44444 20H17.5556C18.9056 20 20 18.9056 20 17.5556V6.44444C20 5.09442 18.9056 4 17.5556 4Z"
-                      fill="#000000"/>
-                <path
-                    d="M16 14.75C16.9665 14.75 17.75 13.9665 17.75 13C17.75 12.0335 16.9665 11.25 16 11.25C15.0335 11.25 14.25 12.0335 14.25 13C14.25 13.9665 15.0335 14.75 16 14.75ZM8 12.75C8.9665 12.75 9.75 11.9665 9.75 11C9.75 10.0335 8.9665 9.25 8 9.25C7.0335 9.25 6.25 10.0335 6.25 11C6.25 11.9665 7.0335 12.75 8 12.75Z"
-                    fill="white" stroke="#000000" stroke-width="1.5"/>
-            </svg>
-            <svg :class="{'hidden' : otherFilters === false}"
-                 xmlns="http://www.w3.org/2000/svg" fill="#000000" class="fill-current w-6 h-6 mr-2"
-                 viewBox="0 0 96 96">
-                <g>
+        <div class="flex flex-row space-x-4">
+            <x-button @click="otherFilters=!otherFilters"
+                      class="hidden lg:flex !bg-gray-300 hover:!bg-gray-400 !text-gray-800 inline-flex !py-1 !px-2 !tracking-tight">
+                <svg :class="{'hidden' : otherFilters === true}"
+                     xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                     class="fill-current w-6 h-6 mr-2">
                     <path
-                        d="M48,0A48,48,0,1,0,96,48,48.0512,48.0512,0,0,0,48,0Zm0,84A36,36,0,1,1,84,48,36.0393,36.0393,0,0,1,48,84Z"/>
-                    <path d="M60,42H36a6,6,0,0,0,0,12H60a6,6,0,0,0,0-12Z"/>
-                </g>
-            </svg>
-            <span>{{ __('Other Filters') }}</span>
-        </button>
-
-        <button
-            @click="$dispatch('clear-filters'); search=''; $dispatch('clearFilters')"
-            class="w-40 bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 rounded inline-flex items-center font-medium text-xs uppercase transition ease-in-out duration-150 h-9">
-            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-                 class="fill-current w-6 h-6 mr-2"
-                 id="Layer_1" viewBox="0 0 328.498 328.498" xml:space="preserve">
+                        d="M8 7C8.55228 7 9 7.44772 9 8V16C9 16.5523 8.55228 17 8 17C7.44772 17 7 16.5523 7 16V8C7 7.44772 7.44772 7 8 7Z"
+                        fill="#000000"/>
+                    <path
+                        d="M17 16V8C17 7.44772 16.5523 7 16 7C15.4477 7 15 7.44772 15 8V16C15 16.5523 15.4477 17 16 17C16.5523 17 17 16.5523 17 16Z"
+                        fill="#000000"/>
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                          d="M6.44444 2C3.98985 2 2 3.98985 2 6.44444V17.5556C2 20.0102 3.98985 22 6.44444 22H17.5556C20.0102 22 22 20.0102 22 17.5556V6.44444C22 3.98985 20.0102 2 17.5556 2H6.44444ZM17.5556 4H6.44444C5.09442 4 4 5.09442 4 6.44444V17.5556C4 18.9056 5.09442 20 6.44444 20H17.5556C18.9056 20 20 18.9056 20 17.5556V6.44444C20 5.09442 18.9056 4 17.5556 4Z"
+                          fill="#000000"/>
+                    <path
+                        d="M16 14.75C16.9665 14.75 17.75 13.9665 17.75 13C17.75 12.0335 16.9665 11.25 16 11.25C15.0335 11.25 14.25 12.0335 14.25 13C14.25 13.9665 15.0335 14.75 16 14.75ZM8 12.75C8.9665 12.75 9.75 11.9665 9.75 11C9.75 10.0335 8.9665 9.25 8 9.25C7.0335 9.25 6.25 10.0335 6.25 11C6.25 11.9665 7.0335 12.75 8 12.75Z"
+                        fill="white" stroke="#000000" stroke-width="1.5"/>
+                </svg>
+                <svg :class="{'hidden' : otherFilters === false}"
+                     xmlns="http://www.w3.org/2000/svg" fill="#000000" class="fill-current w-6 h-6 mr-2"
+                     viewBox="0 0 96 96">
+                    <g>
+                        <path
+                            d="M48,0A48,48,0,1,0,96,48,48.0512,48.0512,0,0,0,48,0Zm0,84A36,36,0,1,1,84,48,36.0393,36.0393,0,0,1,48,84Z"/>
+                        <path d="M60,42H36a6,6,0,0,0,0,12H60a6,6,0,0,0,0-12Z"/>
+                    </g>
+                </svg>
+                <span>{{ __('Other Filters') }}</span>
+            </x-button>
+            <x-button @click="$dispatch('clear-filters'); search=''; $dispatch('clearFilters')"
+                      class="hidden lg:flex !bg-gray-300 hover:!bg-gray-400 !text-gray-800 inline-flex !py-1 !px-2 !tracking-tight">
+                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                     class="fill-current w-6 h-6 mr-2"
+                     id="Layer_1" viewBox="0 0 328.498 328.498" xml:space="preserve">
                     <g id="XMLID_1335_">
                         <g id="XMLID_1336_">
                             <g id="XMLID_1337_">
@@ -95,8 +96,9 @@
                         </g>
                     </g>
                 </svg>
-            <span>{{ __('Remove filter') }}</span>
-        </button>
+                <div>{{ __('Remove filter') }}</div>
+            </x-button>
+        </div>
     </div>
     <div x-cloak x-show="otherFilters" class="my-2 flex" x-transition.duration.500ms>
         <span wire:ignore>

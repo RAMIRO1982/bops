@@ -23,15 +23,16 @@
 }
 
 .select2-container--default .select2-results__option--highlighted.select2-results__option--selectable {
-    background-color: #38BDF8 !important;
+    background-color: #e5e6e8 !important;
+    color: #000000 !important;
 }
 
 input[data-te-select-input-filter-ref], input[data-te-select-input-filter-ref]:hover {
-    border-color: #38BDF8 !important;
+    border-color: #1E3A8A !important;
 }
 
 .select2-container--default .select2-search--dropdown .select2-search__field {
-    border-color: #38BDF8 !important;
+    border-color: #1E3A8A !important;
 }
 
 .select2-container--open .select2-dropdown--below {
@@ -43,7 +44,7 @@ input[data-te-select-input-filter-ref], input[data-te-select-input-filter-ref]:h
 }
 
 *::selection {
-    background-color: #38BDF8 !important;
+    background-color: #1E3A8A !important;
 }
 
 .page-with-footer-height {
