@@ -7,9 +7,9 @@
         <div class="font-bold text-sm tracking-wider normal-case">{{ __('Messages') }}</div>
     </x-button>
     <x-dialog-modal :id="$supplierRequest->id" wire:model.live="showModal" max-width="4xl">
-        <x-slot name="title">
-            <div class="flex justify-end">
-                <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6 m-2 cursor-pointer" wire:click="hideModal('{{ !is_null(request('request_suggestion_id')) }}')">
+        <x-slot name="content">
+            <div class="flex justify-end -mt-3">
+                <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6 mb-1 cursor-pointer" wire:click="hideModal('{{ !is_null(request('request_suggestion_id')) }}')">
                     <g clip-path="url(#clip0_429_11081)">
                         <circle cx="12" cy="11.9999" r="9" stroke="#292929" stroke-width="2.5" stroke-linecap="round"
                                 stroke-linejoin="round"/>
@@ -25,14 +25,11 @@
                     </defs>
                 </svg>
             </div>
-        </x-slot>
-
-        <x-slot name="content">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
                 <div class="hidden md:block">
-                    <p class="text-lg text-gray-600 font-bold text-center mb-3 bg-gray-300">{{ __('Request Details') }}</p>
-                    <div class="pr-2 text-left overflow-y-auto h-96">
-                        <p class="text-base text-gray-600 font-bold text-center mt-2">{{ auth()->user()->name }}
+                    <p class="bg-blue-900 text-white text-lg font-semibold text-center mb-3">{{ __('Request Details') }}</p>
+                    <div class="pr-2 text-left overflow-y-auto h-96 text-blue-900">
+                        <p class="text-base font-bold text-center mt-1">{{ auth()->user()->name }}
                             - {{ auth()->user()->company->name }}</p>
                         <ul class="list-disc mt-3 space-y-3 pl-5">
                             @if(!empty($supplierRequest->required_product))
@@ -66,10 +63,10 @@
                     </div>
                 </div>
                 <div class="text-left border-l-0 md:border-l pl-0 md:pl-2">
-                    <p class="text-lg text-gray-600 font-bold text-center mb-3 bg-gray-300">{{ __('Supplier information') }}</p>
+                    <p class="bg-blue-900 text-white text-lg font-semibold text-center mb-3">{{ __('Supplier information') }}</p>
                     <div class="overflow-y-auto h-96 overflow-x-clip">
                         @foreach($suggestions as $suggestion)
-                            <ul class="list-disc my-3 space-y-3 pl-5">
+                            <ul class="list-disc mb-3 space-y-3 pl-5 text-blue-900">
                                 @if(!empty($suggestion->company))
                                     <li>{{ __('Company') }}:<span
                                             class="font-bold ml-1">{{ $suggestion->company }}</span></li>
@@ -95,16 +92,17 @@
                                     <li>{{ __('Description') }}:<span
                                             class="font-bold ml-1">{{ $suggestion->description }}</span></li>
                                 @endif
-                                <div class="mt-3">
-                                    <p class="text-sm text-gray-600">{{ __('Suggested By') }}</p>
-                                    <x-user-post-signature :post="$suggestion"/>
-                                    @if(isset($suggestion->user_id) && $suggestion->user->need->type === 'buyer' && auth()->check() && auth()->user()->id !== $suggestion->user_id)
-                                        <x-button class="mt-1.5">
-                                            <a href="{{ route('chat.open', [$suggestion->user_id]) }}">{{ __('Send message to whoever recommended') }}</a>
-                                        </x-button>
-                                    @endif
-                                </div>
                             </ul>
+                            <div>
+                                <p class="text-sm text-gray-600 mt-2">{{ __('Suggested By') }}</p>
+                                <x-user-post-signature :post="$suggestion"/>
+                                @if(isset($suggestion->user_id) && $suggestion->user->need->type === 'buyer' && auth()->check() && auth()->user()->id !== $suggestion->user_id)
+                                    <x-button class="bg-yellow-400 hover:!bg-yellow-500 !text-gray-800 !px-2 !py-1 mt-1.5">
+                                        <a class="font-bold text-sm tracking-wider normal-case"
+                                           href="{{ route('chat.open', [$suggestion->user_id]) }}">{{ __('Send message to whoever recommended') }}</a>
+                                    </x-button>
+                                @endif
+                            </div>
                         @endforeach
                     </div>
                     @if(count($suggestions) > 0)
@@ -139,7 +137,7 @@
                             <p class="text-slate-500 group-hover:text-white text-xs md:text-sm">{{ __('Send your request to our advisors to receive extra help') }}</p>
                         </div>
                         <x-button
-                            class="text-slate-900 group-hover:text-white text-sm font-semibold uppercase">{{ __('Click here') }}</x-button>
+                            class="bg-yellow-400 hover:!bg-yellow-400 !text-gray-800 !font-extrabold !px-1">{{ __('Click here') }}</x-button>
                     </div>
                 </div>
             @else
