@@ -1,8 +1,8 @@
-<div {{ $attributes->merge(['class' => 'bg-white p-4 rounded-md shadow']) }} wire:key="{{$supplierRequest->id}}">
+<div {{ $attributes->merge(['class' => 'bg-white p-4 rounded-md shadow-xl text-blue-900']) }} wire:key="{{$supplierRequest->id}}">
     @if(!isset($user) || $user)
         <x-user-post-signature :post="$supplierRequest" :email="false" class="-ml-1" />
     @endif
-    <p class="text-left text-gray-800 text-xs md:text-base font-semibold my-2">
+    <p class="text-left text-xs md:text-base font-semibold my-2">
         {{ $supplierRequest->required_product }}
         @if($supplierRequest->coverages->count() > 0)
             {{ __('in').' '.implode(', ', $supplierRequest->coverages->map(fn ($coverage) => $coverage->getCustomName())->toArray()) }}
@@ -32,12 +32,12 @@
             @if($supplierRequest->request_type == 'urgent_purchase')
                 <x-danger-pill>{{ __(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type]) }}</x-danger-pill>
             @else
-                <x-info-pill>{{ __(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type]) }}</x-info-pill>
+                <x-primary-pill>{{ __(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type]) }}</x-primary-pill>
             @endif
         </div>
     @endif
 
-    <p class="text-left text-gray-700 mt-2 text-xs md:text-sm">
+    <p class="text-left mt-2 text-xs md:text-sm">
         <span class="font-semibold mr-1">{{ __('Search details') }}:</span>{{ $supplierRequest->description }}
     </p>
     @if(isset($footer))

@@ -39,6 +39,6 @@
             </svg>
         </div>
 
-        <input type="text" x-ref="picker" class="w-full rounded-md border pl-10 pr-3 text-sm text-gray-500 font-medium border-gray-300 focus:border-sky-500 focus:ring-sky-500 rounded-md shadow-sm h-9">
+        <input type="text" x-ref="picker" class="w-full rounded-md border pl-10 pr-3 text-sm text-gray-500 font-medium border-gray-300 rounded-md shadow-sm h-9">
     </div>
 </div>

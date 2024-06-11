@@ -2,7 +2,9 @@
     <button class="border border-gray-200 text-gray-500 p-2 rounded-md shadow-md cursor-pointer w-fit md:w-72 text-xs md:md:text-base text-left" wire:click="openModal">
         {{ __('Enter recommendation...') }}</button>
     <x-dialog-modal :id="$supplierRequest->id" wire:model.live="showModal">
-        <x-slot name="title">{{ __('Supplier Suggestion') }}</x-slot>
+        <x-slot name="title">
+            <div class="uppercase text-center">{{ __('Supplier Suggestion') }}</div>
+        </x-slot>
 
         <x-slot name="content">
             @if(isset($successMessage))
