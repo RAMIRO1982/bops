@@ -62,9 +62,9 @@
 <x-alpine-notifications/>
 
 <!-- Feedback -->
-<div class="flex md:hidden lg:flex fixed bottom-0.5 right-0.5 md:right-5 max-w-xs flex-col sm:justify-start cursor-pointer group" x-data="{}" x-tooltip="{{ __('Questions and feedback') }}" >
-    <div class="border border-gray-500 group-hover:border-sky-500 rounded-full p-3 transition-colors duration-300">
-        <svg @click="$dispatch('show-feedback-modal')" class="w-9 h-9 md:w-14 md:h-14 fill-gray-500 group-hover:fill-sky-500 transition-colors duration-300" id="Capa_1" viewBox="0 0 611.999 611.999" xml:space="preserve">
+<div class="flex md:hidden lg:flex fixed bottom-0.5 right-0.5 md:right-5 max-w-xs flex-col sm:justify-start cursor-pointer group" >
+    <div class="border border-gray-500 group-hover:border-blue-900 rounded-full p-3 transition-colors duration-300">
+        <svg @click="$dispatch('show-feedback-modal')" class="w-9 h-9 md:w-14 md:h-14 fill-gray-500 group-hover:fill-blue-900 transition-colors duration-300" viewBox="0 0 611.999 611.999" xml:space="preserve">
             <g>
                 <g>
                     <path
@@ -86,7 +86,6 @@
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 <script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
 @livewireScripts
-<x-footer/>
 @stack('js')
 </body>
 </html>

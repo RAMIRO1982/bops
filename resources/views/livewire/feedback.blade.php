@@ -3,7 +3,7 @@
         <x-slot name="title">
             <div class="flex items-center justify-between">
                 <p>{{ __('How can we help?') }}</p>
-                <svg class="w-7 md:w-10 mb-1 fill-sky-500 group-hover:fill-sky-500" id="Capa_1" viewBox="0 0 611.999 611.999" xml:space="preserve">
+                <svg class="w-7 md:w-10 mb-1 fill-white" viewBox="0 0 611.999 611.999" xml:space="preserve">
                     <g>
                         <g>
                             <path
