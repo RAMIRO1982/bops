@@ -20,7 +20,7 @@
                                      :starBorderColor="isset($userRating) ? '#1095ce' : '#938d13'"
                                      :userRating="isset($userRating)"/>
                     @else
-                        <x-full-star starColor="none" :$rating checked="false" starBorderColor="#938d13"
+                        <x-full-star starColor="none" :$rating checked="false" :starBorderColor="isset($userRating) ? '#1095ce' : '#938d13'"
                                      :userRating="isset($userRating)"/>
                     @endif
                 @endfor
