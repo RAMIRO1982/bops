@@ -1,5 +1,4 @@
-<svg fill="#374151" viewBox="0 0 16 16" id="request-send-16px" xmlns="http://www.w3.org/2000/svg" stroke="#000000" class="h-6"
-     stroke-width="0.24">
+<svg fill="white" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" stroke="white" class="w-5 h-5" stroke-width="0.24">
     <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
     <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
     <g id="SVGRepo_iconCarrier">
