@@ -38,9 +38,8 @@
             </x-company-filter>
         </span>
 
-        <button
-            @click="$dispatch('clear-filters')"
-            class="w-40 bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 rounded inline-flex items-center font-medium text-xs uppercase transition ease-in-out duration-150 h-9">
+        <x-button @click="$dispatch('clear-filters')"
+                  class="hidden lg:flex !bg-gray-300 hover:!bg-gray-400 !text-gray-800 inline-flex !py-1 !px-2 !tracking-tight">
             <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
                  class="fill-current w-6 h-6 mr-2"
                  id="Layer_1" viewBox="0 0 328.498 328.498" xml:space="preserve">
@@ -67,7 +66,7 @@
                         </g>
                     </g>
                 </svg>
-            <span>{{ __('Remove filter') }}</span>
-        </button>
+            <div>{{ __('Remove filter') }}</div>
+        </x-button>
     </div>
 </div>

@@ -1,12 +1,11 @@
 <div>
-    <button type="button" wire:click="openModal"
-            class="inline-flex items-center px-5 py-2.5 text-sm font-medium text-center text-gray-800 bg-gray-300 hover:bg-gray-400 rounded-lg">
-        {{ __('Messages') }}
+    <x-button type="button" wire:click="openModal" class="bg-yellow-400 hover:!bg-yellow-500 !text-gray-800 !px-2 !py-1">
         <span
-            class="inline-flex items-center justify-center w-4 h-4 ms-2 text-xs font-semibold text-gray-800 bg-white rounded-full">
-            {{ $this->suggestionCount }}
+            class="inline-flex items-center justify-center w-4 h-4 text-xs font-bold text-gray-800 bg-white rounded-full mr-1">
+            {{ $this->suggestionCount > 99 ? '99' : $this->suggestionCount }}
         </span>
-    </button>
+        <div class="font-bold text-sm tracking-wider normal-case">{{ __('Messages') }}</div>
+    </x-button>
     <x-dialog-modal :id="$supplierRequest->id" wire:model.live="showModal" max-width="4xl">
         <x-slot name="title">
             <div class="flex justify-end">
