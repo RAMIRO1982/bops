@@ -1,11 +1,8 @@
 <div class="!ml-0">
     <x-dialog-modal id="supplier-request" wire:model.live="showModal">
-        <x-slot name="title">{{ __('Supplier request') }}</x-slot>
+        <x-slot name="title"><div class="uppercase text-center">{{ __('Supplier request') }}</div></x-slot>
 
         <x-slot name="content">
-            @if(isset($successMessage))
-                <div class="bg-green-200 rounded rounded-lg px-2 py-1 text-center">{{ $successMessage }}</div>
-            @endif
             <div class="md:flex">
                 <div class="w-full md:w-1/2 md:mr-4">
                     <x-label for="required_product" value="{{ __('Required products or services') }}" required="true"/>
@@ -79,14 +76,14 @@
                     <div class="grid gap-4 md:grid-cols-2 mt-1">
                         <div class="flex items-center ps-4 border border-gray-200 rounded">
                             <input wire:model="form.network_buyers" id="network_buyers" type="checkbox"
-                                   class="w-4 h-4 text-sky-500 bg-gray-100 border-gray-300 rounded focus:ring-sky-500 focus:ring-2">
+                                   class="w-4 h-4 bg-gray-100 border-gray-300 rounded focus:ring-2">
                             <label for="network_buyers"
                                    class="w-full py-4 ms-2 text-xs md:text-sm font-medium text-gray-900">{{ __('Network buyers') }}</label>
                             @error('form.network_buyers')<div><span class="text-danger">{{ $message }}</span></div> @enderror
                         </div>
                         <div class="flex items-center ps-4 border border-gray-200 rounded">
                             <input wire:model="form.related_suppliers" id="related_suppliers" type="checkbox"
-                                   class="w-4 h-4 text-sky-500 bg-gray-100 border-gray-300 rounded focus:ring-sky-500 focus:ring-2">
+                                   class="w-4 h-4 bg-gray-100 border-gray-300 rounded">
                             <label for="related_suppliers"
                                    class="w-full py-4 ms-2 me-2 text-xs md:text-sm font-medium text-gray-900">{{ __('Suppliers that may match the search') }}</label>
                             @error('form.related_suppliers')<div><span class="text-danger">{{ $message }}</span></div>@enderror
