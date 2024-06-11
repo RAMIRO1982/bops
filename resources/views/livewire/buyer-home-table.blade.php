@@ -16,7 +16,7 @@
                 </thead>
                 <tbody>
                 @forelse($suppliers as $i => $supplier)
-                    <tr class="border-b text-blue-900  {{ $i % 2 ? 'bg-white ' : 'bg-gray-50' }}" wire:key="{{ $supplier->id }}">
+                    <tr class="border-b border-gray-200 text-blue-900 bg-gray-50" wire:key="{{ $supplier->id }}">
                         <td class="px-1 py-1 md:px-6 md:py-4 mr-5 font-medium whitespace-nowrap capitalize">
                             <div class="flex flex-col justify-center items-center">
                                 <a href="{{ route('company.show', $supplier) }}"
