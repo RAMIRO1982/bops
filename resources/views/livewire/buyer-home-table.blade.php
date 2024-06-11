@@ -28,7 +28,7 @@
                                     <span class="w-full w-fit overflow-x-clip">{{ $supplier->name }}</span>
                                 </a>
                                 @if(auth()->check() && isset($supplier->user_id) && auth()->user()->id !== $supplier->user_id)
-                                    <x-button class="bg-yellow-400 hover:!bg-yellow-500 !text-gray-800 mt-1.5">
+                                    <x-button class="bg-yellow-400 hover:!bg-yellow-500 !text-gray-800 !px-2 !py-1 mt-1.5">
                                         <a href="{{ route('chat.open', [$supplier->user_id]) }}">
                                             {{ __('Contact') }}
                                         </a>
