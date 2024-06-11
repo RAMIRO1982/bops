@@ -3,7 +3,7 @@
         <div class="relative overflow-x-auto shadow-md sm:rounded-lg">
             <table class="w-full text-xs md:text-sm text-center text-gray-500 table-fixed">
                 <thead
-                    class="text-xs text-gray-700 uppercase bg-gray-300">
+                    class="text-xs uppercase bg-blue-900 text-white">
                 <tr>
                     <th scope="col" class="px-6 py-3 w-52 md:w-60">{{ __('Company') }}</th>
                     <th scope="col" class="hidden lg:table-cell px-6 py-3 w-60">{{ __('Description') }}</th>
@@ -16,11 +16,11 @@
                 </thead>
                 <tbody>
                 @forelse($suppliers as $i => $supplier)
-                    <tr class="border-b {{ $i % 2 ? 'bg-white ' : 'bg-gray-50' }}" wire:key="{{ $supplier->id }}">
-                        <td class="px-1 py-1 md:px-6 md:py-4 mr-5 font-medium text-gray-900 whitespace-nowrap capitalize">
+                    <tr class="border-b text-blue-900  {{ $i % 2 ? 'bg-white ' : 'bg-gray-50' }}" wire:key="{{ $supplier->id }}">
+                        <td class="px-1 py-1 md:px-6 md:py-4 mr-5 font-medium whitespace-nowrap capitalize">
                             <div class="flex flex-col justify-center items-center">
                                 <a href="{{ route('company.show', $supplier) }}"
-                                   class="inline-flex items-center justify-center px-4 py-2 font-medium text-gray-500 rounded-lg bg-transparent hover:text-gray-900 hover:bg-gray-100 transition-colors duration-300">
+                                   class="inline-flex items-center justify-center px-4 py-2 font-medium rounded-lg bg-transparent hover:text-gray-900 hover:bg-gray-100 transition-colors duration-300">
                                     @if($supplier->logo)
                                         <img src="{{ Storage::disk('s3')->url($supplier->logo)  }}" alt="logo"
                                              class="hidden lg:block h-8 me-1"/>
@@ -28,8 +28,10 @@
                                     <span class="w-full w-fit overflow-x-clip">{{ $supplier->name }}</span>
                                 </a>
                                 @if(auth()->check() && isset($supplier->user_id) && auth()->user()->id !== $supplier->user_id)
-                                    <x-button class="mt-1.5">
-                                        <a href="{{ route('chat.open', [$supplier->user_id]) }}">{{ __('Contact') }}</a>
+                                    <x-button class="bg-yellow-400 hover:bg-yellow-500 !text-gray-800 mt-1.5">
+                                        <a href="{{ route('chat.open', [$supplier->user_id]) }}">
+                                            {{ __('Contact') }}
+                                        </a>
                                     </x-button>
                                 @endif
                             </div>
@@ -120,7 +122,7 @@
                 <livewire:rate-company/>
                 </tbody>
             </table>
-            <div class="px-6 py-5">
+            <div class="bg-gray-200 px-6 py-5">
                 {{ $suppliers->links() }}
             </div>
         </div>
