@@ -73,7 +73,7 @@
                     </div>
                 </div>
             </main>
-            <div x-cloak x-ref="findSuppliers" x-show="findSuppliers == true" x-transition class="mb-10 text-blue-900">
+            <div x-cloak x-ref="findSuppliers" x-show="findSuppliers == true" x-transition class="mb-10 px-5 py-4 bg-gray-50 text-blue-900 rounded">
                 <div class="mt-16 md:mt-0">
                     <h2 class="text-4xl lg:text-5xl font-bold lg:tracking-tight">{{ __('Find suppliers') }}</h2>
                     <p class="text-lg mt-4">
@@ -165,7 +165,7 @@
                     <x-button class="!text-xl bg-yellow-400 hover:bg-yellow-500 active:!bg-yellow-500 !text-gray-800" x-on:click="location.href='{{ route('supplier_solutions') }}'">{{ __('Start now') }}</x-button>
                 </div>
             </div>
-            <div x-cloak x-ref="getClients" x-show="getClients == true" x-transition class="text-blue-900">
+            <div x-cloak x-ref="getClients" x-show="getClients == true" x-transition class="mb-10 px-5 py-4 bg-gray-50 text-blue-900 rounded">
                 <div class="mt-16 md:mt-0">
                     <h2 class="text-4xl lg:text-5xl font-bold lg:tracking-tight">{{ __('Get clients') }}</h2>
                     <p class="text-lg mt-4 text-blue-900">
