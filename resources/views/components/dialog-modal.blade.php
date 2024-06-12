@@ -3,7 +3,7 @@
 <x-modal :id="$id" :maxWidth="$maxWidth" {{ $attributes }}>
     <div class="px-6 py-4">
         @if(isset($title))
-            <div class="text-lg font-medium bg-blue-900 text-white px-3 py-2 rounded-lg">
+            <div class="text-lg font-medium text-blue-900 border-b-2 border-blue-700">
                 {{ $title }}
             </div>
         @endif
