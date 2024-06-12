@@ -1,6 +1,17 @@
 <div class="!ml-0">
     <x-dialog-modal id="supplier-request" wire:model.live="showModal">
-        <x-slot name="title"><div class="uppercase text-center">{{ __('Supplier request') }}</div></x-slot>
+        <x-slot name="title">
+            <div class="flex items-center justify-between">
+                <p>{{ __('Supplier request') }}</p>
+                <svg fill="#1e40af" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" stroke="#1e40af" class="w-7 h-7 mb-1 fill-blue-900" stroke-width="0.24">
+                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                    <g id="SVGRepo_iconCarrier">
+                        <path id="Path_44" data-name="Path 44" d="M-18,11a2,2,0,0,0,2-2,2,2,0,0,0-2-2,2,2,0,0,0-2,2A2,2,0,0,0-18,11Zm0-3a1,1,0,0,1,1,1,1,1,0,0,1-1,1,1,1,0,0,1-1-1A1,1,0,0,1-18,8Zm2.5,4h-5A2.5,2.5,0,0,0-23,14.5,1.5,1.5,0,0,0-21.5,16h7A1.5,1.5,0,0,0-13,14.5,2.5,2.5,0,0,0-15.5,12Zm1,3h-7a.5.5,0,0,1-.5-.5A1.5,1.5,0,0,1-20.5,13h5A1.5,1.5,0,0,1-14,14.5.5.5,0,0,1-14.5,15ZM-7,2.5v5A2.5,2.5,0,0,1-9.5,10h-2.793l-1.853,1.854A.5.5,0,0,1-14.5,12a.493.493,0,0,1-.191-.038A.5.5,0,0,1-15,11.5v-2a.5.5,0,0,1,.5-.5.5.5,0,0,1,.5.5v.793l1.146-1.147A.5.5,0,0,1-12.5,9h3A1.5,1.5,0,0,0-8,7.5v-5A1.5,1.5,0,0,0-9.5,1h-7A1.5,1.5,0,0,0-18,2.5v3a.5.5,0,0,1-.5.5.5.5,0,0,1-.5-.5v-3A2.5,2.5,0,0,1-16.5,0h7A2.5,2.5,0,0,1-7,2.5Zm-7.854,3.646L-12.707,4H-14.5a.5.5,0,0,1-.5-.5.5.5,0,0,1,.5-.5h3a.5.5,0,0,1,.191.038.506.506,0,0,1,.271.271A.5.5,0,0,1-11,3.5v3a.5.5,0,0,1-.5.5.5.5,0,0,1-.5-.5V4.707l-2.146,2.147A.5.5,0,0,1-14.5,7a.5.5,0,0,1-.354-.146A.5.5,0,0,1-14.854,6.146Z" transform="translate(23)"></path>
+                    </g>
+                </svg>
+            </div>
+        </x-slot>
 
         <x-slot name="content">
             <div class="md:flex">
@@ -78,14 +89,14 @@
                             <input wire:model="form.network_buyers" id="network_buyers" type="checkbox"
                                    class="w-4 h-4 bg-gray-100 border-gray-300 rounded focus:ring-2">
                             <label for="network_buyers"
-                                   class="w-full py-4 ms-2 text-xs md:text-sm font-medium text-gray-900">{{ __('Network buyers') }}</label>
+                                   class="w-full py-4 ms-2 text-xs md:text-sm font-medium text-blue-900">{{ __('Network buyers') }}</label>
                             @error('form.network_buyers')<div><span class="text-danger">{{ $message }}</span></div> @enderror
                         </div>
                         <div class="flex items-center ps-4 border border-gray-200 rounded">
                             <input wire:model="form.related_suppliers" id="related_suppliers" type="checkbox"
                                    class="w-4 h-4 bg-gray-100 border-gray-300 rounded">
                             <label for="related_suppliers"
-                                   class="w-full py-4 ms-2 me-2 text-xs md:text-sm font-medium text-gray-900">{{ __('Suppliers that may match the search') }}</label>
+                                   class="w-full py-4 ms-2 me-2 text-xs md:text-sm font-medium text-blue-900">{{ __('Suppliers that may match the search') }}</label>
                             @error('form.related_suppliers')<div><span class="text-danger">{{ $message }}</span></div>@enderror
                         </div>
                     </div>
