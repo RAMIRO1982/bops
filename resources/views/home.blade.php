@@ -82,7 +82,7 @@
                 </div>
                 <div class="grid sm:grid-cols-2 md:grid-cols-2 mt-12 gap-10">
                     <div class="flex gap-4 items-start">
-                        <div class="mt-1 bg-yellow-400 hover:bg-yellow-500 rounded-full  p-2 w-8 h-8 shrink-0">
+                        <div class="mt-1 bg-yellow-400 rounded-full  p-2 w-8 h-8 shrink-0">
                             <svg width="1em" height="1em" viewBox="0 0 24 24" class="text-gray-800"
                                  data-icon="bx:bxs-data">
                                 <symbol id="ai:bx:bxs-data">
@@ -162,13 +162,13 @@
                     </div>
                 </div>
                 <div class="flex justify-center mt-12">
-                    <x-button class="!text-xl bg-yellow-400 hover:bg-yellow-500 !text-gray-800" x-on:click="location.href='{{ route('supplier_solutions') }}'">{{ __('Start now') }}</x-button>
+                    <x-button class="!text-xl bg-yellow-400 hover:bg-yellow-500 active:!bg-yellow-500 !text-gray-800" x-on:click="location.href='{{ route('supplier_solutions') }}'">{{ __('Start now') }}</x-button>
                 </div>
             </div>
-            <div x-cloak x-ref="getClients" x-show="getClients == true" x-transition>
+            <div x-cloak x-ref="getClients" x-show="getClients == true" x-transition class="text-blue-900">
                 <div class="mt-16 md:mt-0">
                     <h2 class="text-4xl lg:text-5xl font-bold lg:tracking-tight">{{ __('Get clients') }}</h2>
-                    <p class="text-lg mt-4 text-slate-600">
+                    <p class="text-lg mt-4 text-blue-900">
                         {{ __('Attract the best customers for your brand with the help of BOPS') }}
                     </p>
                 </div>
@@ -234,7 +234,7 @@
                         </div>
                     </div>
                     <div class="flex gap-4 items-start">
-                        <div class="mt-1 bg-yellow-400 hover:bg-yellow-500 rounded-full  p-2 w-8 h-8 shrink-0">
+                        <div class="mt-1 bg-yellow-400 rounded-full  p-2 w-8 h-8 shrink-0">
                             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#1F2937">
                                 <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
                                 <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
@@ -254,7 +254,7 @@
                     </div>
                 </div>
                 <div class="flex justify-center mt-12">
-                    <x-button class="!text-xl bg-yellow-400 hover:bg-yellow-500 !text-gray-800" x-on:click="location.href='{{ route('client_solutions') }}'">{{ __('Start now') }}</x-button>
+                    <x-button class="!text-xl bg-yellow-400 hover:bg-yellow-500 active:!bg-yellow-500 !text-gray-800" x-on:click="location.href='{{ route('client_solutions') }}'">{{ __('Start now') }}</x-button>
                 </div>
             </div>
         </div>
