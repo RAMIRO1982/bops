@@ -5,7 +5,7 @@
                 <div class="flex justify-between items-center space-x-4">
                     <img src="{{ $chat->getRecipient()->profile_photo_url }}"
                          class="w-11 rounded-full border border-[#7F9CF5]" alt="">
-                    <p class="text-slate-600 font-sans font-medium text-base">{{ $chat->getRecipient()->name }}</p>
+                    <p class="text-blue-900 font-sans font-medium text-base">{{ $chat->getRecipient()->name }}</p>
                 </div>
             </div>
         </div>
@@ -70,7 +70,7 @@
         </div>
     @else
         <div class="flex justify-center items-center h-full">
-            <div class="text-2xl bg-white rounded-lg px-5 py-3">{{ __('Select a chat to start talking') }}...</div>
+            <div class="text-2xl bg-white text-blue-900 rounded-lg px-5 py-3">{{ __('Select a chat to start talking') }}...</div>
         </div>
     @endif
 </div>
