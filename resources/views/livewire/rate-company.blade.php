@@ -1,6 +1,20 @@
 <div>
     <x-dialog-modal wire:model.live="showModal" class="bg-cyan-100">
-        <x-slot name="title">{{ __('Rate the supplier')}}</x-slot>
+        <x-slot name="title">
+            <div class="flex items-center justify-between">
+                <p>{{ __('Rate the supplier')}}</p>
+                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 36 36"
+                     fill="#f7da47" class="w-7 h-7 mb-1" preserveAspectRatio="xMidYMid meet"
+                >
+                    <path class=" clr-i-solid clr-i-solid-path-1"
+                          d="M34,16.78a2.22,2.22,0,0,0-1.29-4l-9-.34a.23.23,0,0,1-.2-.15L20.4,3.89a2.22,2.22,0,0,0-4.17,0l-3.1,8.43a.23.23,0,0,1-.2.15l-9,.34a2.22,2.22,0,0,0-1.29,4l7.06,5.55a.23.23,0,0,1,.08.24L7.35,31.21a2.22,2.22,0,0,0,3.38,2.45l7.46-5a.22.22,0,0,1,.25,0l7.46,5a2.2,2.2,0,0,0,2.55,0,2.2,2.2,0,0,0,.83-2.4l-2.45-8.64a.22.22,0,0,1,.08-.24Z"
+                          stroke="#938d13" stroke-width="2"/>
+                    <rect x="0" y="0" width="36" height="36" fill-opacity="0"/>
+                </svg>
+
+
+            </div>
+        </x-slot>
 
         <x-slot name="content">
             <div class="container">
@@ -10,7 +24,7 @@
 
                     <!-- Product/service compliance with requirements -->
                     <div class="flex justify-between gap-10">
-                        <div class="text-base font-bold">{{ __('Product/service compliance with requirements') }}</div>
+                        <div class="text-blue-900 text-base font-bold">{{ __('Product/service compliance with requirements') }}</div>
                         <div class="flex flex-row items-center font-bold" x-data="{ product_service_rating: 0 }">
                             <div class="mr-1" x-text="product_service_rating"></div>
                             @for($rating = 0; $rating < 5; $rating++)
@@ -32,7 +46,7 @@
 
                     <!-- On-time delivery -->
                     <div class="flex justify-between">
-                        <div class="text-base font-bold">{{ __('On-time delivery') }}</div>
+                        <div class="text-blue-900 text-base font-bold">{{ __('On-time delivery') }}</div>
                         <div class="flex flex-row items-center font-bold" x-data="{ punctuality: 0 }">
                             <div class="mr-1" x-text="punctuality"></div>
                             @for($rating = 0; $rating < 5; $rating++)
@@ -54,7 +68,7 @@
 
                     <!-- Clear communication -->
                     <div class="flex justify-between">
-                        <div class="text-base font-bold">{{ __('Clear communication') }}</div>
+                        <div class="text-blue-900 text-base font-bold">{{ __('Clear communication') }}</div>
                         <div class="flex flex-row items-center font-bold" x-data="{ communication: 0 }">
                             <div class="mr-1" x-text="communication"></div>
                             @for($rating = 0; $rating < 5; $rating++)
@@ -76,7 +90,7 @@
 
                     <!-- Value for money -->
                     <div class="flex justify-between space-x-12">
-                        <div class="text-base font-bold">{{ __('Value for money') }}</div>
+                        <div class="text-blue-900 text-base font-bold">{{ __('Value for money') }}</div>
                         <div class="flex flex-row items-center font-bold" x-data="{ value_for_money: 0 }">
                             <div class="mr-1" x-text="value_for_money"></div>
                             @for($rating = 0; $rating < 5; $rating++)
@@ -98,7 +112,7 @@
 
                     <!-- Customer support -->
                     <div class="flex justify-between space-x-12">
-                        <div class="text-base font-bold">{{ __('Customer support') }}</div>
+                        <div class="text-blue-900 text-base font-bold">{{ __('Customer support') }}</div>
                         <div class="flex flex-row items-center font-bold" x-data="{ customer_support: 0 }">
                             <div class="mr-1" x-text="customer_support"></div>
                             @for($rating = 0; $rating < 5; $rating++)
