@@ -3,7 +3,7 @@
         {{ __('Enter recommendation...') }}</button>
     <x-dialog-modal :id="$supplierRequest->id" wire:model.live="showModal">
         <x-slot name="title">
-            <div class="uppercase text-center">{{ __('Supplier Suggestion') }}</div>
+            <div class="text-center">{{ __('Supplier Suggestion') }}</div>
         </x-slot>
 
         <x-slot name="content">
