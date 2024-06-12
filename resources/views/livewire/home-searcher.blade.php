@@ -19,10 +19,9 @@
                     class="absolute left-0 max-w-xs w-full max-h-60 mt-1 z-10 origin-top-right overflow-auto bg-white rounded-md shadow-md outline-none">
                     <ul class="divide-y divide-gray-100">
                         @foreach($suggestions as $suggestion)
-                            <li class="flex items-center cursor-default justify-between gap-2 w-full px-3 py-2 text-sm text-gray-600 hover:bg-gray-200 hover:text-gray-900">
-                                <a href="#"
-                                   wire:click.prevent="setSuggestion({{ $suggestion->id }}, '{{ $suggestion->type }}')"
-                                   class="block flex items-center transition easy-in-out duration-100 px-3 py-1 text-sm">{{ $suggestion->name }}</a>
+                            <li wire:click.prevent="setSuggestion({{ $suggestion->id }}, '{{ $suggestion->type }}')"
+                                class="flex items-center cursor-pointer justify-between gap-2 w-full px-3 py-2 text-sm text-blue-900 hover:bg-blue-50">
+                                {{ $suggestion->name }}
                             </li>
                         @endforeach
                         @if(!empty($inputSearch))
