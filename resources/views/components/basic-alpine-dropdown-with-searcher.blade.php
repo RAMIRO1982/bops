@@ -35,8 +35,8 @@
     class="w-full"
 >
     <div x-combobox x-model="selected" name="{{ $name }}">
-        <div class="mt-1 relative rounded-md focus-within:ring-2 focus-within:ring-indigo-500">
-            <div class="flex items-center justify-between gap-2 w-full bg-white pl-3 pr-3 py-2 rounded-md border border-gray-300 rounded-md shadow-sm border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md w-full mt-1 block">
+        <div class="mt-1 relative rounded-md focus-within:ring-2 focus-within:ring-blue-600">
+            <div class="flex items-center justify-between gap-2 w-full bg-white pl-3 pr-3 py-2 rounded-md border border-gray-300 rounded-md shadow-sm border-gray-300 rounded-md w-full mt-1 block">
                 <input
                     x-combobox:input
                     :display-value="option => option.name"

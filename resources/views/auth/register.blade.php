@@ -10,7 +10,7 @@
                 <div class="w-full md:w-1/2 mb-4 md:mb-0 md:mr-4">
                     <x-label for="name" value="{{ __('Name') }}" required="true"/>
                     <x-input id="name" type="text" name="name" :value="old('name')" autofocus
-                             class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1 block"/>
+                             class="w-full mt-1 block"/>
                     <div>
                         @error('name') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
@@ -18,7 +18,7 @@
                 <div class="w-full md:w-1/2">
                     <x-label for="email" value="{{ __('Email') }}" required="true" help="{{ __('You must enter your personal email') }}"/>
                     <x-input id="email" type="text" name="email" :value="old('email')"
-                             class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1 block"/>
+                             class="w-full mt-1 block"/>
                     <div>
                         @error('email') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
@@ -66,7 +66,7 @@
                 <div class="w-1/2 mr-4">
                     <x-label for="password" value="{{ __('Password') }}" required="true"/>
                     <x-input id="password" type="password" name="password"
-                             class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1 block"/>
+                             class="w-full mt-1 block"/>
                     <div>
                         @error('password') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
@@ -74,7 +74,7 @@
                 <div class="w-1/2">
                     <x-label for="password_confirmation" value="{{ __('Confirm Password') }}" required="true"/>
                     <x-input id="password_confirmation" type="password" name="password_confirmation"
-                             class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1 block"/>
+                             class="w-full mt-1 block"/>
                     <div>
                         @error('password_confirmation') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>

@@ -4,7 +4,7 @@
                  name="company_name" :value="$company_name" autocomplete="off"
             @class([
                'border-red-500 rounded-md shadow-sm w-full mt-1' => $errors->has('industry_id'),
-               'border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1 block' => !$errors->has('industry_id'),
+               'w-full mt-1 block' => !$errors->has('industry_id'),
             ]) />
         <x-input type="hidden" name="company_id" :value="$company_id"/>
         <div
