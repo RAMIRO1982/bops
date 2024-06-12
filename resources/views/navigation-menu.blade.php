@@ -108,10 +108,10 @@
                                     @else
                                         <span class="inline-flex rounded-md">
                                             <button type="button"
-                                                    class="inline-flex items-center px-2 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 bg-white hover:text-gray-700 focus:outline-none focus:bg-gray-50 active:bg-gray-50 transition ease-in-out duration-150">
+                                                    class="inline-flex items-center px-2 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-blue-900 bg-white hover:text-gray-700 focus:outline-none focus:bg-gray-50 active:bg-gray-50 transition ease-in-out duration-150">
                                                 {{ Auth::user()->name }}
 
-                                                <svg class="ml-2 -mr-0.5 h-4 w-4" xmlns="http://www.w3.org/2000/svg"
+                                                <svg class="ml-2 -mr-0.5 h-4 w-4 text-blue-900" xmlns="http://www.w3.org/2000/svg"
                                                      fill="none"
                                                      viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round"
@@ -212,9 +212,9 @@
                                     @endif
                                     <div>
                                         <div
-                                            class="font-medium text-base text-gray-800">{{ Auth::user()->name }}</div>
+                                            class="font-medium text-base text-blue-900">{{ Auth::user()->name }}</div>
                                         <div
-                                            class="font-medium text-sm text-gray-500">{{ Auth::user()->email }}</div>
+                                            class="font-medium text-sm text-blue-900">{{ Auth::user()->email }}</div>
                                     </div>
                                 </div>
                             @endauth
