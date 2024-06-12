@@ -1,7 +1,7 @@
 <div>
     <div class="chat-list overflow-y-scroll" wire:poll.visible>
         @foreach ($chats as $chat)
-            <div class="flex justify-start hover:bg-gray-50 cursor-pointer w-full"
+            <div class="flex justify-start hover:bg-blue-50 cursor-pointer w-full"
                  wire:click="selectChat({{ $chat->id }})">
                 <img src="{{ $chat->getRecipient()->profile_photo_url }}" alt=""
                      class="ml-4 mr-2 mt-4 rounded-full w-10 h-10 border border-[#7F9CF5]">
@@ -18,7 +18,7 @@
                                 </p>
                             </h3>
                             @if($chat->messages->last())
-                                <p class="text-xs font-sans text-gray-500 font-light mr-2">{{ $chat->messages->last()->created_at->diffForHumans() }}</p>
+                                <p class="text-xs font-sans text-blue-900 font-light mr-2">{{ $chat->messages->last()->created_at->diffForHumans() }}</p>
                             @endif
                         </div>
                         @if($chat->messages->last())
@@ -35,7 +35,7 @@
                                         </svg>
                                     @endif
                                 </div>
-                                <div class="w-full mr-3">{{ $chat->messages->last()->message }}</div>
+                                <div class="w-full mr-3 text-blue-900">{{ $chat->messages->last()->message }}</div>
                             </div>
                         @endif
                     </div>

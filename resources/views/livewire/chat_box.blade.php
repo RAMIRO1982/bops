@@ -17,11 +17,11 @@
             <div class="flex flex-col items-start space-y-2 p-4" wire:poll.visible>
                 @if(isset($this->chatMessageId) || $messages->hasMorePages())
                     <div
-                        class="flex flex-row items-center bg-white hover:bg-gray-100 hover:border-gray-400 px-2 py-1 border border-gray-300 rounded-lg cursor-pointer"
+                        class="flex flex-row items-center bg-white hover:bg-blue-50 px-2 py-1 rounded-lg cursor-pointer"
                         wire:click="loadMore">
-                        <svg fill="#9CA3AF" class="w-3" id="Layer_1"
+                        <svg fill="#1E3A8A" class="w-3" id="Layer_1"
                              xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-                             viewBox="0 0 511.801 511.801" xml:space="preserve" stroke="#9CA3AF"
+                             viewBox="0 0 511.801 511.801" xml:space="preserve" stroke="#1E3A8A"
                              stroke-width="51.180099999999996"><g id="SVGRepo_bgCarrier" stroke-width="0"></g>
                             <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
                             <g id="SVGRepo_iconCarrier">
@@ -37,7 +37,7 @@
                                 </g>
                             </g>
                         </svg>
-                        <div class="mx-2 text-gray-500 text-xs">{{ __('Add more messages') }}</div>
+                        <div class="mx-2 text-blue-900 text-xs">{{ __('Add more messages') }}</div>
                     </div>
                 @endif
 
@@ -45,7 +45,7 @@
 
                 @foreach($sortedMessages as $index => $message)
                     @if(!isset($sortedMessages[$index-1]) || !$message->created_at->isSameDay($sortedMessages[$index-1]->created_at))
-                        <div class="mx-auto bg-white px-3 py-1 border border-gray-300 rounded-lg mx-2 text-gray-500 text-sm">{{ $message->created_at->format('d/m/Y') }}</div>
+                        <div class="mx-auto bg-white px-3 py-1 rounded-lg mx-2 text-blue-900 text-sm">{{ $message->created_at->format('d/m/Y') }}</div>
                     @endif
                     @if($message->user_id !== auth()->id() && !isset($message->read_at))
                         @php $message->update(['read_at' => now()]) @endphp
@@ -53,9 +53,9 @@
                     <div @class(['w-full flex mt-2 mb-2', 'justify-end' => $message->user_id === auth()->id(),  'justify-start' => $message->user_id !== auth()->id() ])>
                         <div class="flex items-center">
                             <div @if($index === count($messages) - 1) x-ref="lastMessage" @endif @if(isset($chatMessageId) &&  $chatMessageId == $message->id) x-ref="firstMessage" @endif
-                                @class(['px-2 py-1.5 rounded-lg shadow-sm text-gray-700 rounded-lg text-sm', 'bg-[#D9FDD3]' => $message->user_id === auth()->id(), 'bg-white' => $message->user_id !== auth()->id()])>
+                                @class(['px-2 py-1.5 rounded-lg shadow-sm text-blue-900 rounded-lg text-sm', 'bg-[#D9FDD3]' => $message->user_id === auth()->id(), 'bg-white' => $message->user_id !== auth()->id()])>
                                 {{ $message->message }}
-                                <div class="text-xs text-gray-500 text-right">{{ $message->created_at->format('H:i') }}</div>
+                                <div class="text-xs text-blue-900 text-right">{{ $message->created_at->format('H:i') }}</div>
                             </div>
                         </div>
                     </div>
@@ -64,9 +64,8 @@
         </div>
         <div
             class="right-bottom w-full top-full sticky flex justify-between items-center px-4 py-4 space-x-2 bg-[#F0F2F5]">
-            <input wire:model="newMessage" wire:keydown.enter="sendMessage" placeholder="{{ __('Type a message') }}..."
-                   class="bg-white rounded-lg px-4 py-2 outline-none w-full focus:ring-sky-500 focus:border-sky-500"
-                   id="">
+            <x-input wire:model="newMessage" wire:keydown.enter="sendMessage" placeholder="{{ __('Type a message') }}..."
+                     class="w-full"></x-input>
         </div>
     @else
         <div class="flex justify-center items-center h-full">
