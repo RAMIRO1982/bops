@@ -1,13 +1,21 @@
 <div>
     <x-dialog-modal wire:model.live="showModal" max-width="4xl">
         <x-slot name="title">
-            <h2 class="text-lg font-semibold text-gray-900 text-center">{{ __('Notifications') }}</h2>
+            <div class="flex items-center justify-between">
+                <p class="uppercase">{{ __('Notifications') }}</p>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 mb-1 text-blue-900" fill="none"
+                     viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                </svg>
+            </div>
         </x-slot>
         <x-slot name="content">
-            <table class="w-full text-sm text-left text-gray-500 mb-5">
+            <table class="w-full text-sm text-left text-blue-900 mb-5">
                 <tbody>
                 @forelse($notifications as $notification)
-                    <tr x-data="" class="bg-white border-b text-center h-10 hover:bg-gray-400 hover:text-white cursor-pointer hover:fill-white">
+                    <tr x-data=""
+                        class="bg-white border-b text-center h-10 hover:bg-blue-50 cursor-pointer hover:fill-white">
                         @if($notification->type == \App\Notifications\SentSupplierRequest::class)
                             @php $link = route('buyer-communities.index').'?request_numbers[0]='.$notification->data['supplier_request_id'] @endphp
                         @elseif($notification->type == \App\Notifications\SentRequestSuggestion::class)
@@ -25,9 +33,13 @@
                             @endif
                             <p class="ml-2">{{ $notification->data['description'] }}</p>
                         </td>
-                        <td @click="window.location='{{$link}}'" class="text-center w-2/12 hidden md:table-cell" >{{ $notification->created_at->diffForHumans() }}</td>
-                        <td class="hover:fill-black hover:stroke-2 pl-3 w-1/12" wire:click="delete('{{$notification->id}}')" wire:confirm="Are you sure you want to delete this notification?">
-                            <svg id="Layer_1" class="w-6 h-6 stroke-1" viewBox="0 0 40 40" xml:space="preserve" x-tooltip="{{ __('Delete') }}">
+                        <td @click="window.location='{{$link}}'"
+                            class="text-center w-2/12 hidden md:table-cell">{{ $notification->created_at->diffForHumans() }}</td>
+                        <td class="hover:fill-black hover:stroke-2 pl-3 w-1/12"
+                            wire:click="delete('{{$notification->id}}')"
+                            wire:confirm="Are you sure you want to delete this notification?">
+                            <svg id="Layer_1" class="w-6 h-6 stroke-1 fill-blue-900" viewBox="0 0 40 40"
+                                 xml:space="preserve" x-tooltip="{{ __('Delete') }}">
                                 <g display="none">
                                     <path display="inline"
                                           d="M20.01,36.5c-0.277,0-0.537-0.137-0.693-0.368L9.468,21.529c-1.171-1.861-1.79-3.993-1.79-6.162   C7.678,8.824,13.206,3.5,20,3.5c6.795,0,12.322,5.324,12.322,11.867c0,2.164-0.612,4.284-1.77,6.129l-9.851,14.636   C20.547,36.363,20.287,36.5,20.01,36.5L20.01,36.5z M20,5.17c-5.873,0-10.652,4.574-10.652,10.197c0,1.854,0.525,3.669,1.52,5.251   l9.14,13.55l9.146-13.581c0.981-1.566,1.499-3.371,1.499-5.22C30.652,9.744,25.873,5.17,20,5.17L20,5.17z"/>
@@ -77,7 +89,9 @@
             {{ $notifications->links() }}
         </x-slot>
         <x-slot name="footer">
-            <x-button wire:click="closeModal" class="bg-gray-500 hover:bg-gray-700" type="button">{{ __('Close') }}</x-button>
+            <x-secondary-button wire:click="closeModal" wire:loading.attr="disabled">
+                {{ __('Close') }}
+            </x-secondary-button>
         </x-slot>
     </x-dialog-modal>
 </div>
