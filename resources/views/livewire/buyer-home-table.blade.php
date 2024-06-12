@@ -1,6 +1,6 @@
 <div class="mb-4">
     <div class="flex">
-        <div class="relative overflow-x-auto shadow-md sm:rounded-lg">
+        <div class="relative overflow-x-auto shadow-2xl rounded-lg">
             <table class="w-full text-xs md:text-sm text-center text-gray-500 table-fixed">
                 <thead
                     class="text-xs uppercase bg-blue-900 text-white">
@@ -16,7 +16,7 @@
                 </thead>
                 <tbody>
                 @forelse($suppliers as $i => $supplier)
-                    <tr class="border-b border-gray-200 text-blue-900 bg-gray-50" wire:key="{{ $supplier->id }}">
+                    <tr class="border-b border-gray-200 text-blue-900 hover:bg-gray-50" wire:key="{{ $supplier->id }}">
                         <td class="px-1 py-1 md:px-6 md:py-4 mr-5 font-medium whitespace-nowrap capitalize">
                             <div class="flex flex-col justify-center items-center">
                                 <a href="{{ route('company.show', $supplier) }}"
