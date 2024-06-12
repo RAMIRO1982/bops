@@ -95,19 +95,18 @@
                             </div>
                         </td>
                         <td colspan="7" class="px-6 py-4 text-center font-bold table-cell md:hidden lg:table-cell">
-                            <div class="uppercase">{{ __('No results found.') }}</div>
+                            <div class="uppercase text-blue-900">{{ __('No results found.') }}</div>
                             <div>
                                 @auth
-                                    <x-button type="button"
-                                              class="bg-sky-500 hover:bg-sky-600 text-white mt-2 !tracking-normal !capitalize !text-sm"
-                                              x-data="{}" x-on:click="$dispatch('show-supplier-request-modal')">
+                                    <x-button type="button" class="bg-yellow-400 hover:!bg-yellow-500 !text-gray-800 mt-2 !text-sm !tracking-normal"
+                                              x-data x-on:click="$dispatch('show-supplier-request-modal')">
                                         {{ __('Try to Request a supplier') }}
                                     </x-button>
                                 @else
                                     <x-not-logged-in-modal>
                                         <x-slot:button>
                                             <x-button type="button"
-                                                      class="bg-sky-500 hover:bg-sky-600 text-white mt-2 !tracking-normal !capitalize !text-sm">
+                                                      class="bg-yellow-400 hover:!bg-yellow-500 !text-gray-800 mt-2 !text-sm !tracking-normal">
                                                 {{ __('Try to Request a supplier') }}
                                             </x-button>
                                         </x-slot:button>
