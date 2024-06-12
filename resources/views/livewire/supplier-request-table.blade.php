@@ -1,5 +1,5 @@
 <div>
-    <div class="relative overflow-x-auto shadow-md sm:rounded-lg">
+    <div class="relative overflow-x-auto shadow-xl rounded-lg">
         <table class="w-full text-sm text-center text-gray-500 table-fixed">
             <thead
                 class="bg-blue-900 text-white text-xs uppercase">
@@ -14,7 +14,7 @@
             </thead>
             <tbody>
             @forelse($supplierRequests as $i => $supplierRequest)
-                <tr class="border-b border-gray-200 text-blue-900 bg-gray-50"
+                <tr class="border-b border-gray-200 text-blue-900 hover:bg-gray-50"
                     wire:key="{{ $supplierRequest->id }}">
                     <td class="hidden md:table-cell py-2 font-medium">{{ $supplierRequest->id }}</td>
                     <td class="hidden md:table-cell py-2">{{ $supplierRequest->created_at->format('d/m/Y') }}</td>

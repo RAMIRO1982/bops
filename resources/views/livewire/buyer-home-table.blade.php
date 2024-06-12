@@ -1,6 +1,6 @@
 <div class="mb-4">
     <div class="flex">
-        <div class="relative overflow-x-auto shadow-2xl rounded-lg">
+        <div class="relative overflow-x-auto shadow-xl rounded-lg">
             <table class="w-full text-xs md:text-sm text-center text-gray-500 table-fixed">
                 <thead
                     class="text-xs uppercase bg-blue-900 text-white">
