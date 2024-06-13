@@ -11,6 +11,11 @@ it('HomeSearcher renders successfully', function () {
 });
 
 it('HomeSearcher is on the page', function () {
+    // Given an authenticated user
+    $user = \App\Models\User::factory()->create();
+    \Pest\Laravel\actingAs($user);
+
+    // When the user visits the dashboard
     get(route('dashboard'))
         ->assertSeeLivewire(HomeSearcher::class);
 });

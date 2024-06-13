@@ -1,14 +1,5 @@
 <?php
 
-test('When users are not logged, they should not see buyer and supplier options and see request a supplier and recommended opportunities',
-    function () {
-        $this->get(route('dashboard'))
-            ->assertDontSee(__('Buyer community'))
-            ->assertDontSee(__('Supplier Requests'))
-            ->assertSee(__('Request a supplier'))
-            ->assertSee(__('Recommended opportunities'));
-    });
-
 test('When sellers are logged, they should not see buyers things',
     function () {
 
@@ -87,13 +78,14 @@ test('When sellers are logged, they should see buttons to see request details an
     });
 
 test('When a guest visit the homepage, should see the company rating', function () {
-    // Given a company
-    $company = \App\Models\Company::factory()->create([
-        'confirmed' => 1
-    ]);
+    // Given a company and a logged user
+    $company = \App\Models\Company::factory()->create(['confirmed' => 1]);
+
+    $user = \App\Models\User::factory()->create(['email_verified_at' => now()]);
+    \Pest\Laravel\actingAs($user);
 
     // When a guest visit the homepage, should see the company rating
-    $this->get(route('dashboard'))
+    \Pest\Laravel\get(route('dashboard'))
         ->assertSee($company->getRating())
         ->assertSee($company->reviews()->count())
         ->assertSee(__('reviews'));

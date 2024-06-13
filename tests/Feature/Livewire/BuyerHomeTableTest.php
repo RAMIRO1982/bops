@@ -20,7 +20,11 @@ it('renders successfully', function () {
 });
 
 it('has the component on the page', function () {
-    // When I visit the home page, I should see the search component
+    // Given a logged user
+    $user = \App\Models\User::factory()->create(['email_verified_at' => now()]);
+    \Pest\Laravel\actingAs($user);
+
+    // When the user visit the home page, he should see the search component
     \Pest\Laravel\get(route('dashboard'))
         ->assertSeeLivewire(BuyerHomeTable::class);
 });

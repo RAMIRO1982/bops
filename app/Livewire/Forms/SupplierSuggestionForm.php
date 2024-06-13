@@ -28,7 +28,7 @@ class SupplierSuggestionForm extends Form
     {
         $this->supplierRequest = $supplierRequest;
         $this->company = auth()->user()->company->name;
-        $this->email = auth()->user()->sales_email;
+        $this->email = auth()->user()->email;
         $this->phone = auth()->user()->whatsapp;
         $this->website = auth()->user()->company->website;
     }

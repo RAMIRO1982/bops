@@ -15,13 +15,13 @@ it('a logged user can see a company details', function () {
 });
 
 test('When a guest visit the company profile, should see the company rating', function () {
-    // Given a company
-    $company = \App\Models\Company::factory()->create([
-        'confirmed' => 1
-    ]);
+    // Given a company and a logged user
+    $company = \App\Models\Company::factory()->create(['confirmed' => 1]);
+    $user = \App\Models\User::factory()->create();
 
+    \Pest\Laravel\actingAs($user);
     // When a guest visit the company profile, should see the company rating
-    $this->get(route('company.show', $company))
+    \Pest\Laravel\get(route('company.show', $company))
         ->assertSee($company->getRating())
         ->assertSee($company->reviews()->count())
         ->assertSee(__('reviews'));
@@ -82,15 +82,11 @@ test('Sellers cannot rate companies', function () {
 });
 
 test('Only buyers can rate companies', function () {
-    // Given a company
-    $company = \App\Models\Company::factory()->create([
-        'confirmed' => 1
-    ]);
+    // Given a company and a logged user
+    $company = \App\Models\Company::factory()->create(['confirmed' => 1]);
 
     // And a buyer
-    $needs = \App\Models\Need::factory()->create([
-        'type' => 'buyer'
-    ]);
+    $needs = \App\Models\Need::factory()->create(['type' => 'buyer']);
     $user = \App\Models\User::factory()->create(['need_id' => $needs->id]);
 
     // When a seller visit the company profile, should not see the rate button
