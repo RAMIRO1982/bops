@@ -92,9 +92,9 @@
         </div>
         <div class="lg:hidden flex items-center mt-3 gap-4">
             <a href="{{ route('login') }}"
-               class="rounded text-center transition focus-visible:ring-2 ring-offset-2 ring-gray-200 w-full px-4 py-2 bg-gray-100 hover:bg-gray-200 border-2 border-transparent">{{ __('Log in') }}</a>
+               class="rounded text-center transition focus-visible:ring-2 ring-offset-2 ring-gray-200 w-full px-4 py-2 bg-blue-100 text-blue-900 hover:bg-blue-200 border-2 border-transparent">{{ __('Log in') }}</a>
             <a href="{{ route('register') }}"
-               class="rounded text-center transition focus-visible:ring-2 ring-offset-2 ring-gray-200 w-full px-4 py-2 bg-black text-white hover:bg-gray-800  border-2 border-transparent">{{ __('Sign up') }}</a>
+               class="rounded text-center transition focus-visible:ring-2 ring-offset-2 ring-gray-200 w-full px-4 py-2 bg-blue-900 text-white hover:bg-blue-800  border-2 border-transparent">{{ __('Sign up') }}</a>
         </div>
     </nav>
     <div>
