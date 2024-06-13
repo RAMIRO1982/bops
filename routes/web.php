@@ -30,13 +30,13 @@ Route::get('/client_solutions', function () {
     return view('client_solutions');
 })->name('client_solutions');
 
-Route::get('dashboard', DashboardController::class)->name('dashboard');
-
-Route::get('companies/{company:slug}', CompanyController::class)->name('company.show');
-
 Route::middleware([
     'auth:sanctum', config('jetstream.auth_session'), 'verified'
 ])->group(function () {
+
+    Route::get('dashboard', DashboardController::class)->name('dashboard');
+
+    Route::get('companies/{company:slug}', CompanyController::class)->name('company.show');
 
     Route::get('supplier-requests', SupplierRequestController::class)
         ->name('supplier-requests.index')

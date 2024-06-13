@@ -6,7 +6,7 @@
             </x-slot>
 
             <x-slot name="content">
-                {{ __('A little more info will help us customize your experience') }}
+                <div class="text-blue-900">{{ __('A little more info will help us customize your experience') }}</div>
             </x-slot>
 
             <x-slot name="footer">
