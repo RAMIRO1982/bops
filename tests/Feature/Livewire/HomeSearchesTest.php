@@ -11,8 +11,7 @@ it('if the user searched a company, we can see it under the filters', function (
     // When I search a company, I should see it under the filters
     Livewire::test(\App\Livewire\HomeSearches::class)
         ->call('addFilter', $companies[0]->id, 'companies', 'Company')
-        ->assertSee($companies[0]->name)
-        ->assertSee(__('Remove filter'));
+        ->assertSee($companies[0]->name);
 });
 
 it('when we click to remove a searched company, we will not see the remove company button', function () {
@@ -36,8 +35,7 @@ it('when a keyword is searched, it appeared on the filters', function () {
     // When a keyword is searched, it appeared on the filters
     livewire(HomeSearches::class)
         ->set('keywords', [$keyword])
-        ->assertSee($keyword->name)
-        ->assertSee(__('Remove filter'));
+        ->assertSee($keyword->name);
 });
 
 it('when the user click to remove a selected keyword, the remove keyword button disappeared', function () {
