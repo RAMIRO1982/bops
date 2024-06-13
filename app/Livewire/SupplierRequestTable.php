@@ -95,6 +95,7 @@ class SupplierRequestTable extends Component
                         });
                     });
                 })
+                ->orderBy('updated_at', 'desc')
                 ->paginate(5)
         ]);
     }

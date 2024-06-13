@@ -17,6 +17,8 @@ class RequestSuggestionObserver
 
         $notification = Notification::locale(config('app.lang.default'));
         $notification->send($requestSuggestion->supplierRequest->user, new \App\Notifications\SentRequestSuggestion($requestSuggestion));
+
+        $requestSuggestion->supplierRequest->touch();
     }
 
     public function updated(RequestSuggestion $requestSuggestion): void
