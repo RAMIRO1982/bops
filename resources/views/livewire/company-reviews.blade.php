@@ -1,7 +1,7 @@
 <div>
     <x-dialog-modal wire:model.live="showModal" class="bg-cyan-100" maxWidth="3xl">
         <x-slot name="content">
-            <div class="container">
+            <div class="container -mt-4">
 
                 <!-- RATINGS -->
                 <div class="flex justify-between space-x-20">
@@ -11,7 +11,7 @@
                         @if(isset($company))
                             <div class="flex justify-center">
                                 <livewire:company-rating :company="$company" :static="true" widget="big"/></div>
-                            @if(auth()->check() && !auth()->user()->leftReview($company->id))
+                            @if(auth()->check() && auth()->user()->need->type == 'buyer' && !auth()->user()->leftReview($company->id))
                                 <div class="flex justify-center items-center mt-4">
                                     <x-button type="button" x-data="" x-on:click="$dispatch('close-company-reviews-modal'); $dispatch('rate-company', {companyId: {{ $company->id }}})"
                                               class="!px-1.5">{{ __('Enter supplier rating') }}</x-button>
