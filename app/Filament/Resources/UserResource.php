@@ -3,6 +3,7 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\UserResource\Pages;
+use App\Models\Need;
 use App\Models\User;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -37,6 +38,12 @@ class UserResource extends Resource
                     ->required()
                     ->maxLength(255)
                     ->unique(ignoreRecord: true),
+
+                Forms\Components\TextInput::make('sales_email')
+                    ->email()
+                    ->required()
+                    ->maxLength(255)
+                    ->hidden(fn (Forms\Get $get) => Need::find($get('need_id'))->type == 'buyer'),
 
                 Forms\Components\Select::make('city')
                     ->relationship('city', 'name')
