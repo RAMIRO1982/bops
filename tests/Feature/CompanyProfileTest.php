@@ -62,3 +62,39 @@ test('a user cannot see the Contact button if he is the responsible of the compa
         ->get(route('company.show', $company))
         ->assertDontSee(route('chat.open', [$company->user_id]));
 });
+
+test('Sellers cannot rate companies', function () {
+    // Given a company
+    $company = \App\Models\Company::factory()->create([
+        'confirmed' => 1
+    ]);
+
+    // And a seller
+    $needs = \App\Models\Need::factory()->create([
+        'type' => 'seller'
+    ]);
+    $user = \App\Models\User::factory()->create(['need_id' => $needs->id]);
+
+    // When a seller visit the company profile, should not see the rate button
+    \Pest\Laravel\actingAs($user)
+        ->get(route('company.show', $company))
+        ->assertDontSee(__('Enter a rating!'));
+});
+
+test('Only buyers can rate companies', function () {
+    // Given a company
+    $company = \App\Models\Company::factory()->create([
+        'confirmed' => 1
+    ]);
+
+    // And a buyer
+    $needs = \App\Models\Need::factory()->create([
+        'type' => 'buyer'
+    ]);
+    $user = \App\Models\User::factory()->create(['need_id' => $needs->id]);
+
+    // When a seller visit the company profile, should not see the rate button
+    \Pest\Laravel\actingAs($user)
+        ->get(route('company.show', $company))
+        ->assertSee(__('Enter a rating!'));
+});

@@ -102,3 +102,22 @@ test('When a reviews comment is null or empty, the "Comments" div is hidden', fu
         ->assertSet('showModal', true)
         ->assertDontSee(__('Comments'));
 });
+
+test('sellers cannot rate a company', function () {
+    // Given a company and a seller
+    $company = \App\Models\Company::factory()->create();
+    $needs = \App\Models\Need::factory()->create([
+        'type' => 'seller'
+    ]);
+    $seller = \App\Models\User::factory()->create([
+        'need_id' => $needs->id
+    ]);
+
+    // When the seller visit the company profile
+    \Pest\Laravel\actingAs($seller);
+
+    // Then the seller should not see the rate button
+    \Pest\Livewire\livewire(\App\Livewire\CompanyReviews::class)
+        ->fireEvent('show-reviews', $company->id)
+        ->assertDontSee(__('Enter supplier rating'));
+});
