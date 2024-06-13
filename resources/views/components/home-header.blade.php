@@ -167,7 +167,7 @@
                     </div>
                 </div>
             </div>
-            <a href="{{ route('login') }}" class="text-blue-900">{{ __('Log in') }}</a>
+            <a href="{{ route('login') }}" class="text-blue-900 hover:underline">{{ __('Log in') }}</a>
             <a href="{{ route('register') }}"
                class="rounded text-center transition focus-visible:ring-2 ring-offset-2 ring-gray-200 px-4 py-2 bg-blue-900 text-white hover:bg-blue-800 border-2 border-transparent">{{ __('Sign up') }}</a>
         </div>
