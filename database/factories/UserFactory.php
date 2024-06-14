@@ -38,9 +38,7 @@ class UserFactory extends Factory
             'city_id' => function () {
                 return City::factory()->create()->id;
             },
-            'company_id' => function () {
-                return Company::factory()->create()->id;
-            },
+            'company_id' => Company::factory(),
             'need_id' => function () {
                 return Need::factory()->create()->id;
             },

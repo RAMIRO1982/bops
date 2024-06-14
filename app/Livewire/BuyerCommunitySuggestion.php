@@ -62,6 +62,8 @@ class BuyerCommunitySuggestion extends Component
 
     public function search(): void
     {
+        $this->form->company_id = null;
+
         if ($this->form->company == '') {
             $this->hideFoundCompanies();
             return;

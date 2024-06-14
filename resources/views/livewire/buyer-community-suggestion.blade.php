@@ -15,7 +15,7 @@
                     <x-label for="company" value="{{ __('Recommended supplier') }}" required="true"/>
                     <x-input id="company" wire:model="form.company" wire:keydown.debounce="search"
                              wire:click.outside="hideFoundCompanies" wire:keydown.escape="hideFoundCompanies"
-                             wire:click="search" autocomplete="off" class="block mt-1 w-full"/>
+                             autocomplete="off" class="block mt-1 w-full"/>
                     <div
                         class="relative rounded-md focus-within:ring-indigo-500 focus:ring-indigo-500 shadow-sm">
                         <div

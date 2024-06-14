@@ -8,7 +8,7 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::table('request_suggestions', function (Blueprint $table) {
-            $table->foreignId('company_id')->nullable()->constrained();
+            $table->foreignId('company_id')->nullable()->constrained()->onDelete('cascade');
         });
     }
 
