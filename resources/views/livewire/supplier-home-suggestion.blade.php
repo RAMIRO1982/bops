@@ -32,9 +32,41 @@
                 <div class="flex">
                     <div class="w-1/2 mr-4">
                         <x-label for="company" value="{{ __('Company') }}" required="true"/>
-                        <x-input id="company" name="company" wire:model.blur="form.company" autocomplete="off"
-                                 class="block mt-1 w-full"/>
-                        <div>
+                        <x-input id="company" wire:model="form.company" wire:keydown.debounce="search"
+                                 wire:click.outside="hideFoundCompanies" wire:keydown.escape="hideFoundCompanies"
+                                 autocomplete="off" class="block mt-1 w-full"/>
+                        <div
+                            class="relative rounded-md focus-within:ring-indigo-500 focus:ring-indigo-500 shadow-sm">
+                            <div
+                                class="absolute left-0 max-w-xs w-full max-h-60 mt-1 z-10 origin-center-right overflow-auto bg-white rounded-md shadow-xl outline-none">
+                                <ul class="divide-y divide-gray-200">
+                                    @foreach($foundCompanies as $foundCompany)
+                                        <li
+                                            wire:click="openConfirmCompany({{ $foundCompany->id }})"
+                                            class="flex items-center cursor-pointer justify-between gap-2 w-full px-3 py-2 text-sm text-blue-900 font-bold bg-gray-50 hover:bg-blue-100 border-l border-r border-gray-200">
+                                            {{ $foundCompany->name }}
+                                        </li>
+                                    @endforeach
+                                    <x-confirmation-modal wire:model.live="showConfirm">
+                                        <x-slot:title>
+                                            @if(isset($confirmCompany))
+                                                <div class="text-sm"><span class="text-base font-bold mr-1">{{ $confirmCompany->name }}:</span>{{ $confirmCompany->description }}</div>
+                                            @endif
+                                        </x-slot:title>
+                                        <x-slot:content>
+                                            <div class="text-center text-base font-bold">{{ __('Is this the company you want to recommend?') }}</div>
+                                        </x-slot:content>
+                                        <x-slot:footer>
+                                            <div class="flex space-x-2">
+                                                <x-button type="button" wire:click="confirm">{{ __('Yes') }}</x-button>
+                                                <x-secondary-button type="button" wire:click="hideConfirm">{{ __('No') }}</x-secondary-button>
+                                            </div>
+                                        </x-slot:footer>
+                                    </x-confirmation-modal>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="text-left">
                             @error('form.company') <span class="text-red-500">{{ $message }}</span> @enderror
                         </div>
                     </div>
@@ -42,7 +74,7 @@
                         <x-label for="phone" value="{{ __('Phone').'/Whatsapp' }}" required="true"/>
                         <x-input id="phone" name="phone" wire:model.blur="form.phone" autocomplete="off"
                                  class="block mt-1 w-full"/>
-                        <div>
+                        <div class="text-left">
                             @error('form.phone') <span class="text-red-500">{{ $message }}</span> @enderror
                         </div>
                     </div>
@@ -51,7 +83,7 @@
                     <div class="w-full md:w-1/2 md:mr-4">
                         <x-label for="email" value="{{ __('Contact mail') }}" required="true" help="{{ __('You must enter your corporate email') }}"/>
                         <x-input id="email" name="email" wire:model.blur="form.email" class="block mt-1 w-full"/>
-                        <div>
+                        <div class="text-left">
                             @error('form.email') <span class="text-red-500">{{ $message }}</span> @enderror
                         </div>
                     </div>
