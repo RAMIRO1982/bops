@@ -1,15 +1,13 @@
 <x-app-layout>
-    @if(auth()->check())
-        @livewire('company-registration-reminder')
-    @endif
+    @livewire('company-registration-reminder')
     <div
         class="relative xs:flex sm:flex xs:overflow-x-scroll md:flex md:overflow-x-auto md:justify-start sm:justify-center min-h-fit bg-dots-darker bg-center selection:text-white">
         <div class="max-w-7xl mx-auto px-6 md:px-8 pt-2">
-            @if(auth()->check() && auth()->user()->isSupplier())
+            @if(auth()->user()->isSupplier())
                 <div class="hidden md:block text-2xl font-bold my-0 text-blue-900 mt-1">{{ __('Look for active sales opportunities by:') }}</div>
             @endif
             <livewire:home-searches/>
-            @if(auth()->guest() || auth()->user()->isBuyer())
+            @if(auth()->user()->isBuyer())
                 <livewire:buyer-home-filters lazy />
                 <livewire:buyer-home-table/>
             @elseif(auth()->user()->isSupplier())

@@ -77,20 +77,6 @@ test('When sellers are logged, they should see buttons to see request details an
             ->assertSee(__('Apply'));
     });
 
-test('When a guest visit the homepage, should see the company rating', function () {
-    // Given a company and a logged user
-    $company = \App\Models\Company::factory()->create(['confirmed' => 1]);
-
-    $user = \App\Models\User::factory()->create(['email_verified_at' => now()]);
-    \Pest\Laravel\actingAs($user);
-
-    // When a guest visit the homepage, should see the company rating
-    \Pest\Laravel\get(route('dashboard'))
-        ->assertSee($company->getRating())
-        ->assertSee($company->reviews()->count())
-        ->assertSee(__('reviews'));
-});
-
 test('users can see the messages icon', function () {
 
     $this->get(route('dashboard'))

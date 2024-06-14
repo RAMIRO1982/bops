@@ -25,11 +25,11 @@
                             </li>
                         @endforeach
                         @if(!empty($inputSearch))
-                            <li class="flex items-center cursor-default justify-center gap-2 w-full px-3 py-2 text-sm bg-sky-500 text-white font-bold hover:bg-sky-600 hover:text-white">
+                            <li class="flex items-center cursor-default justify-center gap-2 w-full px-3 py-2 text-sm bg-blue-600 text-white font-bold hover:bg-blue-500">
                                 @auth
                                     <a type="button" href="#"
                                        wire:click="clearSuggestions(); $dispatch('show-supplier-request-modal')"
-                                       class="block flex items-center transition easy-in-out duration-100 px-3 py-1 text-xs">
+                                       class="block flex items-center transition easy-in-out duration-100 py-1 text-xs">
                                         <div class="text-center">
                                             <p>{{ __('Can\'t find what you need?') }}</p>
                                             <p>{{ __('Try') }} <span

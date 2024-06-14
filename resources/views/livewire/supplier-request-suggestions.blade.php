@@ -67,9 +67,9 @@
                     <div class="overflow-y-auto h-96 overflow-x-clip">
                         @foreach($suggestions as $suggestion)
                             <ul class="list-disc mb-3 space-y-3 pl-5 text-blue-900">
-                                @if(!empty($suggestion->company))
+                                @if(isset($suggestion->company))
                                     <li>{{ __('Company') }}:<span
-                                            class="font-bold ml-1">{{ $suggestion->company }}</span></li>
+                                            class="font-bold ml-1">{{ $suggestion->company->name }}</span></li>
                                 @endif
                                 @if(!empty($suggestion->email))
                                     <li>{{ __('Email') }}:<span class="font-bold ml-1">{{ $suggestion->email }}</span>

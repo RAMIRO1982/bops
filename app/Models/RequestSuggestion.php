@@ -13,7 +13,7 @@ class RequestSuggestion extends Model
     protected $fillable = [
         'supplier_request_id',
         'user_id',
-        'company',
+        'company_id',
         'phone',
         'email',
         'website',
@@ -40,5 +40,10 @@ class RequestSuggestion extends Model
     public function supplierRequest(): BelongsTo
     {
         return $this->belongsTo(SupplierRequest::class, 'supplier_request_id');
+    }
+
+    public function company(): BelongsTo
+    {
+        return $this->belongsTo(Company::class);
     }
 }

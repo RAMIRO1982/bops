@@ -2,7 +2,10 @@
 
 namespace Database\Factories;
 
+use App\Models\Company;
 use App\Models\RequestSuggestion;
+use App\Models\SupplierRequest;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Carbon;
 
@@ -13,13 +16,9 @@ class RequestSuggestionFactory extends Factory
     public function definition(): array
     {
         return [
-            'supplier_request_id' => function () {
-                return \App\Models\SupplierRequest::factory()->create()->id;
-            },
-            'user_id' => function () {
-                return \App\Models\User::factory()->create()->id;
-            },
-            'company' => $this->faker->company(),
+            'supplier_request_id' => SupplierRequest::factory(),
+            'user_id' => User::factory(),
+            'company_id' => Company::factory(),
             'phone' => $this->faker->phoneNumber(),
             'email' => $this->faker->unique()->safeEmail(),
             'website' => $this->faker->url,

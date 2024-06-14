@@ -10,11 +10,6 @@ class RequestSuggestionObserver
 {
     public function created(RequestSuggestion $requestSuggestion): void
     {
-        Company::create([
-            'name' => $requestSuggestion->company,
-            'website' => $requestSuggestion->website,
-        ]);
-
         $notification = Notification::locale(config('app.lang.default'));
         $notification->send($requestSuggestion->supplierRequest->user, new \App\Notifications\SentRequestSuggestion($requestSuggestion));
 

@@ -21,12 +21,16 @@ it('renders successfully', function () {
 
 it('has the component on the page', function () {
     // Given a logged user
-    $user = \App\Models\User::factory()->create(['email_verified_at' => now()]);
-    \Pest\Laravel\actingAs($user);
+    $needs = \App\Models\Need::factory()->create(['type' => 'buyer']);
+    $user = \App\Models\User::factory()->create([
+        'need_id' => $needs->id,
+        'email_verified_at' => now()
+    ]);
 
     // When the user visit the home page, he should see the search component
-    \Pest\Laravel\get(route('dashboard'))
-        ->assertSeeLivewire(BuyerHomeTable::class);
+    \Pest\Laravel\actingAs($user);
+
+    \Pest\Laravel\get(route('dashboard'))->assertSeeLivewire(BuyerHomeTable::class);
 });
 
 it('see companies on the list', function () {
