@@ -11,11 +11,11 @@
             <div class="flex justify-end -mt-3">
                 <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6 mb-1 cursor-pointer" wire:click="hideModal('{{ !is_null(request('request_suggestion_id')) }}')">
                     <g clip-path="url(#clip0_429_11081)">
-                        <circle cx="12" cy="11.9999" r="9" stroke="#292929" stroke-width="2.5" stroke-linecap="round"
+                        <circle cx="12" cy="11.9999" r="9" class="stroke-blue-900" stroke-width="2.5" stroke-linecap="round"
                                 stroke-linejoin="round"/>
-                        <path d="M14 10.0001L10 14.0001" stroke="#292929" stroke-width="2.5" stroke-linecap="round"
+                        <path d="M14 10.0001L10 14.0001" class="stroke-blue-900" stroke-width="2.5" stroke-linecap="round"
                               stroke-linejoin="round"/>
-                        <path d="M10 10.0001L14 14.0001" stroke="#292929" stroke-width="2.5" stroke-linecap="round"
+                        <path d="M10 10.0001L14 14.0001" class="stroke-blue-900" stroke-width="2.5" stroke-linecap="round"
                               stroke-linejoin="round"/>
                     </g>
                     <defs>
@@ -97,11 +97,12 @@
                                 <p class="text-sm text-gray-600 mt-2">{{ __('Suggested By') }}</p>
                                 <x-user-post-signature :post="$suggestion"/>
                                 @if(isset($suggestion->user_id) && $suggestion->user->need->type === 'buyer' && auth()->check() && auth()->user()->id !== $suggestion->user_id)
-                                    <x-button class="bg-yellow-400 hover:!bg-yellow-500 !text-gray-800 !px-2 !py-1 mt-1.5">
+                                    <x-button class="bg-yellow-400 hover:!bg-yellow-500 !text-gray-800 mt-1.5">
                                         <a class="font-bold text-sm tracking-wider normal-case"
                                            href="{{ route('chat.open', [$suggestion->user_id]) }}">{{ __('Send message to whoever recommended') }}</a>
                                     </x-button>
                                 @endif
+                                <x-secondary-button class="mt-1.5">{{ __('Contact supplier') }}</x-secondary-button>
                             </div>
                         @endforeach
                     </div>

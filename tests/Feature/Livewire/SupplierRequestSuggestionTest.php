@@ -108,3 +108,24 @@ test('user should not see "Send message to whoever recommended" button under the
         ->assertDontSee(__('Send message to whoever recommended'))
         ->assertDontSee(route('chat.open', [$suggestion->user_id]));
 });
+
+test('a buyer should see "Contact supplier" button under the user who recommended', function () {
+
+    // Given a supplier request and a suggestion
+    $supplierRequest = \App\Models\SupplierRequest::factory()->create();
+
+    $needs = \App\Models\Need::factory()->create(['type' => 'buyer']);
+    $buyer = \App\Models\User::factory()->create([
+        'need_id' => $needs->id
+    ]);
+
+    $suggestion = \App\Models\RequestSuggestion::factory()->create([
+        'supplier_request_id' => $supplierRequest->id,
+        'user_id' => $buyer->id
+    ]);
+
+    \Pest\Laravel\actingAs($supplierRequest->user);
+    \Pest\Livewire\livewire(\App\Livewire\SupplierRequestSuggestions::class, ['supplierRequest' => $supplierRequest])
+        ->set('showModal', true)
+        ->assertSee(__('Contact supplier'));
+});
