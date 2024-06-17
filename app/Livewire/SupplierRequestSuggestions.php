@@ -61,4 +61,10 @@ class SupplierRequestSuggestions extends Component
     {
         $this->supplierRequest->update(['sos' => 1]);
     }
+
+    public function contactSupplier(RequestSuggestion $requestSuggestion): void
+    {
+        $requestSuggestion->update(['contact_supplier' => 1]);
+        $this->dispatch('notify', content: __('Your message was sent successfully!'), type: 'success');
+    }
 }

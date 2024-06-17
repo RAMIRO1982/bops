@@ -19,6 +19,7 @@ class RequestSuggestion extends Model
         'website',
         'known',
         'description',
+        'contact_supplier',
     ];
 
     CONST KNOWN_TYPES = [

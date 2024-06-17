@@ -24,7 +24,9 @@ class ListSupplierRequests extends ListRecords
         return [
             'all' => Tab::make(),
             'help' => Tab::make()
-                ->modifyQueryUsing(fn (Builder $query) => $query->where('sos', true))
+                ->modifyQueryUsing(fn (Builder $query) => $query->where('sos', true)),
+            'Contact Supplier' => Tab::make()
+                ->modifyQueryUsing(fn (Builder $query) => $query->whereHas('suggestions', fn($suggestion) => $suggestion->where('contact_supplier', true)))
         ];
     }
 }

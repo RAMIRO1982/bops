@@ -305,5 +305,11 @@
     "Connect with the suppliers your company needs": "Conéctate con los proveedores que tu empresa necesita",
     "from": "de",
     "Is this the company you want to recommend?": "¿Esta es la empresa que deseas recomendar?",
-    "Contact supplier": "Contactar proveedor"
+    "Contact supplier": "Contactar proveedor",
+    "Write your message here": "Escribe tu mensaje aquí",
+    "Send": "Enviar",
+    "Contact Supplier": "Contactar Proveedor",
+    "Message to supplier": "Mensaje al proveedor",
+    "Your message was sent successfully!": "¡Tu mensaje fue enviado exitosamente!"
+
 }

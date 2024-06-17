@@ -20,7 +20,7 @@ class SuggestionsRelationManager extends RelationManager
     {
         return $form
             ->schema([
-                Forms\Components\TextInput::make('company')
+                Forms\Components\TextInput::make('company_id')
                     ->required()
                     ->maxLength(255),
 
@@ -48,7 +48,12 @@ class SuggestionsRelationManager extends RelationManager
         return $table
             ->recordTitleAttribute('Supplier')
             ->columns([
-                Tables\Columns\TextColumn::make('company'),
+                Tables\Columns\TextColumn::make('company.name'),
+                Tables\Columns\IconColumn::make('contact_supplier')
+                    ->boolean()
+                    ->trueIcon('heroicon-o-hand-raised')
+                    ->falseIcon('')
+                    ->alignCenter(),
                 Tables\Columns\TextColumn::make('created_at')->date()
             ])
             ->filters([

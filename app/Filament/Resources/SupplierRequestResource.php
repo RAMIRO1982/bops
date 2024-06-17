@@ -79,20 +79,35 @@ class SupplierRequestResource extends Resource
                     ->searchable()
                     ->sortable(),
 
-                Tables\Columns\TextColumn::make('sos')
+                Tables\Columns\IconColumn::make('sos')
                     ->label('Help')
                     ->sortable()
-                    ->formatStateUsing(fn (string $state): string => $state === '1' ? 'Yes' : 'No'),
+                    ->boolean()
+                    ->trueIcon('heroicon-o-hand-raised')
+                    ->falseIcon('')
+                    ->alignCenter(),
+
+                Tables\Columns\IconColumn::make('suggestions_exists')
+                    ->exists([
+                        'suggestions' => fn (Builder $query) => $query->where('contact_supplier', true),
+                    ])
+                    ->label('Contact Supplier')
+                    ->sortable()
+                    ->boolean()
+                    ->trueIcon('heroicon-o-hand-raised')
+                    ->falseIcon('')
+                    ->alignCenter(),
 
                 Tables\Columns\TextColumn::make('suggestions_count')
                     ->counts('suggestions')
                     ->label('Responses')
-                    ->sortable(),
+                    ->sortable()
+                    ->alignCenter(),
 
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: false),
+                    ->toggleable(isToggledHiddenByDefault: true),
 
                 Tables\Columns\TextColumn::make('updated_at')
                     ->dateTime()

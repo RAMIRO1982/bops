@@ -102,7 +102,9 @@
                                            href="{{ route('chat.open', [$suggestion->user_id]) }}">{{ __('Send message to whoever recommended') }}</a>
                                     </x-button>
                                 @endif
-                                <x-secondary-button class="mt-1.5">{{ __('Contact supplier') }}</x-secondary-button>
+                                @if(!$suggestion->contact_supplier)
+                                    <x-secondary-button class="mt-1.5" wire:click="contactSupplier({{ $suggestion->id }})">{{ __('Contact supplier') }}</x-secondary-button>
+                                @endif
                             </div>
                         @endforeach
                     </div>
