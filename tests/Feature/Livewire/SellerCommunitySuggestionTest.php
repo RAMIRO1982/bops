@@ -14,7 +14,7 @@ it('a seller can suggest a its own company in a supplier request', function () {
         ->assertSet('form.company', $user->company->name)
         ->assertSet('form.company_id', $user->company->id)
         ->assertSet('form.phone', $user->whatsapp)
-        ->assertSet('form.email', $user->email)
+        ->assertSet('form.email', $user->sales_email)
         ->assertSet('form.website', $user->company->website)
         ->set('form.description', 'I have had it as a supplier')
         ->assertSet('form.description', 'I have had it as a supplier')
@@ -26,7 +26,7 @@ it('a seller can suggest a its own company in a supplier request', function () {
         'user_id' => $user->id,
         'company_id' => $user->company->id,
         'phone' => $user->whatsapp,
-        'email' => $user->email,
+        'email' => $user->sales_email,
         'website' => $user->company->website,
         'description' => 'I have had it as a supplier',
     ]);
@@ -47,7 +47,7 @@ it('a seller can suggest a new company in a supplier request', function () {
         ->assertSet('form.company', 'Company Name')
         ->set('form.company_id', null)
         ->assertSet('form.phone', $user->whatsapp)
-        ->assertSet('form.email', $user->email)
+        ->assertSet('form.email', $user->sales_email)
         ->set('form.website', 'https://company.com')
         ->set('form.description', 'I have had it as a supplier')
         ->assertSet('form.description', 'I have had it as a supplier')
@@ -67,7 +67,7 @@ it('a seller can suggest a new company in a supplier request', function () {
         'user_id' => $user->id,
         'company_id' => $company->id,
         'phone' => $user->whatsapp,
-        'email' => $user->email,
+        'email' => $user->sales_email,
         'website' => 'https://company.com',
         'description' => 'I have had it as a supplier',
     ]);

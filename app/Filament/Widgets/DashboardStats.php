@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Filament\Widgets;
+
+use App\Models\Company;
+use App\Models\Feedback;
+use App\Models\RequestSuggestion;
+use App\Models\SupplierRequest;
+use Filament\Widgets\StatsOverviewWidget as BaseWidget;
+use Filament\Widgets\StatsOverviewWidget\Stat;
+
+class DashboardStats extends BaseWidget
+{
+    protected function getStats(): array
+    {
+        return [
+            Stat::make(__('Unconfirmed Companies'), Company::where('confirmed', false)->count())
+                ->icon('heroicon-o-building-storefront')
+                ->url('admin/companies?activeTab=Not+Confirmed'),
+            Stat::make(__('Help with a request'), SupplierRequest::where('sos', true)->count())
+                ->icon('heroicon-o-question-mark-circle')
+                ->url('admin/supplier-requests?activeTab=help'),
+            Stat::make(__('Supplier contact'), RequestSuggestion::where('contact_supplier', true)->count())
+                ->color('text-blue-600')
+                ->icon('heroicon-o-envelope')
+                ->url('admin/supplier-requests?activeTab=Contact+Supplier'),
+            Stat::make(__('Feedback'), Feedback::count())
+                ->url('admin/feedback')
+                ->color('warning')
+                ->icon('heroicon-o-exclamation-circle'),
+        ];
+    }
+}
