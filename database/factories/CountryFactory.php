@@ -15,9 +15,10 @@ class CountryFactory extends Factory
     {
         return [
             'name' => $this->faker->country,
-            'continent_id' => Continent::factory()->create()->id,
             'created_at' => Carbon::now(),
-            'updated_at' => Carbon::now()
+            'updated_at' => Carbon::now(),
+
+            'continent_id' => Continent::factory(),
         ];
     }
 }

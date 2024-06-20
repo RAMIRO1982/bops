@@ -23,6 +23,7 @@ class SupplierRequestFactory extends Factory
             'network_buyers' => $this->faker->boolean(),
             'related_suppliers' => $this->faker->boolean(),
             'sos' => $this->faker->boolean(),
+
             'user_id' => User::factory(),
         ];
     }

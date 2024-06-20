@@ -18,9 +18,7 @@ class CityFactory extends Factory
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
 
-            'country_id' => function () {
-                return Country::factory()->create()->id;
-            },
+            'country_id' => Country::factory(),
         ];
     }
 }
