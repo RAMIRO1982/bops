@@ -4,7 +4,7 @@
            href="{{ route('chat.index') }}">
             @if($unreadMessages > 0)
                 <div class="absolute -top-1.5 -left-2 h-3 w-3 rounded-full ring-2 ring-red-500 bg-red-600">
-                    <div class="absolute ml-[-1px] text-center w-4">{{ ($unreadMessages > 99) ? 99 : $unreadMessages }}</div>
+                    <div class="absolute -mt-[1.5px] ml-[-2px] text-center w-4">{{ ($unreadMessages > 99) ? 99 : $unreadMessages }}</div>
                 </div>
             @endif
             <div class="inline-block mr-1" wire:poll.visible>

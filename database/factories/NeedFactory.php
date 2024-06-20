@@ -19,4 +19,24 @@ class NeedFactory extends Factory
             'updated_at' => Carbon::now(),
         ];
     }
+
+    public function buyer(): NeedFactory
+    {
+        return $this->state(function (array $attributes) {
+            return [
+                'type' => 'buyer',
+                'description' => 'Search of suppliers B2B'
+            ];
+        });
+    }
+
+    public function seller(): NeedFactory
+    {
+        return $this->state(function (array $attributes) {
+            return [
+                'type' => 'seller',
+                'description' => 'Discover sales leads B2B'
+            ];
+        });
+    }
 }

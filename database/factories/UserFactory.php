@@ -35,25 +35,18 @@ class UserFactory extends Factory
             'remember_token' => Str::random(10),
             'profile_photo_path' => null,
             'current_team_id' => null,
-            'city_id' => function () {
-                return City::factory()->create()->id;
-            },
-            'company_id' => Company::factory(),
-            'need_id' => function () {
-                return Need::factory()->create()->id;
-            },
-            'position_id' => function () {
-                return Position::factory()->create()->id;
-            },
-            'department_id' => function () {
-                return Department::factory()->create()->id;
-            },
             'whatsapp' => $this->faker->phoneNumber(),
             'phone' => $this->faker->phoneNumber(),
-            'sales_email' => $this->faker->unique()->safeEmail(),
             'completed_registration_form' => 0,
             'registration_reminder' => now(),
             'admin' => false,
+            'sales_email' => $this->faker->unique()->safeEmail(),
+
+            'city_id' => City::factory(),
+            'company_id' => Company::factory(),
+            'need_id' => Need::factory(),
+            'position_id' => Position::factory(),
+            'department_id' => Department::factory(),
         ];
     }
 
@@ -88,5 +81,24 @@ class UserFactory extends Factory
                 ->when(is_callable($callback), $callback),
             'ownedTeams'
         );
+    }
+
+    public function buyer(): static
+    {
+        return $this->state(function (array $attributes) {
+            return [
+                'need_id' => Need::factory()->buyer(),
+            ];
+        });
+    }
+
+    public function seller(): static
+    {
+        return $this->state(function (array $attributes) {
+            return [
+                'need_id' => Need::factory()->seller(),
+                'sales_email' => $this->faker->unique()->safeEmail(),
+            ];
+        });
     }
 }

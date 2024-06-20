@@ -15,17 +15,15 @@ class SupplierRequestFactory extends Factory
     {
         return [
             'description' => $this->faker->text(),
-            'created_at' => Carbon::now(),
+            'created_at' => $this->faker->dateTimeBetween('-3 month', 'now'),
             'updated_at' => Carbon::now(),
             'required_product' => $this->faker->words(3, true),
             'purchase_email' => $this->faker->safeEmail(),
             'request_type' => $this->faker->randomElement(array_keys(SupplierRequest::REQUEST_TYPE)),
             'network_buyers' => $this->faker->boolean(),
             'related_suppliers' => $this->faker->boolean(),
-
-            'user_id' => function () {
-                return User::factory()->create()->id;
-            },
+            'sos' => $this->faker->boolean(),
+            'user_id' => User::factory(),
         ];
     }
 }

@@ -15,7 +15,7 @@ class ChatMessageFactory extends Factory
     public function definition(): array
     {
         return [
-            'created_at' => Carbon::now(),
+            'created_at' => $this->faker->dateTimeBetween('-1 month', 'now'),
             'updated_at' => Carbon::now(),
             'user_id' => User::factory(),
             'chat_id' => Chat::factory(),

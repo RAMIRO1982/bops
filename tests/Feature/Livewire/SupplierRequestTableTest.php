@@ -53,7 +53,7 @@ it('when a date range is searched, the correct supplier request should appear on
 
     // When a date range is searched, the correct supplier request should appear on the table list
     livewire(\App\Livewire\SupplierRequestTable::class)
-        ->call('addFilter', \Carbon\Carbon::now()->subDay()->format('d/m/Y').' - '. \Carbon\Carbon::now()->format('d/m/Y'), 'date_ranges')
+        ->call('addFilter', \Carbon\Carbon::now()->subMonths(4)->format('d/m/Y').' - '. \Carbon\Carbon::now()->format('d/m/Y'), 'date_ranges')
         ->assertSee($loggedUserSupplierRequest->required_product)
         ->assertDontSee($otherSupplierRequest->required_product);
 });

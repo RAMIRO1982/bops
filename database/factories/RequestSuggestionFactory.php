@@ -16,16 +16,18 @@ class RequestSuggestionFactory extends Factory
     public function definition(): array
     {
         return [
-            'supplier_request_id' => SupplierRequest::factory(),
-            'user_id' => User::factory(),
-            'company_id' => Company::factory(),
             'phone' => $this->faker->phoneNumber(),
             'email' => $this->faker->unique()->safeEmail(),
             'website' => $this->faker->url,
             'known' => $this->faker->randomElement(['supplier', 'colleagues', 'ads']),
             'description' => $this->faker->text(),
-            'created_at' => Carbon::now(),
+            'created_at' => $this->faker->dateTimeBetween('-3 month', 'now'),
             'updated_at' => Carbon::now(),
+            'contact_supplier' => $this->faker->boolean(),
+
+            'supplier_request_id' => SupplierRequest::factory(),
+            'user_id' => User::factory(),
+            'company_id' => Company::factory(),
         ];
     }
 }

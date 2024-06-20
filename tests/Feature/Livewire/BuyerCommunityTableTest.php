@@ -24,11 +24,12 @@ it('when a date range is searched, the correct supplier request should appear on
 
     // Given a user and 2 supplier requests
     $todaySupplierRequest = \App\Models\SupplierRequest::factory()->create([
+        'created_at' => \Carbon\Carbon::now(),
         'network_buyers' => true,
     ]);
 
     $yesterdaySupplierRequest = \App\Models\SupplierRequest::factory()->create([
-        'created_at' => \Carbon\Carbon::now()->subDay()->format('Y-m-d H:i:s'),
+        'created_at' => \Carbon\Carbon::now()->subDay(),
         'network_buyers' => true,
     ]);
 

@@ -27,9 +27,27 @@ class CompanyFactory extends Factory
             'differential' => $this->faker->text(),
             'video_link' => $this->faker->url,
             'catalog' => $this->faker->url,
-            'created_at' => Carbon::now(),
+            'created_at' => $this->faker->dateTimeBetween('-3 month', 'now'),
             'updated_at' => Carbon::now(),
             'confirmed' => $this->faker->boolean(),
         ];
+    }
+
+    public function confirmed(): CompanyFactory
+    {
+        return $this->state(function (array $attributes) {
+            return [
+                'confirmed' => true,
+            ];
+        });
+    }
+
+    public function unconfirmed(): CompanyFactory
+    {
+        return $this->state(function (array $attributes) {
+            return [
+                'confirmed' => false,
+            ];
+        });
     }
 }

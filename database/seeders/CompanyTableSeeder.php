@@ -12,6 +12,7 @@ use App\Models\Client;
 use App\Models\Company;
 use App\Models\Coverage;
 use App\Models\Employee;
+use App\Models\Feedback;
 use App\Models\Foundation;
 use App\Models\Industry;
 use App\Models\Keyword;
@@ -33,161 +34,120 @@ class CompanyTableSeeder extends Seeder
      */
     public function run(): void
     {
-        $companies = Company::factory()
-            ->count(8)
-            ->create([
-                'confirmed' => true,
-            ]);
+        Feedback::factory(10)->create();
+        $certifications = Certification::factory(5)->create();
+        $clients = Client::factory(15)->create();
+        $cities = City::factory(10)->create();
+        $payments = Payment::factory(3)->create();
+        $activities = Activity::factory(5)->create();
+        $coverages = Coverage::all();
+        $products = Product::factory(10)->create();
+        $industries = Industry::factory(3)->create();
+        $segments = Segment::factory(25)->recycle($industries)->hasKeywords(5)->create();
+        Company::factory(8)->unconfirmed()->create();
 
-        $needs = Need::factory()->count(2)->create();
-        $cities = City::factory()->count(2)->create();
+        $confirmedCompanies = Company::factory(8)
+            ->confirmed()
+            ->create()
+            ->each(function ($company) use ($certifications, $clients, $cities, $payments, $activities, $segments, $coverages, $products) {
 
-        $users = User::factory()->count(10)->create([
-            'company_id' => $companies[0]->id,
-            'need_id' => $needs[0]->id,
-            'city_id' => $cities[0]->id,
-        ]);
+                $company->certifications()->attach(
+                    $certifications->random(rand(1, 5))->pluck('id')->toArray()
+                );
 
-        SupplierRequest::factory()->count(3)->create([
-            'user_id' => $users[1]->id,
-        ]);
+                $company->clients()->attach(
+                    $clients->random(rand(1, 5))->pluck('id')->toArray()
+                );
 
-        $chat = Chat::factory()->create();
-        $chat->users()->attach([$users[0]->id, $users[1]->id]);
-        ChatMessage::factory()->count(3)->create([
-            'chat_id' => $chat->id,
-            'user_id' => $users[0]->id,
-            'created_at' => now()->subMinutes(3),
-        ]);
+                $company->locations()->attach(
+                    $cities->random(rand(1, 3))->pluck('id')->toArray()
+                );
 
-        ChatMessage::factory()->count(3)->create([
-            'chat_id' => $chat->id,
-            'user_id' => $users[1]->id,
-            'created_at' => now()->subMinutes(2),
-        ]);
+                $company->payments()->attach(
+                    $payments->random(rand(1, 3))->pluck('id')->toArray()
+                );
 
-        ChatMessage::factory()->count(3)->create([
-            'chat_id' => $chat->id,
-            'user_id' => $users[0]->id,
-            'created_at' => now()->subMinutes(1),
-        ]);
+                $company->activities()->attach(
+                    $activities->random(rand(1, 3))->pluck('id')->toArray()
+                );
 
-        ChatMessage::factory()->count(3)->create([
-            'chat_id' => $chat->id,
-            'user_id' => $users[1]->id,
-            'created_at' => now(),
-        ]);
+                $company->segments()->attach(
+                    $segments->random(rand(1, 3))->pluck('id')->toArray()
+                );
 
-        $users[0]->update([
+                $company->coverages()->attach(
+                    $coverages->random(rand(1, 3))->pluck('id')->toArray()
+                );
+
+                $company->products()->attach(
+                    $products->random(rand(1, 3))->pluck('id')->toArray()
+                );
+            });
+
+
+
+        $buyerNeeds = Need::factory()->buyer()->create();
+        $sellerNeeds = Need::factory()->seller()->create();
+
+        $buyers = User::factory(5)
+            ->recycle($confirmedCompanies)
+            ->recycle($cities)
+            ->recycle($buyerNeeds)
+            ->create();
+
+        $sellers = User::factory(5)
+            ->recycle($confirmedCompanies)
+            ->recycle($cities)
+            ->recycle($sellerNeeds)
+            ->create();
+
+        $users = $buyers->merge($sellers);
+        $confirmedCompanies
+            ->each(function ($company) use ($users) {
+                $company->update(['user_id' => $users->random()->id]);
+            });
+
+        SupplierRequest::factory(10)
+            ->recycle($buyers)
+            ->has(RequestSuggestion::factory(30)->recycle($sellers)->recycle($confirmedCompanies))
+            ->create()
+            ->each(function ($supplierRequest) use ($segments, $activities, $coverages) {
+                $supplierRequest->segments()->attach(
+                    $segments->random(rand(1, 3))->pluck('id')->toArray()
+                );
+
+                $supplierRequest->activities()->attach(
+                    $activities->random(rand(1, 3))->pluck('id')->toArray()
+                );
+
+                $supplierRequest->coverages()->attach(
+                    $coverages->random(rand(1, 3))->pluck('id')->toArray()
+                );
+            });
+
+        Chat::factory(5)
+            ->create()
+            ->each(function ($chat) use ($buyers) {
+                $chat->users()->attach(
+                    $buyers->random(2)->pluck('id')->toArray()
+                );
+
+                ChatMessage::factory(10)
+                    ->recycle($buyers)
+                    ->recycle($chat)
+                    ->create();
+            });
+
+        $buyers[0]->update([
             'name' => 'Ramiro Rimoldi',
             'email' => 'ramirorimoldi@gmail.com',
             'password' => 'password'
         ]);
 
-        $supplierRequests = SupplierRequest::factory()->count(8)->create([
-            'user_id' => $users[0]->id,
-        ]);
-
-        $supplierRequests->each(function ($supplierRequest) use ($users) {
-            RequestSuggestion::factory()->count(3)->create([
-                'supplier_request_id' => $supplierRequest->id,
-                'user_id' => $users[1]->id,
-            ]);
-        });
-
-        $companies->each(function ($company, $i) use ($users, $cities, $supplierRequests) {
-
-            $users->each(function ($user) use ($company) {
-                Review::factory()->create([
-                    'user_id' => $user->id,
-                    'company_id' => $company->id,
-                ]);
-            });
-
-            $certifications = Certification::factory()->count(3)->create();
-            $certifications->each(function ($certification) use ($company) {
-                $company->certifications()->attach($certification);
-            });
-
-            $products = Product::factory()->count(2)->create();
-            $products->each(function ($product) use ($company) {
-                $company->products()->attach($product);
-            });
-
-            $clients = Client::factory()->count(2)->create();
-            $clients->each(function ($client) use ($company) {
-                $company->clients()->attach($client);
-            });
-
-            $industry = Industry::factory()->create();
-            $segments = Segment::factory()->count(3)->create([
-                'industry_id' => $industry->id,
-            ]);
-            $segments->each(function ($segment) use ($company, $supplierRequests, $i) {
-                $keywords = Keyword::factory()->count(2)->create();
-                $segment->keywords()->attach($keywords[0]);
-                $segment->keywords()->attach($keywords[1]);
-
-                $company->segments()->attach($segment);
-                $supplierRequests[$i]->segments()->attach($segment);
-            });
-
-            $payments = Payment::factory()->count(3)->create();
-            $payments->each(function ($payment) use ($company) {
-                $company->payments()->attach($payment);
-            });
-
-            $activities = Activity::factory()->count(2)->create();
-            $activities->each(function ($activity) use ($company, $supplierRequests, $i) {
-                $company->activities()->attach($activity);
-                $supplierRequests[$i]->activities()->attach($activity);
-            });
-
-            $businessChallenges = Challenge::factory()->create([
-                'type' => 'business',
-            ]);
-            $company->challenges()->attach($businessChallenges);
-
-            $purchasingChallenges = Challenge::factory()->create([
-                'type' => 'purchasing',
-            ]);
-            $company->challenges()->attach($purchasingChallenges);
-
-            $salesChallenges = Challenge::factory()->create([
-                'type' => 'sales',
-            ]);
-            $company->challenges()->attach($salesChallenges);
-        });
-
-        foreach ($companies as $i => $company) {
-            if (!isset($cityIndex) || $cityIndex === 1) {
-                $cityIndex = 0;
-            } else {
-                $cityIndex = 1;
-            }
-
-            $company->locations()->attach($cities[$cityIndex]);
-            $cityCoverage = Coverage::where('coverageable_id', $cities[$cityIndex]->id)
-                ->city()
-                ->first();
-
-            $company->coverages()->attach($cityCoverage);
-            $supplierRequests[$i]->coverages()->attach($cityCoverage);
-
-            $countryCoverage = Coverage::where('coverageable_id', $cities[$cityIndex]->country_id)
-                ->country()
-                ->first();
-
-            $company->coverages()->attach($countryCoverage);
-            $supplierRequests[$i]->coverages()->attach($countryCoverage);
-
-            $continentCoverage = Coverage::where('coverageable_id', $cities[$cityIndex]->country->continent_id)
-                ->continent()
-                ->first();
-
-            $company->coverages()->attach($continentCoverage);
-            $supplierRequests[$i]->coverages()->attach($continentCoverage);
-        }
+        Review::factory(25)
+            ->recycle($buyers)
+            ->recycle($confirmedCompanies)
+            ->create();
 
         $foundationOne = Foundation::factory()->create([
             'description' => '0 a 2 años',
