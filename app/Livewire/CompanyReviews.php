@@ -37,7 +37,7 @@ class CompanyReviews extends Component
         $reviews = [];
         if($this->showModal) {
             $company = Company::find($this->companyId);
-            $reviews = Review::with('user')
+            $reviews = Review::with(['user' => ['company', 'department', 'position']])
                 ->where('company_id', $this->companyId)
                 ->orderBy('created_at', 'desc')
                 ->cursorPaginate($this->perPage);

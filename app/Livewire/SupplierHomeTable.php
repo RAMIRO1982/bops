@@ -81,7 +81,11 @@ class SupplierHomeTable extends Component
     public function render()
     {
         return view('livewire.supplier-home-table', [
-            'supplierRequests' => \App\Models\SupplierRequest::with('user.company', 'segments', 'coverages.coverageable', 'activities')
+            'supplierRequests' => \App\Models\SupplierRequest::with(
+                [
+                    'user' => ['company', 'department', 'position'],
+                    'segments', 'coverages.coverageable', 'activities'
+                ])
                 ->when($this->companies, function ($query) {
                     $query->whereHas('user', function ($query) {
                         $query->whereIn('company_id', $this->companies);

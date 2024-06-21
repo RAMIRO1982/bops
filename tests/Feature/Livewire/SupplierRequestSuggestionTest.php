@@ -119,10 +119,10 @@ test('a buyer can contact the suggested supplier pressing the button "Contact su
         'need_id' => $needs->id
     ]);
 
-    $suggestion = \App\Models\RequestSuggestion::factory()->create([
-        'supplier_request_id' => $supplierRequest->id,
-        'user_id' => $buyer->id
-    ]);
+    $suggestion = \App\Models\RequestSuggestion::factory()
+        ->recycle($supplierRequest)
+        ->recycle($buyer)
+        ->create(['contact_supplier' => false]);
 
     \Pest\Laravel\actingAs($supplierRequest->user);
     \Pest\Livewire\livewire(\App\Livewire\SupplierRequestSuggestions::class, ['supplierRequest' => $supplierRequest])

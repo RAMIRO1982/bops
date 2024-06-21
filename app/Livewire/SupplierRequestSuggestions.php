@@ -27,11 +27,11 @@ class SupplierRequestSuggestions extends Component
     public function render()
     {
         $suggestions = [];
+        $this->supplierRequest->load('coverages.coverageable');
+
         if($this->showModal) {
-            $suggestions = RequestSuggestion::with([
-                'user' => function ($user) {
-                    $user->with('company', 'department', 'position');
-                }])
+            $suggestions = RequestSuggestion::with(
+                ['user' => ['company', 'department', 'position', 'need'], 'company'])
                 ->where('supplier_request_id', $this->supplierRequest->id)
                 ->when(request('request_suggestion_id'), function($query) {
                     return $query->orderByRaw("id = ".request('request_suggestion_id')." DESC");

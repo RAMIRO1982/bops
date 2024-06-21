@@ -92,7 +92,7 @@ class BuyerHomeTable extends Component
 
     public function render()
     {
-        $suppliers = Company::with('segments.industry', 'locations.country', 'coverages.coverageable')
+        $suppliers = Company::with('segments.industry', 'locations.country', 'coverages.coverageable', 'reviews')
             ->where('confirmed', 1)
             ->when($this->companies, function ($query) {
                 $query->whereIn('id', $this->companies);

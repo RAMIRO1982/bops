@@ -49,7 +49,11 @@ class SellerCommunityTable extends Component
 
     public function render()
     {
-        $supplierRequests = \App\Models\SupplierRequest::with('segments', 'coverages')
+        $supplierRequests = \App\Models\SupplierRequest::with(
+            [
+                'segments', 'coverages', 'activities', 'coverages.coverageable',
+                'user' => ['company', 'department', 'position']
+            ])
             ->when($this->request_numbers, function ($query) {
                 $query->whereIn('id', $this->request_numbers);
             })

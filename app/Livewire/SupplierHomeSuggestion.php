@@ -89,6 +89,8 @@ class SupplierHomeSuggestion extends Component
     }
     public function render()
     {
+        $this->supplierRequest->load('coverages.coverageable');
+
         return view('livewire.supplier-home-suggestion');
     }
 }

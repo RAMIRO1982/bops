@@ -7,6 +7,7 @@ test('show the chat list', function () {
 
     $chat = \App\Models\Chat::factory()->create();
     $chat->users()->attach([$user->id, $recipient->id]);
+    $chat->load(['users' => ['position', 'company']]);
 
     $firstMessage = \App\Models\ChatMessage::factory()->create([
         'user_id' => $user->id,

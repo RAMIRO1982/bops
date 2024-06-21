@@ -22,7 +22,8 @@ class CompanyRegistration3 extends Component
         $this->company = auth()->user()->company;
         $this->showModal = true;
         $this->form3->setCompany($this->company);
-        $this->locations = City::orderBy('name')
+        $this->locations = City::with('country')
+            ->orderBy('name')
             ->get()
             ->map(function ($city) {
                 return [
