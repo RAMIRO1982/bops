@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\SupplierRequestResource\RelationManagers;
 
+use App\Models\Company;
 use App\Models\RequestSuggestion;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -20,9 +21,15 @@ class SuggestionsRelationManager extends RelationManager
     {
         return $form
             ->schema([
-                Forms\Components\TextInput::make('company_id')
-                    ->required()
-                    ->maxLength(255),
+                Forms\Components\Placeholder::make('company_id')
+                    ->label('Suggested Company')
+                    ->content(fn (RequestSuggestion $record): string => $record->company->name)
+                    ->extraAttributes(['class' => 'text-xl']),
+
+                Forms\Components\Placeholder::make('user_id')
+                    ->label('Who suggested this?')
+                    ->content(fn (RequestSuggestion $record): string => $record->user->name.' - '.\Str::ucfirst($record->user->need->type))
+                    ->extraAttributes(['class' => 'text-xl']),
 
                 Forms\Components\TextInput::make('phone')
                     ->maxLength(255),
