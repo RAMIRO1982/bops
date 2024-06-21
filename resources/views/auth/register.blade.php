@@ -28,7 +28,7 @@
             <div class="flex mt-4">
                 <div class="w-1/2 mr-4">
                     <x-label for="city" value="{{ __('City') }}"/>
-                    @php $cities = \App\Models\City::orderBy('name')->get()->toArray() @endphp
+                    @php $cities = \App\Models\City::orderBy('priority', 'DESC')->orderBy('name')->get()->toArray() @endphp
                     <x-basic-alpine-dropdown-with-searcher :options="$cities" name="city" :value="old('city')"/>
                     <div>
                         @error('city') <span class="text-red-500">{{ $message }}</span> @enderror

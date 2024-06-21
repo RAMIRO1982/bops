@@ -27,6 +27,9 @@ class CityResource extends Resource
                     ->required()
                     ->maxLength(255),
 
+                Forms\Components\TextInput::make('priority')
+                    ->type('number'),
+
                 Forms\Components\Select::make('country_id')
                     ->required()
                     ->relationship('country', 'name')
@@ -47,6 +50,8 @@ class CityResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('name')
                     ->searchable()
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('priority')
                     ->sortable(),
                 Tables\Columns\TextColumn::make('country.name')
                     ->searchable()
