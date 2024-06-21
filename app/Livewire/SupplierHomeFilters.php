@@ -23,9 +23,12 @@ class SupplierHomeFilters extends Component
     {
         $this->industries = Industry::orderBy('name')->get();
         $this->segments = Segment::orderBy('name')->get();
-        $this->locations = City::with('country')->orderBy('name')->get();
         $this->coverages = Coverage::getAllSortedForFilter();
         $this->activities = Activity::orderBy('order')->get();
+        $this->locations = City::with('country')
+            ->orderBy('priority', 'DESC')
+            ->orderBy('name')
+            ->get();
     }
 
     public function placeholder(): string
