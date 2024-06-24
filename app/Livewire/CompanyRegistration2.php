@@ -19,8 +19,9 @@ class CompanyRegistration2 extends Component
     public $industries;
     public $segments;
     public $activities;
+    public $reminder = false;
 
-    public function mount(): void
+    public function mount($reminder = false): void
     {
         $this->company = auth()->user()->company;
         $this->showModal = true;
@@ -33,6 +34,7 @@ class CompanyRegistration2 extends Component
                 'name' => $activity->description,
             ];
         });
+        $this->reminder = $reminder;
     }
 
     #[On('add-segments')]

@@ -7,9 +7,9 @@ it('When the form is shown for the first time, the industry and segments fields 
     // Given a user and an incomplete company with a segment
     $company = \App\Models\Company::factory()->create();
 
-    $user = \App\Models\User::factory()->create([
-        'company_id' => $company->id,
-    ]);
+    $user = \App\Models\User::factory()
+        ->for($company)
+        ->create();
 
     $segments = \App\Models\Segment::factory()->count(2)->create();
     $company->segments()->attach($segments[0]->id);
@@ -28,19 +28,17 @@ it('When the form is shown for the first time, the industry and segments fields 
 });
 
 it('When the "Remind me Later" button is clicked, then the form is hidden', function () {
-    // Given a user that has completed the user registration form and has not completed the company registration form 2
-    $company = \App\Models\Company::factory()->create();
-
-    $user = \App\Models\User::factory()->create([
-        'completed_registration_form' => 1,
-        'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
-        'company_id' => $company->id,
-    ]);
+    // Given a user that has not completed the company registration form 2
+    $user = \App\Models\User::factory()
+        ->for(\App\Models\Company::factory()->create())
+        ->create([
+            'completed_registration_form' => 1,
+            'registration_reminder' => \Carbon\Carbon::now()->subHours(25)
+        ]);
 
     // Then the company registration form 2 should be shown
     actingAs($user);
     livewire(\App\Livewire\CompanyRegistrationReminder::class)
-        ->call('showRegistrationForm')
         ->assertSet('activeForm', 2)
         ->assertSee(__('Company Details'))
         ->dispatch('remind-me-later')
@@ -51,9 +49,9 @@ it('When the "Next" button is clicked and the form is completed, then the form 3
     // Given a user and an incomplete company with a segment
     $company = \App\Models\Company::factory()->create();
 
-    $user = \App\Models\User::factory()->create([
-        'company_id' => $company->id,
-    ]);
+    $user = \App\Models\User::factory()
+        ->for($company)
+        ->create();
 
     $segments = \App\Models\Segment::factory()->count(2)->create();
     $company->segments()->attach($segments[0]->id);
@@ -108,9 +106,9 @@ it('When the industry combo is empty, when the "Next" button is clicked, then th
         // Given a user and an incomplete company with a segment
         $company = \App\Models\Company::factory()->create();
 
-        $user = \App\Models\User::factory()->create([
-            'company_id' => $company->id,
-        ]);
+        $user = \App\Models\User::factory()
+            ->for($company)
+            ->create();
 
         $segments = \App\Models\Segment::factory()->count(2)->create();
         $company->segments()->attach($segments[0]->id);
@@ -144,9 +142,9 @@ it('When the segment multi combo is empty, when the "Next" button is clicked, th
         // Given a user and an incomplete company with a segment
         $company = \App\Models\Company::factory()->create();
 
-        $user = \App\Models\User::factory()->create([
-            'company_id' => $company->id,
-        ]);
+        $user = \App\Models\User::factory()
+            ->for($company)
+            ->create();
 
         $segments = \App\Models\Segment::factory()->count(2)->create();
 
@@ -179,9 +177,9 @@ it('When the activity multi combo is empty, when the "Next" button is clicked, t
         // Given a user and an incomplete company with a segment
         $company = \App\Models\Company::factory()->create();
 
-        $user = \App\Models\User::factory()->create([
-            'company_id' => $company->id,
-        ]);
+        $user = \App\Models\User::factory()
+            ->for($company)
+            ->create();
 
         $segments = \App\Models\Segment::factory()->count(2)->create();
         $company->segments()->attach($segments[0]->id);
@@ -212,9 +210,9 @@ it('When the client type combo is empty, when the "Next" button is clicked, then
         // Given a user and an incomplete company with a segment
         $company = \App\Models\Company::factory()->create();
 
-        $user = \App\Models\User::factory()->create([
-            'company_id' => $company->id,
-        ]);
+        $user = \App\Models\User::factory()
+            ->for($company)
+            ->create();
 
         $segments = \App\Models\Segment::factory()->count(2)->create();
         $company->segments()->attach($segments[0]->id);
@@ -248,9 +246,9 @@ it('When the foundation input is greater the current year, when the "Next" butto
         // Given a user and an incomplete company with a segment
         $company = \App\Models\Company::factory()->create();
 
-        $user = \App\Models\User::factory()->create([
-            'company_id' => $company->id,
-        ]);
+        $user = \App\Models\User::factory()
+            ->for($company)
+            ->create();
 
         $segments = \App\Models\Segment::factory()->count(2)->create();
         $company->segments()->attach($segments[0]->id);
@@ -285,9 +283,9 @@ it('When the description field is empty, when the "Next" button is clicked, then
         // Given a user and an incomplete company with a segment
         $company = \App\Models\Company::factory()->create();
 
-        $user = \App\Models\User::factory()->create([
-            'company_id' => $company->id,
-        ]);
+        $user = \App\Models\User::factory()
+            ->for($company)
+            ->create();
 
         $segments = \App\Models\Segment::factory()->count(2)->create();
         $company->segments()->attach($segments[0]->id);
@@ -315,3 +313,18 @@ it('When the description field is empty, when the "Next" button is clicked, then
             ->call('save')
             ->assertHasErrors('form2.description');
     });
+
+it('if it is a reminder, reminder text should be shown', function () {
+    // Given a user and an incomplete company
+    $user = \App\Models\User::factory()
+        ->for(\App\Models\Company::factory()->create())
+        ->create();
+
+    // When the user visits the component, then the reminder text should be shown
+    actingAs($user);
+
+    livewire(\App\Livewire\CompanyRegistration2::class)
+        ->set('reminder', true)
+        ->assertSee(__('Complete your company information'))
+        ->assertSee(__('A little more info will help us customize your experience'));
+});
