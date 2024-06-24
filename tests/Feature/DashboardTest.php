@@ -91,3 +91,18 @@ test('users can see the messages icon', function () {
     $this->get(route('dashboard'))
         ->assertSee(__('Messages'));
 });
+
+it('when the user has an incomplete registration form and the user registration_reminder is more than 24 hours then the active registration form should be shown',
+    function () {
+        // Given a user and with an incomplete registration form
+        $user = \App\Models\User::factory()->create([
+            'registration_reminder' => \Carbon\Carbon::now()->subHours(25)
+        ]);
+
+        // Then the reminder modal should be shown
+        \Pest\Laravel\actingAs($user)
+            ->get(route('dashboard'))
+            ->assertSee(__('Complete your company information'))
+            ->assertSee(__('A little more info will help us customize your experience'));
+    });
+
