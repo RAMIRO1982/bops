@@ -1,8 +1,19 @@
 <div>
     <x-dialog-modal wire:model.live="showModal">
-        <x-slot name="title">{{ __('Documentation and administrative information') }}</x-slot>
+        <x-slot name="title">
+            @if($reminder)
+                <div class="font-bold">{{ __('Complete your company information') }}</div>
+                <div class="text-sm text-blue-900 -mt-1">{{ __('A little more info will help us customize your experience') }}.</div>
+            @else
+                {{ __('Documentation and administrative information') }}
+            @endif
+        </x-slot>
 
         <x-slot name="content">
+            @if($reminder)
+                <div class="text-lg font-bold text-blue-900 mb-5">{{ __('Documentation and administrative information') }}</div>
+            @endif
+
             <div class="md:flex">
                 <div class="w-full md:w-1/2 md:mr-4">
                     <x-label for="certifications" value="{{ __('Certifications') }}"

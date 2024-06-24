@@ -4,7 +4,7 @@ use function Pest\Laravel\actingAs;
 use function Pest\Livewire\livewire;
 
 it('When the "Remind me Later" button is clicked, then the form is hidden', function () {
-    // Given a user that has completed the user registration form and the company registration form 4
+    // Given a user that has completed the company registration form 4
     $company = \App\Models\Company::factory()->create();
 
     \App\Models\CompanyRegistrationForm::where('company_id', $company->id)
@@ -21,14 +21,13 @@ it('When the "Remind me Later" button is clicked, then the form is hidden', func
 
     $user = \App\Models\User::factory()->create([
         'completed_registration_form' => 1,
-        'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
+        'registration_reminder' => \Carbon\Carbon::now()->subHours(25),
         'company_id' => $company->id,
     ]);
 
     // Then the company registration form 5 should be shown
     actingAs($user);
     livewire(\App\Livewire\CompanyRegistrationReminder::class)
-        ->call('showRegistrationForm')
         ->assertSet('activeForm', 5)
         ->assertSee(__('Documentation and administrative information'))
         ->dispatch('remind-me-later')
@@ -43,9 +42,9 @@ it('When the "Next" button is clicked and the form is completed, then the form 7
         'company_id' => $company->id,
     ]);
 
-    $certifications = \App\Models\Certification::factory()->count(2)->create();
+    $certifications = \App\Models\Certification::factory(2)->create();
 
-    $payments = \App\Models\Payment::factory()->count(2)->create();
+    $payments = \App\Models\Payment::factory(2)->create();
 
     // When the "Next" button is clicked and the form is completed, then the form 7 should be shown
     actingAs($user);
@@ -86,14 +85,11 @@ it('When the "Next" button is clicked and the form is completed, then the form 7
 it('When the certifications field is empty, and the "Next" button is clicked, then an error message should be shown',
     function () {
         // Given a user and an incomplete company with a segment
-        $company = \App\Models\Company::factory()->create();
+        $user = \App\Models\User::factory()
+            ->for(\App\Models\Company::factory()->create())
+            ->create();
 
-        $user = \App\Models\User::factory()->create([
-            'company_id' => $company->id,
-        ]);
-
-        $payments = \App\Models\Payment::factory()->count(2)->create();
-
+        $payments = \App\Models\Payment::factory(2)->create();
 
         // When the "Next" button is clicked and the form is completed, then an error message should be shown
         actingAs($user);
@@ -110,3 +106,18 @@ it('When the certifications field is empty, and the "Next" button is clicked, th
             ->call('save')
             ->assertHasErrors('form5.certifications');
     });
+
+it('if it is a reminder, reminder text should be shown', function () {
+    // Given a user and an incomplete company
+    $user = \App\Models\User::factory()
+        ->for(\App\Models\Company::factory()->create())
+        ->create();
+
+    // When the user visits the component, then the reminder text should be shown
+    actingAs($user);
+
+    livewire(\App\Livewire\CompanyRegistration5::class)
+        ->set('reminder', true)
+        ->assertSee(__('Complete your company information'))
+        ->assertSee(__('A little more info will help us customize your experience'));
+});

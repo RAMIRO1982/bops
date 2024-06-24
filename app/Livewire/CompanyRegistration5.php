@@ -16,8 +16,9 @@ class CompanyRegistration5 extends Component
     public $company;
     public $certifications;
     public $payments;
+    public $reminder = false;
 
-    public function mount(): void
+    public function mount($reminder = false): void
     {
         $this->company = auth()->user()->company;
         $this->showModal = true;
@@ -30,6 +31,7 @@ class CompanyRegistration5 extends Component
                     'name' => $payment->detail,
                 ];
             });
+        $this->reminder = $reminder;
     }
 
     public function storeField(): void
