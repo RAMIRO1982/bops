@@ -11,6 +11,7 @@ use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class CoverageResource extends Resource
@@ -41,10 +42,17 @@ class CoverageResource extends Resource
                 Tables\Columns\TextColumn::make('coverageable_id')
                     ->label('Coverage')
                     ->formatStateUsing(fn (Coverage $record): string => $record->getCustomName())
-                    ->searchable()
+                    ->searchable(query: function (Builder $query, string $search): Builder {
+                        return $query
+                            ->whereHas('coverageable', function (Builder $query) use ($search): Builder {
+                                return $query
+                                    ->where('name', 'like', "%{$search}%");
+                            });
+                    })
                     ->sortable(),
                 Tables\Columns\TextColumn::make('priority')
                     ->sortable()
+                    ->numeric()
                     ->searchable(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
