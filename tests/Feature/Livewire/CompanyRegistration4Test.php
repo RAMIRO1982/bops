@@ -7,16 +7,7 @@ it('When the user is a seller, the page title is "Supply of products and service
     function () {
         // Given a user and an incomplete company
         $company = \App\Models\Company::factory()->create();
-
-        $needs = \App\Models\Need::factory()->create([
-            'type' => 'seller',
-        ]);
-
-        $user = \App\Models\User::factory()->create([
-            'company_id' => $company->id,
-            'need_id' => $needs->id,
-        ]);
-
+        $user = \App\Models\User::factory()->seller()->for($company)->create();
 
         actingAs($user);
 
@@ -36,21 +27,15 @@ it('When the "Remind me Later" button is clicked, then the form is hidden', func
         ->where('form', 3)
         ->update(['completed' => 1]);
 
-    $needs = \App\Models\Need::factory()->create([
-        'type' => 'seller',
-    ]);
-
-    $user = \App\Models\User::factory()->create([
+    $user = \App\Models\User::factory()->seller()->for($company)->create([
         'completed_registration_form' => 1,
-        'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
-        'company_id' => $company->id,
-        'need_id' => $needs->id,
+        'registration_reminder' => \Carbon\Carbon::now()->subHours(25)
     ]);
 
     // Then the company registration form 4 should be shown
     actingAs($user);
+
     livewire(\App\Livewire\CompanyRegistrationReminder::class)
-        ->call('showRegistrationForm')
         ->assertSet('activeForm', 4)
         ->assertSee(__('Supply of products and services to suppliers'))
         ->dispatch('remind-me-later')
@@ -61,9 +46,7 @@ it('When the "Next" button is clicked and the form is completed, then the form 5
     // Given a user and an incomplete company
     $company = \App\Models\Company::factory()->create();
 
-    $user = \App\Models\User::factory()->create([
-        'company_id' => $company->id,
-    ]);
+    $user = \App\Models\User::factory()->for($company)->create();
 
     $products = \App\Models\Product::factory()->count(2)->create();
     $company->products()->attach($products[0]->id);
@@ -101,15 +84,7 @@ it('When the products field is empty, the user is a seller and the "Next" button
     function () {
         // Given a user and an incomplete company
         $company = \App\Models\Company::factory()->create();
-
-        $needs = \App\Models\Need::factory()->create([
-            'type' => 'seller',
-        ]);
-
-        $user = \App\Models\User::factory()->create([
-            'company_id' => $company->id,
-            'need_id' => $needs->id,
-        ]);
+        $user = \App\Models\User::factory()->seller()->for($company)->create();
 
         $products = \App\Models\Product::factory()->count(2)->create();
         $company->products()->attach($products[0]->id);
@@ -139,15 +114,7 @@ it('When the clients field is empty, the user is a seller and the "Next" button 
     function () {
         // Given a user and an incomplete company
         $company = \App\Models\Company::factory()->create();
-
-        $needs = \App\Models\Need::factory()->create([
-            'type' => 'seller',
-        ]);
-
-        $user = \App\Models\User::factory()->create([
-            'company_id' => $company->id,
-            'need_id' => $needs->id,
-        ]);
+        $user = \App\Models\User::factory()->seller()->for($company)->create();
 
         $products = \App\Models\Product::factory()->count(2)->create();
         $company->products()->attach($products[0]->id);
@@ -172,3 +139,18 @@ it('When the clients field is empty, the user is a seller and the "Next" button 
             ->call('save')
             ->assertHasErrors('form4.clients');
     });
+
+it('if it is a reminder, reminder text should be shown', function () {
+    // Given a user and an incomplete company
+    $user = \App\Models\User::factory()
+        ->for(\App\Models\Company::factory()->create())
+        ->create();
+
+    // When the user visits the component, then the reminder text should be shown
+    actingAs($user);
+
+    livewire(\App\Livewire\CompanyRegistration4::class)
+        ->set('reminder', true)
+        ->assertSee(__('Complete your company information'))
+        ->assertSee(__('A little more info will help us customize your experience'));
+});

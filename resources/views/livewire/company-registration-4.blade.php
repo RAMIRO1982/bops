@@ -1,8 +1,19 @@
 <div>
     <x-dialog-modal wire:model.live="showModal">
-        <x-slot name="title">{{ __('Supply of products and services to suppliers') }}</x-slot>
+        <x-slot name="title">
+            @if($reminder)
+                <div class="font-bold">{{ __('Complete your company information') }}</div>
+                <div class="text-sm text-blue-900 -mt-1">{{ __('A little more info will help us customize your experience') }}.</div>
+            @else
+                {{ __('Supply of products and services to suppliers') }}
+            @endif
+        </x-slot>
 
         <x-slot name="content">
+            @if($reminder)
+                <div class="text-lg font-bold text-blue-900 mb-5">{{ __('Supply of products and services to suppliers') }}</div>
+            @endif
+
             <div class="flex">
                 <div class="w-full">
                     <x-label for="catalog" value="{{ __('Catalog URL') }}"/>

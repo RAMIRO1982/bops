@@ -18,8 +18,9 @@ class CompanyRegistration4 extends Component
     public $products;
     public $clients;
     public $segments;
+    public $reminder = false;
 
-    public function mount(): void
+    public function mount($reminder = false): void
     {
         $this->company = auth()->user()->company;
         $this->showModal = true;
@@ -42,6 +43,8 @@ class CompanyRegistration4 extends Component
                     'name' => addslashes($client->name),
                 ];
             });
+
+        $this->reminder = $reminder;
     }
 
     #[On('add-clients')]
