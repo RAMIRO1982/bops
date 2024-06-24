@@ -18,6 +18,7 @@ class Coverage extends Model
     protected $fillable = [
         'coverageable_id',
         'coverageable_type',
+        'priority',
     ];
 
     public function coverageable(): MorphTo
@@ -90,7 +91,7 @@ class Coverage extends Model
                     });
             });
 
-        return collect($coverages)->flatten(1);
+        return collect($coverages)->flatten(1)->sortByDesc('priority');
     }
 
     public function getCustomName(): string
