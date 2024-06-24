@@ -3,7 +3,10 @@
         <x-slot name="title">
             @if($reminder)
                 <div class="font-bold">{{ __('Complete your company information') }}</div>
-                <div class="text-sm text-blue-900 -mt-1">{{ __('A little more info will help us customize your experience') }}.</div>
+                <div
+                    class="text-sm text-blue-900 -mt-1">{{ __('A little more info will help us customize your experience') }}
+                    .
+                </div>
             @else
                 {{ __('Location and Contact') }}
             @endif
@@ -11,14 +14,24 @@
 
         <x-slot name="content">
             @if($reminder)
-                <div class="text-lg font-bold text-blue-900 mb-5">{{ __('Location and Contact') }}</div>
+                <div class="text-lg font-bold text-blue-900 mb-5 flex flex-row items-center space-x-1">
+                    <svg fill="#1e3a8a" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5">
+                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                        <g id="SVGRepo_iconCarrier">
+                            <path
+                                d="M11.178 19.569a.998.998 0 0 0 1.644 0l9-13A.999.999 0 0 0 21 5H3a1.002 1.002 0 0 0-.822 1.569l9 13z"></path>
+                        </g>
+                    </svg>
+                    <div>{{ __('Location and Contact') }}</div>
+                </div>
             @endif
 
             <div class="flex">
                 <div class="w-full">
                     <x-label for="address" value="{{ __('Address') }}"/>
                     <x-input id="address" name="address" wire:model="form3.address" class="block mt-1 w-full"
-                             />
+                    />
                     <div>
                         @error('form3.address') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
