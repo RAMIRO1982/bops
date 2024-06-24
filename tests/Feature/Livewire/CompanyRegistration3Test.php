@@ -4,23 +4,23 @@ use function Pest\Laravel\actingAs;
 use function Pest\Livewire\livewire;
 
 it('When the "Remind me Later" button is clicked, then the form is hidden', function () {
-    // Given a user that has completed the user registration form and the company registration form 2
+    // Given a user that has completed the company registration form 2
     $company = \App\Models\Company::factory()->create();
 
     \App\Models\CompanyRegistrationForm::where('company_id', $company->id)
         ->where('form', 2)
         ->update(['completed' => 1]);
 
-    $user = \App\Models\User::factory()->create([
-        'completed_registration_form' => 1,
-        'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
-        'company_id' => $company->id,
-    ]);
+    $user = \App\Models\User::factory()
+        ->for($company)
+        ->create([
+            'completed_registration_form' => 1,
+            'registration_reminder' => \Carbon\Carbon::now()->subHours(25)
+        ]);
 
     // Then the company registration form 3 should be shown
     actingAs($user);
     livewire(\App\Livewire\CompanyRegistrationReminder::class)
-        ->call('showRegistrationForm')
         ->assertSet('activeForm', 3)
         ->assertSee(__('Location and Contact'))
         ->dispatch('remind-me-later')
@@ -31,11 +31,9 @@ it('When the "Next" button is clicked and the form is completed, then the form 4
     // Given a user and an incomplete company with a segment
     $company = \App\Models\Company::factory()->create();
 
-    $user = \App\Models\User::factory()->create([
-        'company_id' => $company->id,
-    ]);
+    $user = \App\Models\User::factory()->for($company)->create();
 
-    $locations = \App\Models\City::factory()->count(2)->create();
+    $locations = \App\Models\City::factory(2)->create();
     $company->locations()->attach($locations[0]->id);
 
     $coverages = \App\Models\Coverage::all();
@@ -75,10 +73,7 @@ it('When the location input is empty and the "Next" button is clicked, then the 
     function () {
         // Given a user and an incomplete company with a segment
         $company = \App\Models\Company::factory()->create();
-
-        $user = \App\Models\User::factory()->create([
-            'company_id' => $company->id,
-        ]);
+        $user = \App\Models\User::factory()->for($company)->create();
 
         $coverages = \App\Models\Coverage::all();
         $company->coverages()->attach($coverages[1]->id);
@@ -102,16 +97,9 @@ it('When the coverages is empty, the user is buyer and the "Next" button is clic
         // Given a user and an incomplete company with a segment
         $company = \App\Models\Company::factory()->create();
 
-        $needs = \App\Models\Need::factory()->create([
-            'type' => 'buyer',
-        ]);
+        $user = \App\Models\User::factory()->for($company)->buyer()->create();
 
-        $user = \App\Models\User::factory()->create([
-            'company_id' => $company->id,
-            'need_id' => $needs->id,
-        ]);
-
-        $locations = \App\Models\City::factory()->count(2)->create();
+        $locations = \App\Models\City::factory(2)->create();
         $company->locations()->attach($locations[0]->id);
 
         // When the "Next" button is clicked, the user is a buyer and the form is completed and the coverages is empty, then the form 4 should be shown
@@ -143,17 +131,9 @@ it('When the coverages is empty, the user is a seller and the "Next" button is c
     function () {
         // Given a user and an incomplete company with a segment
         $company = \App\Models\Company::factory()->create();
+        $user = \App\Models\User::factory()->for($company)->seller()->create();
 
-        $needs = \App\Models\Need::factory()->create([
-            'type' => 'seller',
-        ]);
-
-        $user = \App\Models\User::factory()->create([
-            'company_id' => $company->id,
-            'need_id' => $needs->id,
-        ]);
-
-        $locations = \App\Models\City::factory()->count(2)->create();
+        $locations = \App\Models\City::factory(2)->create();
         $company->locations()->attach($locations[0]->id);
 
         // When the "Next" button is clicked, the user is a seller and the form is completed and the coverages is empty then the error message should be shown
@@ -169,3 +149,18 @@ it('When the coverages is empty, the user is a seller and the "Next" button is c
             ->call('save')
             ->assertHasErrors('form3.coverages');
     });
+
+it('if it is a reminder, reminder text should be shown', function () {
+    // Given a user and an incomplete company
+    $user = \App\Models\User::factory()
+        ->for(\App\Models\Company::factory()->create())
+        ->create();
+
+    // When the user visits the component, then the reminder text should be shown
+    actingAs($user);
+
+    livewire(\App\Livewire\CompanyRegistration3::class)
+        ->set('reminder', true)
+        ->assertSee(__('Complete your company information'))
+        ->assertSee(__('A little more info will help us customize your experience'));
+});

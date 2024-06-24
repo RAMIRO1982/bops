@@ -16,8 +16,9 @@ class CompanyRegistration3 extends Component
     public $company;
     public $locations;
     public $coverages;
+    public $reminder = false;
 
-    public function mount(): void
+    public function mount($reminder = false): void
     {
         $this->company = auth()->user()->company;
         $this->showModal = true;
@@ -31,6 +32,7 @@ class CompanyRegistration3 extends Component
                     'name' => $city->getNameWithCountry(),
                 ];
             });
+
         $this->coverages = Coverage::with('coverageable')
             ->get()
             ->map(function ($coverage) {
@@ -39,6 +41,8 @@ class CompanyRegistration3 extends Component
                     'name' => $coverage->getCustomName(),
                 ];
             });
+
+        $this->reminder = $reminder;
     }
 
     #[On('add-locations')]
