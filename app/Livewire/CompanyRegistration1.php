@@ -20,8 +20,9 @@ class CompanyRegistration1 extends Component
     public $purchasingSegments;
     public $positions;
     public $departments;
+    public $reminder = false;
 
-    public function mount(): void
+    public function mount($reminder = false): void
     {
         $this->showModal = true;
         $this->company = auth()->user()->company;
@@ -29,6 +30,7 @@ class CompanyRegistration1 extends Component
         $this->purchasingSegments = Segment::orderBy('name')->get();
         $this->positions = Position::orderBy('name')->get();
         $this->departments = Department::orderBy('name')->get();
+        $this->reminder = $reminder;
     }
 
     #[On('add-purchasing-segments')]

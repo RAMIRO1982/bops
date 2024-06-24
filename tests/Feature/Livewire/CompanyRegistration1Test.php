@@ -5,19 +5,13 @@ use function Pest\Livewire\livewire;
 
 it('When the user is a buyer, the page title is "Buyer Information"',
     function () {
-        // Given a user and an incomplete company
-        $company = \App\Models\Company::factory()->create();
+        // Given a buyer and an incomplete company
+        $buyer = \App\Models\User::factory()
+            ->buyer()
+            ->for(\App\Models\Company::factory()->create())
+            ->create();
 
-        $needs = \App\Models\Need::factory()->create([
-            'type' => 'buyer',
-        ]);
-
-        $user = \App\Models\User::factory()->create([
-            'company_id' => $company->id,
-            'need_id' => $needs->id,
-        ]);
-
-        actingAs($user);
+        actingAs($buyer);
 
         livewire(\App\Livewire\CompanyRegistration1::class)
             ->assertSee(__('Buyer Information'));
@@ -25,20 +19,13 @@ it('When the user is a buyer, the page title is "Buyer Information"',
 
 it('When the user is a seller, the page title is "Seller Information"',
     function () {
-        // Given a user and an incomplete company
-        $company = \App\Models\Company::factory()->create();
+        // Given a seller and an incomplete company
+        $seller = \App\Models\User::factory()
+            ->seller()
+            ->for(\App\Models\Company::factory()->create())
+            ->create();
 
-        $needs = \App\Models\Need::factory()->create([
-            'type' => 'seller',
-        ]);
-
-        $user = \App\Models\User::factory()->create([
-            'company_id' => $company->id,
-            'need_id' => $needs->id,
-        ]);
-
-
-        actingAs($user);
+        actingAs($seller);
 
         livewire(\App\Livewire\CompanyRegistration1::class)
             ->assertSee(__('Seller Information'));
@@ -47,9 +34,8 @@ it('When the user is a seller, the page title is "Seller Information"',
 it('When the "Remind me Later" button is clicked, then the form is hidden', function () {
     // Given a user and an incomplete company
     $user = \App\Models\User::factory()->create([
-        'registration_reminder' => \Carbon\Carbon::now()->subHours(25)->format('Y-m-d H:i:s'),
+        'registration_reminder' => \Carbon\Carbon::now()->subHours(25),
     ]);
-
 
     // When the "Remind me Later" button is clicked, then the form is hidden
     actingAs($user);
@@ -62,11 +48,9 @@ it('When the "Remind me Later" button is clicked, then the form is hidden', func
 
 it('When the "Next" button is clicked and the form is completed, then the data is stored in the database', function () {
     // Given a user and an incomplete company
-    $company = \App\Models\Company::factory()->create();
-
-    $user = \App\Models\User::factory()->create([
-        'company_id' => $company->id,
-    ]);
+    $user = \App\Models\User::factory()
+        ->for(\App\Models\Company::factory()->create())
+        ->create();
 
     $segments = \App\Models\Segment::factory()->count(2)->create();
     $user->purchasingSegments()->attach($segments[0]->id);
@@ -112,11 +96,9 @@ it('When the "Next" button is clicked and the form is completed, then the data i
 
 it('When the "Next" button is clicked and the form is completed, then the form 2 should be shown if active_registration_form is 2', function () {
     // Given a user and an incomplete company
-    $company = \App\Models\Company::factory()->create();
-
-    $user = \App\Models\User::factory()->create([
-        'company_id' => $company->id,
-    ]);
+    $user = \App\Models\User::factory()
+        ->for(\App\Models\Company::factory()->create())
+        ->create();
 
     $segments = \App\Models\Segment::factory()->count(2)->create();
     $user->purchasingSegments()->attach($segments[0]->id);
@@ -161,23 +143,17 @@ it('When the "Next" button is clicked and the form is completed, then the form 2
 
 it('When the purchasing segments field is empty, the user is a buyer and the "Next" button is clicked, then the error message should be shown',
     function () {
-        // Given a user and an incomplete company
-        $company = \App\Models\Company::factory()->create();
-
-        $needs = \App\Models\Need::factory()->create([
-            'type' => 'buyer',
-        ]);
-
-        $user = \App\Models\User::factory()->create([
-            'company_id' => $company->id,
-            'need_id' => $needs->id,
-        ]);
+        // Given a buyer and an incomplete company
+        $buyer = \App\Models\User::factory()
+            ->buyer()
+            ->for(\App\Models\Company::factory()->create())
+            ->create();
 
         $position = \App\Models\Position::factory()->create();
         $department = \App\Models\Department::factory()->create();
 
         // When the "Next" button is clicked then the error message should be shown
-        actingAs($user);
+        actingAs($buyer);
 
         livewire(\App\Livewire\CompanyRegistration1::class)
             ->set('form1.purchasing_segments', [])
@@ -198,26 +174,20 @@ it('When the purchasing segments field is empty, the user is a buyer and the "Ne
 
 it('When the sales_email field is empty, the user is a seller and the "Next" button is clicked, then the error message should be shown',
     function () {
-        // Given a user and an incomplete company
-        $company = \App\Models\Company::factory()->create();
-
-        $needs = \App\Models\Need::factory()->create([
-            'type' => 'seller',
-        ]);
-
-        $user = \App\Models\User::factory()->create([
-            'company_id' => $company->id,
-            'need_id' => $needs->id,
-        ]);
+        // Given a seller and an incomplete company
+        $seller = \App\Models\User::factory()
+            ->seller()
+            ->for(\App\Models\Company::factory()->create())
+            ->create();
 
         $segments = \App\Models\Segment::factory()->count(2)->create();
-        $user->purchasingSegments()->attach($segments[0]->id);
+        $seller->purchasingSegments()->attach($segments[0]->id);
 
         $position = \App\Models\Position::factory()->create();
         $department = \App\Models\Department::factory()->create();
 
         // When the "Next" button is clicked then the error message should be shown
-        actingAs($user);
+        actingAs($seller);
 
         livewire(\App\Livewire\CompanyRegistration1::class)
             ->set('form1.purchasing_segments', [$segments[0]->id])
@@ -238,26 +208,20 @@ it('When the sales_email field is empty, the user is a seller and the "Next" but
 
 it('When the whatsapp field is empty, the user is a seller and the "Next" button is clicked, then the error message should be shown',
     function () {
-        // Given a user and an incomplete company
-        $company = \App\Models\Company::factory()->create();
-
-        $needs = \App\Models\Need::factory()->create([
-            'type' => 'seller',
-        ]);
-
-        $user = \App\Models\User::factory()->create([
-            'company_id' => $company->id,
-            'need_id' => $needs->id,
-        ]);
+        // Given a seller and an incomplete company
+        $seller = \App\Models\User::factory()
+            ->seller()
+            ->for(\App\Models\Company::factory()->create())
+            ->create();
 
         $segments = \App\Models\Segment::factory()->count(2)->create();
-        $user->purchasingSegments()->attach($segments[0]->id);
+        $seller->purchasingSegments()->attach($segments[0]->id);
 
         $position = \App\Models\Position::factory()->create();
         $department = \App\Models\Department::factory()->create();
 
         // When the "Next" button is clicked then the error message should be shown
-        actingAs($user);
+        actingAs($seller);
 
         livewire(\App\Livewire\CompanyRegistration1::class)
             ->set('form1.purchasing_segments', [$segments[0]->id])
@@ -278,18 +242,29 @@ it('When the whatsapp field is empty, the user is a seller and the "Next" button
 
 it('see sales email helper message', function () {
     // Given a seller
-    $needs = \App\Models\Need::factory()->create([
-        'type' => 'seller',
-    ]);
-
-    $user = \App\Models\User::factory()->create([
-        'need_id' => $needs->id,
-    ]);
+    $seller = \App\Models\User::factory()
+        ->seller()
+        ->create();
 
     // Then the sales email helper message should be shown
-    actingAs($user);
+    actingAs($seller);
 
     livewire(\App\Livewire\CompanyRegistration1::class)
         ->assertSee(__('You must enter your corporate email'));
 
+});
+
+it('if it is a reminder, reminder text should be shown', function () {
+    // Given a user and an incomplete company
+    $user = \App\Models\User::factory()
+        ->for(\App\Models\Company::factory()->create())
+        ->create();
+
+    // When the user visits the component, then the reminder text should be shown
+    actingAs($user);
+
+    livewire(\App\Livewire\CompanyRegistration1::class)
+        ->set('reminder', true)
+        ->assertSee(__('Complete your company information'))
+        ->assertSee(__('A little more info will help us customize your experience'));
 });

@@ -8,16 +8,17 @@ use Livewire\Component;
 class CompanyRegistrationReminder extends Component
 {
     public $user;
-    public $showReminder;
-    public $activeForm;
+    public $showReminder = false;
+    public $activeForm = false;
     public $company;
 
     public function mount(): void
     {
         $this->user = auth()->user();
         $this->company = $this->user->company;
-        $this->showReminder = $this->getReminderState();
-        $this->activeForm = false;
+        if($this->showReminder = $this->getReminderState()) {
+            $this->activeForm = $this->getActiveRegistrationForm();
+        }
     }
 
     public function getReminderState(): bool
@@ -26,7 +27,6 @@ class CompanyRegistrationReminder extends Component
             return false;
         }
 
-
         if(!$this->user->completed_registration_form) {
             return true;
         }
@@ -34,21 +34,26 @@ class CompanyRegistrationReminder extends Component
         return ($this->company->getActiveRegistrationForm() !== null);
     }
 
+    public function getActiveRegistrationForm(): ?int
+    {
+        if(!$this->user->completed_registration_form) {
+            return 1;
+        }
+
+        return $this->company->getActiveRegistrationForm();
+    }
+
     #[On('next-registration-form')]
     public function showRegistrationForm(): void
     {
         $this->showReminder = false;
+        $this->activeForm = $this->getActiveRegistrationForm();
 
-        if(!$this->user->completed_registration_form) {
-            $this->activeForm = 1;
-            return;
-        }
-
-        $this->activeForm = $this->company->getActiveRegistrationForm();
         if ($this->activeForm === null) {
             $this->dispatch('notify', content: __('You have successfully completed the registration.'), type: 'success');
         }
     }
+
     #[On('remind-me-later')]
     public function remindMeLater(): void
     {

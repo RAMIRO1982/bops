@@ -1,11 +1,28 @@
 <div>
     <x-dialog-modal wire:model.live="showModal">
-        @if(auth()->user()->need->type == 'buyer')
-            <x-slot name="title">{{ __('Buyer Information') }}</x-slot>
-        @else
-            <x-slot name="title">{{ __('Seller Information') }}</x-slot>
-        @endif
+        <x-slot:title>
+            @if($reminder)
+                <div class="font-bold">{{ __('Complete your company information') }}</div>
+                <div class="text-sm text-blue-900 -mt-1">{{ __('A little more info will help us customize your experience') }}.</div>
+            @else
+                @if(auth()->user()->need->type == 'buyer')
+                    {{ __('Buyer Information') }}
+                @else
+                    {{ __('Seller Information') }}
+                @endif
+            @endif
+        </x-slot:title>
         <x-slot name="content">
+            @if($reminder)
+                <div class="text-lg font-bold text-blue-900 mb-5">
+                    @if(auth()->user()->need->type == 'buyer')
+                        {{ __('Buyer Information') }}
+                    @else
+                        {{ __('Seller Information') }}
+                    @endif
+                </div>
+            @endif
+
             @if(auth()->user()->need->type == 'buyer')
                 <div class="flex">
                     <div class="w-full">
