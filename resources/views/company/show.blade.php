@@ -13,7 +13,8 @@
                                          src="{{ Storage::disk('s3')->url($company->logo)  }}"
                                          style="color: transparent;"/>
                                 @endif
-                                <div class="flex flex-row">
+
+                                <div @class(["flex flex-row -ml-2", "mt-16" => !$company->logo]) >
                                     <span x-data
                                           x-on:click="$dispatch('show-reviews', { companyId: {{ $company->id }} })">
                                         <livewire:company-rating :$company :showUserRating="true" :static="false"/>
@@ -22,14 +23,13 @@
                                     @if(auth()->check() && auth()->user()->need->type == 'buyer' && !auth()->user()->leftReview($company->id))
                                         <x-button type="button" x-data="" x-on:click="$dispatch('rate-company', {companyId: {{ $company->id }} })"
                                                   @refresh-rating.window="location.reload()"
-                                                  class="bg-yellow-400 hover:!bg-yellow-500 !text-gray-800 !text-sm ml-4 !py-0 !px-2 h-8"
+                                                  class="bg-yellow-400 hover:!bg-yellow-500 !text-gray-800 ml-4 !py-0 !px-2 h-8"
                                         >{{ __('Enter a rating!') }}</x-button>
                                         <livewire:rate-company/>
                                     @endauth
                                 </div>
 
                                 <livewire:company-reviews/>
-
                             </div>
                         </div>
                         <div class="lg:order-first lg:row-span-2">
@@ -393,7 +393,7 @@
                                     </li>
                                 @endif
                             </ul>
-                            @if(auth()->check() && isset($company->user_id) && $company->user_id != auth()->id())
+                            @if(auth()->check() && auth()->user()->need->type == 'buyer' && isset($company->user_id) && $company->user_id != auth()->id())
                                 <x-button class="mt-4">
                                     <a href="{{ route('chat.open', [$company->user_id]) }}">{{ __('Contact') }}</a>
                                 </x-button>
