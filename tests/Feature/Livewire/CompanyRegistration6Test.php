@@ -32,7 +32,6 @@ it('When the "Remind me Later" button is clicked, then the form is hidden', func
     // Then the company registration form 6 should be shown
     actingAs($user);
     livewire(\App\Livewire\CompanyRegistrationReminder::class)
-        ->call('showRegistrationForm')
         ->assertSet('activeForm', 6)
         ->assertSee(__('Company Logo'))
         ->dispatch('remind-me-later')
@@ -56,3 +55,18 @@ it('When the logo field is empty, and the "Finish" button is clicked, then an er
             ->call('save')
             ->assertHasErrors('logo');
     });
+
+it('if it is a reminder, reminder text should be shown', function () {
+    // Given a user and an incomplete company
+    $user = \App\Models\User::factory()
+        ->for(\App\Models\Company::factory()->create())
+        ->create();
+
+    // When the user visits the component, then the reminder text should be shown
+    actingAs($user);
+
+    livewire(\App\Livewire\CompanyRegistration6::class)
+        ->set('reminder', true)
+        ->assertSee(__('Complete your company information'))
+        ->assertSee(__('A little more info will help us customize your experience'));
+});

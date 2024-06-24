@@ -16,11 +16,13 @@ class CompanyRegistration6 extends Component
 
     #[Validate('image|max:1024')]
     public $logo;
+    public $reminder = false;
 
-    public function mount(): void
+    public function mount($reminder = false): void
     {
         $this->company = auth()->user()->company;
         $this->showModal = true;
+        $this->reminder = $reminder;
     }
 
     public function save(): void
