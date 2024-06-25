@@ -394,9 +394,10 @@
                                 @endif
                             </ul>
                             @if(auth()->check() && auth()->user()->need->type == 'buyer' && isset($company->user_id) && $company->user_id != auth()->id())
-                                <x-button class="mt-4">
-                                    <a href="{{ route('chat.open', [$company->user_id]) }}">{{ __('Contact') }}</a>
+                                <x-button class="mt-4" @click="$dispatch('show-contact-company')">
+                                    {{ __('Contact') }}
                                 </x-button>
+                                <livewire:contact-company :company="$company"/>
                             @endif
                             @if(count($similarCompanies) > 0)
                                 <div class="mt-10 flex border border-gray-400 rounded p-2 grid grid-cols-1">
