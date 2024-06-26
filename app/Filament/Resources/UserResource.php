@@ -27,7 +27,8 @@ class UserResource extends Resource
                 Forms\Components\Select::make('need_id')
                     ->label('User type')
                     ->relationship('need', 'type')
-                    ->required(),
+                    ->required()
+                    ->live(),
 
                 Forms\Components\TextInput::make('name')
                     ->required()
@@ -43,7 +44,7 @@ class UserResource extends Resource
                     ->email()
                     ->required()
                     ->maxLength(255)
-                    ->hidden(fn (Forms\Get $get) => Need::find($get('need_id'))->type == 'buyer'),
+                    ->hidden(fn (Forms\Get $get): bool => !empty($get('need_id')) && Need::find($get('need_id'))->type == 'buyer'),
 
                 Forms\Components\Select::make('city')
                     ->relationship('city', 'name')
