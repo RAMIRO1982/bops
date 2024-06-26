@@ -7,6 +7,7 @@ use App\Filament\Widgets\DashboardStats;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation\NavigationGroup;
 use Filament\Pages;
 use Filament\Panel;
 use Filament\PanelProvider;
@@ -56,6 +57,12 @@ class AdminPanelProvider extends PanelProvider
             ->authMiddleware([
                 Authenticate::class,
             ])
-            ->databaseNotifications();
+            ->databaseNotifications()
+            ->navigationGroups([
+                NavigationGroup::make('Filters')->icon('heroicon-c-list-bullet')->collapsed(),
+                NavigationGroup::make('Regions')->icon('heroicon-o-map-pin')->collapsed(),
+                NavigationGroup::make('Users & Stuff')->icon('heroicon-c-users')->collapsed(),
+            ])
+            ->sidebarCollapsibleOnDesktop();
     }
 }

@@ -3,7 +3,6 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\CoverageResource\Pages;
-use App\Filament\Resources\CoverageResource\RelationManagers;
 use App\Models\Coverage;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -18,7 +17,7 @@ class CoverageResource extends Resource
 {
     protected static ?string $model = Coverage::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationGroup = 'Regions';
 
     public static function form(Form $form): Form
     {

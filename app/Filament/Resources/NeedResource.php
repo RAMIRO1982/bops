@@ -16,7 +16,7 @@ class NeedResource extends Resource
 
     protected static ?string $navigationLabel = 'How can BOPS help you?';
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'heroicon-s-cog-6-tooth';
 
     public static function form(Form $form): Form
     {

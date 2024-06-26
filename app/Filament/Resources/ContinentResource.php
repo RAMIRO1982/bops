@@ -18,7 +18,7 @@ class ContinentResource extends Resource
 {
     protected static ?string $model = Continent::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationGroup = 'Regions';
 
     public static function form(Form $form): Form
     {

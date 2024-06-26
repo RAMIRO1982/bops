@@ -21,7 +21,7 @@ class DepartmentResource extends Resource
 
     protected static ?string $slug = 'departments';
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationGroup = 'Users & Stuff';
 
     public static function form(Form $form): Form
     {

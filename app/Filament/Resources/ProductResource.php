@@ -21,7 +21,7 @@ class ProductResource extends Resource
 
     protected static ?string $slug = 'products';
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationGroup = 'Filters';
 
     public static function form(Form $form): Form
     {
