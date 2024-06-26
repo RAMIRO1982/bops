@@ -16,6 +16,7 @@ class ContactCompany extends Component
     public function mount($company): void
     {
         $this->form->setCompany($company);
+        $this->form->purchase_email = auth()->user()->email;
 
         $this->coverages = Coverage::getAllSortedForFilter()
             ->filter(fn ($coverage) => isset($coverage->coverageable))
