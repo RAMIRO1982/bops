@@ -16,12 +16,15 @@ use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Filament\Forms\Components\MorphToSelect;
+use Illuminate\Database\Eloquent\Model;
 
 class CompanyResource extends Resource
 {
     protected static ?string $model = Company::class;
 
     protected static ?string $navigationIcon = 'heroicon-s-building-storefront';
+
+    protected static ?string $recordTitleAttribute = 'name';
 
     public static function form(Form $form): Form
     {
@@ -231,5 +234,12 @@ class CompanyResource extends Resource
     public static function getNavigationBadgeColor(): string|array|null
     {
         return 'info';
+    }
+
+    public static function getGlobalSearchResultDetails(Model $record): array
+    {
+        return [
+            $record->description
+        ];
     }
 }
