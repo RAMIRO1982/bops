@@ -17,9 +17,8 @@ class CompanyRating extends Component
 
     protected $listeners = ['refreshCompanyReview' => '$refresh'];
 
-    public function mount($company = null, $static = false, $widget = 'small', $type = 'general', $review = true, $user = null, $showUserRating = false): void
+    public function mount($static = false, $widget = 'small', $type = 'general', $review = true, $user = null, $showUserRating = false): void
     {
-        $this->company = $company;
         $this->static = $static;
         $this->widget = $widget;
         $this->type = $type;

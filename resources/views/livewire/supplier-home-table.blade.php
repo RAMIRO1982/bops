@@ -58,7 +58,7 @@
                             @endif
                         </td>
                         <td class="px-5 py-3 w-full">
-                            <livewire:supplier-home-suggestion :supplierRequest="$supplierRequest" :key="$supplierRequest->id" />
+                            <livewire:supplier-home-suggestion :$supplierRequest :key="$supplierRequest->id" />
                         </td>
                     </tr>
                 @empty

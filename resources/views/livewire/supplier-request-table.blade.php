@@ -34,7 +34,7 @@
                     </td>
                     <td class="px-6 py-4 ml-6 overflow-auto">{{ $supplierRequest->required_product }}</td>
                     <td>
-                        <livewire:supplier-request-suggestions :supplierRequest="$supplierRequest" wire:key="{{ $supplierRequest->id }}"/>
+                        <livewire:supplier-request-suggestions :$supplierRequest wire:key="{{ $supplierRequest->id }}"/>
                     </td>
                 </tr>
             @empty

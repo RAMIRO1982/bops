@@ -3,8 +3,7 @@
         @forelse($supplierRequests as $supplierRequest)
             <x-supplier-request-post :supplierRequest="$supplierRequest">
                 <x-slot name="footer">
-                    <livewire:seller-community-suggestion :supplierRequest="$supplierRequest"
-                        :key="$supplierRequest->id"/>
+                    <livewire:seller-community-suggestion :$supplierRequest :key="$supplierRequest->id"/>
                     <x-share-buttons :message="__('Hey! check out this sales opportunity on BOPS')"
                         :link="route('seller-opportunities.index').'?request_numbers[0]='.$supplierRequest->id"/>
                 </x-slot>
