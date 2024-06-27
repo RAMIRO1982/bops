@@ -10,12 +10,15 @@ use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
 
 class UserResource extends Resource
 {
     protected static ?string $model = User::class;
 
     protected static ?string $navigationGroup = 'Users & Stuff';
+
+    protected static ?string $recordTitleAttribute = 'name';
 
     public static function form(Form $form): Form
     {
@@ -143,5 +146,14 @@ class UserResource extends Resource
     public static function getNavigationBadgeColor(): string|array|null
     {
         return 'info';
+    }
+
+    public static function getGlobalSearchResultDetails(Model $record): array
+    {
+        return [
+            'Department' => isset($record->department) ? $record->department->name : '-',
+            'Position' => isset($record->position) ? $record->position->name : '-',
+            'Company' => $record->company->name,
+        ];
     }
 }
