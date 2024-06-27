@@ -18,7 +18,7 @@
                 <tbody>
                 @forelse($supplierRequests as $i => $supplierRequest)
                     <tr class="border-b border-gray-200 text-blue-900 hover:bg-gray-50" wire:key="{{ $supplierRequest->id }}">
-                        <td class="hidden md:table-cell px-6 py-4 mr-5 font-medium text-gray-900 whitespace-nowrap capitalize"
+                        <td class="hidden md:table-cell px-2 py-4 mr-5 font-medium text-gray-900 whitespace-nowrap capitalize"
                             title="{{ $supplierRequest->user->company->name }}">
                             <a href="{{ route('company.show', $supplierRequest->user->company) }}"
                                class="inline-flex items-center justify-center p-5 text-base font-medium text-blue-900 rounded-lg bg-transparent hover:bg-blue-100 transition-colors duration-300">
@@ -26,7 +26,7 @@
                                     <img src="{{ Storage::disk('s3')->url($supplierRequest->user->company->logo)  }}"
                                          alt="logo" class="hidden md:block h-8 me-1"/>
                                 @endif
-                                <span class="w-full">{{ $supplierRequest->user->company->name }}</span>
+                                <span class="w-52 text-pretty">{{ $supplierRequest->user->company->name }}</span>
                             </a>
                         </td>
                         <td class="hidden md:table-cell px-6 py-4 text-center">{{ $supplierRequest->created_at->diffForHumans() }}</td>
