@@ -14,12 +14,11 @@ use Filament\Tables\Actions\DeleteBulkAction;
 use Filament\Tables\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
 
 class ActivityResource extends Resource
 {
     protected static ?string $model = Activity::class;
-
-    protected static ?string $slug = 'activities';
 
     protected static ?string $navigationGroup = 'Filters';
 
@@ -40,7 +39,7 @@ class ActivityResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('description')->sortable(),
+                TextColumn::make('description')->sortable()->searchable(),
                 TextColumn::make('order')->sortable(),
                 TextColumn::make('created_at')
                     ->dateTime()
@@ -73,10 +72,5 @@ class ActivityResource extends Resource
             'create' => Pages\CreateActivity::route('/create'),
             'edit' => Pages\EditActivity::route('/{record}/edit'),
         ];
-    }
-
-    public static function getGloballySearchableAttributes(): array
-    {
-        return [];
     }
 }
