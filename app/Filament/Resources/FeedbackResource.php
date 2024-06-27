@@ -82,6 +82,6 @@ class FeedbackResource extends Resource
 
     public static function getGloballySearchableAttributes(): array
     {
-        return ['email'];
+        return [];
     }
 }
