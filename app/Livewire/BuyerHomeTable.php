@@ -9,11 +9,13 @@ use App\Models\Foundation;
 use App\Models\Sale;
 use Livewire\Attributes\On;
 use Livewire\Component;
+use Livewire\WithoutUrlPagination;
 use Livewire\WithPagination;
 
 class BuyerHomeTable extends Component
 {
     use WithPagination;
+    use WithoutUrlPagination;
 
     public array $industries = [];
     public array $companies = [];
