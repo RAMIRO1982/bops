@@ -25,7 +25,7 @@
                                         <img src="{{ Storage::disk('s3')->url($supplier->logo)  }}" alt="logo"
                                              class="hidden lg:block h-8"/>
                                     @endif
-                                    <span class="w-52 text-pretty" x-tooltip='{{ $supplier->name }}'>{{ $supplier->name }}</span>
+                                    <span class="max-w-52 w-fit text-pretty" x-tooltip='{{ $supplier->name }}'>{{ $supplier->name }}</span>
                                 </a>
                                 @if(auth()->check() && isset($supplier->user_id) && auth()->user()->id !== $supplier->user_id)
                                     <x-button class="bg-yellow-400 hover:!bg-yellow-500 !text-gray-800 !px-2 !py-1 mt-1.5">

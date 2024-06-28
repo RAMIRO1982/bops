@@ -26,7 +26,7 @@
                                     <img src="{{ Storage::disk('s3')->url($supplierRequest->user->company->logo)  }}"
                                          alt="logo" class="hidden md:block h-8 me-1"/>
                                 @endif
-                                <span class="w-52 text-pretty">{{ $supplierRequest->user->company->name }}</span>
+                                <span class="max-w-52 w-fit text-pretty">{{ $supplierRequest->user->company->name }}</span>
                             </a>
                         </td>
                         <td class="hidden md:table-cell px-6 py-4 text-center">{{ $supplierRequest->created_at->diffForHumans() }}</td>
