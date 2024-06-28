@@ -23,7 +23,7 @@ class SuggestionsRelationManager extends RelationManager
             ->schema([
                 Forms\Components\Placeholder::make('company_id')
                     ->label('Suggested Company')
-                    ->content(fn (RequestSuggestion $record): string => isset($record->company) ? $record->company->name : '')
+                    ->content(fn (RequestSuggestion $record): string => isset($record->company) ? $record->company->name : 'No company')
                     ->extraAttributes(['class' => 'text-xl']),
 
                 Forms\Components\Placeholder::make('user_id')
