@@ -39,6 +39,13 @@ class CompanyResource extends Resource
                     ->searchable()
                     ->preload(),
 
+                Forms\Components\TextInput::make('email')
+                    ->email()
+                    ->maxLength(255),
+
+                Forms\Components\TextInput::make('whatsapp')
+                    ->maxLength(255),
+
                 Forms\Components\Fieldset::make('FORM 01')
                 ->schema([
                     Forms\Components\TextInput::make('name')

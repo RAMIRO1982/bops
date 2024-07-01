@@ -30,6 +30,8 @@ class CompanyFactory extends Factory
             'created_at' => $this->faker->dateTimeBetween('-3 month', 'now'),
             'updated_at' => Carbon::now(),
             'confirmed' => $this->faker->boolean(),
+            'email' => $this->faker->email,
+            'whatsapp' => $this->faker->phoneNumber,
         ];
     }
 

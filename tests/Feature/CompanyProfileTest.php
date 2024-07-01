@@ -56,3 +56,11 @@ test('Only buyers can rate companies', function () {
         ->get(route('company.show', $this->company))
         ->assertSee(__('Enter a rating!'));
 });
+
+test('if a company has an email and a whatsapp, users can see them', function () {
+    // Given a company with email and whatsapp, when a user visit the company profile, should see the email and whatsapp
+    actingAs($this->buyer)
+        ->get(route('company.show', $this->company))
+        ->assertSee($this->company->email)
+        ->assertSee($this->company->whatsapp);
+});

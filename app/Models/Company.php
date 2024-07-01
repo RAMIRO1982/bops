@@ -31,6 +31,8 @@ class Company extends Model
         'catalog',
         'confirmed',
         'slug',
+        'email',
+        'whatsapp',
     ];
 
     public function activities(): BelongsToMany

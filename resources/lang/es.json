@@ -337,5 +337,9 @@
     "Send reply to email": "Enviar respuesta al email",
     "Purchasing type": "Tipo de compra",
     "Contact company": "Contactar empresa",
-    "You must enter the corporate email where you will receive the response to your message": "Debes ingresar el correo corporativo donde recibirás la respuesta a tu mensaje"
+    "You must enter the corporate email where you will receive the response to your message": "Debes ingresar el correo corporativo donde recibirás la respuesta a tu mensaje",
+    "Company email": "Email de la empresa",
+    "Company WhatsApp": "WhatsApp de la empresa",
+    "Sales WhatsApp": "WhatsApp de ventas",
+    "Sales phone": "Teléfono de ventas"
 }
