@@ -393,7 +393,8 @@
                                     </li>
                                 @endif
                             </ul>
-                            @if(auth()->check() && auth()->user()->need->type == 'buyer' && isset($company->user_id) && $company->user_id != auth()->id())
+                            @if(auth()->check() && auth()->user()->need->type == 'buyer' && $company->sellers()->count()
+                                && isset($company->user_id) && $company->user_id != auth()->id())
                                 <x-button class="mt-4" @click="$dispatch('show-contact-company')">
                                     {{ __('Contact') }}
                                 </x-button>

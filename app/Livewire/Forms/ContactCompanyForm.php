@@ -32,16 +32,17 @@ class ContactCompanyForm extends Form
     public function save(): void
     {
         $this->validate();
+        $chat = $this->getChat();
 
         ChatMessage::create([
             'user_id' => auth()->id(),
-            'chat_id' => $this->getChat()->id,
+            'chat_id' => $chat->id,
             'message' => $this->getChatMessage(),
         ]);
 
         $this->reset(['required_product', 'request_type']);
 
-        redirect(route('chat.open', $this->company->user_id));
+        redirect(route('chat.open', $chat->users()->where('users.id', '!=', auth()->id())->first()->id));
     }
 
     public function getChat(): Chat
@@ -49,12 +50,12 @@ class ContactCompanyForm extends Form
         $chat = Chat::whereHas('users', function ($query) {
             $query->where('user_id', auth()->id());
         })->whereHas('users', function ($query) {
-            $query->where('user_id', $this->company->user_id);
+            $query->whereIn('user_id', $this->company->sellers->pluck('id')->toArray());
         })->first();
 
         if (! $chat) {
             $chat = Chat::create();
-            $chat->users()->attach([auth()->id(), $this->company->user_id]);
+            $chat->users()->attach([auth()->id(), $this->company->sellers()->first()->id]);
         }
 
         return $chat;

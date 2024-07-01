@@ -1,6 +1,6 @@
 <?php
 
-use function Pest\Laravel\get;
+use function Pest\Laravel\get, Pest\Laravel\actingAs;
 
 beforeEach(function () {
     $this->company = \App\Models\Company::factory()->confirmed()->create([
@@ -55,4 +55,18 @@ test('Only buyers can rate companies', function () {
     \Pest\Laravel\actingAs($this->buyer)
         ->get(route('company.show', $this->company))
         ->assertSee(__('Enter a rating!'));
+});
+
+test('a user only can contact a company if the company has a seller', function () {
+    // Given a company and a buyer, when the buyer visit the company profile, should not see the contact button
+    actingAs($this->buyer)
+        ->get(route('company.show', $this->company))
+        ->assertDontSee('show-contact-company');
+
+    $this->seller->update(['company_id' => $this->company->id]);
+
+    // When the buyer visit the company profile, should see the contact button
+    actingAs($this->buyer)
+        ->get(route('company.show', $this->company))
+        ->assertSee('show-contact-company');
 });
