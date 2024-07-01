@@ -16,7 +16,6 @@ class ContactCompany extends Component
     public function mount($company): void
     {
         $this->form->setCompany($company);
-        $this->form->purchase_email = auth()->user()->email;
 
         $this->coverages = Coverage::getAllSortedForFilter()
             ->filter(fn ($coverage) => isset($coverage->coverageable))
@@ -47,9 +46,11 @@ class ContactCompany extends Component
     }
 
     #[On('show-contact-company')]
-    public function showModal(): void
+    public function showModal($id = null): void
     {
-        $this->showModal = true;
+        if (is_null($id) || $this->form->company->id === $id) {
+            $this->showModal = true;
+        }
     }
 
     #[On('hide-contact-company')]

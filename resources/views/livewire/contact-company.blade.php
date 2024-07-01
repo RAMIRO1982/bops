@@ -13,7 +13,7 @@
         </x-slot>
 
         <x-slot name="content">
-            <div class="md:flex">
+            <div class="md:flex normal-case text-left">
                 <div class="w-full md:w-1/2 md:mr-4">
                     <x-label for="required_product" value="{{ __('Required products or services') }}" required="true"/>
                     <x-input type="text" id="required_product" name="required_product"
@@ -31,9 +31,10 @@
                     </div>
                 </div>
             </div>
-            <div class="md:flex mt-8">
+            <div class="md:flex mt-8 normal-case text-left">
                 <div class="w-full md:w-1/2 md:mr-4">
-                    <x-label for="purchase_email" value="{{ __('Send reply to email') }}" help="{{ __('You must enter the corporate email where you will receive the response to your message') }}"/>
+                    <x-label for="purchase_email" value="{{ __('Send reply to email') }}"  required="true"
+                             help="{{ __('You must enter the corporate email where you will receive the response to your message') }}"/>
                     <x-input type="email" id="purchase_email" name="purchase_email"
                              wire:model="form.purchase_email" class="block mt-1 w-full"/>
                     <div>

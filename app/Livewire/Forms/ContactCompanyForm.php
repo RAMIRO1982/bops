@@ -19,7 +19,7 @@ class ContactCompanyForm extends Form
     #[Validate('required')]
     public $coverages = [];
 
-    #[Validate('nullable|email')]
+    #[Validate('required|email')]
     public $purchase_email;
 
     public $request_type;
@@ -77,7 +77,7 @@ class ContactCompanyForm extends Form
         $message .= __('in'). ' '. implode(', ', $this->getCoveragesNames()) . ', ';
 
         if(!empty($this->request_type) && isset(SupplierRequest::REQUEST_TYPE[$this->request_type])) {
-            $message .= __('for a process of (').__(\App\Models\SupplierRequest::REQUEST_TYPE[$this->request_type]).'), ';
+            $message .= __('is a request for').' '.strtolower(__(\App\Models\SupplierRequest::REQUEST_TYPE[$this->request_type])). ', ';
         }
 
         $message .= __('please contact me by replying to this message'). ' ';

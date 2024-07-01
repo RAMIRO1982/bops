@@ -389,8 +389,7 @@ test('a user should see, under each company, a contact button', function () {
 
     // When the buyer visit the home page, should see a contact button under each company
     livewire(BuyerHomeTable::class)
-        ->assertSee(__('Contact'))
-        ->assertSee(route('chat.open', [$company->user_id]));
+        ->assertSee(__('Contact'));
 });
 
 test('a user should not see, under it own company, a contact button', function () {

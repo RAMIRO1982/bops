@@ -93,7 +93,7 @@ it('When the form is fully fill and the "Contact" button is clicked, then no err
         $message = $this->buyer->name.' | '.$this->buyer->position->name.' | '.$this->buyer->department->name.' | '.$this->buyer->company->name.', ';
         $message .= __('is requiring').' Some product, ';
         $message .= __('in'). ' '. $coverages[0]->coverageable->name. ', '. $coverages[2]->coverageable->name . ', ';
-        $message .= __('for a process of (').__(\App\Models\SupplierRequest::REQUEST_TYPE['regular_purchase']).'), ';
+        $message .= __('is a request for').' '.strtolower(__(\App\Models\SupplierRequest::REQUEST_TYPE['regular_purchase'])).', ';
         $message .= __('please contact me by replying to this message'). ' ';
         $message .= __('or by email at'). ' purchase@email.com';
 
