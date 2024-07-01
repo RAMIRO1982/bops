@@ -109,9 +109,8 @@ class CompanyTableSeeder extends Seeder
 
         SupplierRequest::factory(10)
             ->recycle($buyers)
-            ->has(RequestSuggestion::factory(30)->recycle($sellers)->recycle($confirmedCompanies))
             ->create()
-            ->each(function ($supplierRequest) use ($segments, $activities, $coverages) {
+            ->each(function ($supplierRequest) use ($segments, $activities, $coverages, $sellers, $confirmedCompanies) {
                 $supplierRequest->segments()->attach(
                     $segments->random(rand(1, 3))->pluck('id')->toArray()
                 );
@@ -122,6 +121,10 @@ class CompanyTableSeeder extends Seeder
 
                 $supplierRequest->coverages()->attach(
                     $coverages->random(rand(1, 3))->pluck('id')->toArray()
+                );
+
+                $supplierRequest->suggestions()->saveMany(
+                    RequestSuggestion::factory(30)->recycle($sellers)->recycle($confirmedCompanies)->create()
                 );
             });
 
@@ -141,6 +144,12 @@ class CompanyTableSeeder extends Seeder
         $buyers[0]->update([
             'name' => 'Ramiro Rimoldi',
             'email' => 'ramirorimoldi@gmail.com',
+            'password' => 'password'
+        ]);
+
+        $sellers[0]->update([
+            'name' => 'Andrés Rojas',
+            'email' => 'contactoproveedor@bops.com.co',
             'password' => 'password'
         ]);
 

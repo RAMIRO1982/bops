@@ -27,8 +27,7 @@
                                     @endif
                                     <span class="max-w-52 w-fit text-pretty" x-tooltip='{{ $supplier->name }}'>{{ $supplier->name }}</span>
                                 </a>
-                                @if(auth()->check() && isset($supplier->user_id) && $supplier->sellers()->count() &&
-                                    auth()->user()->id !== $supplier->user_id)
+                                @if(auth()->check() && isset($supplier->user_id) && auth()->user()->id !== $supplier->user_id)
                                     <x-button class="bg-yellow-400 hover:!bg-yellow-500 !text-gray-800 !px-2 !py-1 mt-1.5"
                                               @click="$dispatch('show-contact-company', {id: {{ $supplier->id }} })">
                                         {{ __('Contact') }}
