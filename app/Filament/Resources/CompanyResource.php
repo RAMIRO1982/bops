@@ -181,8 +181,14 @@ class CompanyResource extends Resource
                 Tables\Columns\ToggleColumn::make('confirmed')
                     ->sortable(),
 
-                Tables\Columns\ImageColumn::make('logo')
-                    ->disk('s3'),
+                Tables\Columns\IconColumn::make('suggested')
+                    ->boolean()
+                    ->sortable()
+                    ->alignCenter(),
+
+                Tables\Columns\TextColumn::make('user.name')
+                    ->description(fn (Company $record) => isset($record->user) ? $record->user->need->type : '')
+                    ->sortable(),
 
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()

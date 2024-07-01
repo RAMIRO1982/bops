@@ -33,6 +33,7 @@ class Company extends Model
         'slug',
         'email',
         'whatsapp',
+        'suggested'
     ];
 
     public function activities(): BelongsToMany

@@ -37,6 +37,7 @@ class BuyerSuggestionForm extends Form
             $company = Company::create([
                 'name' => $this->company,
                 'website' => $this->website,
+                'suggested' => true,
             ]);
 
             $this->company_id = $company->id;
