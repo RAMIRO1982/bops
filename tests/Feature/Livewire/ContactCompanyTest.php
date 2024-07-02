@@ -101,4 +101,9 @@ it('When the form is fully fill and the "Contact" button is clicked, then no err
             'user_id' => $this->buyer->id,
             'message' => $message
         ]);
+
+        $this->assertDatabaseHas('company_contacts', [
+            'contacting_company_id' => $this->buyer->company_id,
+            'contacted_company_id' => $this->company->id
+        ]);
     });

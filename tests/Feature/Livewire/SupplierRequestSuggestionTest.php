@@ -122,6 +122,11 @@ test('a buyer can contact the suggested supplier pressing the button "Contact su
         'user_id' => $this->buyer->id,
         'message' => $message
     ]);
+
+    $this->assertDatabaseHas('company_contacts', [
+        'contacting_company_id' => $this->buyer->company_id,
+        'contacted_company_id' =>  $this->suggestion->company_id
+    ]);
 });
 
 test('a buyer can contact the recommender pressing the button "Send message to whoever recommended"', function () {
@@ -140,5 +145,10 @@ test('a buyer can contact the recommender pressing the button "Send message to w
     $this->assertDatabaseHas('chat_messages', [
         'user_id' => $this->buyer->id,
         'message' => $message
+    ]);
+
+    $this->assertDatabaseHas('company_contacts', [
+        'contacting_company_id' => $this->buyer->company_id,
+        'contacted_company_id' =>  $this->suggestion->user->company_id
     ]);
 });

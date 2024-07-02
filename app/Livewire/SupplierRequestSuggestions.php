@@ -75,6 +75,8 @@ class SupplierRequestSuggestions extends Component
             'message' => $this->getContactSupplierMessage(),
         ]);
 
+        auth()->user()->company->contactedCompanies()->attach($requestSuggestion->company, ['contacted_at' => now()]);
+
         redirect(route('chat.open', $seller->id));
     }
 
@@ -117,6 +119,8 @@ class SupplierRequestSuggestions extends Component
             'chat_id' => Chat::getInstance($seller)->id,
             'message' => $this->getContactRecommenderMessage(),
         ]);
+
+        auth()->user()->company->contactedCompanies()->attach($seller->company, ['contacted_at' => now()]);
 
         redirect(route('chat.open', $seller->id));
     }

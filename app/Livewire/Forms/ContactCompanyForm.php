@@ -41,6 +41,8 @@ class ContactCompanyForm extends Form
             'message' => $this->getChatMessage(),
         ]);
 
+        auth()->user()->company->contactedCompanies()->attach($this->company, ['contacted_at' => now()]);
+
         $this->reset(['required_product', 'request_type']);
 
         redirect(route('chat.open', $seller->id));

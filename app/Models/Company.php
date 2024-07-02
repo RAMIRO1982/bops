@@ -224,8 +224,15 @@ class Company extends Model
         return number_format($this->reviews()->avg('punctuality'), 1, '.', '');
     }
 
-    public function getProductServiceRating()
+    public function contactingCompanies(): BelongsToMany
     {
-        return number_format($this->reviews()->avg('product_service_rating'), 1, '.', '');
+        return $this->belongsToMany(Company::class, 'company_contacts', 'contacted_company_id', 'contacting_company_id')
+            ->withPivot('created_at');
+    }
+
+    public function contactedCompanies(): BelongsToMany
+    {
+        return $this->belongsToMany(Company::class, 'company_contacts', 'contacting_company_id', 'contacted_company_id')
+            ->withPivot('contacted_at');
     }
 }

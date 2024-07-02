@@ -127,11 +127,11 @@ test('a company has a unique slug', function () {
     $this->assertNotEquals($this->company->slug, $company2->slug);
 });
 
-test('getProductServiceRating method should return an average of a company product_service_rating', function () {
+test('getRating product_service method should return an average of a company product_service_rating', function () {
     // Given a company with reviews
-    $reviews = \App\Models\Review::factory()->count(5)->create(['company_id' => $this->company->id]);
+    $reviews = \App\Models\Review::factory(5)->create(['company_id' => $this->company->id]);
 
-    // When we call getProductServiceRating method
+    // When we call getRating product_service method
     $rating = $this->company->getRating('product_service');
 
     // Then it should return an average of product_service_rating
@@ -140,7 +140,7 @@ test('getProductServiceRating method should return an average of a company produ
 
 test('getPunctualityRating method should return an average of a company punctuality rating', function () {
     // Given a company with reviews
-    $reviews = \App\Models\Review::factory()->count(5)->create([
+    $reviews = \App\Models\Review::factory(5)->create([
         'company_id' => $this->company->id,
     ]);
 
@@ -153,7 +153,7 @@ test('getPunctualityRating method should return an average of a company punctual
 
 test('getCommunicationRating method should return an average of a company communication rating', function () {
     // Given a company with reviews
-    $reviews = \App\Models\Review::factory()->count(5)->create([
+    $reviews = \App\Models\Review::factory(5)->create([
         'company_id' => $this->company->id,
     ]);
 
@@ -166,7 +166,7 @@ test('getCommunicationRating method should return an average of a company commun
 
 test('getValueForMoneyRating method should return an average of a company value for money rating', function () {
     // Given a company with reviews
-    $reviews = \App\Models\Review::factory()->count(5)->create([
+    $reviews = \App\Models\Review::factory(5)->create([
         'company_id' => $this->company->id,
     ]);
 
@@ -179,7 +179,7 @@ test('getValueForMoneyRating method should return an average of a company value 
 
 test('getCustomerSupportRating method should return an average of a company customer support rating', function () {
     // Given a company with reviews
-    $reviews = \App\Models\Review::factory()->count(5)->create([
+    $reviews = \App\Models\Review::factory(5)->create([
         'company_id' => $this->company->id,
     ]);
 
@@ -193,7 +193,7 @@ test('getCustomerSupportRating method should return an average of a company cust
 test('getRating method should return an average of all company ratings', function () {
     // Given a company with reviews
     $company = \App\Models\Company::factory()->create();
-    $reviews = \App\Models\Review::factory()->count(5)->create([
+    $reviews = \App\Models\Review::factory(5)->create([
         'company_id' => $company->id,
     ]);
 
@@ -203,4 +203,22 @@ test('getRating method should return an average of all company ratings', functio
     // Then it should return an average of all ratings
     $reviewsAverage = ($reviews->avg('product_service_rating') + $reviews->avg('punctuality') + $reviews->avg('communication') + $reviews->avg('value_for_money') + $reviews->avg('customer_support')) / 5;
     $this->assertEquals(number_format($reviewsAverage, 1, '.', ''), $rating);
+});
+
+test('a company can contact another company', function () {
+    // Given 3 companies
+    $companies = \App\Models\Company::factory(3)->confirmed()->create();
+
+    // When a company contacts another company
+    $companies[0]->contactedCompanies()->attach($companies[2], ['contacted_at' => \Carbon\Carbon::now()]);
+    $companies[1]->contactedCompanies()->attach($companies[2], ['contacted_at' => \Carbon\Carbon::now()]);
+
+    // Then the company should be in the contacts list
+    $this->assertDatabaseHas('company_contacts', [
+        'contacting_company_id' => $companies[0]->id,
+        'contacted_company_id' => $companies[2]->id,
+    ]);
+
+    $this->assertEquals(2, $companies[2]->contactingCompanies()->count());
+    $this->assertEquals(1, $companies[0]->contactedCompanies()->count());
 });
