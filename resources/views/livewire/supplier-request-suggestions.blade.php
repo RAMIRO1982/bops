@@ -1,7 +1,7 @@
 <div>
     <x-button type="button" wire:click="openModal" class="bg-yellow-400 hover:!bg-yellow-500 !text-gray-800 !px-2 !py-1">
         <span
-            class="inline-flex items-center justify-center w-4 h-4 text-xs font-bold text-gray-800 bg-white rounded-full mr-1">
+            class="inline-flex items-center justify-center w-5 h-5 text-xs font-bold text-gray-800 bg-white rounded-full mr-1">
             {{ $this->suggestionCount > 99 ? '99' : $this->suggestionCount }}
         </span>
         <div class="font-bold text-sm tracking-wider normal-case">{{ __('Messages') }}</div>
@@ -64,7 +64,7 @@
                 </div>
                 <div class="text-left border-l-0 md:border-l pl-0 md:pl-2">
                     <p class="bg-blue-900 text-white text-lg font-semibold text-center mb-3">{{ __('Supplier information') }}</p>
-                    <div class="overflow-y-auto h-96 overflow-x-clip">
+                    <div class="overflow-y-auto h-96 overflow-x-clip pb-5">
                         @foreach($suggestions as $suggestion)
                             <ul class="list-disc mb-3 space-y-3 pl-5 text-blue-900">
                                 @if(isset($suggestion->company))
@@ -103,13 +103,13 @@
                                     </x-button>
                                 @endif
                                 @if(!$suggestion->contact_supplier)
-                                    <x-secondary-button class="mt-1.5" wire:click="contactSupplier({{ $suggestion->id }})">{{ __('Contact supplier') }}</x-secondary-button>
+                                    <x-secondary-button class="mt-1.5 ml-1 capitalize !px-2 !py-1 !tracking-normal" wire:click="contactSupplier({{ $suggestion->id }})">{{ __('Contact supplier') }}</x-secondary-button>
                                 @endif
                             </div>
                         @endforeach
                     </div>
                     @if(count($suggestions) > 0)
-                        <div class="w-auto ml-2">{{ $suggestions->links() }}</div>
+                        <div class="w-auto ml-2 border-t border-gray-200 pt-3">{{ $suggestions->links() }}</div>
                     @endif
 
                 </div>

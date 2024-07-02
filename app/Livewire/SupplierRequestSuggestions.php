@@ -2,8 +2,10 @@
 
 namespace App\Livewire;
 
+use App\Models\Chat;
+use App\Models\ChatMessage;
 use App\Models\RequestSuggestion;
-use Illuminate\Routing\Route;
+use App\Models\SupplierRequest;
 use Livewire\Component;
 use Livewire\WithoutUrlPagination;
 use Livewire\WithPagination;
@@ -65,6 +67,44 @@ class SupplierRequestSuggestions extends Component
     public function contactSupplier(RequestSuggestion $requestSuggestion): void
     {
         $requestSuggestion->update(['contact_supplier' => 1]);
-        $this->dispatch('notify', content: __('Your message was sent successfully!'), type: 'success');
+        $seller = Chat::getSeller($requestSuggestion->company);
+
+        ChatMessage::create([
+            'user_id' => auth()->id(),
+            'chat_id' => Chat::getInstance($seller)->id,
+            'message' => $this->getChatMessage(),
+        ]);
+
+        redirect(route('chat.open', $seller->id));
+    }
+
+    public function getChatMessage(): string
+    {
+        $message = auth()->user()->name;
+
+        if(isset(auth()->user()->position)) {
+            $message .= ' | ' . auth()->user()->position->name;
+        }
+        if(isset(auth()->user()->department)) {
+            $message .= ' | ' . auth()->user()->department->name;
+        }
+        if(isset(auth()->user()->company)) {
+            $message .= ' | ' . auth()->user()->company->name.', ';
+        }
+
+        $message .= __('is requiring'). ' ' . $this->supplierRequest->required_product . ', ';
+
+        $message .= __('in'). ' '. implode(', ', $this->supplierRequest->coverages->map(fn ($coverage) => $coverage->getCustomName())->toArray()) . ', ';
+
+        if(!empty($this->supplierRequest->request_type) && isset(SupplierRequest::REQUEST_TYPE[$this->supplierRequest->request_type])) {
+            $message .= __('is a request for').' '.strtolower(__(\App\Models\SupplierRequest::REQUEST_TYPE[$this->supplierRequest->request_type])). ', ';
+        }
+
+        $message .= __('please contact me by replying to this message'). ' ';
+        if(!empty($this->supplierRequest->purchase_email)) {
+            $message .= __('or by email at'). ' '. $this->supplierRequest->purchase_email;
+        }
+
+        return $message;
     }
 }

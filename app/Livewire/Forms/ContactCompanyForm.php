@@ -33,36 +33,17 @@ class ContactCompanyForm extends Form
     public function save(): void
     {
         $this->validate();
-        $seller = $this->company->sellers()->first();
-        if(!isset($seller)) {
-            $seller = User::where('email', 'contactoproveedor@bops.com.co')->first();
-        }
+        $seller = Chat::getSeller($this->company);
 
         ChatMessage::create([
             'user_id' => auth()->id(),
-            'chat_id' => $this->getChat($seller)->id,
+            'chat_id' => Chat::getInstance($seller)->id,
             'message' => $this->getChatMessage(),
         ]);
 
         $this->reset(['required_product', 'request_type']);
 
         redirect(route('chat.open', $seller->id));
-    }
-
-    public function getChat(User $seller): Chat
-    {
-        $chat = Chat::whereHas('users', function ($query) {
-            $query->where('user_id', auth()->id());
-        })->whereHas('users', function ($query) use ($seller) {
-            $query->where('user_id', $seller->id);
-        })->first();
-
-        if (! $chat) {
-            $chat = Chat::create();
-            $chat->users()->attach([auth()->id(), $seller->id]);
-        }
-
-        return $chat;
     }
 
     public function getChatMessage(): string

@@ -1,135 +1,127 @@
 <?php
 
+use App\Livewire\SupplierRequestSuggestions;
+use \App\Models\Activity;
+use \App\Models\Coverage;
+use \App\Models\RequestSuggestion;
+use \App\Models\SupplierRequest;
+use \App\Models\User;
+use function Pest\Laravel\actingAs;
+use function Pest\Livewire\livewire;
+
+beforeEach(function () {
+    $this->buyer = User::factory()->buyer()->create();
+    $this->buyer->position()->associate(\App\Models\Position::factory()->create());
+    $this->buyer->department()->associate(\App\Models\Department::factory()->create());
+
+    $this->supplierRequest = SupplierRequest::factory()->create([
+        'sos' => 0,
+        'user_id' => $this->buyer->id,
+    ]);
+
+    $this->supplierRequest->coverages()->attach(Coverage::factory()->create());
+    $this->supplierRequest->activities()->attach(Activity::factory()->create());
+
+    $this->suggestion = RequestSuggestion::factory()->recycle($this->supplierRequest)
+        ->create(['contact_supplier' => false]);
+
+    User::factory()->seller()->create(['email' => 'contactoproveedor@bops.com.co']);
+});
+
 test('see supplier request details', function () {
-    $supplierRequest = \App\Models\SupplierRequest::factory()->create();
+    // Given a supplier request with coverages and activities
+    // When the user visits the supplier request suggestions page
+    actingAs($this->supplierRequest->user);
 
-    $coverage = \App\Models\Coverage::factory()->create();
-    $supplierRequest->coverages()->attach($coverage);
-
-    $activity = \App\Models\Activity::factory()->create();
-    $supplierRequest->activities()->attach($activity);
-
-    \Pest\Laravel\actingAs($supplierRequest->user);
-
-    \Pest\Livewire\livewire(\App\Livewire\SupplierRequestSuggestions::class, ['supplierRequest' => $supplierRequest])
+    // Then the user should see the supplier request details
+    livewire(SupplierRequestSuggestions::class, ['supplierRequest' => $this->supplierRequest])
         ->assertSee(__('Request Details'))
-        ->assertSee($supplierRequest->required_product)
-        ->assertSee($supplierRequest->coverages->first()->coverageable->name)
-        ->assertSee($supplierRequest->purchase_email)
-        ->assertSee($supplierRequest->activities()->first()->description)
-        ->assertSee(\App\Models\SupplierRequest::getRequestTypes()[$supplierRequest->request_type])
-        ->assertSee($supplierRequest->description);
+        ->assertSee($this->supplierRequest->required_product)
+        ->assertSee($this->supplierRequest->coverages->first()->coverageable->name)
+        ->assertSee($this->supplierRequest->purchase_email)
+        ->assertSee($this->supplierRequest->activities()->first()->description)
+        ->assertSee(SupplierRequest::REQUEST_TYPE[$this->supplierRequest->request_type])
+        ->assertSee($this->supplierRequest->description);
 });
 
 test('see supplier request suggestions', function () {
-    $supplierRequest = \App\Models\SupplierRequest::factory()->create();
+    // Given a supplier request with coverages and activities, and a suggestion
+    // When the user visits the supplier request suggestions page
+    actingAs($this->supplierRequest->user);
 
-    $suggestion = \App\Models\RequestSuggestion::factory()->create([
-        'supplier_request_id' => $supplierRequest->id
-    ]);
-
-    \Pest\Laravel\actingAs($supplierRequest->user);
-    \Pest\Livewire\livewire(\App\Livewire\SupplierRequestSuggestions::class, ['supplierRequest' => $supplierRequest])
+    // Then the user should see the suggestion details
+    livewire(SupplierRequestSuggestions::class, ['supplierRequest' => $this->supplierRequest])
         ->set('showModal', true)
         ->assertSee(__('Supplier information'))
-        ->assertSee($suggestion->company)
-        ->assertSee($suggestion->email)
-        ->assertSee($suggestion->phone)
-        ->assertSee(__(\App\Models\RequestSuggestion::getKnowTypes()[$suggestion->known]))
-        ->assertSee($suggestion->website)
-        ->assertSee($suggestion->description)
-        ->assertSee($suggestion->user->name)
-        ->assertSee($suggestion->user->company->name)
-        ->assertSee($suggestion->created_at->diffForHumans());
+        ->assertSee($this->suggestion->company)
+        ->assertSee($this->suggestion->email)
+        ->assertSee($this->suggestion->phone)
+        ->assertSee(__(RequestSuggestion::KNOWN_TYPES[$this->suggestion->known]))
+        ->assertSee($this->suggestion->website)
+        ->assertSee($this->suggestion->description)
+        ->assertSee($this->suggestion->user->name)
+        ->assertSee($this->suggestion->user->company->name)
+        ->assertSee($this->suggestion->created_at->diffForHumans());
 });
 
 it('buyers can ask for help if they do not found suppliers', function () {
     // Given a buyer and a supplier request
-    $need = \App\Models\Need::factory()->create(['type' => 'buyer']);
-    $buyer = \App\Models\User::factory()->create([
-        'need_id' => $need->id
-    ]);
-    $supplierRequest = \App\Models\SupplierRequest::factory()->create([
-        'user_id' => $buyer->id,
-        'sos' => 0
-    ]);
-
     // When visit the supplier request, the buyer can ask for help
-    \Pest\Laravel\actingAs($buyer);
-    \Pest\Livewire\livewire(\App\Livewire\SupplierRequestSuggestions::class, ['supplierRequest' => $supplierRequest])
+    actingAs($this->buyer);
+
+    // Then the buyer should see the "Ask for help" button
+    livewire(SupplierRequestSuggestions::class, ['supplierRequest' => $this->supplierRequest])
         ->assertSee(__('Send your request to our advisors to receive extra help'))
         ->call('askForHelp')
         ->assertSee(__('One of our advisors will contact you shortly to provide you with support'));
 });
 
 test('a buyer should see "Send message to whoever recommended" button under the user who recommended', function () {
-
     // Given a supplier request and a suggestion
-    $supplierRequest = \App\Models\SupplierRequest::factory()->create();
+    // When the user visits the supplier request suggestions page
+    actingAs($this->supplierRequest->user);
 
-    $needs = \App\Models\Need::factory()->create(['type' => 'buyer']);
-    $buyer = \App\Models\User::factory()->create([
-        'need_id' => $needs->id
-    ]);
-
-    $suggestion = \App\Models\RequestSuggestion::factory()->create([
-        'supplier_request_id' => $supplierRequest->id,
-        'user_id' => $buyer->id
-    ]);
-
-    \Pest\Laravel\actingAs($supplierRequest->user);
-    \Pest\Livewire\livewire(\App\Livewire\SupplierRequestSuggestions::class, ['supplierRequest' => $supplierRequest])
+    // Then the user should see the "Send message to whoever recommended" button
+    livewire(SupplierRequestSuggestions::class, ['supplierRequest' => $this->supplierRequest])
         ->set('showModal', true)
         ->assertSee(__('Send message to whoever recommended'))
-        ->assertSee(route('chat.open', [$suggestion->user_id]));
+        ->assertSee(route('chat.open', [$this->suggestion->user_id]));
 });
 
 test('user should not see "Send message to whoever recommended" button under the user who recommended if he is that user', function () {
+    // Given a supplier request and a suggestion, and the suggestion user is the buyer
+    $this->suggestion->update(['user_id' => $this->buyer->id]);
 
-    $needs = \App\Models\Need::factory()->create(['type' => 'buyer']);
-    $buyer = \App\Models\User::factory()->create([
-        'need_id' => $needs->id
-    ]);
+    // When the user visits the supplier request suggestions page
+    actingAs($this->buyer);
 
-    // Given a supplier request and a suggestion
-    $supplierRequest = \App\Models\SupplierRequest::factory()->create([
-        'user_id' => $buyer->id
-    ]);
-
-
-    $suggestion = \App\Models\RequestSuggestion::factory()->create([
-        'supplier_request_id' => $supplierRequest->id,
-        'user_id' => $buyer->id
-    ]);
-
-    \Pest\Laravel\actingAs($supplierRequest->user);
-    \Pest\Livewire\livewire(\App\Livewire\SupplierRequestSuggestions::class, ['supplierRequest' => $supplierRequest])
+    // Then the user should not see the "Send message to whoever recommended" button
+    livewire(SupplierRequestSuggestions::class, ['supplierRequest' => $this->supplierRequest])
         ->set('showModal', true)
         ->assertDontSee(__('Send message to whoever recommended'))
-        ->assertDontSee(route('chat.open', [$suggestion->user_id]));
+        ->assertDontSee(route('chat.open', [$this->buyer->id]));
 });
 
 test('a buyer can contact the suggested supplier pressing the button "Contact supplier"', function () {
-
     // Given a supplier request and a suggestion
-    $supplierRequest = \App\Models\SupplierRequest::factory()->create();
-
-    $needs = \App\Models\Need::factory()->create(['type' => 'buyer']);
-    $buyer = \App\Models\User::factory()->create([
-        'need_id' => $needs->id
-    ]);
-
-    $suggestion = \App\Models\RequestSuggestion::factory()
-        ->recycle($supplierRequest)
-        ->recycle($buyer)
-        ->create(['contact_supplier' => false]);
-
-    \Pest\Laravel\actingAs($supplierRequest->user);
-    \Pest\Livewire\livewire(\App\Livewire\SupplierRequestSuggestions::class, ['supplierRequest' => $supplierRequest])
+    // When the user visits the supplier request suggestions page and press the "Contact supplier" button
+    actingAs($this->buyer);
+    livewire(SupplierRequestSuggestions::class, ['supplierRequest' => $this->supplierRequest])
         ->set('showModal', true)
         ->assertSee(__('Contact supplier'))
-        ->call('contactSupplier', $suggestion->id)
-        ->assertDispatched('notify');
+        ->call('contactSupplier', $this->suggestion->id);
 
-    $this->assertEquals($suggestion->refresh()->contact_supplier, 1);
+    $this->assertEquals($this->suggestion->refresh()->contact_supplier, 1);
+
+    $message = $this->buyer->name.' | '.$this->buyer->position->name.' | '.$this->buyer->department->name.' | '.$this->buyer->company->name.', ';
+    $message .= __('is requiring') . ' ' . $this->supplierRequest->required_product . ', ';
+    $message .= __('in'). ' '. $this->supplierRequest->coverages[0]->coverageable->name . ', ';
+    $message .= __('is a request for').' '.strtolower(__(SupplierRequest::REQUEST_TYPE[$this->supplierRequest->request_type])).', ';
+    $message .= __('please contact me by replying to this message'). ' ';
+    $message .= __('or by email at'). ' ' . $this->supplierRequest->purchase_email;
+
+    $this->assertDatabaseHas('chat_messages', [
+        'user_id' => $this->buyer->id,
+        'message' => $message
+    ]);
 });
