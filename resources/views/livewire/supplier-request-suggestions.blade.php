@@ -50,9 +50,9 @@
                                         class="font-bold ml-1">{{ implode(', ', $supplierRequest->activities->map(fn($activity) => ['name' => $activity->description ])->pluck('name')->toArray()) }}</span>
                                 </li>
                             @endif
-                            @if(!empty($supplierRequest->request_type) && isset(\App\Models\SupplierRequest::getRequestTypes()[$supplierRequest->request_type]))
+                            @if(!empty($supplierRequest->request_type) && isset(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type]))
                                 <li>{{ __('Request Type') }}:<span
-                                        class="font-bold ml-1">{{ \App\Models\SupplierRequest::getRequestTypes()[$supplierRequest->request_type] }}</span>
+                                        class="font-bold ml-1">{{ \App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type] }}</span>
                                 </li>
                             @endif
                             @if(!empty($supplierRequest->description))
@@ -79,9 +79,9 @@
                                     <li>{{ __('Phone') }}:<span class="font-bold ml-1">{{ $suggestion->phone }}</span>
                                     </li>
                                 @endif
-                                @if(!empty($suggestion->known) && isset(\App\Models\RequestSuggestion::getKnowTypes()[$suggestion->known]))
+                                @if(!empty($suggestion->known) && isset(\App\Models\RequestSuggestion::KNOWN_TYPES[$suggestion->known]))
                                     <li>{{ __('How did you know it?') }}:<span
-                                            class="font-bold ml-1">{{ __(\App\Models\RequestSuggestion::getKnowTypes()[$suggestion->known]) }}</span>
+                                            class="font-bold ml-1">{{ __(\App\Models\RequestSuggestion::KNOWN_TYPES[$suggestion->known]) }}</span>
                                     </li>
                                 @endif
                                 @if(!empty($suggestion->website))

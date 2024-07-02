@@ -33,11 +33,6 @@ class RequestSuggestion extends Model
         return $this->belongsTo(User::class);
     }
 
-    public static function getKnowTypes(): array
-    {
-        return self::KNOWN_TYPES;
-    }
-
     public function supplierRequest(): BelongsTo
     {
         return $this->belongsTo(SupplierRequest::class, 'supplier_request_id');

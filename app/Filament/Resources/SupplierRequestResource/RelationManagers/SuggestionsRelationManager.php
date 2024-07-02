@@ -42,7 +42,7 @@ class SuggestionsRelationManager extends RelationManager
                     ->maxLength(255),
 
                 Forms\Components\Select::make('known')
-                    ->options(['' => '- Please choose an option -'] + RequestSuggestion::getKnowTypes()),
+                    ->options(['' => '- Please choose an option -'] + RequestSuggestion::KNOWN_TYPES),
 
                 Forms\Components\Textarea::make('description'),
 

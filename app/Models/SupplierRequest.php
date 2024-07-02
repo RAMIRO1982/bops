@@ -28,11 +28,11 @@ class SupplierRequest extends Model
     ];
 
     CONST REQUEST_TYPE = [
-        'bidding_process' => 'Bidding process',
-        'market_quotation' => 'Market price quotation',
+        'urgent_purchase' => 'Urgent purchase',
         'regular_purchase' => 'Regular purchase',
         'supplier_prospecting' => 'Supplier prospecting',
-        'urgent_purchase' => 'Urgent purchase',
+        'market_quotation' => 'Price quote (RFQ)',
+        'bidding_process' => 'Bidding process (RFP)',
     ];
 
     public function segments(): BelongsToMany
@@ -58,11 +58,6 @@ class SupplierRequest extends Model
     public function suggestions(): HasMany
     {
         return $this->hasMany(RequestSuggestion::class);
-    }
-
-    public static function getRequestTypes(): array
-    {
-        return self::REQUEST_TYPE;
     }
 
     public static function getShortUrl($url): string
