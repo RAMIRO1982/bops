@@ -2,8 +2,21 @@
     <x-dialog-modal wire:model.live="showModal">
         <x-slot name="title">
             @if($reminder)
-                <div class="font-bold">{{ __('Complete your company information') }}</div>
-                <div class="text-sm text-blue-900 -mt-1">{{ __('A little more info will help us customize your experience') }}.</div>
+                <div class="font-bold">
+                    @if(auth()->user()->need->type == 'buyer')
+                        {{ __('Make your searches more efficient!') }}
+                    @else
+                        {{ __('Increase your sales opportunities!') }}
+                    @endif
+                </div>
+                <div class="text-xs text-blue-900 -mt-1">
+                    @if(auth()->user()->need->type == 'buyer')
+                        {{ __('A little more information will allow us to provide more relevant data and connections.') }}
+                    @else
+                        {{ __('A little more information will allow you to stand out and be contacted easily.') }}
+                    @endif
+                    {{ __('It will only take you a few minutes.') }}
+                </div>
             @else
                 {{ __('Company Logo') }}
             @endif
