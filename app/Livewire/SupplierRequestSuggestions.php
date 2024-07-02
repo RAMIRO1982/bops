@@ -72,13 +72,13 @@ class SupplierRequestSuggestions extends Component
         ChatMessage::create([
             'user_id' => auth()->id(),
             'chat_id' => Chat::getInstance($seller)->id,
-            'message' => $this->getChatMessage(),
+            'message' => $this->getContactSupplierMessage(),
         ]);
 
         redirect(route('chat.open', $seller->id));
     }
 
-    public function getChatMessage(): string
+    public function getContactSupplierMessage(): string
     {
         $message = auth()->user()->name;
 
@@ -104,6 +104,38 @@ class SupplierRequestSuggestions extends Component
         if(!empty($this->supplierRequest->purchase_email)) {
             $message .= __('or by email at'). ' '. $this->supplierRequest->purchase_email;
         }
+
+        return $message;
+    }
+
+    public function contactRecommender(RequestSuggestion $requestSuggestion): void
+    {
+        $seller = $requestSuggestion->user;
+
+        ChatMessage::create([
+            'user_id' => auth()->id(),
+            'chat_id' => Chat::getInstance($seller)->id,
+            'message' => $this->getContactRecommenderMessage(),
+        ]);
+
+        redirect(route('chat.open', $seller->id));
+    }
+
+    public function getContactRecommenderMessage(): string
+    {
+        $message = __('Hello, I\'m'). ' '. auth()->user()->name;
+
+        if(isset(auth()->user()->position)) {
+            $message .= ' | ' . auth()->user()->position->name;
+        }
+        if(isset(auth()->user()->department)) {
+            $message .= ' | ' . auth()->user()->department->name;
+        }
+        if(isset(auth()->user()->company)) {
+            $message .= ' | ' . auth()->user()->company->name.'. ';
+        }
+
+        $message .= __('Thank you for supporting me in my search for suppliers. I would like to consult you..');
 
         return $message;
     }

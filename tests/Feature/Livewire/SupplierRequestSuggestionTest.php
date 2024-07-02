@@ -84,8 +84,7 @@ test('a buyer should see "Send message to whoever recommended" button under the 
     // Then the user should see the "Send message to whoever recommended" button
     livewire(SupplierRequestSuggestions::class, ['supplierRequest' => $this->supplierRequest])
         ->set('showModal', true)
-        ->assertSee(__('Send message to whoever recommended'))
-        ->assertSee(route('chat.open', [$this->suggestion->user_id]));
+        ->assertSee(__('Send message to whoever recommended'));
 });
 
 test('user should not see "Send message to whoever recommended" button under the user who recommended if he is that user', function () {
@@ -98,8 +97,7 @@ test('user should not see "Send message to whoever recommended" button under the
     // Then the user should not see the "Send message to whoever recommended" button
     livewire(SupplierRequestSuggestions::class, ['supplierRequest' => $this->supplierRequest])
         ->set('showModal', true)
-        ->assertDontSee(__('Send message to whoever recommended'))
-        ->assertDontSee(route('chat.open', [$this->buyer->id]));
+        ->assertDontSee(__('Send message to whoever recommended'));
 });
 
 test('a buyer can contact the suggested supplier pressing the button "Contact supplier"', function () {
@@ -119,6 +117,25 @@ test('a buyer can contact the suggested supplier pressing the button "Contact su
     $message .= __('is a request for').' '.strtolower(__(SupplierRequest::REQUEST_TYPE[$this->supplierRequest->request_type])).', ';
     $message .= __('please contact me by replying to this message'). ' ';
     $message .= __('or by email at'). ' ' . $this->supplierRequest->purchase_email;
+
+    $this->assertDatabaseHas('chat_messages', [
+        'user_id' => $this->buyer->id,
+        'message' => $message
+    ]);
+});
+
+test('a buyer can contact the recommender pressing the button "Send message to whoever recommended"', function () {
+    // Given a supplier request and a suggestion
+    // When the user visits the supplier request suggestions page and press the "Send message to whoever recommended" button
+    actingAs($this->buyer);
+    livewire(SupplierRequestSuggestions::class, ['supplierRequest' => $this->supplierRequest])
+        ->set('showModal', true)
+        ->assertSee(__('Send message to whoever recommended'))
+        ->call('contactRecommender', $this->suggestion->id);
+
+    $message = __('Hello, I\'m'). ' ';
+    $message .= $this->buyer->name.' | '.$this->buyer->position->name.' | '.$this->buyer->department->name.' | '.$this->buyer->company->name.'. ';
+    $message .= __('Thank you for supporting me in my search for suppliers. I would like to consult you..');
 
     $this->assertDatabaseHas('chat_messages', [
         'user_id' => $this->buyer->id,

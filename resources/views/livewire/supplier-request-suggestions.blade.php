@@ -96,10 +96,10 @@
                             <div>
                                 <p class="text-sm text-gray-600 mt-2">{{ __('Suggested By') }}</p>
                                 <x-user-post-signature :post="$suggestion"/>
-                                @if(isset($suggestion->user_id) && $suggestion->user->need->type === 'buyer' && auth()->check() && auth()->user()->id !== $suggestion->user_id)
-                                    <x-button class="bg-yellow-400 hover:!bg-yellow-500 !text-gray-800 mt-1.5">
-                                        <a class="font-bold text-sm tracking-wider normal-case"
-                                           href="{{ route('chat.open', [$suggestion->user_id]) }}">{{ __('Send message to whoever recommended') }}</a>
+                                @if(isset($suggestion->user_id)  && auth()->check() && auth()->user()->id !== $suggestion->user_id)
+                                    <x-button class="bg-yellow-400 hover:!bg-yellow-500 !text-gray-800 mt-1.5 ml-1 capitalize !px-2 !py-1 !tracking-normal"
+                                              wire:click="contactRecommender({{ $suggestion->id }})">
+                                        {{ __('Send message to whoever recommended') }}
                                     </x-button>
                                 @endif
                                 @if(!$suggestion->contact_supplier)
