@@ -18,7 +18,15 @@ class ContinentResource extends Resource
 {
     protected static ?string $model = Continent::class;
 
-    protected static ?string $navigationGroup = 'Regions';
+    public static function getNavigationGroup(): ?string
+    {
+        return __('Region');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('Continents');
+    }
 
     public static function form(Form $form): Form
     {

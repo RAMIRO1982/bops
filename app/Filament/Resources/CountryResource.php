@@ -18,7 +18,15 @@ class CountryResource extends Resource
 {
     protected static ?string $model = Country::class;
 
-    protected static ?string $navigationGroup = 'Regions';
+    public static function getNavigationGroup(): ?string
+    {
+        return __('Region');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('Countries');
+    }
 
     public static function form(Form $form): Form
     {

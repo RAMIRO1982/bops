@@ -17,7 +17,15 @@ class CityResource extends Resource
 {
     protected static ?string $model = City::class;
 
-    protected static ?string $navigationGroup = 'Regions';
+    public static function getNavigationGroup(): ?string
+    {
+        return __('Region');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('Cities');
+    }
 
     public static function form(Form $form): Form
     {

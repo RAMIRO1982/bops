@@ -10,14 +10,20 @@ use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class CoverageResource extends Resource
 {
     protected static ?string $model = Coverage::class;
 
-    protected static ?string $navigationGroup = 'Regions';
+    public static function getNavigationGroup(): ?string
+    {
+        return __('Region');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('Coverage');
+    }
 
     public static function form(Form $form): Form
     {
