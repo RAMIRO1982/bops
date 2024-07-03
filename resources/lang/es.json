@@ -357,5 +357,9 @@
     "Regions": "Regiones",
     "Cities": "Ciudades",
     "Countries": "Países",
-    "Continents": "Continentes"
+    "Continents": "Continentes",
+    "Activities": "Actividades",
+    "Payments": "Formas de pago",
+    "Products": "Productos",
+    "Sales": "Ventas"
 }

@@ -19,9 +19,15 @@ class ProductResource extends Resource
 {
     protected static ?string $model = Product::class;
 
-    protected static ?string $slug = 'products';
+    public static function getNavigationGroup(): ?string
+    {
+        return __('Filters');
+    }
 
-    protected static ?string $navigationGroup = 'Filters';
+    public static function getModelLabel(): string
+    {
+        return __('Products');
+    }
 
     public static function form(Form $form): Form
     {

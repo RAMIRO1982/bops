@@ -17,7 +17,15 @@ class EmployeeResource extends Resource
 {
     protected static ?string $model = Employee::class;
 
-    protected static ?string $navigationGroup = 'Filters';
+    public static function getNavigationGroup(): ?string
+    {
+        return __('Filters');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('Employees');
+    }
 
     public static function form(Form $form): Form
     {

@@ -15,7 +15,15 @@ class FoundationResource extends Resource
 {
     protected static ?string $model = Foundation::class;
 
-    protected static ?string $navigationGroup = 'Filters';
+    public static function getNavigationGroup(): ?string
+    {
+        return __('Filters');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('Foundation');
+    }
 
 
     public static function form(Form $form): Form

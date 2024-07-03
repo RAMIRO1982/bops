@@ -19,9 +19,15 @@ class ClientResource extends Resource
 {
     protected static ?string $model = Client::class;
 
-    protected static ?string $slug = 'clients';
+    public static function getNavigationGroup(): ?string
+    {
+        return __('Filters');
+    }
 
-    protected static ?string $navigationGroup = 'Filters';
+    public static function getModelLabel(): string
+    {
+        return __('Clients');
+    }
 
     public static function form(Form $form): Form
     {

@@ -20,7 +20,15 @@ class ActivityResource extends Resource
 {
     protected static ?string $model = Activity::class;
 
-    protected static ?string $navigationGroup = 'Filters';
+    public static function getNavigationGroup(): ?string
+    {
+        return __('Filters');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('Activities');
+    }
 
     public static function form(Form $form): Form
     {

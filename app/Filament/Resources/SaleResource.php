@@ -17,7 +17,15 @@ class SaleResource extends Resource
 {
     protected static ?string $model = Sale::class;
 
-    protected static ?string $navigationGroup = 'Filters';
+    public static function getNavigationGroup(): ?string
+    {
+        return __('Filters');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('Sales');
+    }
 
     public static function form(Form $form): Form
     {
