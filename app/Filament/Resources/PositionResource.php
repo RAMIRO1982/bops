@@ -19,9 +19,15 @@ class PositionResource extends Resource
 {
     protected static ?string $model = Position::class;
 
-    protected static ?string $slug = 'positions';
+    public static function getNavigationGroup(): ?string
+    {
+        return __('Users & Stuff');
+    }
 
-    protected static ?string $navigationGroup = 'Users & Stuff';
+    public static function getModelLabel(): string
+    {
+        return __('Position');
+    }
 
     public static function form(Form $form): Form
     {

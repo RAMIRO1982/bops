@@ -59,9 +59,9 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->databaseNotifications()
             ->navigationGroups([
-                NavigationGroup::make('Filters')->icon('heroicon-c-list-bullet')->collapsed(),
-                NavigationGroup::make('Regions')->icon('heroicon-o-map-pin')->collapsed(),
-                NavigationGroup::make('Users & Stuff')->icon('heroicon-c-users')->collapsed(),
+                NavigationGroup::make(__('Filter'))->icon('heroicon-c-list-bullet')->collapsed(),
+                NavigationGroup::make(__('Region'))->icon('heroicon-o-map-pin')->collapsed(),
+                NavigationGroup::make(__('User & Stuff'))->icon('heroicon-c-users')->collapsed(),
             ])
             ->sidebarCollapsibleOnDesktop();
     }

@@ -19,9 +19,15 @@ class DepartmentResource extends Resource
 {
     protected static ?string $model = Department::class;
 
-    protected static ?string $slug = 'departments';
+    public static function getNavigationGroup(): ?string
+    {
+        return __('Users & Stuff');
+    }
 
-    protected static ?string $navigationGroup = 'Users & Stuff';
+    public static function getModelLabel(): string
+    {
+        return __('Department');
+    }
 
     public static function form(Form $form): Form
     {
