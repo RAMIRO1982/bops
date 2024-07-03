@@ -20,7 +20,10 @@ class FeedbackResource extends Resource
 {
     protected static ?string $model = Feedback::class;
 
-    protected static ?string $slug = 'feedback';
+    public static function getModelLabel(): string
+    {
+        return __('Feedback');
+    }
 
     protected static ?string $navigationIcon = 'heroicon-o-hand-raised';
 

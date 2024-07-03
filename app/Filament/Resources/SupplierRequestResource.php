@@ -19,7 +19,7 @@ class SupplierRequestResource extends Resource
     protected static ?string $model = SupplierRequest::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
-
+    
     public static function form(Form $form): Form
     {
         return $form

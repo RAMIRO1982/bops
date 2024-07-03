@@ -26,6 +26,11 @@ class CompanyResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'name';
 
+    public static function getModelLabel(): string
+    {
+        return __('Company');
+    }
+
     public static function form(Form $form): Form
     {
         return $form

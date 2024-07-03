@@ -14,7 +14,10 @@ class NeedResource extends Resource
 {
     protected static ?string $model = Need::class;
 
-    protected static ?string $navigationLabel = 'How can BOPS help you?';
+    public static function getModelLabel(): string
+    {
+        return __('How can BOPS help you?');
+    }
 
     protected static ?string $navigationIcon = 'heroicon-s-cog-6-tooth';
 
