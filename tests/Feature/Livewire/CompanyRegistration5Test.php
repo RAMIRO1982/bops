@@ -110,6 +110,7 @@ it('When the certifications field is empty, and the "Next" button is clicked, th
 it('if it is a reminder, reminder text should be shown', function () {
     // Given a user and an incomplete company
     $user = \App\Models\User::factory()
+        ->seller()
         ->for(\App\Models\Company::factory()->create())
         ->create();
 
@@ -118,6 +119,6 @@ it('if it is a reminder, reminder text should be shown', function () {
 
     livewire(\App\Livewire\CompanyRegistration5::class)
         ->set('reminder', true)
-        ->assertSee(__('Complete your company information'))
-        ->assertSee(__('A little more info will help us customize your experience'));
+        ->assertSee(__('Increase your sales opportunities!'))
+        ->assertSee(__('A little more information will allow you to stand out and be contacted easily.'));
 });

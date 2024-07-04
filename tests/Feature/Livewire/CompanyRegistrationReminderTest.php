@@ -52,19 +52,21 @@ test('if the user has completed all the registration forms, then the reminder sh
 it('when the "next-registration-form" event is triggered, then the reminder message should be hidden',
     function () {
         // Given a user and with an incomplete registration form
-        $user = User::factory()->create([
-            'registration_reminder' => Carbon::now()->subHours(25)
-        ]);
+        $user = User::factory()
+            ->seller()
+            ->create([
+                'registration_reminder' => Carbon::now()->subHours(25)
+            ]);
 
         // Then the reminder modal should be shown
         actingAs($user)
             ->get(route('dashboard'))
-            ->assertSee(__('Complete your company information'));
+            ->assertSee(__('Increase your sales opportunities!'));
 
         // Then the reminder modal should be hidden
         livewire(CompanyRegistrationReminder::class)
             ->dispatch('next-registration-form')
-            ->assertDontSee(__('Complete your company information'));
+            ->assertDontSee(__('Increase your sales opportunities!'));
     });
 
 it('when registration_reminder is less than 24 hours, then the reminder modal should be hidden',
@@ -81,19 +83,21 @@ it('when registration_reminder is less than 24 hours, then the reminder modal sh
 
 it('when the "remind-me-later" event is triggered, the component should be hidden for the next 24 hours',
     function () {
-        $user = User::factory()->create([
-            'registration_reminder' => Carbon::now()->subHours(25),
-        ]);
+        $user = User::factory()
+            ->buyer()
+            ->create([
+                'registration_reminder' => Carbon::now()->subHours(25),
+            ]);
 
         // When visiting the dashboard page
         actingAs($user)
             ->get(route('dashboard'))
-            ->assertSee(__('Complete your company information'));
+            ->assertSee(__('Make your searches more efficient!'));
 
         // Then the modal should be hidden for the next 24 hours
         livewire(CompanyRegistrationReminder::class)
             ->dispatch('remind-me-later')
-            ->assertDontSee(__('Complete your company information'));
+            ->assertDontSee(__('Make your searches more efficient!'));
     });
 
 test('if the user registration form needs to be completed, then it should appeared', function () {
@@ -109,7 +113,7 @@ test('if the user registration form needs to be completed, then it should appear
     actingAs($user);
 
     livewire(CompanyRegistrationReminder::class)
-        ->assertSee(__('Complete your company information'))
+        ->assertSee(__('Increase your sales opportunities!'))
         ->assertSet('activeForm', 1)
         ->assertSee(__('Seller Information'));
 });

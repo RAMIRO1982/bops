@@ -67,6 +67,7 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
     protected $casts = [
         'email_verified_at' => 'datetime',
         'registration_reminder' => 'datetime:Y-m-d H:i:s',
+        'password' => 'hashed'
     ];
 
     /**
@@ -165,13 +166,6 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
     public function isSupplier(): bool
     {
         return $this->need->type == 'seller';
-    }
-
-    public function password(): Attribute
-    {
-        return Attribute::make(
-            set: fn(string $value) => Hash::make($value),
-        );
     }
 
     public function leftReview($companyId): bool

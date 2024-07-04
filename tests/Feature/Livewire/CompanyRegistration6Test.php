@@ -59,6 +59,7 @@ it('When the logo field is empty, and the "Finish" button is clicked, then an er
 it('if it is a reminder, reminder text should be shown', function () {
     // Given a user and an incomplete company
     $user = \App\Models\User::factory()
+        ->buyer()
         ->for(\App\Models\Company::factory()->create())
         ->create();
 
@@ -67,6 +68,6 @@ it('if it is a reminder, reminder text should be shown', function () {
 
     livewire(\App\Livewire\CompanyRegistration6::class)
         ->set('reminder', true)
-        ->assertSee(__('Complete your company information'))
-        ->assertSee(__('A little more info will help us customize your experience'));
+        ->assertSee(__('Make your searches more efficient!'))
+        ->assertSee(__('A little more information will allow us to provide more relevant data and connections.'));
 });
