@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\CompanyResource\Pages;
 
 use App\Filament\Resources\CompanyResource;
+use App\Models\Company;
 use Filament\Actions;
 use Filament\Resources\Components\Tab;
 use Filament\Resources\Pages\ListRecords;
@@ -24,6 +25,8 @@ class ListCompanies extends ListRecords
         return [
             'all' => Tab::make(),
             'Not Confirmed' => Tab::make()
+                ->badge(fn () => Company::where('confirmed', false)->count())
+                ->badgeColor('info')
                 ->modifyQueryUsing(fn (Builder $query) => $query->where('confirmed', false))
         ];
     }
