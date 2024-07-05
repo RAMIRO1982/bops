@@ -23,13 +23,15 @@
                         @error('form.required_product') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
-                <div class="w-full md:w-1/2 mt-6 md:mt-0">
-                    <x-label for="coverages" value="{{ __('Coverage') }}" required="true" help="{{ __('You must enter the cities where required') }}"/>
-                    <x-livewire-combobox-multiple :options="$coverages" :selected="$form->coverages" name="coverages"/>
-                    <div>
-                        @error('form.coverages') <span class="text-red-500">{{ $message }}</span> @enderror
+                @if(count($coverages))
+                    <div class="w-full md:w-1/2 mt-6 md:mt-0">
+                        <x-label for="coverages" value="{{ __('Coverage') }}" required="true" help="{{ __('You must enter the cities where required') }}"/>
+                        <x-livewire-combobox-multiple :options="$coverages" :selected="$form->coverages" name="coverages"/>
+                        <div>
+                            @error('form.coverages') <span class="text-red-500">{{ $message }}</span> @enderror
+                        </div>
                     </div>
-                </div>
+                @endif
             </div>
             <div class="md:flex mt-8 normal-case text-left">
                 <div class="w-full md:w-1/2 md:mr-4">

@@ -16,15 +16,6 @@ class ContactCompany extends Component
     public function mount($company): void
     {
         $this->form->setCompany($company);
-
-        $this->coverages = Coverage::getAllSortedForFilter()
-            ->filter(fn ($coverage) => isset($coverage->coverageable))
-            ->map(function ($coverage) {
-                return [
-                    'id' => $coverage->id,
-                    'name' => $coverage->getCustomName(),
-                ];
-            });
     }
 
     #[On('add-coverages')]
@@ -50,6 +41,15 @@ class ContactCompany extends Component
     {
         if (is_null($id) || $this->form->company->id === $id) {
             $this->showModal = true;
+
+            $this->coverages = Coverage::getAllSortedForFilter()
+                ->filter(fn ($coverage) => isset($coverage->coverageable))
+                ->map(function ($coverage) {
+                    return [
+                        'id' => $coverage->id,
+                        'name' => $coverage->getCustomName(),
+                    ];
+                });
         }
     }
 
