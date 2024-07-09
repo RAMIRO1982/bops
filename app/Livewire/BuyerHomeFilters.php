@@ -37,7 +37,7 @@ class BuyerHomeFilters extends Component
         $this->coverages = Coverage::getAllSortedForFilter();
         $this->foundations = Foundation::orderBy('order')->get();
         $this->employees = Employee::orderBy('order')->get();
-        $this->certifications = Certification::orderBy('name')->get();
+        $this->certifications = Certification::where('verified', true)->orderBy('name')->get();
         $this->payments = Payment::orderBy('detail')->get();
         $this->sales = Sale::orderBy('order')->get();
         $this->activities = Activity::orderBy('order')->get();

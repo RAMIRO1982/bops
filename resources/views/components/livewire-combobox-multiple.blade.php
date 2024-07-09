@@ -12,12 +12,15 @@
             { value: {{ $option['id'] }}, label: '{{ htmlspecialchars($option['name']) }}' },
         @endforeach
         ],
+        tags: {{ isset($tags) && $tags ? 'true' : 'false' }},
+
         init() {
             let bootSelect2 = () => {
                 let selections = this.multiple ? this.value : [this.value]
 
                 $(this.$refs.select).select2({
                     multiple: this.multiple,
+                    tags: this.tags,
                     data: this.options.map(i => ({
                         id: i.value,
                         text: i.label,
@@ -60,6 +63,14 @@
                 this.value = [];
                 refreshSelect2();
             });
+
+            document.addEventListener('new-{{ $name }}', (event) => {
+
+                const item = JSON.parse(event.detail);
+                this.options.push({ value: item.id, label: item.name });
+                this.value.push(item.id);
+            });
+
         },
     }"
     class="w-full h-11"

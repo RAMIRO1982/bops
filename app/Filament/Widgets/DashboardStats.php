@@ -2,6 +2,7 @@
 
 namespace App\Filament\Widgets;
 
+use App\Models\Certification;
 use App\Models\Company;
 use App\Models\Feedback;
 use App\Models\RequestSuggestion;
@@ -28,6 +29,10 @@ class DashboardStats extends BaseWidget
                 ->url('admin/feedback')
                 ->color('warning')
                 ->icon('heroicon-o-exclamation-circle'),
+            Stat::make(__('Unverified certifications'), Certification::where('verified', false)->count())
+                ->url('admin/certifications')
+                ->color('warning')
+                ->icon('heroicon-o-document-text'),
         ];
     }
 }

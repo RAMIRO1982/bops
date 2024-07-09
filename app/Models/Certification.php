@@ -12,6 +12,7 @@ class Certification extends Model
 
     protected $fillable = [
         'name',
+        'verified',
     ];
 
     public function companies(): BelongsToMany

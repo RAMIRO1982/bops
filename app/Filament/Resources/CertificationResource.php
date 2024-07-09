@@ -30,6 +30,8 @@ class CertificationResource extends Resource
     {
         return $form
             ->schema([
+                Forms\Components\Toggle::make('verified'),
+
                 Forms\Components\TextInput::make('name')
                     ->required()
                     ->maxLength(255),
@@ -43,6 +45,10 @@ class CertificationResource extends Resource
                 Tables\Columns\TextColumn::make('name')
                     ->searchable()
                     ->sortable(),
+
+                Tables\Columns\ToggleColumn::make('verified')
+                    ->sortable(),
+
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

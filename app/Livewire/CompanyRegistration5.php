@@ -23,7 +23,7 @@ class CompanyRegistration5 extends Component
         $this->company = auth()->user()->company;
         $this->showModal = true;
         $this->form5->setCompany($this->company);
-        $this->certifications = Certification::all();
+        $this->certifications = Certification::where('verified', true)->orderBy('name')->get();
         $this->payments = Payment::all()
             ->map(function ($payment) {
                 return [
@@ -49,6 +49,16 @@ class CompanyRegistration5 extends Component
     #[On('add-certifications')]
     public function addCertifications($id): void
     {
+        if (!is_numeric($id)) {
+
+            $newCertifification = Certification::create(['name' => $id]);
+
+            $id = $newCertifification->id;
+            $this->certifications = Certification::all();
+
+            $this->dispatch('new-certifications', $newCertifification->toJson());
+        }
+
         $this->form5->addCertification($id);
     }
 

@@ -14,6 +14,7 @@ class CertificationFactory extends Factory
     {
         return [
             'name' => $this->faker->word,
+            'verified' => $this->faker->boolean,
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
         ];

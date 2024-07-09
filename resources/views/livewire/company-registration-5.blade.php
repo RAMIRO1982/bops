@@ -41,7 +41,7 @@
                     <x-label for="certifications" value="{{ __('Certifications') }}"
                              :required="auth()->user()->need->type == 'seller'"/>
                     <x-livewire-combobox-multiple :options="$certifications" :selected="$form5->certifications"
-                                                  name="certifications"/>
+                                                  name="certifications" tags="true"/>
                     <div>
                         @error('form5.certifications') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
