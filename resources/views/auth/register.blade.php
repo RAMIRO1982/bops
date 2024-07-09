@@ -27,26 +27,13 @@
 
             <div class="flex mt-4">
                 <div class="w-1/2 mr-4">
-                    <x-label for="city" value="{{ __('City') }}"/>
-                    @php $cities = \App\Models\City::orderBy('priority', 'DESC')->orderBy('name')->get()->toArray() @endphp
-                    <x-basic-alpine-dropdown-with-searcher :options="$cities" name="city" :value="old('city')"/>
-                    <div>
-                        @error('city') <span class="text-red-500">{{ $message }}</span> @enderror
-                    </div>
-                </div>
-                <div class="w-1/2">
                     <x-label for="company" value="{{ __('Company') }}" required="true"/>
                     <livewire:company-registration :company_id="old('company_id')" :company_name="old('company_name')"/>
                     <div>
                         @error('company_name') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
-            </div>
-
-            <livewire:industry-segments-registration :industry_id="old('industry_id')"/>
-
-            <div class="flex mt-4 md:mr-4">
-                <div class="w-full md:w-1/2">
+                <div class="w-1/2">
                     <x-label for="needs" value="{{ __('How can BOPS help you?') }}" required="true"/>
                     <x-combo id="needs" name="needs" class="w-full">
                         <option value="">{{ __('- Please choose an option -') }}</option>
@@ -61,6 +48,8 @@
                     </div>
                 </div>
             </div>
+
+            <livewire:industry-segments-registration :industry_id="old('industry_id')"/>
 
             <div class="flex mt-4">
                 <div class="w-1/2 mr-4">

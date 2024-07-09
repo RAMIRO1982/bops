@@ -29,14 +29,6 @@ class RegistrationTest extends TestCase
         $response->assertStatus(200);
     }
 
-    public function test_registration_has_cities(): void
-    {
-        $city = City::factory()->create();
-
-        $this->get('/register')
-            ->assertSee($city->name);
-    }
-
     public function test_registration_has_how_can_bops_help_you(): void
     {
         $this->get('/register')
@@ -71,7 +63,6 @@ class RegistrationTest extends TestCase
             'email' => 'test@example.com',
             'company_name' => 'Test Company',
             'company_id' => '',
-            'city' => City::factory()->create()->id,
             'industry_id' => $segments[0]->industry_id,
             'segments' => $segments[0]->id.','.$segments[1]->id,
             'needs' => Need::factory()->create()->id,
@@ -97,7 +88,6 @@ class RegistrationTest extends TestCase
         $response = $this->post('/register', [
             'name' => 'Test User',
             'email' => 'test@example.com',
-            'city' => City::factory()->create()->id,
             'company' => $company->name,
             'company_id' => $company->id,
             'segments' => null,
