@@ -89,7 +89,6 @@ class CompanyResource extends Resource
                             ->numeric(),
 
                         Forms\Components\TextInput::make('tax_id')
-                            ->required()
                             ->maxLength(255),
 
                         Forms\Components\Textarea::make('description')
