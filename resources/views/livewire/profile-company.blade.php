@@ -88,7 +88,7 @@
             </div>
 
             <div class="col-span-full md:col-span-3">
-                <x-label for="payments" value="{{ __('Payment terms') }}"/>
+                <x-label for="payments" value="{{ __('Payment Method to Suppliers') }}"/>
                 <x-livewire-combobox-multiple :options="$payments" :selected="$form->payments" :widthXs="187" :widthMd="365" name="payments" :disabled="auth()->id() !== auth()->user()->company->user_id" />
                 <x-input-error for="form.payments" class="mt-2"/>
             </div>

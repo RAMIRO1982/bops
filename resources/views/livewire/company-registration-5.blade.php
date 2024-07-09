@@ -39,7 +39,7 @@
             <div class="md:flex">
                 <div class="w-full md:w-1/2 md:mr-4">
                     <x-label for="certifications" value="{{ __('Certifications') }}"
-                             required="true"/>
+                             :required="auth()->user()->need->type == 'seller'"/>
                     <x-livewire-combobox-multiple :options="$certifications" :selected="$form5->certifications"
                                                   name="certifications"/>
                     <div>
@@ -65,7 +65,7 @@
                     </div>
                 </div>
                 <div class="w-full md:w-1/2 mt-4 md:mt-0">
-                    <x-label for="payments" value="{{ __('Payment terms') }}"/>
+                    <x-label for="payments" value="{{ __('Payment Method to Suppliers') }}"/>
                     <x-livewire-combobox-multiple :options="$payments" :selected="$form5->payments" name="payments"/>
                     <div>
                         @error('form5.payments') <span class="text-red-500">{{ $message }}</span> @enderror

@@ -3,6 +3,7 @@
 namespace App\Livewire\Forms;
 
 use App\Models\Company;
+use App\Rules\RequiredForSellerRule;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Validate;
 use Livewire\Form;
@@ -14,8 +15,8 @@ class CompanyRegistrationForm5 extends Form
     public $payments;
     public $public;
 
-    #[Validate(['required'])]
-    public $certifications;
+    #[Validate(new RequiredForSellerRule())]
+    public $certifications = [];
 
     #[Validate(['integer'])]
     public $sales;

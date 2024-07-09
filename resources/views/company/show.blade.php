@@ -203,7 +203,7 @@
                                 @endif
                                 @if($company->payments->count() > 0)
                                     <div class="flex flex-col pt-1.5 pb-2">
-                                        <dt class="mb-1 text-blue-900 md:text-md ">{{ __('Payment Terms') }}:</dt>
+                                        <dt class="mb-1 text-blue-900 md:text-md ">{{ __('Payment Method to Suppliers') }}:</dt>
                                         <ul class="max-w-md space-y-1 list-inside  uppercase">
                                             @foreach($company->payments as $payment)
                                                 <li class="flex items-center">
