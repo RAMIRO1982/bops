@@ -43,7 +43,7 @@ test('if the user has completed all the registration forms, then the reminder sh
         ->assertDontSee(__('Buyer Information'))
         ->assertDontSee(__('Seller Information'))
         ->assertDontSee(__('Company Details'))
-        ->assertDontSee(__('Location and Contact'))
+        ->assertDontSee(__('Location and Coverage'))
         ->assertDontSee(__('Supply of products and services to suppliers'))
         ->assertDontSee(__('Documentation and administrative information'))
         ->assertDontSee(__('Company Logo'));
@@ -154,7 +154,7 @@ test('if the active company registration form 3 is not completed, then it should
     actingAs($user);
     livewire(CompanyRegistrationReminder::class)
         ->assertSet('activeForm', 3)
-        ->assertSee(__('Location and Contact'));
+        ->assertSee(__('Location and Coverage'));
 });
 
 test('if a seller has completed the company registration form 3, then the company registration form 4 should appeared', function () {
