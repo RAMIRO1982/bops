@@ -24,6 +24,7 @@ class CompanyRegistration3 extends Component
         $this->showModal = true;
         $this->form3->setCompany($this->company);
         $this->locations = City::with('country')
+            ->orderBy('priority', 'DESC')
             ->orderBy('name')
             ->get()
             ->map(function ($city) {
@@ -33,8 +34,7 @@ class CompanyRegistration3 extends Component
                 ];
             });
 
-        $this->coverages = Coverage::with('coverageable')
-            ->get()
+        $this->coverages = Coverage::getAllSortedForFilter()
             ->map(function ($coverage) {
                 return [
                     'id' => $coverage->id,

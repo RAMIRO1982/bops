@@ -39,7 +39,7 @@
 
             <div class="flex">
                 <div class="w-full">
-                    <x-label for="address" value="{{ __('Address') }}"/>
+                    <x-label for="address" value="{{ __('Main Address') }}"/>
                     <x-input id="address" name="address" wire:model="form3.address" class="block mt-1 w-full"
                     />
                     <div>

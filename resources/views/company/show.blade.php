@@ -251,7 +251,7 @@
                                 @endif
                                 @if(!empty($company->address))
                                     <div class="flex flex-col pt-1.5 pb-2">
-                                        <dt class="mb-1 text-blue-900 md:text-md ">{{ __('Address') }}: <span
+                                        <dt class="mb-1 text-blue-900 md:text-md ">{{ __('Main Address') }}: <span
                                                 class="font-semibold text-blue-900 text-sm">{{ $company->address }}</span>
                                     </div>
                                 @endif
