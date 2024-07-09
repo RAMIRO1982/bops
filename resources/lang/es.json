@@ -364,5 +364,9 @@
     "Activities": "Actividades",
     "Payments": "Formas de pago",
     "Products": "Productos",
-    "Sales": "Ventas"
+    "Sales": "Ventas",
+    "Your profile has been completed!": "¡Tu perfil ha sido completado!",
+    "Thanks for your support.": "Gracias por tu apoyo.",
+    "If you want to update your information or your company's, you can do so by clicking your username at the top right corner and selecting \"Profile\".": "Si deseas actualizar tu información o la de tu empresa, puedes hacerlo haciendo clic en tu nombre de usuario en la esquina superior derecha y seleccionando \"Perfil\".",
+    "Go to profile": "Ir al perfil"
 }

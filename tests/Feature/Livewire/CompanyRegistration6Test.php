@@ -38,7 +38,7 @@ it('When the "Remind me Later" button is clicked, then the form is hidden', func
         ->assertDontSee(__('Company Logo'));
 });
 
-it('When the logo field is empty, and the "Finish" button is clicked, then an error message should be shown',
+it('When the logo field is empty, and the "Finish" button is clicked, then the success message should be shown',
     function () {
         // Given a user and an incomplete company with a segment
         $company = \App\Models\Company::factory()->create();
@@ -51,9 +51,12 @@ it('When the logo field is empty, and the "Finish" button is clicked, then an er
         actingAs($user);
 
         livewire(\App\Livewire\CompanyRegistration6::class)
-            ->set('logo', null)
             ->call('save')
-            ->assertHasErrors('logo');
+            ->assertSet('completed', true)
+            ->assertSee(__('Your profile has been completed!'))
+            ->assertSee(__('Thanks for your support.'))
+            ->assertSee(__('If you want to update your information or your company\'s, you can do so by clicking your username at the top right corner and selecting "Profile".'))
+            ->assertSee(__('Go to profile'));
     });
 
 it('if it is a reminder, reminder text should be shown', function () {

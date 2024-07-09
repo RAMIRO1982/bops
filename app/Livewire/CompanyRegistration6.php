@@ -17,6 +17,7 @@ class CompanyRegistration6 extends Component
     #[Validate('image|max:1024')]
     public $logo;
     public $reminder = false;
+    public $completed = false;
 
     public function mount($reminder = false): void
     {
@@ -27,18 +28,19 @@ class CompanyRegistration6 extends Component
 
     public function save(): void
     {
-        if (isset($this->logo)) {
-            if (in_array($this->logo->getClientOriginalExtension(), ['jpg', 'jpeg', 'png', 'gif'])) {
-                $logoName = $this->logo->store('logos');
+        if (isset($this->logo) && in_array($this->logo->getClientOriginalExtension(), ['jpg', 'jpeg', 'png', 'gif'])) {
+            $logoName = $this->logo->store('logos');
 
-                $this->company->update([
-                    'logo' => $logoName,
-                ]);
-            }
+            $this->company->update([
+                'logo' => $logoName,
+            ]);
         }
 
-        CompanyRegistrationForm::where('company_id', $this->company->id)->where('form', 6)->update(['completed' => true]);
-        $this->dispatch('next-registration-form');
+        CompanyRegistrationForm::where('company_id', $this->company->id)
+            ->where('form', 6)
+            ->update(['completed' => true]);
+
+        $this->completed = true;
     }
 
     public function render()
