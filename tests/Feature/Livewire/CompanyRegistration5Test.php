@@ -82,10 +82,11 @@ it('When the "Next" button is clicked and the form is completed, then the form 7
     ]);
 });
 
-it('When the certifications field is empty, and the "Next" button is clicked, then an error message should be shown',
+it('When the certifications field is empty, the user is a seller, and the "Next" button is clicked, then an error message should be shown',
     function () {
         // Given a user and an incomplete company with a segment
         $user = \App\Models\User::factory()
+            ->seller()
             ->for(\App\Models\Company::factory()->create())
             ->create();
 
