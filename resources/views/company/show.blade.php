@@ -17,7 +17,7 @@
                                 <div @class(["flex flex-row -ml-2", "mt-16" => !$company->logo]) >
                                     <span x-data
                                           x-on:click="$dispatch('show-reviews', { companyId: {{ $company->id }} })">
-                                        <livewire:company-rating :$company :showUserRating="true" :static="false"/>
+                                        <livewire:company-rating :$company :showUserRating="true" :static="false" />
                                     </span>
 
                                     @if(auth()->check() && auth()->user()->need->type == 'buyer' && !auth()->user()->leftReview($company->id))
@@ -433,7 +433,7 @@
                                 <x-button class="mt-4" @click="$dispatch('show-contact-company')">
                                     {{ __('Contact') }}
                                 </x-button>
-                                <livewire:contact-company :$company/>
+                                <livewire:contact-company :$company :$coverages/>
                             @endif
                             @if(count($similarCompanies) > 0)
                                 <div class="mt-10 flex border border-gray-400 rounded p-2 grid grid-cols-1">

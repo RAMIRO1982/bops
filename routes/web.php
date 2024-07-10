@@ -43,7 +43,9 @@ Route::middleware([
         ->name('profile.show')
         ->middleware('share.coverages');
 
-    Route::get('companies/{company:slug}', CompanyController::class)->name('company.show');
+    Route::get('companies/{company:slug}', CompanyController::class)
+        ->name('company.show')
+        ->middleware('share.coverages');
 
     Route::get('supplier-requests', SupplierRequestController::class)
         ->name('supplier-requests.index')
