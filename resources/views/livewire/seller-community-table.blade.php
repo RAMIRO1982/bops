@@ -5,7 +5,7 @@
                 <x-slot name="footer">
                     <livewire:seller-community-suggestion :$supplierRequest :key="$supplierRequest->id"/>
                     <x-share-buttons :message="__('Hey! check out this sales opportunity on BOPS')"
-                        :link="route('seller-opportunities.index').'?request_numbers[0]='.$supplierRequest->id"/>
+                        :shortUrl="$supplierRequest->sellerCommunityShortUrl->default_short_url"/>
                 </x-slot>
             </x-supplier-request-post>
         @empty

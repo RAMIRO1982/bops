@@ -1,11 +1,11 @@
 <div>
     <div class="space-y-4">
         @forelse($supplierRequests as $supplierRequest)
-            <x-supplier-request-post :supplierRequest="$supplierRequest">
+            <x-supplier-request-post :$supplierRequest>
                 <x-slot name="footer">
                     <livewire:buyer-community-suggestion :$supplierRequest :key="$supplierRequest->id"/>
                     <x-share-buttons :message="__('Hey! check out this sales opportunity on BOPS')"
-                        :link="route('buyer-communities.index').'?request_numbers[0]='.$supplierRequest->id"/>
+                        :shortUrl="$supplierRequest->buyerCommunityShortUrl->default_short_url"/>
                 </x-slot>
             </x-supplier-request-post>
         @empty

@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Facades\DB;
 
 class SupplierRequest extends Model
@@ -25,6 +26,8 @@ class SupplierRequest extends Model
         'network_buyers',
         'related_suppliers',
         'sos',
+        'buyer_community_short_url_id',
+        'seller_community_short_url_id',
     ];
 
     CONST REQUEST_TYPE = [
@@ -58,6 +61,16 @@ class SupplierRequest extends Model
     public function suggestions(): HasMany
     {
         return $this->hasMany(RequestSuggestion::class);
+    }
+
+    public function buyerCommunityShortUrl(): HasOne
+    {
+        return $this->hasOne(ShortURL::class, 'id','buyer_community_short_url_id');
+    }
+
+    public function sellerCommunityShortUrl(): HasOne
+    {
+        return $this->hasOne(ShortURL::class, 'id','seller_community_short_url_id');
     }
 
     public static function getShortUrl($url): string

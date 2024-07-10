@@ -1,5 +1,3 @@
-@php $shortUrl = \App\Models\SupplierRequest::getShortUrl($link) @endphp
-
 <div {{ $attributes->class(['flex items-center justify-center space-x-2 md:space-x-3']) }}>
     <button class="btn-copy-link"
             x-on:click="navigator.clipboard.writeText('{{ $shortUrl }}'); $dispatch('notify', { content: '{{ __('Link copied to clipboard.') }}', type: 'success'})"

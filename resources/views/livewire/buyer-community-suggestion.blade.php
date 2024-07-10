@@ -70,11 +70,10 @@
                 </div>
                 <div class="w-1/2 mt-6 md:mt-0">
                     <x-label for="known" value="{{ __('How did you know it?') }}"/>
-                    <x-combo id="known" name="known" wire:model="form.known"
-                             class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1">
+                    <x-combo id="known" name="known" wire:model="form.known" class="w-full mt-1">
                         <option value="">{{ __('- Please choose an option -') }}</option>
                         @foreach(\App\Models\RequestSuggestion::KNOWN_TYPES as $value => $knowType))
-                        <option value="{{$value}}">{{ __($knowType) }}</option>
+                            <option value="{{ $value }}">{{ __($knowType) }}</option>
                         @endforeach
                     </x-combo>
                     <div>

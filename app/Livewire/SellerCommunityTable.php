@@ -51,7 +51,7 @@ class SellerCommunityTable extends Component
     {
         $supplierRequests = \App\Models\SupplierRequest::with(
             [
-                'segments', 'coverages', 'activities', 'coverages.coverageable',
+                'segments', 'coverages', 'activities', 'coverages.coverageable', 'sellerCommunityShortUrl',
                 'user' => ['company', 'department', 'position']
             ])
             ->when($this->request_numbers, function ($query) {
