@@ -1,13 +1,13 @@
 <div>
     <x-button class="!px-3">
-        <a class="flex flex-row justify-center items-center relative"
+        <a class="flex flex-row justify-center items-center relative" wire:poll.visible.10s
            href="{{ route('chat.index') }}">
             @if($unreadMessages > 0)
                 <div class="absolute -top-1.5 -left-2 h-4 w-4 rounded-full ring-2 ring-red-500 bg-red-600">
                     <div class="absolute text-center w-4">{{ ($unreadMessages > 99) ? 99 : $unreadMessages }}</div>
                 </div>
             @endif
-            <div class="inline-block mr-1" wire:poll.visible>
+            <div class="inline-block mr-1">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6" viewBox="0 0 24 24" fill="none">
                     <path d="M8 10H8.01" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                     <path d="M12 10H12.01" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
