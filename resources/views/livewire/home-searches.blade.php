@@ -20,7 +20,7 @@
                                      class="City"/>
         @endforeach
 
-        @foreach($coverages as $coverage)
+        @foreach($this->coverages as $coverage)
             <x-remove-filter :element-id="$coverage->id" :element-name="$coverage->coverageable->name"
                                      filter="coverages" class="Coverageable"/>
         @endforeach

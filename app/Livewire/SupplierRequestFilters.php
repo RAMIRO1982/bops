@@ -10,13 +10,11 @@ class SupplierRequestFilters extends Component
 {
     public $supplierRequests = [];
     public $segments = [];
-    public $coverages = [];
 
     public function mount(): void
     {
         $this->supplierRequests = auth()->user()->supplierRequests;
         $this->segments = Segment::orderBy('name')->get();
-        $this->coverages = Coverage::getAllSortedForFilter();
     }
 
     public function placeholder(): string

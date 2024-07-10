@@ -65,7 +65,17 @@
 
             <div class="col-span-full md:col-span-3">
                 <x-label for="coverages" value="{{ __('Coverage') }}" />
-                <x-livewire-combobox-multiple :options="$coverages" :selected="$form->coverages" :widthXs="187" :widthMd="365" name="coverages" :disabled="auth()->id() !== auth()->user()->company->user_id" />
+                @php
+                    $arrayCoverage = $coverages
+                        ->filter(fn ($coverage) => isset($coverage->coverageable))
+                        ->map(function ($coverage) {
+                            return [
+                                'id' => $coverage->id,
+                                'name' => $coverage->getCustomName(),
+                            ];
+                        })
+                @endphp
+                <x-livewire-combobox-multiple :options="$arrayCoverage" :selected="$form->coverages" :widthXs="187" :widthMd="365" name="coverages" :disabled="auth()->id() !== auth()->user()->company->user_id" />
                 <x-input-error for="form.coverages" class="mt-2"/>
             </div>
 

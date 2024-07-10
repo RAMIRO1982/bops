@@ -13,7 +13,7 @@ class SupplierRequestObserver
     {
         $notification = Notification::locale(config('app.lang.default'));
 
-        if($supplierRequest->related_suppliers == 1) {
+        if ($supplierRequest->related_suppliers == 1) {
 
             $users = User::where('id', '!=', \Auth::id())
                 ->whereHas('need', function ($need) {
@@ -25,7 +25,7 @@ class SupplierRequestObserver
             $notification->send($users, new SentSupplierRequest($supplierRequest));
         }
 
-        if($supplierRequest->network_buyers == 1) {
+        if ($supplierRequest->network_buyers == 1) {
 
             $users = User::where('id', '!=', \Auth::id())
                 ->whereHas('need', function ($need) {
@@ -36,6 +36,18 @@ class SupplierRequestObserver
 
             $notification->send($users, new SentSupplierRequest($supplierRequest));
         }
+
+        $buyerCommunityShortURL = app(\AshAllenDesign\ShortURL\Classes\Builder::class)
+            ->destinationUrl(route('buyer-communities.index') . '?request_numbers[0]=' . $supplierRequest->id)
+            ->make();
+
+        $supplierRequest->update(['buyer_community_short_url_id' => $buyerCommunityShortURL->id]);
+
+        $sellerCommunityShortURL = app(\AshAllenDesign\ShortURL\Classes\Builder::class)
+            ->destinationUrl(route('seller-opportunities.index') . '?request_numbers[0]=' . $supplierRequest->id)
+            ->make();
+
+        $supplierRequest->update(['seller_community_short_url_id' => $sellerCommunityShortURL->id]);
     }
 
     public function updated(SupplierRequest $supplierRequest): void

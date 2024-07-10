@@ -26,7 +26,6 @@ class ProfileCompany extends Component
     public $segments = [];
     public $activities;
     public $locations;
-    public $coverages;
     public $products;
     public $clients;
     public $certifications;
@@ -51,14 +50,6 @@ class ProfileCompany extends Component
                 return [
                     'id' => $city->id,
                     'name' => $city->getNameWithCountry(),
-                ];
-            });
-
-        $this->coverages = Coverage::getAllSortedForFilter()
-            ->map(function ($coverage) {
-                return [
-                    'id' => $coverage->id,
-                    'name' => $coverage->getCustomName(),
                 ];
             });
 

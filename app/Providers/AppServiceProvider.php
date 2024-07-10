@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Coverage;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Model;
 
@@ -20,6 +21,15 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-//        Model::preventLazyLoading();
+        if(config('app.env') === 'local') {
+            Model::preventLazyLoading();
+        }
+
+        $coverages = Coverage::getAllSortedForFilter();
+
+        // En lugar de compartirlo aquí, solo configuramos la consulta
+        view()->composer('*', function ($view) use ($coverages) {
+            $view->with('coverages', $coverages);
+        });
     }
 }

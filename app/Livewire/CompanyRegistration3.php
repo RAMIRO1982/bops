@@ -15,7 +15,6 @@ class CompanyRegistration3 extends Component
     public $showModal;
     public $company;
     public $locations;
-    public $coverages;
     public $reminder = false;
 
     public function mount($reminder = false): void
@@ -33,15 +32,6 @@ class CompanyRegistration3 extends Component
                     'name' => $city->getNameWithCountry(),
                 ];
             });
-
-        $this->coverages = Coverage::getAllSortedForFilter()
-            ->map(function ($coverage) {
-                return [
-                    'id' => $coverage->id,
-                    'name' => $coverage->getCustomName(),
-                ];
-            });
-
         $this->reminder = $reminder;
     }
 

@@ -4,7 +4,6 @@ namespace App\Livewire;
 
 use App\Livewire\Forms\SupplierRequestForm;
 use App\Models\Activity;
-use App\Models\Coverage;
 use App\Models\Segment;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -12,7 +11,6 @@ use Livewire\Component;
 class SupplierRequest extends Component
 {
     public $showModal = false;
-    public $coverages = [];
     public $segments = [];
     public $activities = [];
     public $successMessage;
@@ -21,15 +19,6 @@ class SupplierRequest extends Component
     public function mount(): void
     {
         $this->form->setCompany(auth()->user()->company);
-
-        $this->coverages = Coverage::getAllSortedForFilter()
-            ->filter(fn ($coverage) => isset($coverage->coverageable))
-            ->map(function ($coverage) {
-                return [
-                    'id' => $coverage->id,
-                    'name' => $coverage->getCustomName(),
-                ];
-            });
 
         $this->segments = Segment::orderBy('name')->get();
 

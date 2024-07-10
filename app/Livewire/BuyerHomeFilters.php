@@ -21,7 +21,6 @@ class BuyerHomeFilters extends Component
     public $segments = [];
     public $selectedIndustries = [];
     public $locations = [];
-    public $coverages = [];
     public $foundations = [];
     public $employees = [];
     public $certifications = [];
@@ -34,7 +33,6 @@ class BuyerHomeFilters extends Component
         $this->industries = Industry::orderBy('name')->get();
         $this->segments = Segment::orderBy('name')->get();
         $this->locations = City::orderBy('priority', 'DESC')->orderBy('name')->get();
-        $this->coverages = Coverage::getAllSortedForFilter();
         $this->foundations = Foundation::orderBy('order')->get();
         $this->employees = Employee::orderBy('order')->get();
         $this->certifications = Certification::where('verified', true)->orderBy('name')->get();
