@@ -4,7 +4,6 @@ namespace App\Livewire\Forms;
 
 use App\Models\Company;
 use App\Models\RequestSuggestion;
-use App\Models\SupplierRequest;
 use Livewire\Attributes\Rule;
 use Livewire\Form;
 

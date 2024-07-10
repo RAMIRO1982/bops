@@ -26,6 +26,7 @@ class BuyerCommunitySuggestion extends Component
     #[On('open-supplier-suggestion-modal')]
     public function openModal($id): void
     {
+        $this->form->clean();
         $this->form->supplierRequestId = $id;
         $this->showModal = true;
     }
@@ -34,7 +35,6 @@ class BuyerCommunitySuggestion extends Component
     public function hideModal(): void
     {
         $this->showModal = false;
-        $this->form->clean();
     }
 
     public function openConfirmCompany($id): void
