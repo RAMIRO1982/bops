@@ -19,7 +19,7 @@
 
             <div class="flex sm:items-center sm:ml-4 space-x-4" x-data>
 
-                @auth <livewire:message-notification lazy /> @endauth
+                @auth <livewire:message-notification /> @endauth
 
                 @if(auth()->check() && auth()->user()->need->type === 'buyer')
                     <!-- Buyer community -->
@@ -62,7 +62,7 @@
                         <x-request-supplier-svg/>
                         <span class="ml-2">{{ __('Request a supplier') }}</span>
                     </x-button>
-                    <livewire:supplier-request />
+                    <livewire:supplier-request :$coverages />
                 @endif
 
                 @if(auth()->guest())
@@ -90,7 +90,7 @@
                 @endif
 
                 <div class="flex sm:items-center">
-                    @auth <livewire:bell lazy /> @endauth
+                    @auth <livewire:bell /> @endauth
 
                     @auth <livewire:show-notifications lazy /> @endauth
 

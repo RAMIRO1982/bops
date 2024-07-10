@@ -11,6 +11,7 @@ use Livewire\Component;
 class SupplierRequest extends Component
 {
     public $showModal = false;
+    public $coverages;
     public $segments = [];
     public $activities = [];
     public $successMessage;

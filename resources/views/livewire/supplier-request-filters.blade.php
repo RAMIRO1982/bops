@@ -24,7 +24,7 @@
 
         <span wire:ignore>
             <x-company-filter placeholder="{{ __('Coverage') }}" filter="coverages" class="Coverage" autocomplete="true">
-                @foreach($coverages as $coverage)
+                @foreach($this->coverages as $coverage)
                     <option value="{{ $coverage->id }}">{{ $coverage->getCustomName() }}</option>
                 @endforeach
             </x-company-filter>

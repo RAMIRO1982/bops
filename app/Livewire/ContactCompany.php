@@ -10,10 +10,12 @@ class ContactCompany extends Component
 {
     public $showModal = false;
     public ContactCompanyForm $form;
+    public $coverages = [];
 
-    public function mount($company): void
+    public function mount($company, $coverages = []): void
     {
         $this->form->setCompany($company);
+        $this->coverages = $coverages;
     }
 
     #[On('add-coverages')]

@@ -32,7 +32,7 @@
                                               @click="$dispatch('show-contact-company', {id: {{ $supplier->id }} })">
                                         {{ __('Contact') }}
                                     </x-button>
-                                    <livewire:contact-company wire:key="{{ $supplier->id }}" :company="$supplier"/>
+                                    <livewire:contact-company wire:key="{{ $supplier->id }}" :company="$supplier" :coverages="$coveragesCollection" />
                                 @endif
                             </div>
                         </td>

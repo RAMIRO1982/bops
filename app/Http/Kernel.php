@@ -67,5 +67,6 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'buyer' => \App\Http\Middleware\BuyerMiddleware::class,
         'seller' => \App\Http\Middleware\SellerMiddleware::class,
+        'share.coverages' => \App\Http\Middleware\ShareCoverages::class,
     ];
 }

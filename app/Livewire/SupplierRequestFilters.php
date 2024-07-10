@@ -10,6 +10,7 @@ class SupplierRequestFilters extends Component
 {
     public $supplierRequests = [];
     public $segments = [];
+    public $coverages;
 
     public function mount(): void
     {

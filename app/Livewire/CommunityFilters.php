@@ -9,10 +9,12 @@ use Livewire\Component;
 class CommunityFilters extends Component
 {
     public $segments = [];
+    public $coverages = [];
 
-    public function mount(): void
+    public function mount($coverages = []): void
     {
         $this->segments = Segment::orderBy('name')->get();
+        $this->coverages = $coverages;
     }
 
     public function placeholder()

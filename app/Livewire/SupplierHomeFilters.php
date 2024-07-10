@@ -13,6 +13,7 @@ use Livewire\Component;
 class SupplierHomeFilters extends Component
 {
     public $industries = [];
+    public $coverages;
     public $segments = [];
     public $selectedIndustries = [];
     public $locations = [];

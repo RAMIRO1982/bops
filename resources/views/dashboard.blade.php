@@ -8,10 +8,10 @@
             @endif
             <livewire:home-searches/>
             @if(auth()->user()->isBuyer())
-                <livewire:buyer-home-filters lazy />
-                <livewire:buyer-home-table/>
+                <livewire:buyer-home-filters :$coverages lazy />
+                <livewire:buyer-home-table :coveragesCollection="$coverages" />
             @elseif(auth()->user()->isSupplier())
-                <livewire:supplier-home-filters lazy />
+                <livewire:supplier-home-filters :$coverages lazy />
                 <livewire:supplier-home-table/>
             @endif
         </div>

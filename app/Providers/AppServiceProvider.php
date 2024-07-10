@@ -25,11 +25,8 @@ class AppServiceProvider extends ServiceProvider
             Model::preventLazyLoading();
         }
 
-        $coverages = Coverage::getAllSortedForFilter();
-
-        // En lugar de compartirlo aquí, solo configuramos la consulta
-        view()->composer('*', function ($view) use ($coverages) {
-            $view->with('coverages', $coverages);
+        $this->app->singleton('coverages', function ($app) {
+            return Coverage::getAllSortedForFilter();
         });
     }
 }

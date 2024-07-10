@@ -23,6 +23,7 @@ class BuyerHomeTable extends Component
     public array $segments = [];
     public array $locations = [];
     public array $coverages = [];
+    public $coveragesCollection;
     public array $foundations = [];
     public array $company_types = [];
     public array $multinationals = [];
