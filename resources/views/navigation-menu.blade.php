@@ -19,7 +19,7 @@
 
             <div class="flex sm:items-center sm:ml-4 space-x-4" x-data>
 
-                @auth <livewire:message-notification/> @endauth
+                @auth <livewire:message-notification lazy /> @endauth
 
                 @if(auth()->check() && auth()->user()->need->type === 'buyer')
                     <!-- Buyer community -->
@@ -90,7 +90,8 @@
                 @endif
 
                 <div class="flex sm:items-center">
-                    @auth <livewire:bell/> @endauth
+                    @auth <livewire:bell lazy /> @endauth
+
                     @auth <livewire:show-notifications lazy /> @endauth
 
                     @auth
