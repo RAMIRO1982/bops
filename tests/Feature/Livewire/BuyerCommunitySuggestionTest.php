@@ -1,16 +1,20 @@
 <?php
 
+use App\Models\Company;
+use App\Models\SupplierRequest;
+use App\Models\User;
+use function Pest\Laravel\actingAs, Pest\Livewire\livewire;
+
+beforeEach(function () {
+    $this->user = User::factory()->buyer()->create();
+    actingAs($this->user);
+
+    $this->supplierRequest = SupplierRequest::factory()->create();
+});
 it('a buyer can suggest a new company in a supplier request', function () {
-    // Given we have a buyer and a supplier request
-    $needs = \App\Models\Need::factory()->create(['type' => 'buyer']);
-    $user = \App\Models\User::factory()->create(['need_id' => $needs->id]);
-    $supplierRequest = \App\Models\SupplierRequest::factory()->create();
-
-    // When the buyer suggests the supplier request
-    \Pest\Laravel\actingAs($user);
-
-    \Pest\Livewire\livewire(\App\Livewire\BuyerCommunitySuggestion::class, ['supplierRequest' => $supplierRequest])
-        ->call('openModal')
+    // Given we have a buyer and a supplier request, when the buyer suggests the supplier request
+    livewire(\App\Livewire\BuyerCommunitySuggestion::class)
+        ->call('openModal', $this->supplierRequest->id)
         ->set('form.company', 'Company Name')
         ->assertSet('form.company', 'Company Name')
         ->assertSet('form.company_id', null)
@@ -32,12 +36,12 @@ it('a buyer can suggest a new company in a supplier request', function () {
         'website' => 'https://company.com',
     ]);
 
-    $company = \App\Models\Company::where('name', 'Company Name')->first();
+    $company = Company::where('name', 'Company Name')->first();
 
     // Then the suggestion should be saved
     $this->assertDatabaseHas('request_suggestions', [
-        'supplier_request_id' => $supplierRequest->id,
-        'user_id' => $user->id,
+        'supplier_request_id' => $this->supplierRequest->id,
+        'user_id' => $this->user->id,
         'company_id' => $company->id,
         'phone' => '1234567890',
         'email' => 'company@email.com',
@@ -49,16 +53,11 @@ it('a buyer can suggest a new company in a supplier request', function () {
 
 it('a buyer can suggest a stored company in a supplier request', function () {
     // Given we have a buyer, a supplier request and a company
-    $needs = \App\Models\Need::factory()->create(['type' => 'buyer']);
-    $user = \App\Models\User::factory()->create(['need_id' => $needs->id]);
-    $supplierRequest = \App\Models\SupplierRequest::factory()->create();
-    $company = \App\Models\Company::factory()->create(['confirmed' => true]);
+    $company = Company::factory()->confirmed()->create();
 
     // When the buyer suggests the supplier request
-    \Pest\Laravel\actingAs($user);
-
-    \Pest\Livewire\livewire(\App\Livewire\BuyerCommunitySuggestion::class, ['supplierRequest' => $supplierRequest])
-        ->call('openModal')
+    livewire(\App\Livewire\BuyerCommunitySuggestion::class)
+        ->call('openModal', $this->supplierRequest->id)
         ->set('form.company', $company->name)
         ->assertSet('form.company', $company->name)
         ->set('form.company_id', $company->id)
@@ -77,8 +76,8 @@ it('a buyer can suggest a stored company in a supplier request', function () {
 
     // Then the suggestion should be saved
     $this->assertDatabaseHas('request_suggestions', [
-        'supplier_request_id' => $supplierRequest->id,
-        'user_id' => $user->id,
+        'supplier_request_id' => $this->supplierRequest->id,
+        'user_id' => $this->user->id,
         'company_id' => $company->id,
         'phone' => '1234567890',
         'email' => 'company@email.com',
@@ -90,28 +89,13 @@ it('a buyer can suggest a stored company in a supplier request', function () {
 
 it('a buyer can search a stored company', function () {
     // Given we have a buyer, a supplier request and a company
-    $needs = \App\Models\Need::factory()->create(['type' => 'buyer']);
-    $user = \App\Models\User::factory()->create(['need_id' => $needs->id]);
-    $supplierRequest = \App\Models\SupplierRequest::factory()->create();
-    $companyWithB = \App\Models\Company::factory()->create([
-        'name' => 'Company B',
-        'confirmed' => true
-    ]);
-    $companyWithW = \App\Models\Company::factory()->create([
-        'name' => 'Company W',
-        'confirmed' => true
-    ]);
-    $companyWithZ = \App\Models\Company::factory()->create([
-        'name' => 'Company Z',
-        'confirmed' => true
-    ]);
+    $companyWithB = Company::factory()->confirmed()->create(['name' => 'Company B']);
+    $companyWithW = Company::factory()->confirmed()->create(['name' => 'Company W']);
+    $companyWithZ = Company::factory()->confirmed()->create(['name' => 'Company Z']);
 
-    // When the buyer suggests the supplier request
-    \Pest\Laravel\actingAs($user);
-
-    // Then the buyer should see the searched companies
-    \Pest\Livewire\livewire(\App\Livewire\BuyerCommunitySuggestion::class, ['supplierRequest' => $supplierRequest])
-        ->call('openModal')
+    // When the buyer suggests the supplier request, then the buyer should see the searched companies
+    livewire(\App\Livewire\BuyerCommunitySuggestion::class)
+        ->call('openModal', $this->supplierRequest->id)
         ->set('form.company', 'B')
         ->assertSet('form.company', 'B')
         ->call('search')
@@ -128,17 +112,11 @@ it('a buyer can search a stored company', function () {
 
 it('a buyer can see the company confirm modal', function () {
     // Given we have a buyer, a supplier request and a company
-    $needs = \App\Models\Need::factory()->create(['type' => 'buyer']);
-    $user = \App\Models\User::factory()->create(['need_id' => $needs->id]);
-    $supplierRequest = \App\Models\SupplierRequest::factory()->create();
-    $company = \App\Models\Company::factory()->create(['confirmed' => true]);
+    $company = Company::factory()->confirmed()->create();
 
-    // When the buyer suggests the supplier request
-    \Pest\Laravel\actingAs($user);
-
-    // Then the buyer should see the company confirm modal
-    \Pest\Livewire\livewire(\App\Livewire\BuyerCommunitySuggestion::class, ['supplierRequest' => $supplierRequest])
-        ->call('openModal')
+    // When the buyer suggests the supplier request, then the buyer should see the company confirm modal
+    livewire(\App\Livewire\BuyerCommunitySuggestion::class)
+        ->call('openModal', $this->supplierRequest->id)
         ->set('form.company', $company->name)
         ->assertSet('form.company', $company->name)
         ->call('search')
@@ -151,17 +129,11 @@ it('a buyer can see the company confirm modal', function () {
 
 it('a buyer can confirm a company', function () {
     // Given we have a buyer, a supplier request and a company
-    $needs = \App\Models\Need::factory()->create(['type' => 'buyer']);
-    $user = \App\Models\User::factory()->create(['need_id' => $needs->id]);
-    $supplierRequest = \App\Models\SupplierRequest::factory()->create();
-    $company = \App\Models\Company::factory()->create(['confirmed' => true]);
+    $company = Company::factory()->confirmed()->create();
 
-    // When the buyer suggests the supplier request
-    \Pest\Laravel\actingAs($user);
-
-    // Then the buyer can confirm a company
-    \Pest\Livewire\livewire(\App\Livewire\BuyerCommunitySuggestion::class, ['supplierRequest' => $supplierRequest])
-        ->call('openModal')
+    // When the buyer suggests the supplier request, then the buyer can confirm a company
+    livewire(\App\Livewire\BuyerCommunitySuggestion::class)
+        ->call('openModal', $this->supplierRequest->id)
         ->set('form.company', $company->name)
         ->assertSet('form.company', $company->name)
         ->call('search')
@@ -177,16 +149,11 @@ it('a buyer can confirm a company', function () {
 
 it('a buyer can cancel confirm modal', function () {
     // Given we have a buyer, a supplier request and a company
-    $needs = \App\Models\Need::factory()->create(['type' => 'buyer']);
-    $user = \App\Models\User::factory()->create(['need_id' => $needs->id]);
-    $supplierRequest = \App\Models\SupplierRequest::factory()->create();
-    $company = \App\Models\Company::factory()->create(['confirmed' => true]);
+    $company = Company::factory()->confirmed()->create();
 
     // When the buyer suggests the supplier request
-    \Pest\Laravel\actingAs($user);
-
-    \Pest\Livewire\livewire(\App\Livewire\BuyerCommunitySuggestion::class, ['supplierRequest' => $supplierRequest])
-        ->call('openModal')
+    livewire(\App\Livewire\BuyerCommunitySuggestion::class)
+        ->call('openModal', $this->supplierRequest->id)
         ->set('form.company', $company->name)
         ->assertSet('form.company', $company->name)
         ->call('search')
@@ -197,4 +164,8 @@ it('a buyer can cancel confirm modal', function () {
         ->assertSee($company->description)
         ->call('hideConfirm')
         ->assertSet('showConfirm', false);
+});
+
+test('', function () {
+
 });

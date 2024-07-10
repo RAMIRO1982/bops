@@ -10,7 +10,7 @@ use Livewire\Form;
 
 class BuyerSuggestionForm extends Form
 {
-    public $supplierRequest;
+    public $supplierRequestId;
 
     #[Rule('required')]
     public $company = '';
@@ -23,11 +23,6 @@ class BuyerSuggestionForm extends Form
     public $known;
     public $website;
     public $description;
-
-    public function setSupplierRequest(SupplierRequest $supplierRequest): void
-    {
-        $this->supplierRequest = $supplierRequest;
-    }
 
     public function save(): void
     {
@@ -44,7 +39,7 @@ class BuyerSuggestionForm extends Form
         }
 
         RequestSuggestion::create([
-            'supplier_request_id' => $this->supplierRequest->id,
+            'supplier_request_id' => $this->supplierRequestId,
             'user_id' => \Auth::id(),
             'company_id' => $this->company_id,
             'phone' => $this->phone,

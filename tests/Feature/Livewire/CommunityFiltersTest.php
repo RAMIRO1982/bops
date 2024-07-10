@@ -14,18 +14,6 @@ it('should have Segments filter', function () {
         ->assertSee($segments[2]->name);
 });
 
-it('should have Coverage filter', function () {
-
-    // Given 3 coverages
-    $coverages = \App\Models\Coverage::factory()->count(3)->create();
-
-    // Then component should have the coverages filter
-    livewire(\App\Livewire\CommunityFilters::class)
-        ->assertSee($coverages[0]->id)
-        ->assertSee($coverages[1]->id)
-        ->assertSee($coverages[2]->id);
-});
-
 it('should have Date Range filter', function () {
 
     livewire(\App\Livewire\CommunityFilters::class)

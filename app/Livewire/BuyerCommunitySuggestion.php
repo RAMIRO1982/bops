@@ -9,18 +9,12 @@ use Livewire\Component;
 
 class BuyerCommunitySuggestion extends Component
 {
-    public $supplierRequest;
     public $showModal = false;
     public $showConfirm = false;
     public $confirmCompany = null;
     public $companySearch = '';
     public $foundCompanies = [];
     public BuyerSuggestionForm $form;
-
-    public function mount(): void
-    {
-        $this->form->setSupplierRequest($this->supplierRequest);
-    }
 
     public function save(): void
     {
@@ -29,8 +23,10 @@ class BuyerCommunitySuggestion extends Component
         $this->dispatch('notify', content: __('Your suggestion has been sent successfully.'), type: 'success');
     }
 
-    public function openModal(): void
+    #[On('open-supplier-suggestion-modal')]
+    public function openModal($id): void
     {
+        $this->form->supplierRequestId = $id;
         $this->showModal = true;
     }
 
