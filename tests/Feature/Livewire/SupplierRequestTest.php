@@ -1,45 +1,37 @@
 <?php
 
+use App\Livewire\SupplierRequest;
+use App\Models\Activity;
+use App\Models\Coverage;
+use App\Models\Segment;
+use App\Models\User;
+
 use function Pest\Laravel\actingAs;
 use function Pest\Livewire\livewire;
 
-it('When the "Cancel" button is clicked, then the modal is hidden', function () {
-    // Given a user
-    $user = \App\Models\User::factory()->create();
-
-    // When the "Cancel" button is clicked, then the form is hidden
-    actingAs($user);
-
-    livewire(\App\Livewire\SupplierRequest::class)
-        ->set('showModal', true)
-        ->dispatch('hide-supplier-request-modal')
-        ->assertSet('showModal', false);
+beforeEach(function () {
+    $this->activities = Activity::factory(3)->create();
+    $this->coverages = Coverage::factory(3)->create();
+    $this->segment = Segment::factory()->create();
+    $this->user = User::factory()->create();
+    actingAs($this->user);
 });
 
 it('When the required_product field is empty, and the "Send request" button is clicked, then an error message should be shown',
     function () {
-        // Given a user, coverages, and activities
-        $user = \App\Models\User::factory()->create();
-
-        $coverages = \App\Models\Coverage::factory()->count(3)->create();
-        $activities = \App\Models\Activity::factory()->count(3)->create();
-        $segment = \App\Models\Segment::factory()->create();
-
-        // When the "Send request" button is clicked and the form is completed, then an error message should be shown
-        actingAs($user);
-
-        livewire(\App\Livewire\SupplierRequest::class)
+        // Given a user, coverages, and activities, when the "Send request" button is clicked and the form is completed, then an error message should be shown
+        livewire(SupplierRequest::class, ['coverages' => $this->coverages])
             ->set('showModal', true)
             ->set('form.required_product', '')
             ->assertSet('form.required_product', '')
-            ->set('form.coverages', [$coverages[0]->id])
-            ->assertSet('form.coverages', [$coverages[0]->id])
+            ->set('form.coverages', [$this->coverages[0]->id])
+            ->assertSet('form.coverages', [$this->coverages[0]->id])
             ->set('form.purchase_email', 'purchase@email.com')
             ->assertSet('form.purchase_email', 'purchase@email.com')
-            ->set('form.segments', [$segment->id])
-            ->assertSet('form.segments', [$segment->id])
-            ->set('form.activities', [$activities[0]->id])
-            ->assertSet('form.activities', [$activities[0]->id])
+            ->set('form.segments', [$this->segment->id])
+            ->assertSet('form.segments', [$this->segment->id])
+            ->set('form.activities', [$this->activities[0]->id])
+            ->assertSet('form.activities', [$this->activities[0]->id])
             ->set('form.request_type', 'regular_purchase')
             ->assertSet('form.request_type', 'regular_purchase')
             ->set('form.description', 'Some description')
@@ -50,17 +42,8 @@ it('When the required_product field is empty, and the "Send request" button is c
 
 it('When the coverage field is empty, and the "Send request" button is clicked, then an error message should be shown',
     function () {
-        // Given a user, coverages, and activities
-        $user = \App\Models\User::factory()->create();
-
-        $coverages = \App\Models\Coverage::factory()->count(3)->create();
-        $activities = \App\Models\Activity::factory()->count(3)->create();
-        $segment = \App\Models\Segment::factory()->create();
-
-        // When the "Send request" button is clicked and the form is completed, then an error message should be shown
-        actingAs($user);
-
-        livewire(\App\Livewire\SupplierRequest::class)
+        // Given a user, coverages, and activities, when the "Send request" button is clicked and the form is completed, then an error message should be shown
+        livewire(SupplierRequest::class, ['coverages' => $this->coverages])
             ->set('showModal', true)
             ->set('form.required_product', 'Some product')
             ->assertSet('form.required_product', 'Some product')
@@ -68,10 +51,10 @@ it('When the coverage field is empty, and the "Send request" button is clicked, 
             ->assertSet('form.coverages', [])
             ->set('form.purchase_email', 'purchase@email.com')
             ->assertSet('form.purchase_email', 'purchase@email.com')
-            ->set('form.segments', [$segment->id])
-            ->assertSet('form.segments', [$segment->id])
-            ->set('form.activities', [$activities[0]->id])
-            ->assertSet('form.activities', [$activities[0]->id])
+            ->set('form.segments', [$this->segment->id])
+            ->assertSet('form.segments', [$this->segment->id])
+            ->set('form.activities', [$this->activities[0]->id])
+            ->assertSet('form.activities', [$this->activities[0]->id])
             ->set('form.request_type', 'regular_purchase')
             ->assertSet('form.request_type', 'regular_purchase')
             ->set('form.description', 'Some description')
@@ -82,28 +65,19 @@ it('When the coverage field is empty, and the "Send request" button is clicked, 
 
 it('When the segments field is empty, and the "Send request" button is clicked, then an error message should be shown',
     function () {
-        // Given a user, coverages, and activities
-        $user = \App\Models\User::factory()->create();
-
-        $coverages = \App\Models\Coverage::factory()->count(3)->create();
-        $activities = \App\Models\Activity::factory()->count(3)->create();
-        $segment = \App\Models\Segment::factory()->create();
-
-        // When the "Send request" button is clicked and the form is completed, then an error message should be shown
-        actingAs($user);
-
-        livewire(\App\Livewire\SupplierRequest::class)
+        // Given a user, coverages, and activities, when the "Send request" button is clicked and the form is completed, then an error message should be shown
+        livewire(SupplierRequest::class, ['coverages' => $this->coverages])
             ->set('showModal', true)
             ->set('form.required_product', 'Some product')
             ->assertSet('form.required_product', 'Some product')
-            ->set('form.coverages', [$coverages[0]->id])
-            ->assertSet('form.coverages', [$coverages[0]->id])
+            ->set('form.coverages', [$this->coverages[0]->id])
+            ->assertSet('form.coverages', [$this->coverages[0]->id])
             ->set('form.purchase_email', 'purchase@email.com')
             ->assertSet('form.purchase_email', 'purchase@email.com')
             ->set('form.segments', [])
             ->assertSet('form.segments', [])
-            ->set('form.activities', [$activities[0]->id])
-            ->assertSet('form.activities', [$activities[0]->id])
+            ->set('form.activities', [$this->activities[0]->id])
+            ->assertSet('form.activities', [$this->activities[0]->id])
             ->set('form.request_type', 'regular_purchase')
             ->assertSet('form.request_type', 'regular_purchase')
             ->set('form.description', 'Some description')
@@ -114,28 +88,19 @@ it('When the segments field is empty, and the "Send request" button is clicked, 
 
 it('When the description field is empty, and the "Send request" button is clicked, then an error message should be shown',
     function () {
-        // Given a user, coverages, and activities
-        $user = \App\Models\User::factory()->create();
-
-        $coverages = \App\Models\Coverage::factory()->count(3)->create();
-        $activities = \App\Models\Activity::factory()->count(3)->create();
-        $segment = \App\Models\Segment::factory()->create();
-
-        // When the "Send request" button is clicked and the form is completed, then an error message should be shown
-        actingAs($user);
-
-        livewire(\App\Livewire\SupplierRequest::class)
+        // Given a user, coverages, and activities, when the "Send request" button is clicked and the form is completed, then an error message should be shown
+        livewire(SupplierRequest::class, ['coverages' => $this->coverages])
             ->set('showModal', true)
             ->set('form.required_product', 'Some product')
             ->assertSet('form.required_product', 'Some product')
-            ->set('form.coverages', [$coverages[0]->id])
-            ->assertSet('form.coverages', [$coverages[0]->id])
+            ->set('form.coverages', [$this->coverages[0]->id])
+            ->assertSet('form.coverages', [$this->coverages[0]->id])
             ->set('form.purchase_email', 'purchase@email.com')
             ->assertSet('form.purchase_email', 'purchase@email.com')
-            ->set('form.segments', [$segment->id])
-            ->assertSet('form.segments', [$segment->id])
-            ->set('form.activities', [$activities[0]->id])
-            ->assertSet('form.activities', [$activities[0]->id])
+            ->set('form.segments', [$this->segment->id])
+            ->assertSet('form.segments', [$this->segment->id])
+            ->set('form.activities', [$this->activities[0]->id])
+            ->assertSet('form.activities', [$this->activities[0]->id])
             ->set('form.request_type', 'regular_purchase')
             ->assertSet('form.request_type', 'regular_purchase')
             ->set('form.description', '')
@@ -146,28 +111,19 @@ it('When the description field is empty, and the "Send request" button is clicke
 
 it('When the form is fully fill and the "Send request" button is clicked, then no error message should be shown',
     function () {
-        // Given a user, coverages, and activities
-        $user = \App\Models\User::factory()->create();
-
-        $coverages = \App\Models\Coverage::factory()->count(3)->create();
-        $activities = \App\Models\Activity::factory()->count(3)->create();
-        $segment = \App\Models\Segment::factory()->create();
-
-        // When the "Send request" button is clicked and the form is completed, then an error message should be shown
-        actingAs($user);
-
-        livewire(\App\Livewire\SupplierRequest::class)
+        // Given a user, coverages, and activities, when the "Send request" button is clicked and the form is completed, then an error message should be shown
+        livewire(SupplierRequest::class, ['coverages' => $this->coverages])
             ->set('showModal', true)
             ->set('form.required_product', 'Some product')
             ->assertSet('form.required_product', 'Some product')
-            ->set('form.coverages', [$coverages[0]->id])
-            ->assertSet('form.coverages', [$coverages[0]->id])
+            ->set('form.coverages', [$this->coverages[0]->id])
+            ->assertSet('form.coverages', [$this->coverages[0]->id])
             ->set('form.purchase_email', 'purchase@email.com')
             ->assertSet('form.purchase_email', 'purchase@email.com')
-            ->set('form.segments', [$segment->id])
-            ->assertSet('form.segments', [$segment->id])
-            ->set('form.activities', [$activities[0]->id])
-            ->assertSet('form.activities', [$activities[0]->id])
+            ->set('form.segments', [$this->segment->id])
+            ->assertSet('form.segments', [$this->segment->id])
+            ->set('form.activities', [$this->activities[0]->id])
+            ->assertSet('form.activities', [$this->activities[0]->id])
             ->set('form.request_type', 'regular_purchase')
             ->assertSet('form.request_type', 'regular_purchase')
             ->set('form.description', 'Some description')
@@ -176,5 +132,4 @@ it('When the form is fully fill and the "Send request" button is clicked, then n
             ->assertHasNoErrors()
             ->assertSet('showModal', false)
             ->assertDispatched('notify');
-        ;
     });

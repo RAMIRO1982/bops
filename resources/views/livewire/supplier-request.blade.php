@@ -115,7 +115,7 @@
         </x-slot>
 
         <x-slot name="footer">
-            <x-secondary-button wire:click="$dispatch('hide-supplier-request-modal')" wire:loading.attr="disabled">
+            <x-secondary-button x-on:click="show = false" wire:loading.attr="disabled">
                 {{ __('Cancel') }}
             </x-secondary-button>
 

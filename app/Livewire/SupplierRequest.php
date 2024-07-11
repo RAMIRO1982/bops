@@ -82,12 +82,6 @@ class SupplierRequest extends Component
         $this->showModal = true;
     }
 
-    #[On('hide-supplier-request-modal')]
-    public function hideModal(): void
-    {
-        $this->showModal = false;
-    }
-
     public function render()
     {
         return view('livewire.supplier-request');
