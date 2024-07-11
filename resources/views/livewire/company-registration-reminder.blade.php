@@ -6,7 +6,7 @@
         @livewire('company-registration2', ['reminder' => $showReminder])
     @endif
     @if($activeForm === 3)
-        @livewire('company-registration3', ['reminder' => $showReminder])
+        @livewire('company-registration3', ['reminder' => $showReminder, 'coverages' => $coverages])
     @endif
     @if($activeForm === 4)
         @livewire('company-registration4', ['reminder' => $showReminder])

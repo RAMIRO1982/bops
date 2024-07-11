@@ -15,6 +15,7 @@ class CompanyRegistration3 extends Component
     public $showModal;
     public $company;
     public $locations;
+    public $coverages;
     public $reminder = false;
 
     public function mount($reminder = false): void
