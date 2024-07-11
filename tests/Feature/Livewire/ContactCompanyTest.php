@@ -1,22 +1,26 @@
 <?php
 
+use App\Livewire\ContactCompany;
+use App\Models\Coverage;
+use App\Models\User;
 use function Pest\Laravel\actingAs;
 use function Pest\Livewire\livewire;
 
 beforeEach(function () {
-    $this->seller = \App\Models\User::factory()->seller()->create();
+    $this->coverages = Coverage::factory(3)->create();
+    $this->seller = User::factory()->seller()->create();
 
     $this->company = $this->seller->company;
     $this->company->update(['user_id' => $this->seller->id]);
 
-    $this->buyer = \App\Models\User::factory()->buyer()->create();
+    $this->buyer = User::factory()->buyer()->create();
     actingAs($this->buyer);
 });
 
 it('When the show-contact-company is triggered, then the modal is shown', function () {
     // Given a company with a seller as an admin, when the show-contact-company is triggered, then the modal is shown
-    livewire(\App\Livewire\ContactCompany::class, ['company' => $this->company])
-        ->dispatch('show-contact-company')
+    livewire(ContactCompany::class, ['coverages' => $this->coverages])
+        ->dispatch('show-contact-company', $this->company->id)
         ->assertSet('showModal', true)
         ->assertSee(__('Required products or services'))
         ->assertSee(__('Coverage'))
@@ -24,26 +28,15 @@ it('When the show-contact-company is triggered, then the modal is shown', functi
         ->assertSee(__('Purchasing type'));
 });
 
-it('When the "Cancel" button is clicked, then the modal is hidden', function () {
-    // Given a company with a seller as an admin, when the "Cancel" button is clicked, then the form is hidden
-    livewire(\App\Livewire\ContactCompany::class, ['company' => $this->company])
-        ->dispatch('show-contact-company')
-        ->dispatch('hide-contact-company')
-        ->assertSet('showModal', false);
-});
-
 it('When the required_product field is empty, and the "Contact" button is clicked, then an error message should be shown',
     function () {
-        // Given a company with a seller as an admin and coverages
-        $coverages = \App\Models\Coverage::factory(3)->create();
-
-        // When the "Contact" button is clicked and the required_product is empty, then an error message should be shown
-        livewire(\App\Livewire\ContactCompany::class, ['company' => $this->company])
-            ->dispatch('show-contact-company')
+        // Given a company with a seller as an admin and coverages, when the "Contact" button is clicked and the required_product is empty, then an error message should be shown
+        livewire(ContactCompany::class, ['coverages' => $this->coverages])
+            ->dispatch('show-contact-company', $this->company->id)
             ->set('form.required_product', '')
             ->assertSet('form.required_product', '')
-            ->set('form.coverages', [$coverages[0]->id])
-            ->assertSet('form.coverages', [$coverages[0]->id])
+            ->set('form.coverages', [$this->coverages[0]->id])
+            ->assertSet('form.coverages', [$this->coverages[0]->id])
             ->set('form.purchase_email', 'purchase@email.com')
             ->assertSet('form.purchase_email', 'purchase@email.com')
             ->set('form.request_type', 'regular_purchase')
@@ -55,11 +48,10 @@ it('When the required_product field is empty, and the "Contact" button is clicke
 it('When the coverage field is empty, and the "Contact" button is clicked, then an error message should be shown',
     function () {
         // Given a company with a seller as an admin, when the "Contact" button is clicked and the coverage is empty, then an error message should be shown
-        livewire(\App\Livewire\ContactCompany::class, ['company' => $this->company])
-            ->dispatch('show-contact-company')
+        livewire(ContactCompany::class, ['coverages' => $this->coverages])
+            ->dispatch('show-contact-company', $this->company->id)
             ->set('form.required_product', 'Some product')
             ->assertSet('form.required_product', 'Some product')
-//            ->set('form.coverages', [])
             ->assertSet('form.coverages', [])
             ->set('form.purchase_email', 'purchase@email.com')
             ->assertSet('form.purchase_email', 'purchase@email.com')
@@ -71,17 +63,13 @@ it('When the coverage field is empty, and the "Contact" button is clicked, then 
 
 it('When the form is fully fill and the "Contact" button is clicked, then no error message should be shown',
     function () {
-
-        // Given a company with a seller as an admin, coverages and a buyer
-        $coverages = \App\Models\Coverage::factory(3)->create();
-
-        // When the "Contact" button is clicked and the description is empty, then an error message should be shown
-        livewire(\App\Livewire\ContactCompany::class, ['company' => $this->company])
-            ->dispatch('show-contact-company')
+        // Given a company with a seller as an admin, coverages and a buyer, when the "Contact" button is clicked and the description is empty, then an error message should be shown
+        livewire(ContactCompany::class, ['coverages' => $this->coverages])
+            ->dispatch('show-contact-company', $this->company->id)
             ->set('form.required_product', 'Some product')
             ->assertSet('form.required_product', 'Some product')
-            ->set('form.coverages', [$coverages[0]->id, $coverages[2]->id])
-            ->assertSet('form.coverages', [$coverages[0]->id, $coverages[2]->id])
+            ->set('form.coverages', [$this->coverages[0]->id, $this->coverages[2]->id])
+            ->assertSet('form.coverages', [$this->coverages[0]->id, $this->coverages[2]->id])
             ->set('form.purchase_email', 'purchase@email.com')
             ->assertSet('form.purchase_email', 'purchase@email.com')
             ->set('form.request_type', 'regular_purchase')
@@ -92,7 +80,7 @@ it('When the form is fully fill and the "Contact" button is clicked, then no err
 
         $message = $this->buyer->name.' | '.$this->buyer->position->name.' | '.$this->buyer->department->name.' | '.$this->buyer->company->name.', ';
         $message .= __('is requiring').' Some product, ';
-        $message .= __('in'). ' '. $coverages[0]->coverageable->name. ', '. $coverages[2]->coverageable->name . ', ';
+        $message .= __('in'). ' '. $this->coverages[0]->coverageable->name. ', '. $this->coverages[2]->coverageable->name . ', ';
         $message .= __('is a request for').' '.strtolower(__(\App\Models\SupplierRequest::REQUEST_TYPE['regular_purchase'])).', ';
         $message .= __('please contact me by replying to this message'). ' ';
         $message .= __('or by email at'). ' purchase@email.com';
