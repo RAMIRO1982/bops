@@ -1,49 +1,38 @@
 <?php
 
+use App\Livewire\SupplierRequestFilters;
+use App\Models\Coverage;
+use App\Models\Segment;
+use App\Models\User;
+use function Pest\Laravel\actingAs;
 use function Pest\Livewire\livewire;
 
+beforeEach(function () {
+    $this->coverages = Coverage::factory(3)->create();
+    $this->user = User::factory()->create();
+    actingAs($this->user);
+});
+
 it('should have Request Number filter', function () {
-
-    $user = \App\Models\User::factory()->create();
-
-    \Pest\Laravel\actingAs($user);
-
-    livewire(\App\Livewire\SupplierRequestFilters::class)
-        ->assertSee('request_number');
+    livewire(SupplierRequestFilters::class, ['coverages' => $this->coverages])->assertSee('request_number');
 });
 
 it('should have Date Range filter', function () {
-
-    $user = \App\Models\User::factory()->create();
-
-    \Pest\Laravel\actingAs($user);
-
-    livewire(\App\Livewire\SupplierRequestFilters::class)
-        ->assertSee('picker');
+    livewire(SupplierRequestFilters::class, ['coverages' => $this->coverages])->assertSee('picker');
 });
 
 it('should have Segments filter', function () {
-
     // Given 3 segments
-    $segments = \App\Models\Segment::factory()->count(3)->create();
-    $user = \App\Models\User::factory()->create();
-
-    \Pest\Laravel\actingAs($user);
+    $segments = Segment::factory(3)->create();
 
     // Then component should have the segments filter
-    livewire(\App\Livewire\SupplierRequestFilters::class)
+    livewire(SupplierRequestFilters::class, ['coverages' => $this->coverages])
         ->assertSee($segments[0]->name)
         ->assertSee($segments[1]->name)
         ->assertSee($segments[2]->name);
 });
 
 it('should have Product/Service filter', function () {
-
-    $user = \App\Models\User::factory()->create();
-
-    \Pest\Laravel\actingAs($user);
-
-    livewire(\App\Livewire\SupplierRequestFilters::class)
-        ->assertSee('required_product');
+    livewire(SupplierRequestFilters::class, ['coverages' => $this->coverages])->assertSee('required_product');
 });
 
