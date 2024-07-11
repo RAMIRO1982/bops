@@ -1,53 +1,50 @@
 <?php
 
+use App\Livewire\ProfileCompany;
+use App\Models\Company;
+use App\Models\Coverage;
+use App\Models\User;
 use function Pest\Laravel\actingAs;
 use function Pest\Livewire\livewire;
 
+beforeEach(function () {
+    $this->user = User::factory()->create();
+    actingAs($this->user);
+
+    $this->company = Company::factory()->create();
+    $this->coverages = Coverage::factory(3)->create();
+});
+
 it('When the user is the company owner, then he should be able to change the company name', function () {
     // Given a user and a company
-    $user = \App\Models\User::factory()->create();
-
-    $company = \App\Models\Company::factory()->create([
-        'user_id' => $user->id,
-    ]);
-
-    $user->company_id = $company->id;
-
-    actingAs($user);
+    $this->company->update(['user_id' => $this->user->id]);
+    $this->user->company_id = $this->company->id;
 
     // Then the user can change the company name
-    livewire(\App\Livewire\ProfileCompany::class)
-        ->assertDontSee('input disabled');
+    livewire(ProfileCompany::class, ['coverages' => $this->coverages])->assertDontSee('input disabled');
 });
 
 
 it('When the user is not the company owner, then he should not be able to change the company name', function () {
     // Given a user and a company
-    $user = \App\Models\User::factory()->create();
-
-    $company = \App\Models\Company::factory()->create();
-
-    $user->company_id = $company->id;
-
-    actingAs($user);
+    $this->user->company_id = $this->company->id;
 
     // Then the user cannot change the company name
-    livewire(\App\Livewire\ProfileCompany::class)
-        ->assertSee('input disabled');
+    livewire(ProfileCompany::class, ['coverages' => $this->coverages])->assertSee('input disabled');
 });
 
 //
 //it('When the required_product field is empty, and the "Send request" button is clicked, then an error message should be shown',
 //    function () {
 //        // Given a user, coverages, and activities
-//        $user = \App\Models\User::factory()->create();
+//
 //
 //        $coverages = \App\Models\Coverage::factory()->count(3)->create();
 //        $activities = \App\Models\Activity::factory()->count(3)->create();
 //        $segment = \App\Models\Segment::factory()->create();
 //
 //        // When the "Send request" button is clicked and the form is completed, then an error message should be shown
-//        actingAs($user);
+//
 //
 //        livewire(\App\Livewire\SupplierRequest::class)
 //            ->set('showModal', true)
@@ -72,14 +69,14 @@ it('When the user is not the company owner, then he should not be able to change
 //it('When the coverage field is empty, and the "Send request" button is clicked, then an error message should be shown',
 //    function () {
 //        // Given a user, coverages, and activities
-//        $user = \App\Models\User::factory()->create();
+//
 //
 //        $coverages = \App\Models\Coverage::factory()->count(3)->create();
 //        $activities = \App\Models\Activity::factory()->count(3)->create();
 //        $segment = \App\Models\Segment::factory()->create();
 //
 //        // When the "Send request" button is clicked and the form is completed, then an error message should be shown
-//        actingAs($user);
+//
 //
 //        livewire(\App\Livewire\SupplierRequest::class)
 //            ->set('showModal', true)
@@ -104,14 +101,14 @@ it('When the user is not the company owner, then he should not be able to change
 //it('When the purchase_email field is empty, and the "Send request" button is clicked, then an error message should be shown',
 //    function () {
 //        // Given a user, coverages, and activities
-//        $user = \App\Models\User::factory()->create();
+//
 //
 //        $coverages = \App\Models\Coverage::factory()->count(3)->create();
 //        $activities = \App\Models\Activity::factory()->count(3)->create();
 //        $segment = \App\Models\Segment::factory()->create();
 //
 //        // When the "Send request" button is clicked and the form is completed, then an error message should be shown
-//        actingAs($user);
+//
 //
 //        livewire(\App\Livewire\SupplierRequest::class)
 //            ->set('showModal', true)
@@ -136,14 +133,14 @@ it('When the user is not the company owner, then he should not be able to change
 //it('When the segment field is empty, and the "Send request" button is clicked, then an error message should be shown',
 //    function () {
 //        // Given a user, coverages, and activities
-//        $user = \App\Models\User::factory()->create();
+//
 //
 //        $coverages = \App\Models\Coverage::factory()->count(3)->create();
 //        $activities = \App\Models\Activity::factory()->count(3)->create();
 //        $segment = \App\Models\Segment::factory()->create();
 //
 //        // When the "Send request" button is clicked and the form is completed, then an error message should be shown
-//        actingAs($user);
+//
 //
 //        livewire(\App\Livewire\SupplierRequest::class)
 //            ->set('showModal', true)
@@ -168,14 +165,14 @@ it('When the user is not the company owner, then he should not be able to change
 //it('When the description field is empty, and the "Send request" button is clicked, then an error message should be shown',
 //    function () {
 //        // Given a user, coverages, and activities
-//        $user = \App\Models\User::factory()->create();
+//
 //
 //        $coverages = \App\Models\Coverage::factory()->count(3)->create();
 //        $activities = \App\Models\Activity::factory()->count(3)->create();
 //        $segment = \App\Models\Segment::factory()->create();
 //
 //        // When the "Send request" button is clicked and the form is completed, then an error message should be shown
-//        actingAs($user);
+//
 //
 //        livewire(\App\Livewire\SupplierRequest::class)
 //            ->set('showModal', true)
@@ -200,14 +197,14 @@ it('When the user is not the company owner, then he should not be able to change
 //it('When the form is fully fill and the "Send request" button is clicked, then no error message should be shown',
 //    function () {
 //        // Given a user, coverages, and activities
-//        $user = \App\Models\User::factory()->create();
+//
 //
 //        $coverages = \App\Models\Coverage::factory()->count(3)->create();
 //        $activities = \App\Models\Activity::factory()->count(3)->create();
 //        $segment = \App\Models\Segment::factory()->create();
 //
 //        // When the "Send request" button is clicked and the form is completed, then an error message should be shown
-//        actingAs($user);
+//
 //
 //        livewire(\App\Livewire\SupplierRequest::class)
 //            ->set('showModal', true)
