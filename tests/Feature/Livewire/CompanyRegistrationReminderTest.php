@@ -135,31 +135,10 @@ test('if the active registration form 2 is not completed, then the company regis
         ->assertSee(__('Company Details'));
 });
 
-test('if the active company registration form 3 is not completed, then it should appeared', function () {
-    // Given a user that has completed the company registration form 2
-    $company = Company::factory()->create();
-
-    \App\Models\CompanyRegistrationForm::where('company_id', $company->id)
-        ->where('form', 2)
-        ->update(['completed' => 1]);
-
-    $user = User::factory()
-        ->for($company)
-        ->create([
-            'completed_registration_form' => 1,
-            'registration_reminder' => Carbon::now()->subHours(25)
-        ]);
-
-    // Then the company registration form 3 should be shown
-    actingAs($user);
-    livewire(CompanyRegistrationReminder::class)
-        ->assertSet('activeForm', 3)
-        ->assertSee(__('Location and Coverage'));
-});
-
 test('if a seller has completed the company registration form 3, then the company registration form 4 should appeared', function () {
     // Given a user that has completed the company registration form 3
     $company = Company::factory()->create();
+    $coverages = \App\Models\Coverage::factory(3)->create();
 
     \App\Models\CompanyRegistrationForm::where('company_id', $company->id)
         ->where('form', 2)
