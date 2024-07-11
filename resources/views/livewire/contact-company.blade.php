@@ -65,7 +65,7 @@
         </x-slot>
 
         <x-slot name="footer">
-            <x-secondary-button wire:click="$dispatch('hide-contact-company')" wire:loading.attr="disabled">
+            <x-secondary-button x-on:click="show = false" wire:loading.attr="disabled">
                 {{ __('Cancel') }}
             </x-secondary-button>
 

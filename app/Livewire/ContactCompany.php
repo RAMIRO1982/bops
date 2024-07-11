@@ -10,13 +10,7 @@ class ContactCompany extends Component
 {
     public $showModal = false;
     public ContactCompanyForm $form;
-    public $coverages = [];
-
-    public function mount($company, $coverages = []): void
-    {
-        $this->form->setCompany($company);
-        $this->coverages = $coverages;
-    }
+    public $coverages;
 
     #[On('add-coverages')]
     public function addCoverages($id): void
@@ -37,17 +31,11 @@ class ContactCompany extends Component
     }
 
     #[On('show-contact-company')]
-    public function showModal($id = null): void
+    public function showModal($id): void
     {
-        if (is_null($id) || $this->form->company->id === $id) {
-            $this->showModal = true;
-        }
-    }
-
-    #[On('hide-contact-company')]
-    public function hideModal(): void
-    {
-        $this->showModal = false;
+        $this->form->reset();
+        $this->form->setCompany($id);
+        $this->showModal = true;
     }
 
     public function render()

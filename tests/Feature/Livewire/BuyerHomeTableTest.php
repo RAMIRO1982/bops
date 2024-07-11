@@ -1,45 +1,56 @@
 <?php
 
 use App\Livewire\BuyerHomeTable;
+use App\Models\Activity;
+use App\Models\City;
 use App\Models\Company;
 use App\Models\Continent;
 use App\Models\Country;
+use App\Models\Coverage;
 use App\Models\Employee;
 use App\Models\Foundation;
 use App\Models\Keyword;
 use App\Models\Payment;
 use App\Models\Sale;
+use App\Models\Segment;
 use App\Models\Industry;
-use Livewire\Livewire;
+use App\Models\User;
 
 use function Pest\Livewire\livewire, Pest\Laravel\actingAs;
 
+beforeEach(function () {
+    $this->coverages = Coverage::factory(3)->create();
+});
+
 it('renders successfully', function () {
-    Livewire::test(BuyerHomeTable::class)
+    livewire(BuyerHomeTable::class, ['coveragesCollection' => $this->coverages])
         ->assertStatus(200);
 });
 
 it('has the component on the page', function () {
     // Given a logged user
-    $user = \App\Models\User::factory()->buyer()->create([
-        'email_verified_at' => now()
-    ]);
+    $user = User::factory()
+        ->buyer()
+        ->create([
+            'email_verified_at' => now()
+        ]);
 
     // When the user visit the home page, he should see the search component
     actingAs($user)
-        ->get(route('dashboard'))->assertSeeLivewire(BuyerHomeTable::class);
+        ->get(route('dashboard'))
+        ->assertSeeLivewire(BuyerHomeTable::class);
 });
 
 it('see companies on the list', function () {
     // Given 3 companies
-    \App\Models\Foundation::factory(3)->create();
+    Foundation::factory(3)->create();
     Sale::factory(6)->create();
     Employee::factory(7)->create();
 
-    $companies = \App\Models\Company::factory(3)->confirmed()->create();
+    $companies = Company::factory(3)->confirmed()->create();
 
     // When I visit the home page, I should see the search component
-    Livewire::test(BuyerHomeTable::class)
+    livewire(BuyerHomeTable::class, ['coveragesCollection' => $this->coverages])
         ->assertSee($companies[0]->name)
         ->assertSee($companies[1]->name)
         ->assertSee($companies[2]->name);
@@ -47,15 +58,15 @@ it('see companies on the list', function () {
 
 it('see the company that has the industry I searched it', function () {
     // Given 3 company
-    \App\Models\Foundation::factory(3)->create();
+    Foundation::factory(3)->create();
     Sale::factory(6)->create();
     Employee::factory(7)->create();
-    \App\Models\Industry::factory(3)->create();
+    Industry::factory(3)->create();
 
-    $fakeBops = \App\Models\Company::factory()->has(\App\Models\Segment::factory(3))->confirmed()->create();
+    $fakeBops = Company::factory()->has(Segment::factory(3))->confirmed()->create();
 
     // When I search an industry, I should see the company details that has the industry in the search results
-    Livewire::test(BuyerHomeTable::class)
+    livewire(BuyerHomeTable::class, ['coveragesCollection' => $this->coverages])
         ->call('addFilter', $fakeBops->segments[0]->industry_id, 'industries')
         ->assertSet('industries', [$fakeBops->segments[0]->industry_id])
         ->assertSee($fakeBops->name);
@@ -68,11 +79,11 @@ it('see the company that has the segment I chose in the dropdown it', function (
     Employee::factory(7)->create();
     Industry::factory(3)->create();
 
-    $companies = \App\Models\Company::factory(2)->has(\App\Models\Segment::factory(3))->create();
-    $fakeBops = \App\Models\Company::factory()->has(\App\Models\Segment::factory(3))->confirmed()->create();
+    $companies = Company::factory(2)->has(Segment::factory(3))->create();
+    $fakeBops = Company::factory()->has(Segment::factory(3))->confirmed()->create();
 
     // When I chose a segment, I should see the company details that has the segment in the search results
-    Livewire::test(BuyerHomeTable::class)
+    livewire(BuyerHomeTable::class, ['coveragesCollection' => $this->coverages])
         ->call('addFilter', $fakeBops->segments[0]->id, 'segments')
         ->assertSet('segments', [$fakeBops->segments[0]->id])
         ->assertSee($fakeBops->name)
@@ -85,17 +96,17 @@ it('see the company that has the location I searched it', function () {
     Foundation::factory(3)->create();
     Sale::factory(6)->create();
     Employee::factory(7)->create();
-
-    $companies = \App\Models\Company::factory(2)->create();
-
     Continent::factory(4)->create();
     Country::factory(6)->create();
 
-    $fakeBops = \App\Models\Company::factory()->has(\App\Models\City::factory(3), 'locations')
-        ->confirmed()->create();
+    $companies = Company::factory(2)->create();
+    $fakeBops = Company::factory()
+        ->has(City::factory(3), 'locations')
+        ->confirmed()
+        ->create();
 
     // When I search a city, I should see the company details that has the city in the search results
-    Livewire::test(BuyerHomeTable::class)
+    livewire(BuyerHomeTable::class, ['coveragesCollection' => $this->coverages])
         ->call('addFilter', $fakeBops->locations[0]->id, 'locations')
         ->assertSet('locations', [$fakeBops->locations[0]->id])
         ->assertSee($fakeBops->name)
@@ -105,17 +116,13 @@ it('see the company that has the location I searched it', function () {
 
 it('should see the company that has the searched coverage', function () {
     // Given 3 company
-    $companies = \App\Models\Company::factory(3)->confirmed()->create();
-    $continents = \App\Models\Continent::factory(3)->create();
-
-    $this->assertDatabaseCount('coverages', 3);
-
-    $coverage = \App\Models\Coverage::where('coverageable_id', $continents[0]->id)->continent()->first();
-
+    $companies = Company::factory(3)->confirmed()->create();
+    $continents = Continent::factory(3)->create();
+    $coverage = Coverage::where('coverageable_id', $continents[0]->id)->continent()->first();
     $companies[0]->coverages()->attach($coverage->id);
 
     // When a coverage is searched, the companies details that has that coverage should appear in the search results
-    Livewire::test(BuyerHomeTable::class)
+    livewire(BuyerHomeTable::class, ['coveragesCollection' => $this->coverages])
         ->call('addFilter', $coverage->id, 'coverages')
         ->assertSet('coverages', [$coverage->id])
         ->assertSee($companies[0]->name)
@@ -131,17 +138,17 @@ it('see the company that has the foundations range selected', function () {
         'condition' => '>= 10',
     ]);
 
-    $fakeBops = \App\Models\Company::factory()->create([
+    $fakeBops = Company::factory()->create([
         'foundation_year' => 2000,
         'confirmed' => 1
     ]);
 
-    $fakeCompany2 = \App\Models\Company::factory()->create([
+    $fakeCompany2 = Company::factory()->create([
         'foundation_year' => 2020,
     ]);
 
     // When a foundations range is selected, the company details that is in that foundations range is shown in the search results
-    Livewire::test(BuyerHomeTable::class)
+    livewire(BuyerHomeTable::class, ['coveragesCollection' => $this->coverages])
         ->call('addFilter', $foundations[0]->id, 'foundations')
         ->assertSee($fakeBops->name)
         ->assertDontSee($fakeCompany2->name);
@@ -155,11 +162,11 @@ it('see the company that has the sales range selected', function () {
         'condition' => '<= 2000',
     ]);
 
-    $fakeBops = \App\Models\Company::factory()->confirmed()->create(['sales' => 2000]);
-    $fakeCompany2 = \App\Models\Company::factory()->create(['sales' => 2020]);
+    $fakeBops = Company::factory()->confirmed()->create(['sales' => 2000]);
+    $fakeCompany2 = Company::factory()->create(['sales' => 2020]);
 
     // When a sales range is selected, the company details that is in that sales range is shown in the search results
-    Livewire::test(BuyerHomeTable::class)
+    livewire(BuyerHomeTable::class, ['coveragesCollection' => $this->coverages])
         ->call('addFilter', $sales[0]->id, 'sales')
         ->assertSee($fakeBops->name)
         ->assertDontSee($fakeCompany2->name);
@@ -177,17 +184,17 @@ it('see the company that has the employees range selected', function () {
         'condition' => '<= 100',
     ]);
 
-    $fakeBops = \App\Models\Company::factory()->create([
+    $fakeBops = Company::factory()->create([
         'employees' => 88,
         'confirmed' => 1
     ]);
 
-    $fakeCompany2 = \App\Models\Company::factory()->create([
+    $fakeCompany2 = Company::factory()->create([
         'employees' => 2020,
     ]);
 
     // When an employee range is selected, the company details that is in that employee range is shown in the search results
-    Livewire::test(BuyerHomeTable::class)
+    livewire(BuyerHomeTable::class, ['coveragesCollection' => $this->coverages])
         ->call('addFilter', $employees[0]->id, 'employees')
         ->assertSee($fakeBops->name)
         ->assertDontSee($fakeCompany2->name);
@@ -195,10 +202,10 @@ it('see the company that has the employees range selected', function () {
 
 it('set no filter after click Clean filters button', function () {
     // Given set search input, industries, segments, locations, coverages and experiences, after click Clean filters button, all filters should be empty
-    $segment = \App\Models\Segment::factory()->create();
+    $segment = Segment::factory()->create();
     Continent::factory()->create();
 
-    Livewire::test(BuyerHomeTable::class)
+    livewire(BuyerHomeTable::class, ['coveragesCollection' => $this->coverages])
         ->set('industries', [1])
         ->call('addSelectedSegment', $segment->id)
         ->set('locations', [1])
@@ -222,8 +229,8 @@ it('see the company that has the payment method I chose it', function () {
     Sale::factory(6)->create();
     Employee::factory(7)->create();
 
-    $fakeBops = \App\Models\Company::factory()->confirmed()->create();
-    $anotherCompany = \App\Models\Company::factory()->create();
+    $fakeBops = Company::factory()->confirmed()->create();
+    $anotherCompany = Company::factory()->create();
 
     $payments = Payment::factory(3)->create();
 
@@ -231,7 +238,7 @@ it('see the company that has the payment method I chose it', function () {
     $anotherCompany->payments()->attach($payments[2]);
 
     // When I search a foundation range, I should see the company details that has the foundation range in the search results
-    Livewire::test(BuyerHomeTable::class)
+    livewire(BuyerHomeTable::class, ['coveragesCollection' => $this->coverages])
         ->call('addFilter', $fakeBops->payments->first()->id, 'payments')
         ->assertSet('payments', [$fakeBops->payments->first()->id])
         ->assertSee($fakeBops->name)
@@ -240,10 +247,10 @@ it('see the company that has the payment method I chose it', function () {
 
 it('see the company selected by id', function () {
     // Given 3 company
-    $companies = \App\Models\Company::factory(3)->confirmed()->create();
+    $companies = Company::factory(3)->confirmed()->create();
 
     // When I set a company, I should see the company details in the search results
-    Livewire::test(BuyerHomeTable::class)
+    livewire(BuyerHomeTable::class, ['coveragesCollection' => $this->coverages])
         ->call('addFilter', $companies[0]->id, 'companies')
         ->assertSee($companies[0]->name)
         ->assertDontSee($companies[1]->name)
@@ -254,13 +261,12 @@ it('see the company that has a keyword which was selected by id', function () {
     // Given 3 company and 1 keyword
     $companies = Company::factory(3)->confirmed()->create();
     $keyword = Keyword::factory()->create();
-    $segment = \App\Models\Segment::factory()->create();
+    $segment = Segment::factory()->create();
     $keyword->segments()->attach($segment);
-
     $companies[0]->segments()->attach($segment);
 
     // When a keyword is selected in the searcher, the company that has a segment with that keyword should appear in the search results
-    livewire(BuyerHomeTable::class)
+    livewire(BuyerHomeTable::class, ['coveragesCollection' => $this->coverages])
         ->call('addFilter', $keyword->id, 'keywords')
         ->assertSee($companies[0]->name)
         ->assertDontSee($companies[1]->name)
@@ -269,12 +275,12 @@ it('see the company that has a keyword which was selected by id', function () {
 
 it('see the company that has a segment which was selected by id', function () {
     // Given 3 company and 1 segment
-    $companies = \App\Models\Company::factory(3)->confirmed()->create();
-    $segment = \App\Models\Segment::factory()->create();
+    $companies = Company::factory(3)->confirmed()->create();
+    $segment = Segment::factory()->create();
     $companies[0]->segments()->attach($segment);
 
     // When I set a keyword, I should see the company that has that keyword in the search results
-    Livewire::test(BuyerHomeTable::class)
+    livewire(BuyerHomeTable::class, ['coveragesCollection' => $this->coverages])
         ->call('addSelectedSegment', $segment->id)
         ->assertSee($companies[0]->name)
         ->assertDontSee($companies[1]->name)
@@ -283,12 +289,12 @@ it('see the company that has a segment which was selected by id', function () {
 
 it('if the user searched a segment, we can see it under the filters', function () {
     // Given 3 companies and 1 segment
-    $companies = \App\Models\Company::factory(3)->confirmed()->create();
-    $segment = \App\Models\Segment::factory()->create();
+    $companies = Company::factory(3)->confirmed()->create();
+    $segment = Segment::factory()->create();
     $companies[0]->segments()->attach($segment);
 
     // When I search a segment, I should see it under the filters
-    Livewire::test(BuyerHomeTable::class)
+    livewire(BuyerHomeTable::class, ['coveragesCollection' => $this->coverages])
         ->call('addSelectedSegment', $segment->id, true)
         ->assertSet('segments', [$segment->id])
         ->assertDispatched('segment-selected', $segment->id);
@@ -296,33 +302,45 @@ it('if the user searched a segment, we can see it under the filters', function (
 
 it('see the company that has the activities selected', function () {
     // Given 3 activities ranges and 2 companies
-    $activities = \App\Models\Activity::factory(3)->create();
-
-    $fakeBops = \App\Models\Company::factory()->confirmed()->create();
+    $activities = Activity::factory(3)->create();
+    $fakeBops = Company::factory()->confirmed()->create();
     $fakeBops->activities()->attach($activities[0]);
-
-    $fakeCompany2 = \App\Models\Company::factory()->create();
+    $fakeCompany2 = Company::factory()->create();
 
     // When an activity is selected, the company details that has that activity is shown in the search results
-    Livewire::test(BuyerHomeTable::class)
+    livewire(BuyerHomeTable::class, ['coveragesCollection' => $this->coverages])
         ->call('addFilter', $activities[0]->id, 'activities')
         ->assertSee($fakeBops->name)
         ->assertDontSee($fakeCompany2->name);
 });
 
+test('a user should see a contact button under a company', function () {
+    // Given a user and company
+    $buyer = User::factory()->buyer()->create();
+    Company::factory()->confirmed()->create();
+
+    // Given a logged buyer
+    actingAs($buyer);
+
+    // When the user visit the home page, should see a contact button under a company
+    livewire(BuyerHomeTable::class, ['coveragesCollection' => $this->coverages])
+        ->assertSee('contact-company-button');
+});
+
 test('a user should not see, under it own company, a contact button', function () {
     // Given a user and company and the user is the responsible for the company
     // Given a logged buyer
-    $buyer = \App\Models\User::factory()->buyer()->create();
+    $buyer = User::factory()->buyer()->create();
 
-    $company = \App\Models\Company::factory()->confirmed()->create([
+    $company = $buyer->company();
+    $company->update([
+        'confirmed' => 1,
         'user_id' => $buyer->id
     ]);
 
     actingAs($buyer);
 
     // When the user visit the home page, should not see a contact button under the company
-    livewire(BuyerHomeTable::class)
-        ->assertDontSee(__('Contact'))
-        ->assertDontSee(route('chat.open', [$company->user_id]));
+    livewire(BuyerHomeTable::class, ['coveragesCollection' => $this->coverages])
+        ->assertDontSee('contact-company-button');
 });

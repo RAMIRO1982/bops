@@ -27,12 +27,11 @@
                                     @endif
                                     <span class="max-w-52 w-fit text-pretty" x-tooltip='{{ $supplier->name }}'>{{ $supplier->name }}</span>
                                 </a>
-                                @if(auth()->check() && isset($supplier->user_id) && auth()->user()->id !== $supplier->user_id)
-                                    <x-button class="bg-yellow-400 hover:!bg-yellow-500 !text-gray-800 !px-2 !py-1 mt-1.5"
+                                @if(auth()->check() && auth()->user()->company_id !== $supplier->id)
+                                    <x-button class="bg-yellow-400 hover:!bg-yellow-500 !text-gray-800 !px-2 !py-1 mt-1.5 contact-company-button"
                                               @click="$dispatch('show-contact-company', {id: {{ $supplier->id }} })">
                                         {{ __('Contact') }}
                                     </x-button>
-                                    <livewire:contact-company wire:key="{{ $supplier->id }}" :company="$supplier" :coverages="$coveragesCollection" />
                                 @endif
                             </div>
                         </td>
@@ -117,6 +116,7 @@
                         </td>
                     </tr>
                 @endforelse
+                <livewire:contact-company :coverages="$coveragesCollection" />
                 <livewire:company-reviews/>
                 <livewire:rate-company/>
                 </tbody>

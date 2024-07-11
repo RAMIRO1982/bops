@@ -4,16 +4,14 @@ namespace App\Livewire\Forms;
 
 use App\Models\Chat;
 use App\Models\ChatMessage;
+use App\Models\Company;
 use App\Models\Coverage;
 use App\Models\SupplierRequest;
-use App\Models\User;
 use Livewire\Attributes\Validate;
 use Livewire\Form;
 
 class ContactCompanyForm extends Form
 {
-    public $company;
-
     #[Validate('required')]
     public $required_product = '';
 
@@ -21,13 +19,14 @@ class ContactCompanyForm extends Form
     public $coverages = [];
 
     #[Validate('required|email')]
-    public $purchase_email;
+    public $purchase_email = '';
 
-    public $request_type;
+    public $company;
+    public $request_type = '';
 
-    public function setCompany($company): void
+    public function setCompany($id): void
     {
-        $this->company = $company;
+        $this->company = Company::find($id);;
     }
 
     public function save(): void
@@ -51,6 +50,7 @@ class ContactCompanyForm extends Form
     public function getChatMessage(): string
     {
         $message = auth()->user()->name;
+
         if(isset(auth()->user()->position)) {
             $message .= ' | ' . auth()->user()->position->name;
         }
