@@ -66,7 +66,7 @@
                             x-on:click="loading = true; $dispatch('show-reviews', { companyId: {{ $supplier->id }} })">
                             <livewire:company-rating :company="$supplier" :rating="$supplier->getRating()"
                                                      :reviews="$supplier->reviews()->count()" :static="false"
-                                                     :showUserRating="true" wire:key="{{ $supplier->id }}"/>
+                                                     :showUserRating="true" wire:key="{{ $supplier->id }}" lazy/>
                         </td>
                     </tr>
                 @empty
@@ -117,8 +117,8 @@
                     </tr>
                 @endforelse
                 <livewire:contact-company :coverages="$coveragesCollection" lazy />
-                <livewire:company-reviews/>
-                <livewire:rate-company/>
+                <livewire:company-reviews lazy/>
+                <livewire:rate-company lazy />
                 </tbody>
             </table>
             <div class="bg-blue-50 px-6 py-5">

@@ -33,7 +33,11 @@ class CompanyRating extends Component
         if($this->company->id == $companyId) {
             $this->dispatch('refreshCompanyReview')->self();
         }
+    }
 
+    public function placeholder(): string
+    {
+        return view('livewire.placeholders.skeleton_company_rating');
     }
 
     public function render()
