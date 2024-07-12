@@ -1,4 +1,4 @@
-<div class="mb-4" x-data="{ loading: false }">
+<div class="mb-4">
     <div class="flex">
         <div class="relative overflow-x-auto shadow-xl rounded-lg">
             <table class="w-full text-xs md:text-sm text-center text-gray-500 table-fixed">
@@ -128,6 +128,5 @@
         <div wire:loading>
             <x-loading-page/>
         </div>
-        <x-loading-page x-show="loading" x-on:hide-loading.window="loading= false"/>
     </div>
 </div>
