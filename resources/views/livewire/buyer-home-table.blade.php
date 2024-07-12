@@ -1,4 +1,4 @@
-<div class="mb-4">
+<div class="mb-4" x-data="{ loading: false }">
     <div class="flex">
         <div class="relative overflow-x-auto shadow-xl rounded-lg">
             <table class="w-full text-xs md:text-sm text-center text-gray-500 table-fixed">
@@ -29,7 +29,7 @@
                                 </a>
                                 @if(auth()->check() && auth()->user()->company_id !== $supplier->id)
                                     <x-button class="bg-yellow-400 hover:!bg-yellow-500 !text-gray-800 !px-2 !py-1 mt-1.5 contact-company-button"
-                                              @click="$dispatch('show-contact-company', {id: {{ $supplier->id }} })">
+                                              @click="loading = true; $dispatch('show-contact-company', {id: {{ $supplier->id }} })">
                                         {{ __('Contact') }}
                                     </x-button>
                                 @endif
@@ -128,5 +128,6 @@
         <div wire:loading>
             <x-loading-page/>
         </div>
+        <x-loading-page x-show="loading" x-on:hide-loading.window="loading= false"/>
     </div>
 </div>

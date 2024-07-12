@@ -36,6 +36,7 @@ class ContactCompany extends Component
         $this->form->reset();
         $this->form->setCompany($id);
         $this->showModal = true;
+        $this->dispatch('hide-loading');
     }
 
     public function render()

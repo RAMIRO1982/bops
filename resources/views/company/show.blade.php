@@ -1,5 +1,6 @@
 <x-app-layout>
     <div
+        x-data="{ loading: false }"
         class="relative xs:flex sm:flex xs:overflow-x-scroll md:flex md:overflow-x-auto md:justify-start sm:justify-center min-h-screen bg-dots-darker bg-center selection:text-white">
         <div class="max-w-7xl mx-auto p-6 pt-0 lg:p-8 lg:pt-4">
             <div class="relative px-4 sm:px-8 lg:px-12">
@@ -430,7 +431,7 @@
                             </ul>
                             @if(auth()->check() && auth()->user()->need->type == 'buyer'
                                 && $company->id != auth()->user()->company_id)
-                                <x-button class="mt-4" @click="$dispatch('show-contact-company', {id: {{ $company->id }}})">
+                                <x-button class="mt-4" @click="loading = true; $dispatch('show-contact-company', {id: {{ $company->id }}})">
                                     {{ __('Contact') }}
                                 </x-button>
                                 <livewire:contact-company :$coverages/>
@@ -460,5 +461,6 @@
                 </div>
             </div>
         </div>
+        <x-loading-page x-show="loading" x-on:hide-loading.window="loading= false"/>
     </div>
 </x-app-layout>
