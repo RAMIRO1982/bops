@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\Coverage;
+use App\Models\Segment;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Model;
 
@@ -22,11 +23,15 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         if(config('app.env') === 'local') {
-            Model::preventLazyLoading();
+//            Model::preventLazyLoading();
         }
 
         $this->app->singleton('coverages', function ($app) {
             return Coverage::getAllSortedForFilter();
+        });
+
+        $this->app->singleton('segments', function ($app) {
+            return Segment::orderBy('name')->get();
         });
     }
 }

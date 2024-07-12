@@ -4,7 +4,6 @@ namespace App\Livewire;
 
 use App\Livewire\Forms\SupplierRequestForm;
 use App\Models\Activity;
-use App\Models\Segment;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -12,7 +11,7 @@ class SupplierRequest extends Component
 {
     public $showModal = false;
     public $arrayCoverages;
-    public $segments = [];
+    public $segments;
     public $activities = [];
     public $successMessage;
     public SupplierRequestForm $form;
@@ -29,8 +28,6 @@ class SupplierRequest extends Component
             });
 
         $this->form->setCompany(auth()->user()->company);
-
-        $this->segments = Segment::orderBy('name')->get();
 
         $this->activities = Activity::orderBy('description')
             ->get()

@@ -68,5 +68,6 @@ class Kernel extends HttpKernel
         'buyer' => \App\Http\Middleware\BuyerMiddleware::class,
         'seller' => \App\Http\Middleware\SellerMiddleware::class,
         'share.coverages' => \App\Http\Middleware\ShareCoverages::class,
+        'share.segments' => \App\Http\Middleware\ShareSegments::class,
     ];
 }

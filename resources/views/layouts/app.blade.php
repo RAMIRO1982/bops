@@ -53,7 +53,7 @@
 
 <div class="min-h-fit">
 {{--    @livewire('navigation-menu')--}}
-    <livewire:custom-navigation-menu :$coverages/>
+    <livewire:custom-navigation-menu :$coverages :$segments />
 
     <!-- Page Content -->
     <main>

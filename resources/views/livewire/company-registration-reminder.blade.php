@@ -1,12 +1,12 @@
 <div>
     @if($activeForm === 1)
-        @livewire('company-registration1', ['reminder' => $showReminder])
+        <livewire:company-registration1 :reminder="$showReminder" :purchasingSegments="$segments"/>
     @endif
     @if($activeForm === 2)
         @livewire('company-registration2', ['reminder' => $showReminder])
     @endif
     @if($activeForm === 3)
-        @livewire('company-registration3', ['reminder' => $showReminder, 'coverages' => $coverages])
+        <livewire:company-registration3 :reminder="$showReminder" :$coverages/>
     @endif
     @if($activeForm === 4)
         @livewire('company-registration4', ['reminder' => $showReminder])

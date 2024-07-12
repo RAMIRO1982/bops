@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Livewire\Forms\SupplierSuggestionForm;
 use App\Models\Company;
+use App\Models\SupplierRequest;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -19,33 +20,25 @@ class SupplierHomeSuggestion extends Component
 
     public SupplierSuggestionForm $form;
 
-    public function mount(): void
-    {
-        $this->form->setSupplierRequest($this->supplierRequest);
-    }
-
     public function save(): void
     {
         $this->form->save();
 
         if(empty($this->supplierRequest->purchase_email)) {
-            $this->hideModal();
+            $this->showModal = false;
             $this->dispatch('notify', content: __('Your application was sent successfully.'), type: 'success');
         } else {
             $this->sentApplication = true;
         }
     }
 
-    #[On('show-supplier-request-modal')]
-    public function openModal(): void
+    #[On('show-supplier-home-suggestion-modal')]
+    public function openModal($id): void
     {
+        $this->supplierRequest = SupplierRequest::with('coverages.coverageable')->find($id);
+        $this->form->setSupplierRequest($this->supplierRequest);
         $this->showModal = true;
-    }
-
-    #[On('hide-supplier-suggestion-modal')]
-    public function hideModal(): void
-    {
-        $this->showModal = false;
+        $this->dispatch('hide-loading');
     }
 
     public function openConfirmCompany($id): void
@@ -89,8 +82,6 @@ class SupplierHomeSuggestion extends Component
     }
     public function render()
     {
-        $this->supplierRequest->load('coverages.coverageable');
-
         return view('livewire.supplier-home-suggestion');
     }
 }

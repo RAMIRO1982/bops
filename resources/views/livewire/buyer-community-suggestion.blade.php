@@ -122,5 +122,4 @@
             </x-button>
         </x-slot>
     </x-dialog-modal>
-    <x-loading-page x-data="{ showLoading: false }" x-show="showLoading"/>
 </div>

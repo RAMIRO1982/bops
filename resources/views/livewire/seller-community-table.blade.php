@@ -1,9 +1,11 @@
 <div>
     <div class="space-y-4">
         @forelse($supplierRequests as $supplierRequest)
-            <x-supplier-request-post :supplierRequest="$supplierRequest">
+            <x-supplier-request-post :$supplierRequest>
                 <x-slot name="footer">
-                    <livewire:seller-community-suggestion :$supplierRequest :key="$supplierRequest->id"/>
+                    <button class="border border-gray-200 text-gray-500 p-2 rounded-md shadow-md cursor-pointer w-fit md:w-72 text-xs md:md:text-base text-left"
+                            x-on:click="loading = true; $dispatch('show-supplier-suggestion-modal', { id: {{ $supplierRequest->id }} })">
+                        {{ __('Apply as a supplier') }}...</button>
                     <x-share-buttons :message="__('Hey! check out this sales opportunity on BOPS')"
                         :shortUrl="$supplierRequest->sellerCommunityShortUrl->default_short_url"/>
                 </x-slot>
@@ -13,8 +15,11 @@
                 <p class="text-blue-900 font-bold uppercase">{{ __('No results found.') }}</p>
             </div>
         @endforelse
+
+        <livewire:seller-community-suggestion />
+
         @if($supplierRequests->hasMorePages())
-            <div x-data="" x-intersect="$wire.loadMore()"></div>
+            <div x-data x-intersect="$wire.loadMore()"></div>
         @endif
     </div>
     <div wire:loading>

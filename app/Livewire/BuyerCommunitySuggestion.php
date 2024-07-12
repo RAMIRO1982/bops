@@ -19,7 +19,7 @@ class BuyerCommunitySuggestion extends Component
     public function save(): void
     {
         $this->form->save();
-        $this->hideModal();
+        $this->showModal = false;
         $this->dispatch('notify', content: __('Your suggestion has been sent successfully.'), type: 'success');
     }
 
@@ -29,12 +29,7 @@ class BuyerCommunitySuggestion extends Component
         $this->form->clean();
         $this->form->supplierRequestId = $id;
         $this->showModal = true;
-    }
-
-    #[On('hide-supplier-suggestion-modal')]
-    public function hideModal(): void
-    {
-        $this->showModal = false;
+        $this->dispatch('hide-loading');
     }
 
     public function openConfirmCompany($id): void

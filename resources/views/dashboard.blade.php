@@ -1,5 +1,5 @@
 <x-app-layout>
-    @livewire('company-registration-reminder')
+    <livewire:company-registration-reminder :$segments :$coverages/>
     <div
         class="relative xs:flex sm:flex xs:overflow-x-scroll md:flex md:overflow-x-auto md:justify-start sm:justify-center min-h-fit bg-dots-darker bg-center selection:text-white">
         <div class="max-w-7xl mx-auto px-6 md:px-8 pt-2">
@@ -8,10 +8,10 @@
             @endif
             <livewire:home-searches/>
             @if(auth()->user()->isBuyer())
-                <livewire:buyer-home-filters :$coverages lazy />
+                <livewire:buyer-home-filters :$coverages :$segments lazy />
                 <livewire:buyer-home-table :coveragesCollection="$coverages" />
             @elseif(auth()->user()->isSupplier())
-                <livewire:supplier-home-filters :$coverages lazy />
+                <livewire:supplier-home-filters :$coverages :$segments lazy />
                 <livewire:supplier-home-table/>
             @endif
         </div>

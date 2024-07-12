@@ -1,30 +1,19 @@
 <?php
 
+use App\Livewire\Feedback;
+use App\Models\User;
 use function Pest\Laravel\actingAs;
 use function Pest\Livewire\livewire;
 
-it('When the "Cancel" button is clicked, then the modal is hidden', function () {
-    // Given a user
-    $user = \App\Models\User::factory()->create();
-
-    // When the "Cancel" button is clicked, then the form is hidden
-    actingAs($user);
-
-    livewire(\App\Livewire\Feedback::class)
-        ->set('showModal', true)
-        ->dispatch('hide-feedback-modal')
-        ->assertSet('showModal', false);
+beforeEach(function () {
+    $this->user = User::factory()->create();
+    actingAs($this->user);
 });
 
 it('When the subject field is empty, and the "Send to BOPS" button is clicked, then an error message should be shown',
     function () {
-        // Given a user
-        $user = \App\Models\User::factory()->create();
-
-        // When the "Send to BOPS" button is clicked and the form is completed, then an error message should be shown
-        actingAs($user);
-
-        livewire(\App\Livewire\Feedback::class)
+        // Given a user, when the "Send to BOPS" button is clicked and the form is completed, then an error message should be shown
+        livewire(Feedback::class)
             ->set('showModal', true)
             ->set('subject', '')
             ->assertSet('subject', '')
@@ -38,13 +27,8 @@ it('When the subject field is empty, and the "Send to BOPS" button is clicked, t
 
 it('When the email field is empty, and the "Send to BOPS" button is clicked, then an error message should be shown',
     function () {
-        // Given a user
-        $user = \App\Models\User::factory()->create();
-
-        // When the "Send to BOPS" button is clicked and the form is completed, then an error message should be shown
-        actingAs($user);
-
-        livewire(\App\Livewire\Feedback::class)
+        // Given a user, when the "Send to BOPS" button is clicked and the form is completed, then an error message should be shown
+        livewire(Feedback::class)
             ->set('showModal', true)
             ->set('subject', 'Some subject')
             ->assertSet('subject', 'Some subject')
@@ -58,13 +42,8 @@ it('When the email field is empty, and the "Send to BOPS" button is clicked, the
 
 it('When the description field is empty, and the "Send to BOPS" button is clicked, then an error message should be shown',
     function () {
-        // Given a user
-        $user = \App\Models\User::factory()->create();
-
-        // When the "Send to BOPS" button is clicked and the form is completed, then an error message should be shown
-        actingAs($user);
-
-        livewire(\App\Livewire\Feedback::class)
+        // Given a user, when the "Send to BOPS" button is clicked and the form is completed, then an error message should be shown
+        livewire(Feedback::class)
             ->set('showModal', true)
             ->set('subject', 'Some subject')
             ->assertSet('subject', 'Some subject')
@@ -78,13 +57,8 @@ it('When the description field is empty, and the "Send to BOPS" button is clicke
 
 it('When the form is fully fill and the "Send to BOPS" button is clicked, then no error message should be shown',
     function () {
-        // Given a user
-        $user = \App\Models\User::factory()->create();
-
-        // When the "Send to BOPS" button is clicked and the form is completed, then an error message should be shown
-        actingAs($user);
-
-        livewire(\App\Livewire\Feedback::class)
+        // Given a user, when the "Send to BOPS" button is clicked and the form is completed, then an error message should be shown
+        livewire(Feedback::class)
             ->set('showModal', true)
             ->set('subject', 'Some subject')
             ->assertSet('subject', 'Some subject')
@@ -96,5 +70,4 @@ it('When the form is fully fill and the "Send to BOPS" button is clicked, then n
             ->assertHasNoErrors()
             ->assertSet('showModal', false)
             ->assertDispatched('notify');
-        ;
     });

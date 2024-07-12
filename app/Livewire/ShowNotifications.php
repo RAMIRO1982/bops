@@ -18,11 +18,7 @@ class ShowNotifications extends Component
     public function openModal(): void
     {
         $this->showModal = true;
-    }
-
-    public function closeModal(): void
-    {
-        $this->showModal = false;
+        $this->dispatch('hide-loading');
     }
 
     public function delete($id): void

@@ -4,7 +4,7 @@
             <x-supplier-request-post :$supplierRequest>
                 <x-slot name="footer">
                     <button class="border border-gray-200 text-gray-500 p-2 rounded-md shadow-md cursor-pointer w-fit md:w-72 text-xs md:md:text-base text-left"
-                            x-on:click="$dispatch('open-supplier-suggestion-modal', {id: {{ $supplierRequest->id }}})">
+                            x-on:click="loading = true; $dispatch('open-supplier-suggestion-modal', {id: {{ $supplierRequest->id }}})">
                         {{ __('Enter recommendation...') }}</button>
                     <x-share-buttons :message="__('Hey! check out this sales opportunity on BOPS')"
                         :shortUrl="$supplierRequest->buyerCommunityShortUrl->default_short_url"/>
@@ -15,6 +15,7 @@
                 <p class="text-blue-900 font-bold uppercase">{{ __('No results found.') }}</p>
             </div>
         @endforelse
+
         <livewire:buyer-community-suggestion/>
 
         @if($supplierRequests->hasMorePages())

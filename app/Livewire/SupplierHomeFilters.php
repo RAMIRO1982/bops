@@ -14,7 +14,7 @@ class SupplierHomeFilters extends Component
 {
     public $industries = [];
     public $coverages;
-    public $segments = [];
+    public $segments;
     public $selectedIndustries = [];
     public $locations = [];
     public $activities = [];
@@ -22,7 +22,6 @@ class SupplierHomeFilters extends Component
     public function mount(): void
     {
         $this->industries = Industry::orderBy('name')->get();
-        $this->segments = Segment::orderBy('name')->get();
         $this->activities = Activity::orderBy('order')->get();
         $this->locations = City::with('country')
             ->orderBy('priority', 'DESC')

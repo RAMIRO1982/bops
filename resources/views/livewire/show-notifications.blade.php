@@ -89,7 +89,7 @@
             {{ $notifications->links() }}
         </x-slot>
         <x-slot name="footer">
-            <x-secondary-button wire:click="closeModal" wire:loading.attr="disabled">
+            <x-secondary-button x-on:click="show = false">
                 {{ __('Close') }}
             </x-secondary-button>
         </x-slot>

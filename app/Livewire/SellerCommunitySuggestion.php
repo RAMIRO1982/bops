@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Livewire\Forms\SupplierSuggestionForm;
 use App\Models\Company;
+use App\Models\SupplierRequest;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -18,32 +19,24 @@ class SellerCommunitySuggestion extends Component
     public $foundCompanies = [];
     public SupplierSuggestionForm $form;
 
-    public function mount(): void
-    {
-        $this->form->setSupplierRequest($this->supplierRequest);
-    }
-
     public function save(): void
     {
         $this->form->save();
         if(empty($this->supplierRequest->purchase_email)) {
-            $this->hideModal();
+            $this->showModal = false;
             $this->dispatch('notify', content: __('Your application was sent successfully.'), type: 'success');
         } else {
             $this->sentApplication = true;
         }
     }
 
-    public function openModal(): void
+    #[On('show-supplier-suggestion-modal')]
+    public function openModal($id): void
     {
+        $this->supplierRequest = SupplierRequest::find($id);
+        $this->form->setSupplierRequest($this->supplierRequest);
         $this->showModal = true;
-    }
-
-    #[On('hide-supplier-suggestion-modal')]
-    public function hideModal(): void
-    {
-        $this->showModal = false;
-        $this->form->clean();
+        $this->dispatch('hide-loading');
     }
 
     public function openConfirmCompany($id): void

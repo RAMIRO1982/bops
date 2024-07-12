@@ -27,7 +27,6 @@ class CompanyRegistration1 extends Component
         $this->showModal = true;
         $this->company = auth()->user()->company;
         $this->form1->setCompany($this->company);
-        $this->purchasingSegments = Segment::orderBy('name')->get();
         $this->positions = Position::orderBy('name')->get();
         $this->departments = Department::orderBy('name')->get();
         $this->reminder = $reminder;
@@ -53,7 +52,7 @@ class CompanyRegistration1 extends Component
     public function save(): void
     {
         $this->form1->saveForm();
-        auth()->user()->update(['completed_registration_form' => true]);
+        CompanyRegistrationForm::where('company_id', $this->company->id)->where('form', 1)->update(['completed' => true]);
         $this->dispatch('next-registration-form')->component(CompanyRegistrationReminder::class);
     }
 

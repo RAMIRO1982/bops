@@ -2,20 +2,12 @@
 
 namespace App\Livewire;
 
-use App\Models\Coverage;
-use App\Models\Segment;
 use Livewire\Component;
 
 class CommunityFilters extends Component
 {
-    public $segments = [];
-    public $coverages = [];
-
-    public function mount($coverages = []): void
-    {
-        $this->segments = Segment::orderBy('name')->get();
-        $this->coverages = $coverages;
-    }
+    public $segments;
+    public $coverages;
 
     public function placeholder()
     {

@@ -5,6 +5,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\SupplierRequestController;
 use App\Http\Controllers\BuyerCommunityController;
+use App\Http\Controllers\ChatController;
 use App\Http\Controllers\SellerOpportunityController;
 use Laravel\Jetstream\Http\Controllers\Livewire\UserProfileController;
 
@@ -32,38 +33,33 @@ Route::get('/client_solutions', function () {
 })->name('client_solutions');
 
 Route::middleware([
-    'auth:sanctum', config('jetstream.auth_session'), 'verified'
+    'auth:sanctum', config('jetstream.auth_session'), 'verified', 'share.coverages', 'share.segments'
 ])->group(function () {
 
     Route::get('dashboard', DashboardController::class)
-        ->name('dashboard')
-        ->middleware('share.coverages');
+        ->name('dashboard');
 
     Route::get('/user/profile', [UserProfileController::class, 'show'])
-        ->name('profile.show')
-        ->middleware('share.coverages');
+        ->name('profile.show');
 
     Route::get('companies/{company:slug}', CompanyController::class)
-        ->name('company.show')
-        ->middleware('share.coverages');
+        ->name('company.show');
 
     Route::get('supplier-requests', SupplierRequestController::class)
         ->name('supplier-requests.index')
-        ->middleware('buyer', 'share.coverages');
+        ->middleware('buyer');
 
     Route::get('buyer-community', BuyerCommunityController::class)
         ->name('buyer-communities.index')
-        ->middleware('buyer', 'share.coverages');
+        ->middleware('buyer');
 
     Route::get('seller-opportunities', SellerOpportunityController::class)
         ->name('seller-opportunities.index')
         ->middleware('seller');
 
-    Route::get('chat',  [\App\Http\Controllers\ChatController::class, 'index'])
-        ->name('chat.index')
-        ->middleware('share.coverages');
+    Route::get('chat',  [ChatController::class, 'index'])
+        ->name('chat.index');
 
-    Route::get('chat/open/{user}', [\App\Http\Controllers\ChatController::class, 'open'])
-        ->name('chat.open')
-        ->middleware('share.coverages');
+    Route::get('chat/open/{user}', [ChatController::class, 'open'])
+        ->name('chat.open');
 });

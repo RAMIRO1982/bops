@@ -19,7 +19,7 @@ class BuyerHomeFilters extends Component
 {
     public $industries = [];
     public $coverages;
-    public $segments = [];
+    public $segments;
     public $selectedIndustries = [];
     public $locations = [];
     public $foundations = [];
@@ -32,7 +32,6 @@ class BuyerHomeFilters extends Component
     public function mount(): void
     {
         $this->industries = Industry::orderBy('name')->get();
-        $this->segments = Segment::orderBy('name')->get();
         $this->locations = City::orderBy('priority', 'DESC')->orderBy('name')->get();
         $this->foundations = Foundation::orderBy('order')->get();
         $this->employees = Employee::orderBy('order')->get();

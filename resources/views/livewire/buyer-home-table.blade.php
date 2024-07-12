@@ -77,7 +77,7 @@
                                 @auth
                                     <x-button type="button"
                                               class="bg-sky-500 hover:bg-sky-600 text-white mt-2 !tracking-normal !capitalize !text-sm"
-                                              x-data="{}" x-on:click="$dispatch('show-supplier-request-modal')">
+                                              x-data x-on:click="$dispatch('show-supplier-request-modal')">
                                         {{ __('Try to Request a supplier') }}
                                     </x-button>
                                 @else

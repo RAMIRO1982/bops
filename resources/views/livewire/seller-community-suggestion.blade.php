@@ -1,7 +1,5 @@
 <div>
-    <button class="border border-gray-200 text-gray-500 p-2 rounded-md shadow-md cursor-pointer w-fit md:w-72 text-xs md:md:text-base text-left" wire:click="openModal">
-        {{ __('Apply as a supplier') }}...</button>
-    <x-dialog-modal :id="$supplierRequest->id" wire:model.live="showModal">
+    <x-dialog-modal wire:model.live="showModal">
         <x-slot name="title">
             @if($sentApplication === false)
                 {{ __('Supplier Suggestion') }}
@@ -100,7 +98,7 @@
 
         <x-slot name="footer">
             @if($sentApplication === false)
-                <x-secondary-button wire:click="$dispatch('hide-supplier-suggestion-modal')" wire:loading.attr="disabled">
+                <x-secondary-button x-on:click="show = false">
                     {{ __('Cancel') }}
                 </x-secondary-button>
 
@@ -120,7 +118,7 @@
                     </div>
                 </x-button>
             @else
-                <x-button wire:click="$dispatch('hide-supplier-suggestion-modal')" wire:loading.attr="disabled">
+                <x-button x-on:click="show = false">
                     {{ __('Close') }}
                 </x-button>
             @endif

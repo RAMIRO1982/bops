@@ -78,7 +78,7 @@
                         <x-request-supplier-svg/>
                         <span class="ml-2">{{ __('Request a supplier') }}</span>
                     </x-button>
-                    <livewire:supplier-request :$coverages lazy />
+                    <livewire:supplier-request :$coverages :$segments lazy />
                 @endif
 
                 @if(auth()->guest())
@@ -107,8 +107,9 @@
 
                 <div class="flex sm:items-center">
                     @auth
-                        <button class="mt-5 md:mt-0 inline-block relative h-10 w-9" x-on:click="$dispatch('show-notifications')"
-                                x-data x-tooltip="{{ __('Active notifications') }}">
+                        <button class="mt-5 md:mt-0 inline-block relative h-10 w-9"
+                                x-on:click="loading = true; $dispatch('show-notifications')"
+                                x-tooltip="{{ __('Active notifications') }}">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-7 text-blue-900" fill="none"
                                  viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"

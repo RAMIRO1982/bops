@@ -89,13 +89,16 @@ it('when the "remind-me-later" event is triggered, the component should be hidde
                 'registration_reminder' => Carbon::now()->subHours(25),
             ]);
 
+        $coverages = \App\Models\Coverage::factory(3)->create();
+        $segments = \App\Models\Segment::factory(3)->create();
+
         // When visiting the dashboard page
         actingAs($user)
             ->get(route('dashboard'))
             ->assertSee(__('Make your searches more efficient!'));
 
         // Then the modal should be hidden for the next 24 hours
-        livewire(CompanyRegistrationReminder::class)
+        livewire(CompanyRegistrationReminder::class, ['coverages' => $coverages, 'segments' => $segments])
             ->dispatch('remind-me-later')
             ->assertDontSee(__('Make your searches more efficient!'));
     });

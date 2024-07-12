@@ -11,6 +11,8 @@ class CompanyRegistrationReminder extends Component
     public $showReminder = false;
     public $activeForm = false;
     public $company;
+    public $coverages;
+    public $segments;
 
     public function mount(): void
     {

@@ -12,7 +12,7 @@ use function Pest\Livewire\livewire;
 beforeEach(function () {
     $this->activities = Activity::factory(3)->create();
     $this->coverages = Coverage::factory(3)->create();
-    $this->segment = Segment::factory()->create();
+    $this->segments = Segment::factory(3)->create();
     $this->user = User::factory()->create();
     actingAs($this->user);
 });
@@ -20,7 +20,7 @@ beforeEach(function () {
 it('When the required_product field is empty, and the "Send request" button is clicked, then an error message should be shown',
     function () {
         // Given a user, coverages, and activities, when the "Send request" button is clicked and the form is completed, then an error message should be shown
-        livewire(SupplierRequest::class, ['coverages' => $this->coverages])
+        livewire(SupplierRequest::class, ['coverages' => $this->coverages, 'segments' => $this->segments])
             ->set('showModal', true)
             ->set('form.required_product', '')
             ->assertSet('form.required_product', '')
@@ -28,8 +28,8 @@ it('When the required_product field is empty, and the "Send request" button is c
             ->assertSet('form.coverages', [$this->coverages[0]->id])
             ->set('form.purchase_email', 'purchase@email.com')
             ->assertSet('form.purchase_email', 'purchase@email.com')
-            ->set('form.segments', [$this->segment->id])
-            ->assertSet('form.segments', [$this->segment->id])
+            ->set('form.segments', [$this->segments[0]->id])
+            ->assertSet('form.segments', [$this->segments[0]->id])
             ->set('form.activities', [$this->activities[0]->id])
             ->assertSet('form.activities', [$this->activities[0]->id])
             ->set('form.request_type', 'regular_purchase')
@@ -43,7 +43,7 @@ it('When the required_product field is empty, and the "Send request" button is c
 it('When the coverage field is empty, and the "Send request" button is clicked, then an error message should be shown',
     function () {
         // Given a user, coverages, and activities, when the "Send request" button is clicked and the form is completed, then an error message should be shown
-        livewire(SupplierRequest::class, ['coverages' => $this->coverages])
+        livewire(SupplierRequest::class, ['coverages' => $this->coverages, 'segments' => $this->segments])
             ->set('showModal', true)
             ->set('form.required_product', 'Some product')
             ->assertSet('form.required_product', 'Some product')
@@ -51,8 +51,8 @@ it('When the coverage field is empty, and the "Send request" button is clicked, 
             ->assertSet('form.coverages', [])
             ->set('form.purchase_email', 'purchase@email.com')
             ->assertSet('form.purchase_email', 'purchase@email.com')
-            ->set('form.segments', [$this->segment->id])
-            ->assertSet('form.segments', [$this->segment->id])
+            ->set('form.segments', [$this->segments[0]->id])
+            ->assertSet('form.segments', [$this->segments[0]->id])
             ->set('form.activities', [$this->activities[0]->id])
             ->assertSet('form.activities', [$this->activities[0]->id])
             ->set('form.request_type', 'regular_purchase')
@@ -66,7 +66,7 @@ it('When the coverage field is empty, and the "Send request" button is clicked, 
 it('When the segments field is empty, and the "Send request" button is clicked, then an error message should be shown',
     function () {
         // Given a user, coverages, and activities, when the "Send request" button is clicked and the form is completed, then an error message should be shown
-        livewire(SupplierRequest::class, ['coverages' => $this->coverages])
+        livewire(SupplierRequest::class, ['coverages' => $this->coverages, 'segments' => $this->segments])
             ->set('showModal', true)
             ->set('form.required_product', 'Some product')
             ->assertSet('form.required_product', 'Some product')
@@ -89,7 +89,7 @@ it('When the segments field is empty, and the "Send request" button is clicked, 
 it('When the description field is empty, and the "Send request" button is clicked, then an error message should be shown',
     function () {
         // Given a user, coverages, and activities, when the "Send request" button is clicked and the form is completed, then an error message should be shown
-        livewire(SupplierRequest::class, ['coverages' => $this->coverages])
+        livewire(SupplierRequest::class, ['coverages' => $this->coverages, 'segments' => $this->segments])
             ->set('showModal', true)
             ->set('form.required_product', 'Some product')
             ->assertSet('form.required_product', 'Some product')
@@ -97,8 +97,8 @@ it('When the description field is empty, and the "Send request" button is clicke
             ->assertSet('form.coverages', [$this->coverages[0]->id])
             ->set('form.purchase_email', 'purchase@email.com')
             ->assertSet('form.purchase_email', 'purchase@email.com')
-            ->set('form.segments', [$this->segment->id])
-            ->assertSet('form.segments', [$this->segment->id])
+            ->set('form.segments', [$this->segments[0]->id])
+            ->assertSet('form.segments', [$this->segments[0]->id])
             ->set('form.activities', [$this->activities[0]->id])
             ->assertSet('form.activities', [$this->activities[0]->id])
             ->set('form.request_type', 'regular_purchase')
@@ -112,7 +112,7 @@ it('When the description field is empty, and the "Send request" button is clicke
 it('When the form is fully fill and the "Send request" button is clicked, then no error message should be shown',
     function () {
         // Given a user, coverages, and activities, when the "Send request" button is clicked and the form is completed, then an error message should be shown
-        livewire(SupplierRequest::class, ['coverages' => $this->coverages])
+        livewire(SupplierRequest::class, ['coverages' => $this->coverages, 'segments' => $this->segments])
             ->set('showModal', true)
             ->set('form.required_product', 'Some product')
             ->assertSet('form.required_product', 'Some product')
@@ -120,8 +120,8 @@ it('When the form is fully fill and the "Send request" button is clicked, then n
             ->assertSet('form.coverages', [$this->coverages[0]->id])
             ->set('form.purchase_email', 'purchase@email.com')
             ->assertSet('form.purchase_email', 'purchase@email.com')
-            ->set('form.segments', [$this->segment->id])
-            ->assertSet('form.segments', [$this->segment->id])
+            ->set('form.segments', [$this->segments[0]->id])
+            ->assertSet('form.segments', [$this->segments[0]->id])
             ->set('form.activities', [$this->activities[0]->id])
             ->assertSet('form.activities', [$this->activities[0]->id])
             ->set('form.request_type', 'regular_purchase')
