@@ -4,7 +4,7 @@ namespace App\Livewire;
 
 use Livewire\Component;
 
-class MessageNotification extends Component
+class ChatCounter extends Component
 {
     public $unreadMessages = 0;
 
@@ -19,6 +19,6 @@ class MessageNotification extends Component
             $this->unreadMessages = \Auth::user()->unreadMessages()->count();
         }
 
-        return view('livewire.message_notification');
+        return view('livewire.chat-counter');
     }
 }

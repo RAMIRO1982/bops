@@ -52,7 +52,8 @@
 <x-banner/>
 
 <div class="min-h-fit">
-    @livewire('navigation-menu')
+{{--    @livewire('navigation-menu')--}}
+    <livewire:custom-navigation-menu :$coverages/>
 
     <!-- Page Content -->
     <main>

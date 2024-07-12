@@ -2,12 +2,14 @@
 
 namespace App\Livewire;
 
+use Livewire\Attributes\On;
 use Livewire\Component;
 
-class Bell extends Component
+class BellCounter extends Component
 {
     public $unreadNotifications = 0;
 
+    #[On('show-notifications')]
     public function showNotifications(): void
     {
         $this->dispatch('show-notifications')->to(ShowNotifications::class);
@@ -23,6 +25,6 @@ class Bell extends Component
             $this->unreadNotifications = \Auth::user()->notifications()->whereNull('read_at')->count();
         }
 
-        return view('livewire.bell');
+        return view('livewire.bell-counter');
     }
 }
