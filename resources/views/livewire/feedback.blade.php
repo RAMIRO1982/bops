@@ -1,5 +1,5 @@
 <div>
-    <x-dialog-modal id="supplier-request" wire:model.live="showModal">
+    <x-dialog-modal wire:model.live="showModal">
         <x-slot name="title">
             <div class="flex items-center justify-between">
                 <p>{{ __('How can we help?') }}</p>
@@ -52,7 +52,7 @@
         </x-slot>
 
         <x-slot name="footer">
-            <x-secondary-button wire:click="$dispatch('hide-feedback-modal')" wire:loading.attr="disabled">
+            <x-secondary-button x-on:click="show = false">
                 {{ __('Cancel') }}
             </x-secondary-button>
 

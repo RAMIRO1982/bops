@@ -76,9 +76,7 @@ class SupplierRequestForm extends Form
             $supplierRequest->segments()->attach($segmentId);
         }
 
-        $this->required_product = '';
-        $this->request_type = '';
-        $this->description = '';
+        $this->reset('required_product', 'request_type', 'description');
     }
 
     public function addCoverage($id): void

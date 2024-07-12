@@ -29,9 +29,7 @@ class Feedback extends Component
             'description' => $this->description,
         ]);
 
-        $this->email = '';
-        $this->subject = '';
-        $this->description = '';
+        $this->reset('email', 'subject', 'description');
         $this->showModal = false;
         $this->dispatch('notify', content: __('Your feedback has been sent successfully.'), type: 'success');
     }
@@ -40,12 +38,7 @@ class Feedback extends Component
     public function showModal(): void
     {
         $this->showModal = true;
-    }
-
-    #[On('hide-feedback-modal')]
-    public function hideModal(): void
-    {
-        $this->showModal = false;
+        $this->dispatch('hide-loading');
     }
 
     public function render()

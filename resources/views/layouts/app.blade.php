@@ -65,7 +65,9 @@
 <!-- Feedback -->
 <div class="flex md:hidden lg:flex fixed bottom-0.5 right-0.5 md:right-5 max-w-xs flex-col sm:justify-start cursor-pointer group" >
     <div class="border border-gray-500 group-hover:border-blue-900 rounded-full p-3 transition-colors duration-300">
-        <svg @click="$dispatch('show-feedback-modal')" class="w-9 h-9 md:w-14 md:h-14 fill-gray-500 group-hover:fill-blue-900 transition-colors duration-300" viewBox="0 0 611.999 611.999" xml:space="preserve">
+        <svg @click="loading = true; $dispatch('show-feedback-modal')"
+             class="w-9 h-9 md:w-14 md:h-14 fill-gray-500 group-hover:fill-blue-900 transition-colors duration-300"
+             viewBox="0 0 611.999 611.999" xml:space="preserve">
             <g>
                 <g>
                     <path
@@ -77,7 +79,7 @@
         </svg>
     </div>
 </div>
-<livewire:feedback>
+<livewire:feedback lazy>
 <x-loading-page x-cloak x-show="loading" x-on:hide-loading.window="loading= false"/>
 
 @stack('modals')
