@@ -73,11 +73,12 @@
                         <x-slot:message>{{ __('To request a supplier on the platform you must be registered') }}</x-slot:message>
                     </x-not-logged-in-modal>
                 @elseif(auth()->user()->need->type === 'buyer')
-                    <x-button class="hidden md:flex md:flex-row !px-3 !py-2.5" @click="$dispatch('show-supplier-request-modal')">
+                    <x-button class="hidden md:flex md:flex-row !px-3 !py-2.5"
+                              @click="loading = true; $dispatch('show-supplier-request-modal')">
                         <x-request-supplier-svg/>
                         <span class="ml-2">{{ __('Request a supplier') }}</span>
                     </x-button>
-                    <livewire:supplier-request :$coverages />
+                    <livewire:supplier-request :$coverages lazy />
                 @endif
 
                 @if(auth()->guest())
@@ -115,9 +116,9 @@
                             </svg>
                             <livewire:bell-counter lazy />
                         </button>
-                    @endauth
 
-                    @auth <livewire:show-notifications lazy /> @endauth
+                        <livewire:show-notifications lazy />
+                    @endauth
 
                     @auth
                         <!-- Settings Dropdown -->

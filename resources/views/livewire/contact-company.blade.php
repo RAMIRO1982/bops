@@ -55,7 +55,7 @@
         </x-slot>
 
         <x-slot name="footer">
-            <x-secondary-button x-on:click="show = false" wire:loading.attr="disabled">
+            <x-secondary-button x-on:click="show = false">
                 {{ __('Cancel') }}
             </x-secondary-button>
 

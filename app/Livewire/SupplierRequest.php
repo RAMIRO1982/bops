@@ -11,14 +11,23 @@ use Livewire\Component;
 class SupplierRequest extends Component
 {
     public $showModal = false;
-    public $coverages;
+    public $arrayCoverages;
     public $segments = [];
     public $activities = [];
     public $successMessage;
     public SupplierRequestForm $form;
 
-    public function mount(): void
+    public function mount($coverages): void
     {
+        $this->arrayCoverages = $coverages
+            ->filter(fn ($coverage) => isset($coverage->coverageable))
+            ->map(function ($coverage) {
+                return [
+                    'id' => $coverage->id,
+                    'name' => $coverage->getCustomName(),
+                ];
+            });
+
         $this->form->setCompany(auth()->user()->company);
 
         $this->segments = Segment::orderBy('name')->get();
@@ -80,6 +89,7 @@ class SupplierRequest extends Component
     public function showModal(): void
     {
         $this->showModal = true;
+        $this->dispatch('hide-loading');
     }
 
     public function render()
