@@ -25,16 +25,6 @@
                 </div>
                 <div class="w-full md:w-1/2 mt-6 md:mt-0">
                     <x-label for="coverages" value="{{ __('Coverage') }}" required="true" help="{{ __('You must enter the cities where required') }}"/>
-                    @php
-                        $arrayCoverages = $coverages
-                            ->filter(fn ($coverage) => isset($coverage->coverageable))
-                            ->map(function ($coverage) {
-                                return [
-                                    'id' => $coverage->id,
-                                    'name' => $coverage->getCustomName(),
-                                ];
-                            });
-                    @endphp
                     <x-livewire-combobox-multiple :options="$arrayCoverages" :selected="$form->coverages" name="coverages"/>
                     <div>
                         @error('form.coverages') <span class="text-red-500">{{ $message }}</span> @enderror

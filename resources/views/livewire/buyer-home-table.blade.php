@@ -116,7 +116,7 @@
                         </td>
                     </tr>
                 @endforelse
-                <livewire:contact-company :coverages="$coveragesCollection" />
+                <livewire:contact-company :coverages="$coveragesCollection" lazy />
                 <livewire:company-reviews/>
                 <livewire:rate-company/>
                 </tbody>

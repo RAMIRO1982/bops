@@ -434,7 +434,7 @@
                                 <x-button class="mt-4" @click="loading = true; $dispatch('show-contact-company', {id: {{ $company->id }}})">
                                     {{ __('Contact') }}
                                 </x-button>
-                                <livewire:contact-company :$coverages/>
+                                <livewire:contact-company :$coverages lazy />
                             @endif
                             @if(count($similarCompanies) > 0)
                                 <div class="mt-10 flex border border-gray-400 rounded p-2 grid grid-cols-1">

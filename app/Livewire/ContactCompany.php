@@ -10,7 +10,19 @@ class ContactCompany extends Component
 {
     public $showModal = false;
     public ContactCompanyForm $form;
-    public $coverages;
+    public $arrayCoverages;
+
+    public function mount($coverages): void
+    {
+        $this->arrayCoverages = $coverages
+            ->filter(fn ($coverage) => isset($coverage->coverageable))
+            ->map(function ($coverage) {
+                return [
+                    'id' => $coverage->id,
+                    'name' => $coverage->getCustomName(),
+                ];
+            });
+    }
 
     #[On('add-coverages')]
     public function addCoverages($id): void
