@@ -25,11 +25,11 @@
                                                   @refresh-rating.window="location.reload()"
                                                   class="bg-yellow-400 hover:!bg-yellow-500 !text-gray-800 ml-4 !py-0 !px-2 h-8"
                                         >{{ __('Enter a rating!') }}</x-button>
-                                        <livewire:rate-company/>
+                                        <livewire:rate-company lazy />
                                     @endauth
                                 </div>
 
-                                <livewire:company-reviews/>
+                                <livewire:company-reviews lazy />
                             </div>
                         </div>
                         <div class="lg:order-first lg:row-span-2">
