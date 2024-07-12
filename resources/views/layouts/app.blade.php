@@ -48,7 +48,7 @@
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css"/>
     @livewireStyles
 </head>
-<body class="font-sans antialiased" x-data="{ search: '', otherFilters: false }">
+<body class="font-sans antialiased" x-data="{ search: '', otherFilters: false, loading: false }">
 <x-banner/>
 
 <div class="min-h-fit">
@@ -78,8 +78,10 @@
     </div>
 </div>
 <livewire:feedback>
+<x-loading-page x-cloak x-show="loading" x-on:hide-loading.window="loading= false"/>
 
 @stack('modals')
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"
         integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg=="
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
