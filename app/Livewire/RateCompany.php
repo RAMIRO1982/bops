@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use App\Livewire\Forms\RateCompanyForm;
+use App\Models\Company;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -15,14 +16,8 @@ class RateCompany extends Component
     #[On('rate-company')]
     public function rateCompany($companyId): void
     {
-        $this->form->company = \App\Models\Company::find($companyId);
+        $this->form->company = Company::find($companyId);
         $this->showModal = true;
-    }
-
-    public function closeModal(): void
-    {
-        $this->form->reset();
-        $this->showModal = false;
     }
 
     public function save(): void

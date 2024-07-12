@@ -11,8 +11,6 @@
                           stroke="#938d13" stroke-width="2"/>
                     <rect x="0" y="0" width="36" height="36" fill-opacity="0"/>
                 </svg>
-
-
             </div>
         </x-slot>
 
@@ -158,7 +156,7 @@
         </x-slot>
 
         <x-slot name="footer">
-            <x-secondary-button wire:click="closeModal" wire:loading.attr="disabled">
+            <x-secondary-button x-on:click="show = false">
                 {{ __('Close') }}
             </x-secondary-button>
 

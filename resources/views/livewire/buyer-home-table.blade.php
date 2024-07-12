@@ -63,7 +63,7 @@
                             </ul>
                         </td>
                         <td class="px-3 py-3" x-data
-                            x-on:click="$dispatch('show-reviews', { companyId: {{ $supplier->id }} })">
+                            x-on:click="loading = true; $dispatch('show-reviews', { companyId: {{ $supplier->id }} })">
                             <livewire:company-rating :company="$supplier" :rating="$supplier->getRating()"
                                                      :reviews="$supplier->reviews()->count()" :static="false"
                                                      :showUserRating="true" wire:key="{{ $supplier->id }}"/>
@@ -98,7 +98,7 @@
                             <div>
                                 @auth
                                     <x-button type="button" class="bg-yellow-400 hover:!bg-yellow-500 !text-gray-800 mt-2 !text-sm !tracking-normal"
-                                              x-data x-on:click="$dispatch('show-supplier-request-modal')">
+                                              x-data x-on:click="loading = true; $dispatch('show-supplier-request-modal')">
                                         {{ __('Try to Request a supplier') }}
                                     </x-button>
                                 @else

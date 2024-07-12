@@ -6,7 +6,6 @@ use App\Models\Company;
 use App\Models\Review;
 use Livewire\Attributes\On;
 use Livewire\Component;
-use Livewire\WithoutUrlPagination;
 use Livewire\WithPagination;
 
 class CompanyReviews extends Component
@@ -23,6 +22,7 @@ class CompanyReviews extends Component
         $this->companyId = $companyId;
         $this->showModal = true;
         $this->perPage = 4;
+        $this->dispatch('hide-loading');
     }
 
     #[On('close-company-reviews-modal')]
