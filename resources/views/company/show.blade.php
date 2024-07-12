@@ -17,7 +17,7 @@
                                 <div @class(["flex flex-row -ml-2", "mt-16" => !$company->logo]) >
                                     <span x-data
                                           x-on:click="loading = true; $dispatch('show-reviews', { companyId: {{ $company->id }} })">
-                                        <livewire:company-rating :$company :showUserRating="true" :static="false" />
+                                        <livewire:company-rating :$company :showUserRating="true" :static="false" lazy />
                                     </span>
 
                                     @if(auth()->check() && auth()->user()->need->type == 'buyer' && !auth()->user()->leftReview($company->id))
