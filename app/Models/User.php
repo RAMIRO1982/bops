@@ -127,7 +127,7 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
     public function canAccessPanel(Panel $panel): bool
     {
 //        return str_ends_with($this->email, '@yourdomain.com') && $this->hasVerifiedEmail();
-        return in_array($this->email, ['ramirorimoldi@gmail.com', 'andresf.rojasl@gmail.com']);
+        return in_array($this->email, ['ramirorimoldi@gmail.com', 'andresf.rojasl@gmail.com', 'dolmusm@gmail.com']);
 //        return in_array($this->email, User::where('admin', true)->get()->pluck('email')->toArray());
     }
 
