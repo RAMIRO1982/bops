@@ -1,5 +1,5 @@
 <div>
-    <div class="chat-list overflow-y-scroll" wire:poll.visible>
+    <div class="chat-list overflow-y-scroll border-b-2 border-gray-300" wire:poll.visible>
         @foreach ($chats as $chat)
             @php $lastMessage = $chat->messages->last() @endphp
             <div class="flex justify-start hover:bg-blue-50 cursor-pointer w-full"
@@ -19,7 +19,9 @@
                                 </p>
                             </h3>
                             @if($lastMessage)
-                                <p class="text-xs font-sans text-blue-900 font-light mr-2">{{ $lastMessage->created_at->diffForHumans() }}</p>
+                                <p @class(['text-xs font-sans text-blue-900 font-light mr-2', '!font-extrabold !text-green-500' => ($lastMessage->user_id != auth()->id() && $chat->messages->where('read_at', null)->count() > 0)])>
+                                    {{ $lastMessage->created_at->diffForHumans() }}
+                                </p>
                             @endif
                         </div>
 
