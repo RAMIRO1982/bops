@@ -1,6 +1,7 @@
 <div>
     <div class="chat-list overflow-y-scroll" wire:poll.visible>
         @foreach ($chats as $chat)
+            @php $lastMessage = $chat->messages->last() @endphp
             <div class="flex justify-start hover:bg-blue-50 cursor-pointer w-full"
                  wire:click="selectChat({{ $chat->id }})">
                 <img src="{{ $chat->getRecipient()->profile_photo_url }}" alt=""
@@ -17,25 +18,34 @@
                                     <span>{{ __('from') }} {{ $chat->getRecipient()->company->name }}</span>
                                 </p>
                             </h3>
-                            @if($chat->messages->last())
-                                <p class="text-xs font-sans text-blue-900 font-light mr-2">{{ $chat->messages->last()->created_at->diffForHumans() }}</p>
+                            @if($lastMessage)
+                                <p class="text-xs font-sans text-blue-900 font-light mr-2">{{ $lastMessage->created_at->diffForHumans() }}</p>
                             @endif
                         </div>
-                        @if($chat->messages->last())
-                            <div class="flex flex-row justify-start w-full text-md text-gray-500 font-sans font-normal">
-                                <div class="w-6 mt-1">
-                                    @if(isset($chat->messages->last()->read_at))
-                                        <svg viewBox="0 0 18 18" class="w-5 h-5">
-                                            <path fill="#7BCCEE"
-                                                  d="m17.394 5.035-.57-.444a.434.434 0 0 0-.609.076l-6.39 8.198a.38.38 0 0 1-.577.039l-.427-.388a.381.381 0 0 0-.578.038l-.451.576a.497.497 0 0 0 .043.645l1.575 1.51a.38.38 0 0 0 .577-.039l7.483-9.602a.436.436 0 0 0-.076-.609zm-4.892 0-.57-.444a.434.434 0 0 0-.609.076l-6.39 8.198a.38.38 0 0 1-.577.039l-2.614-2.556a.435.435 0 0 0-.614.007l-.505.516a.435.435 0 0 0 .007.614l3.887 3.8a.38.38 0 0 0 .577-.039l7.483-9.602a.435.435 0 0 0-.075-.609z"></path>
-                                        </svg>
-                                    @else
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none">
-                                            <path d="M4 12.6111L8.92308 17.5L20 6.5" class="stroke-2" stroke="#8696A0" stroke-linecap="round" stroke-linejoin="round"/>
-                                        </svg>
+
+                        @if($lastMessage)
+                            <div class="flex flex-row justify-start w-full text-md text-gray-500 font-sans font-normal items-center mt-1">
+                                <div class="w-6">
+                                    @if($lastMessage->user_id == auth()->id())
+                                        @if(isset($lastMessage->read_at))
+                                            <svg viewBox="0 0 18 18" class="w-5 h-5">
+                                                <path fill="#7BCCEE"
+                                                      d="m17.394 5.035-.57-.444a.434.434 0 0 0-.609.076l-6.39 8.198a.38.38 0 0 1-.577.039l-.427-.388a.381.381 0 0 0-.578.038l-.451.576a.497.497 0 0 0 .043.645l1.575 1.51a.38.38 0 0 0 .577-.039l7.483-9.602a.436.436 0 0 0-.076-.609zm-4.892 0-.57-.444a.434.434 0 0 0-.609.076l-6.39 8.198a.38.38 0 0 1-.577.039l-2.614-2.556a.435.435 0 0 0-.614.007l-.505.516a.435.435 0 0 0 .007.614l3.887 3.8a.38.38 0 0 0 .577-.039l7.483-9.602a.435.435 0 0 0-.075-.609z"></path>
+                                            </svg>
+                                        @else
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+                                                <path d="M4 12.6111L8.92308 17.5L20 6.5" class="stroke-2" stroke="#8696A0" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        @endif
+                                    @elseif($chat->messages->where('read_at', null)->count() > 0)
+                                        <div class="h-4 w-4 rounded-full ring-2 ring-green-500 bg-green-500">
+                                            <div class="text-center w-4 text-white text-xs font-bold">{{ $chat->messages->where('read_at', null)->count() }}</div>
+                                        </div>
                                     @endif
                                 </div>
-                                <div class="w-full mr-3 text-blue-900">{{ $chat->messages->last()->message }}</div>
+                                <div @class(['mr-3 text-blue-900 text-xs', 'font-extrabold' => ($lastMessage->user_id != auth()->id() && $chat->messages->where('read_at', null)->count() > 0)])>
+                                    {{ Str::limit($lastMessage->message, 180, '...') }}
+                                </div>
                             </div>
                         @endif
                     </div>
