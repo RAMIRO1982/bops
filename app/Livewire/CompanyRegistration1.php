@@ -52,7 +52,7 @@ class CompanyRegistration1 extends Component
     public function save(): void
     {
         $this->form1->saveForm();
-        CompanyRegistrationForm::where('company_id', $this->company->id)->where('form', 1)->update(['completed' => true]);
+        auth()->user()->update(['completed_registration_form' => true]);
         $this->dispatch('next-registration-form')->component(CompanyRegistrationReminder::class);
     }
 
