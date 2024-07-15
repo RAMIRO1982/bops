@@ -2,7 +2,6 @@
 
 namespace App\Observers;
 
-use App\Models\Company;
 use App\Models\RequestSuggestion;
 use Illuminate\Support\Facades\Notification;
 
