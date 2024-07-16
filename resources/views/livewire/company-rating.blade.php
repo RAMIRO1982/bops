@@ -4,7 +4,7 @@
             @if($companyRating > 0)
                 <div
                     @class([
-                        'font-bold text-blue-900',
+                        'font-bold text-[#336699]',
                         'text-xs mr-1.5 mt-1' => $widget === 'small',
                         'text-7xl text-center' => $widget === 'big',
                     ])>{{ number_format($companyRating, 1, '.') }}</div>
@@ -27,7 +27,7 @@
             </div>
         </div>
         @if(isset($this->company) && $type == 'general' && $review)
-            <div class="text-xs font-bold mt-1 text-right text-blue-900">{{ $this->company->reviews()->count() }} {{ __('reviews') }}</div>
+            <div class="text-xs font-bold mt-1 text-right text-[#336699]">{{ $this->company->reviews()->count() }} {{ __('reviews') }}</div>
         @endif
     </div>
 </div>
