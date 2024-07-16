@@ -7,6 +7,7 @@ use Livewire\Component;
 class CustomNavigationMenu extends Component
 {
     public $coverages;
+    public $segments;
     public $currentPage = '';
 
     public function mount(): void

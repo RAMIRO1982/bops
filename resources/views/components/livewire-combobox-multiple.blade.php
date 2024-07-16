@@ -8,9 +8,11 @@
         @endforeach
         ],
         options: [
-        @foreach($options as $option)
-            { value: {{ $option['id'] }}, label: '{{ htmlspecialchars($option['name']) }}' },
-        @endforeach
+        @if(isset($options))
+            @foreach($options as $option)
+                { value: {{ $option['id'] }}, label: '{{ htmlspecialchars($option['name']) }}' },
+            @endforeach
+        @endif
         ],
         tags: {{ isset($tags) && $tags ? 'true' : 'false' }},
 
