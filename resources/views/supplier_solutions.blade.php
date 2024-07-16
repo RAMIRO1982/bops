@@ -3,7 +3,7 @@
         <div class="max-w-screen-xl mx-auto px-5">
             <x-home-header/>
         </div>
-        <div class="max-w-screen-xl mx-auto px-5 text-blue-900">
+        <div class="max-w-screen-xl mx-auto px-5 text-[#336699]">
             <main class="pt-16 pb-8 md:pt-12 md:pb-24">
                 <div class="flex flex-col justify-center items-center gap-y-4">
                     <h1 class="text-3xl lg:text-4xl xl:text-5xl font-bold lg:tracking-tight xl:tracking-tighter text-center">
@@ -20,14 +20,14 @@
                         }">
                         <div class="flex flex-col items-center">
                             <ol class="list-decimal text-lg space-y-3 pl-5 sm:pl-0">
-                                <li class="hover:text-blue-800 hover:underline font-medium cursor-pointer"
+                                <li class="hover:text-cyan-600 hover:underline font-medium cursor-pointer"
                                     @click="toggleVideo('suppliersList')">{{ __('Explore the BOPS community supplier base') }}</li>
-                                <li class="hover:text-blue-800 hover:underline font-medium cursor-pointer"
+                                <li class="hover:text-cyan-600 hover:underline font-medium cursor-pointer"
                                     @click="toggleVideo('findSupplier')">{{ __('Post supplier searches and receive suggestions for qualified suppliers') }}</li>
-                                <li class="hover:text-blue-800 hover:underline font-medium cursor-pointer"
+                                <li class="hover:text-cyan-600 hover:underline font-medium cursor-pointer"
                                     @click="toggleVideo('showSupplier')">
                                     {{ __('Access detailed profiles and supplier reviews') }}</li>
-                                <li class="hover:text-blue-800 hover:underline font-medium cursor-pointer"
+                                <li class="hover:text-cyan-600 hover:underline font-medium cursor-pointer"
                                     @click="toggleVideo('showChat')">
                                     {{ __('Connect with suppliers and buyers via internal messaging') }}</li>
                             </ol>

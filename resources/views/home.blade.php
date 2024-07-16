@@ -6,11 +6,11 @@
         <div class="max-w-screen-xl mx-auto px-5">
             <main class="pt-16 pb-8 md:pt-12 md:pb-24">
                 <div class="flex flex-col justify-center items-center gap-y-4">
-                    <h1 class="text-4xl lg:text-5xl xl:text-6xl font-bold lg:tracking-tight xl:tracking-tighter text-center text-blue-900">
+                    <h1 class="text-4xl lg:text-5xl xl:text-6xl font-bold lg:tracking-tight xl:tracking-tighter text-center text-[#336699]">
                         {{ __('The platform designed to simplify the way businesses do business') }}
                     </h1>
                     <div class="flex flex-col justify-center items-center">
-                        <p class="text-lg mt-4 text-blue-900 max-w-xl">
+                        <p class="text-lg mt-4 text-[#336699] max-w-xl">
                             {{ __('What would you like to do with BOPS?') }}
                         </p>
                         <div class="mt-6 flex flex-col sm:flex-row gap-3">
@@ -19,7 +19,7 @@
                                     $nextTick(() => {
                                         setTimeout(() => { $refs.findSuppliers.scrollIntoView({ behavior: 'smooth' }) }, 100)
                                     })"
-                                    class="rounded text-center transition focus-visible:ring-2 ring-offset-2 ring-gray-200 px-5 py-2.5 bg-blue-900 text-white hover:bg-blue-800  border-2 border-transparent flex gap-1 items-center justify-center">
+                                    class="rounded text-center transition focus-visible:ring-2 ring-offset-2 ring-gray-200 px-5 py-2.5 bg-[#336699] text-white hover:bg-cyan-600  border-2 border-transparent flex gap-1 items-center justify-center">
                                 <svg fill="#ffffff" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
                                      stroke="#ffffff"
                                      class="text-white w-6 h-6">
@@ -37,8 +37,8 @@
                                         $nextTick(() => {
                                             setTimeout(() => { $refs.getClients.scrollIntoView({ behavior: 'smooth' }) }, 100)
                                         })"
-                                    class="rounded text-center transition focus-visible:ring-2 ring-offset-2 ring-gray-200 px-5 py-2.5 bg-white border-2 border-blue-900 hover:bg-blue-100 text-blue-900  flex gap-1 items-center justify-center">
-                                <svg fill="#1E3A8A" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg"
+                                    class="rounded text-center transition focus-visible:ring-2 ring-offset-2 ring-gray-200 px-5 py-2.5 bg-white border-2 border-[#336699] hover:bg-blue-100 text-[#336699]  flex gap-1 items-center justify-center">
+                                <svg fill="#336699" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg"
                                      xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="924 578 200 200"
                                      enable-background="new 924 578 200 200" xml:space="preserve"
                                      class="text-black w-6 h-6">
@@ -73,7 +73,7 @@
                     </div>
                 </div>
             </main>
-            <div x-cloak x-ref="findSuppliers" x-show="findSuppliers == true" x-transition class="mb-10 px-5 py-4 bg-gray-50 text-blue-900 rounded">
+            <div x-cloak x-ref="findSuppliers" x-show="findSuppliers == true" x-transition class="mb-10 px-5 py-4 bg-gray-50 text-[#336699] rounded">
                 <div class="mt-16 md:mt-0">
                     <h2 class="text-4xl lg:text-5xl font-bold lg:tracking-tight">{{ __('Find suppliers') }}</h2>
                     <p class="text-lg mt-4">
@@ -82,7 +82,7 @@
                 </div>
                 <div class="grid sm:grid-cols-2 md:grid-cols-2 mt-12 gap-10">
                     <div class="flex gap-4 items-start">
-                        <div class="mt-1 bg-yellow-400 rounded-full  p-2 w-8 h-8 shrink-0">
+                        <div class="mt-1 bg-[#f8d525] rounded-full  p-2 w-8 h-8 shrink-0">
                             <svg width="1em" height="1em" viewBox="0 0 24 24" class="text-gray-800"
                                  data-icon="bx:bxs-data">
                                 <symbol id="ai:bx:bxs-data">
@@ -102,7 +102,7 @@
                         </div>
                     </div>
                     <div class="flex gap-4 items-start">
-                        <div class="mt-1 bg-yellow-400 rounded-full  p-2 w-8 h-8 shrink-0">
+                        <div class="mt-1 bg-[#f8d525] rounded-full  p-2 w-8 h-8 shrink-0">
                             <svg fill="#1F2937" viewBox="0 0 32 32" id="icon" xmlns="http://www.w3.org/2000/svg"
                                  stroke="#1F2937">
                                 <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
@@ -123,7 +123,7 @@
                         </div>
                     </div>
                     <div class="flex gap-4 items-start">
-                        <div class="mt-1 bg-yellow-400 rounded-full pt-1 pl-1 w-8 h-8 shrink-0">
+                        <div class="mt-1 bg-[#f8d525] rounded-full pt-1 pl-1 w-8 h-8 shrink-0">
                             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#1F2937"
                                  class="w-6 h-6"
                             >
@@ -142,7 +142,7 @@
                         </div>
                     </div>
                     <div class="flex gap-4 items-start">
-                        <div class="mt-1 bg-yellow-400 rounded-full  p-2 w-8 h-8 shrink-0">
+                        <div class="mt-1 bg-[#f8d525] rounded-full  p-2 w-8 h-8 shrink-0">
                             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#1F2937">
                                 <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
                                 <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
@@ -162,19 +162,19 @@
                     </div>
                 </div>
                 <div class="flex justify-center mt-12">
-                    <x-button class="!text-xl bg-yellow-400 hover:bg-yellow-500 active:!bg-yellow-500 !text-gray-800" x-on:click="location.href='{{ route('supplier_solutions') }}'">{{ __('Start now') }}</x-button>
+                    <x-button class="!text-xl bg-[#f8d525] hover:bg-yellow-500 active:!bg-yellow-500 !text-gray-800" x-on:click="location.href='{{ route('supplier_solutions') }}'">{{ __('Start now') }}</x-button>
                 </div>
             </div>
-            <div x-cloak x-ref="getClients" x-show="getClients == true" x-transition class="mb-10 px-5 py-4 bg-gray-50 text-blue-900 rounded">
+            <div x-cloak x-ref="getClients" x-show="getClients == true" x-transition class="mb-10 px-5 py-4 bg-gray-50 text-[#336699] rounded">
                 <div class="mt-16 md:mt-0">
                     <h2 class="text-4xl lg:text-5xl font-bold lg:tracking-tight">{{ __('Get clients') }}</h2>
-                    <p class="text-lg mt-4 text-blue-900">
+                    <p class="text-lg mt-4 text-[#336699]">
                         {{ __('Attract the best customers for your brand with the help of BOPS') }}
                     </p>
                 </div>
                 <div class="grid sm:grid-cols-2 md:grid-cols-2 mt-12 gap-10">
                     <div class="flex gap-4 items-start">
-                        <div class="mt-1 bg-yellow-400 rounded-full w-8 h-8 shrink-0">
+                        <div class="mt-1 bg-[#f8d525] rounded-full w-8 h-8 shrink-0">
                             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-8 h-8">
                                 <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
                                 <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
@@ -194,7 +194,7 @@
                         </div>
                     </div>
                     <div class="flex gap-4 items-start">
-                        <div class="mt-1 bg-yellow-400 rounded-full pt-1 pl-1 w-8 h-8 shrink-0">
+                        <div class="mt-1 bg-[#f8d525] rounded-full pt-1 pl-1 w-8 h-8 shrink-0">
                             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#1F2937"
                                  class="w-6 h-6"
                             >
@@ -213,7 +213,7 @@
                         </div>
                     </div>
                     <div class="flex gap-4 items-start">
-                        <div class="mt-1 bg-yellow-400 rounded-full pt-1 pl-1 w-8 h-8 shrink-0">
+                        <div class="mt-1 bg-[#f8d525] rounded-full pt-1 pl-1 w-8 h-8 shrink-0">
                             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6">
                                 <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
                                 <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
@@ -234,7 +234,7 @@
                         </div>
                     </div>
                     <div class="flex gap-4 items-start">
-                        <div class="mt-1 bg-yellow-400 rounded-full  p-2 w-8 h-8 shrink-0">
+                        <div class="mt-1 bg-[#f8d525] rounded-full  p-2 w-8 h-8 shrink-0">
                             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#1F2937">
                                 <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
                                 <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
@@ -254,7 +254,7 @@
                     </div>
                 </div>
                 <div class="flex justify-center mt-12">
-                    <x-button class="!text-xl bg-yellow-400 hover:bg-yellow-500 active:!bg-yellow-500 !text-gray-800" x-on:click="location.href='{{ route('client_solutions') }}'">{{ __('Start now') }}</x-button>
+                    <x-button class="!text-xl bg-[#f8d525] hover:bg-yellow-500 active:!bg-yellow-500 !text-gray-800" x-on:click="location.href='{{ route('client_solutions') }}'">{{ __('Start now') }}</x-button>
                 </div>
             </div>
         </div>
