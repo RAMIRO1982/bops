@@ -63,6 +63,7 @@ class AdminPanelProvider extends PanelProvider
                 NavigationGroup::make(__('Region'))->icon('heroicon-o-map-pin')->collapsed(),
                 NavigationGroup::make(__('Users & Stuff'))->icon('heroicon-c-users')->collapsed(),
             ])
-            ->sidebarCollapsibleOnDesktop();
+            ->sidebarCollapsibleOnDesktop()
+            ->revealablePasswords(true);
     }
 }
