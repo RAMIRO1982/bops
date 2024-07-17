@@ -76,8 +76,10 @@ it('buyers can ask for help if they do not found suppliers', function () {
         ->assertSee(__('One of our advisors will contact you shortly to provide you with support'));
 });
 
-test('a buyer should see "Send message to whoever recommended" button under the user who recommended', function () {
-    // Given a supplier request and a suggestion
+test('a buyer should see "Send message to whoever recommended" button under the user who recommended if the recommender is a buyer', function () {
+    // Given a supplier request and a suggestion, and the suggestion user is a buyer
+    $this->suggestion->update(['user_id' => User::factory()->buyer()->create()->id]);
+
     // When the user visits the supplier request suggestions page
     actingAs($this->supplierRequest->user);
 
@@ -151,4 +153,16 @@ test('a buyer can contact the recommender pressing the button "Send message to w
         'contacting_company_id' => $this->buyer->company_id,
         'contacted_company_id' =>  $this->suggestion->user->company_id
     ]);
+});
+
+test('if a seller made a supplier suggestion, the user should not see the "Send message to whoever recommended" button', function () {
+    // Given a supplier request and a suggestion, and the suggestion user is a seller
+    $this->suggestion->update(['user_id' => User::factory()->seller()->create()->id]);
+    actingAs($this->supplierRequest->user);
+
+    // When the user visits the supplier request suggestions page
+    livewire(SupplierRequestSuggestions::class)
+        ->call('openModal', $this->supplierRequest->id)
+        ->assertDontSee(__('Send message to whoever recommended'));
+
 });
