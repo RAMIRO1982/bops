@@ -369,5 +369,8 @@
     "Thanks for your support.": "Gracias por tu apoyo.",
     "If you want to update your information or your company's, you can do so by clicking your username at the top right corner and selecting \"Profile\".": "Si deseas actualizar tu información o la de tu empresa, puedes hacerlo haciendo clic en tu nombre de usuario en la esquina superior derecha y seleccionando \"Perfil\".",
     "Go to profile": "Ir al perfil",
-    "Unverified certifications": "Certificaciones no verificadas"
+    "Unverified certifications": "Certificaciones no verificadas",
+    "I agree to the :terms_of_service and :privacy_policy": "Estoy de acuerdo con los :terms_of_service y :privacy_policy",
+    "Terms of Service": "Términos del Servicio",
+    "Privacy Policy": "Política de Privacidad"
 }
