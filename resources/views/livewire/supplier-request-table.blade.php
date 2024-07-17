@@ -34,7 +34,15 @@
                     </td>
                     <td class="px-6 py-4 ml-6 overflow-auto">{{ $supplierRequest->required_product }}</td>
                     <td>
-                        <livewire:supplier-request-suggestions :$supplierRequest wire:key="{{ $supplierRequest->id }}"/>
+                        <x-button type="button" x-data
+                                  x-on:click="$dispatch('show-supplier-suggestions-modal', {id: {{ $supplierRequest->id }} })"
+                                  class="bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800 !px-2 !py-1">
+                            <span
+                                class="inline-flex items-center justify-center w-5 h-5 text-xs font-bold text-gray-800 bg-white rounded-full mr-1">
+                                {{ $supplierRequest->suggestions_count > 99 ? '99' : $supplierRequest->suggestions_count }}
+                            </span>
+                            <div class="font-bold text-sm tracking-wider normal-case">{{ __('Messages') }}</div>
+                        </x-button>
                     </td>
                 </tr>
             @empty
@@ -42,6 +50,7 @@
                     <td colspan="6" class="px-6 py-4 text-center font-bold uppercase">{{ __('No results found.') }}</td>
                 </tr>
             @endforelse
+            <livewire:supplier-request-suggestions />
             </tbody>
         </table>
         <div class="px-6 py-5 bg-blue-50">

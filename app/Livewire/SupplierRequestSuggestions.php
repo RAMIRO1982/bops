@@ -6,6 +6,7 @@ use App\Models\Chat;
 use App\Models\ChatMessage;
 use App\Models\RequestSuggestion;
 use App\Models\SupplierRequest;
+use Livewire\Attributes\On;
 use Livewire\Component;
 use Livewire\WithoutUrlPagination;
 use Livewire\WithPagination;
@@ -14,31 +15,29 @@ class SupplierRequestSuggestions extends Component
 {
     use WithPagination, WithoutUrlPagination;
 
-    public $supplierRequest;
+    public $supplierRequest = null;
     public $showModal = false;
-    public $suggestionCount = 0;
 
-    public function mount($supplierRequest): void
+    public function render()
     {
-        $this->suggestionCount = $supplierRequest->suggestions_count;
-
         if(!is_null(request('request_suggestion_id'))) {
             $this->showModal = true;
         }
-    }
-    public function render()
-    {
-        $suggestions = [];
-        $this->supplierRequest->load('coverages.coverageable');
 
-        if($this->showModal) {
+        $suggestions = [];
+
+        if(!is_null(request('request_suggestion_id')) || isset($this->supplierRequest)) {
             $suggestions = RequestSuggestion::with(
                 ['user' => ['company', 'department', 'position', 'need'], 'company'])
-                ->where('supplier_request_id', $this->supplierRequest->id)
+                ->when($this->supplierRequest, function($query) {
+                    return $query->where('supplier_request_id', $this->supplierRequest->id);
+                })
                 ->when(request('request_suggestion_id'), function($query) {
                     return $query->orderByRaw("id = ".request('request_suggestion_id')." DESC");
                 })
                 ->simplePaginate(1, pageName: 'suggestion-page');
+
+            $this->supplierRequest = $this->supplierRequest ?? $suggestions->first()->supplierRequest;
         }
 
         return view('livewire.supplier-request-suggestions', [
@@ -46,17 +45,11 @@ class SupplierRequestSuggestions extends Component
         ]);
     }
 
-    public function openModal(): void
+    #[On('show-supplier-suggestions-modal')]
+    public function openModal($id): void
     {
+        $this->supplierRequest = SupplierRequest::with('coverages.coverageable')->find($id);
         $this->showModal = true;
-    }
-
-    public function hideModal($refresh = false): void
-    {
-        $this->showModal = false;
-        if($refresh) {
-            $this->redirect(route('supplier-requests.index'));
-        }
     }
 
     public function askForHelp(): void

@@ -1,15 +1,9 @@
 <div>
-    <x-button type="button" wire:click="openModal" class="bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800 !px-2 !py-1">
-        <span
-            class="inline-flex items-center justify-center w-5 h-5 text-xs font-bold text-gray-800 bg-white rounded-full mr-1">
-            {{ $this->suggestionCount > 99 ? '99' : $this->suggestionCount }}
-        </span>
-        <div class="font-bold text-sm tracking-wider normal-case">{{ __('Messages') }}</div>
-    </x-button>
-    <x-dialog-modal :id="$supplierRequest->id" wire:model.live="showModal" max-width="4xl">
+    <x-dialog-modal wire:model.live="showModal" max-width="4xl">
         <x-slot name="content">
             <div class="flex justify-end -mt-3">
-                <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6 mb-1 cursor-pointer" wire:click="hideModal('{{ !is_null(request('request_suggestion_id')) }}')">
+                <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6 mb-1 cursor-pointer" x-data
+                     x-on:click="show = false; {{ !is_null(request('request_suggestion_id')) ? "document.location.href = '" . route('supplier-requests.index') . "'" : '' }}">
                     <g clip-path="url(#clip0_429_11081)">
                         <circle cx="12" cy="11.9999" r="9" class="stroke-[#336699]" stroke-width="2.5" stroke-linecap="round"
                                 stroke-linejoin="round"/>
@@ -31,35 +25,37 @@
                     <div class="pr-2 text-left overflow-y-auto h-96 text-[#336699]">
                         <p class="text-base font-bold text-center mt-1">{{ auth()->user()->name }}
                             - {{ auth()->user()->company->name }}</p>
-                        <ul class="list-disc mt-3 space-y-3 pl-5">
-                            @if(!empty($supplierRequest->required_product))
-                                <li>{{ __('Product/Service') }}:<span
-                                        class="font-bold ml-1">{{ $supplierRequest->required_product }}</span></li>
-                            @endif
-                            @if($supplierRequest->coverages->count() > 0)
-                                <li>{{ __('Coverage') }}:<span
-                                        class="font-bold ml-1">{{ implode(', ', $supplierRequest->coverages->map(fn($coverage) => ['name' => $coverage->coverageable->name ])->pluck('name')->toArray()) }}</span>
-                                </li>
-                            @endif
-                            @if(!empty($supplierRequest->purchase_email))
-                                <li>{{ __('Email') }}:<span
-                                        class="font-bold ml-1">{{ $supplierRequest->purchase_email }}</span></li>
-                            @endif
-                            @if($supplierRequest->activities->count() > 0)
-                                <li>{{ __('Supplier activities') }}:<span
-                                        class="font-bold ml-1">{{ implode(', ', $supplierRequest->activities->map(fn($activity) => ['name' => $activity->description ])->pluck('name')->toArray()) }}</span>
-                                </li>
-                            @endif
-                            @if(!empty($supplierRequest->request_type) && isset(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type]))
-                                <li>{{ __('Request Type') }}:<span
-                                        class="font-bold ml-1">{{ \App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type] }}</span>
-                                </li>
-                            @endif
-                            @if(!empty($supplierRequest->description))
-                                <li>{{ __('Description') }}:<span
-                                        class="font-bold ml-1">{{ $supplierRequest->description }}</span></li>
-                            @endif
-                        </ul>
+                        @if(isset($supplierRequest))
+                            <ul class="list-disc mt-3 space-y-3 pl-5">
+                                @if(!empty($supplierRequest->required_product))
+                                    <li>{{ __('Product/Service') }}:<span
+                                            class="font-bold ml-1">{{ $supplierRequest->required_product }}</span></li>
+                                @endif
+                                @if($supplierRequest->coverages->count() > 0)
+                                    <li>{{ __('Coverage') }}:<span
+                                            class="font-bold ml-1">{{ implode(', ', $supplierRequest->coverages->map(fn($coverage) => ['name' => $coverage->coverageable->name ])->pluck('name')->toArray()) }}</span>
+                                    </li>
+                                @endif
+                                @if(!empty($supplierRequest->purchase_email))
+                                    <li>{{ __('Email') }}:<span
+                                            class="font-bold ml-1">{{ $supplierRequest->purchase_email }}</span></li>
+                                @endif
+                                @if($supplierRequest->activities->count() > 0)
+                                    <li>{{ __('Supplier activities') }}:<span
+                                            class="font-bold ml-1">{{ implode(', ', $supplierRequest->activities->map(fn($activity) => ['name' => $activity->description ])->pluck('name')->toArray()) }}</span>
+                                    </li>
+                                @endif
+                                @if(!empty($supplierRequest->request_type) && isset(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type]))
+                                    <li>{{ __('Request Type') }}:<span
+                                            class="font-bold ml-1">{{ \App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type] }}</span>
+                                    </li>
+                                @endif
+                                @if(!empty($supplierRequest->description))
+                                    <li>{{ __('Description') }}:<span
+                                            class="font-bold ml-1">{{ $supplierRequest->description }}</span></li>
+                                @endif
+                            </ul>
+                        @endif
                     </div>
                 </div>
                 <div class="text-left border-l-0 md:border-l pl-0 md:pl-2">
@@ -116,7 +112,7 @@
             </div>
         </x-slot>
         <x-slot name="footer">
-            @if($supplierRequest->sos === 0)
+            @if(isset($supplierRequest) && $supplierRequest->sos === 0)
                 <div wire:click="askForHelp"
                     class="group block max-w-xl mx-auto rounded-lg pt-2 pr-4 pb-2 pl-4 bg-white ring-1 ring-slate-900/5 shadow-lg space-y-3 hover:bg-sky-500 hover:ring-sky-500 cursor-pointer">
                     <div class="flex items-center space-x-3">
