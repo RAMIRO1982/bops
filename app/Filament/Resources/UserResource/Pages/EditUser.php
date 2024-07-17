@@ -14,6 +14,8 @@ class EditUser extends EditRecord
     {
         return [
             Actions\DeleteAction::make(),
+            $this->getSaveFormAction()
+                ->formId('form'),
         ];
     }
 }
