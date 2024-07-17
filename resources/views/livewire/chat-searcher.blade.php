@@ -1,5 +1,5 @@
 <div>
-    <form class="flex-1 px-4 py-2 group" autocomplete="off" x-data="{}">
+    <form class="flex-1 px-4 py-2 group bg-white" autocomplete="off" x-data="{}">
         <label for="default-search"
                class="mb-2 text-sm font-medium text-gray-900 sr-only">Search</label>
         <div class="relative group">

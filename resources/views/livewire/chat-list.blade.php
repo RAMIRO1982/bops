@@ -1,5 +1,5 @@
 <div>
-    <div class="chat-list overflow-y-scroll border-b-2 border-gray-300" wire:poll.visible>
+    <div class="chat-list overflow-y-scroll border-b-2 border-gray-300 bg-white" wire:poll.visible>
         @foreach ($chats as $chat)
             @php
                 $lastMessage = $chat->messages->last();
