@@ -2,7 +2,7 @@
     <div
         class="relative xs:flex sm:flex xs:overflow-x-scroll md:flex md:overflow-x-auto md:justify-start sm:justify-center min-h-screen bg-dots-darker bg-center selection:text-white">
         <div class="max-w-7xl mx-auto p-4 w-full">
-            <h1 class="text-lg text-center font-bold p-2 text-white uppercase bg-blue-900 ml-2 rounded-lg">{{ __('Buyer community') }}</h1>
+            <h1 class="text-lg text-center font-bold p-2 text-white uppercase bg-[#336699] ml-2 rounded-lg">{{ __('Buyer community') }}</h1>
             <div class="container mx-auto mt-4 px-0 md:px-4 flex w-full">
                 <!-- Filter Section -->
                 <div class="w-0 md:w-1/4">

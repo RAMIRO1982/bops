@@ -22,7 +22,7 @@
                                 @foreach($foundCompanies as $foundCompany)
                                     <li
                                         wire:click="openConfirmCompany({{ $foundCompany->id }})"
-                                        class="flex items-center cursor-pointer justify-between gap-2 w-full px-3 py-2 text-sm text-blue-900 font-bold bg-gray-50 hover:bg-blue-100 border-l border-r border-gray-200">
+                                        class="flex items-center cursor-pointer justify-between gap-2 w-full px-3 py-2 text-sm text-[#336699] font-bold bg-gray-50 hover:bg-blue-100 border-l border-r border-gray-200">
                                         {{ $foundCompany->name }}
                                     </li>
                                 @endforeach

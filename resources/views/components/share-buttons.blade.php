@@ -5,12 +5,12 @@
         <svg xmlns="http://www.w3.org/2000/svg" class="w-8" viewBox="0 0 24 24" fill="none">
             <path fill-rule="evenodd" clip-rule="evenodd"
                   d="M19.5 16.5L19.5 4.5L18.75 3.75H9L8.25 4.5L8.25 7.5L5.25 7.5L4.5 8.25V20.25L5.25 21H15L15.75 20.25V17.25H18.75L19.5 16.5ZM15.75 15.75L15.75 8.25L15 7.5L9.75 7.5V5.25L18 5.25V15.75H15.75ZM6 9L14.25 9L14.25 19.5L6 19.5L6 9Z"
-                  fill="#1E3A8A"/>
+                  fill="#336699"/>
         </svg>
     </button>
     <a
         href="whatsapp://send?text={{ $message }}: {{ $shortUrl }}" target="_blank" x-tooltip="{{ __('Share on whatsapp') }}">
-        <svg viewBox="0 0 16 16" aria-hidden="true" class="w-6 flex-none" fill="#1E3A8A" >
+        <svg viewBox="0 0 16 16" aria-hidden="true" class="w-6 flex-none" fill="#336699" >
             <path
                 d="M11.42 9.49c-.19-.09-1.1-.54-1.27-.61s-.29-.09-.42.1-.48.6-.59.73-.21.14-.4 0a5.13 5.13 0 0 1-1.49-.92 5.25 5.25 0 0 1-1-1.29c-.11-.18 0-.28.08-.38s.18-.21.28-.32a1.39 1.39 0 0 0 .18-.31.38.38 0 0 0 0-.33c0-.09-.42-1-.58-1.37s-.3-.32-.41-.32h-.4a.72.72 0 0 0-.5.23 2.1 2.1 0 0 0-.65 1.55A3.59 3.59 0 0 0 5 8.2 8.32 8.32 0 0 0 8.19 11c.44.19.78.3 1.05.39a2.53 2.53 0 0 0 1.17.07 1.93 1.93 0 0 0 1.26-.88 1.67 1.67 0 0 0 .11-.88c-.05-.07-.17-.12-.36-.21z"/>
             <path
@@ -20,7 +20,7 @@
     <a
         href="mailto:?subject={{ $message }}&body={{ $shortUrl }}" target="_blank"
         x-tooltip="{{ __('Share by email') }}">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="#1E3A8A" class="w-6 flex-none" viewBox="0 0 32 32">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="#336699" class="w-6 flex-none" viewBox="0 0 32 32">
             <title/>
             <g id="mail">
                 <path

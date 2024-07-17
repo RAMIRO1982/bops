@@ -22,7 +22,7 @@
                     </div>
 
                     <!-- INDIVIDUAL RATINGS -->
-                    <div class="text-blue-900 text-base font-bold space-y-3">
+                    <div class="text-[#336699] text-base font-bold space-y-3">
                         @if(isset($company))
                             <div class="flex justify-between items-center space-x-8">
                                 <div>{{ __('Product/service compliance with requirements') }}</div>
@@ -60,16 +60,16 @@
 
                 <!-- REVIEWS -->
                 @if(count($reviews))
-                    <div class="reviews mt-3 max-h-45vh overflow-y-hidden border-t-2 border-blue-900">
+                    <div class="reviews mt-3 max-h-45vh overflow-y-hidden border-t-2 border-[#336699]">
                         @foreach($reviews as $review)
                             <div class="border-t border-gray-200 py-4" wire:key="$review->id">
                                 <x-user-post-signature :post="$review" :email="false" :$company/>
-                                <div class="mt-2 text-xs text-blue-900">
+                                <div class="mt-2 text-xs text-[#336699]">
                                     <span
                                         class="font-bold">{{ __('Product/service purchased') }}:</span> {{ $review->product_service_description }}
                                 </div>
                                 @if(!empty($review->comments))
-                                    <div class="mt-1 text-xs text-blue-900">
+                                    <div class="mt-1 text-xs text-[#336699]">
                                         <span class="font-bold">{{ __('Comments') }}:</span> {{ $review->comments }}
                                     </div>
                                 @endif

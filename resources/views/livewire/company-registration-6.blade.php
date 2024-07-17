@@ -10,7 +10,7 @@
                             {{ __('Increase your sales opportunities!') }}
                         @endif
                     </div>
-                    <div class="text-xs text-blue-900 -mt-1">
+                    <div class="text-xs text-[#336699] -mt-1">
                         @if(auth()->user()->need->type == 'buyer')
                             {{ __('A little more information will allow us to provide more relevant data and connections.') }}
                         @else
@@ -27,7 +27,7 @@
         <x-slot name="content">
             @if(!$completed)
                 @if($reminder)
-                    <div class="text-lg font-bold text-blue-900 mb-5 flex flex-row items-center space-x-1">
+                    <div class="text-lg font-bold text-[#336699] mb-5 flex flex-row items-center space-x-1">
                         <svg fill="#1e3a8a" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5">
                             <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
                             <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
@@ -68,12 +68,12 @@
                 </div>
             @else
                 <div class="flex flex-col justify-center items-center">
-                    <div class="text-3xl font-bold text-blue-900 mb-2 text-center">
+                    <div class="text-3xl font-bold text-[#336699] mb-2 text-center">
                         {{ __('Your profile has been completed!') }}
                     </div>
-                    <div class="text-xl font-extrabold text-blue-900 mb-5 text-center">{{ __('Thanks for your support.') }}</div>
-                    <div class="text-blue-900 text-base">
-                        <p class="text-blue-900 mb-5 text-center">{{ __('If you want to update your information or your company\'s, you can do so by clicking your username at the top right corner and selecting "Profile".') }}</p>
+                    <div class="text-xl font-extrabold text-[#336699] mb-5 text-center">{{ __('Thanks for your support.') }}</div>
+                    <div class="text-[#336699] text-base">
+                        <p class="text-[#336699] mb-5 text-center">{{ __('If you want to update your information or your company\'s, you can do so by clicking your username at the top right corner and selecting "Profile".') }}</p>
                     </div>
                     <x-button class="w-fit !text-sm" x-on:click="document.location='{{ route('profile.show') }}'">{{ __('Go to profile') }}</x-button>
                 </div>

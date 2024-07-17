@@ -108,7 +108,7 @@
                     @auth
                         <button class="mt-5 md:mt-0 inline-block relative h-10 w-9" wire:poll.visible.10s x-on:click="showNotifications"
                                 x-data x-tooltip="{{ __('Active notifications') }}">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 text-blue-900" fill="none"
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 text-[#336699]" fill="none"
                                  viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                       d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
@@ -134,10 +134,10 @@
                                     @else
                                         <span class="inline-flex rounded-md">
                                             <button type="button"
-                                                    class="inline-flex items-center px-2 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-blue-900 bg-white hover:text-gray-700 focus:outline-none focus:bg-gray-50 active:bg-gray-50 transition ease-in-out duration-150">
+                                                    class="inline-flex items-center px-2 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-[#336699] bg-white hover:text-gray-700 focus:outline-none focus:bg-gray-50 active:bg-gray-50 transition ease-in-out duration-150">
                                                 {{ Auth::user()->name }}
 
-                                                <svg class="ml-2 -mr-0.5 h-4 w-4 text-blue-900" xmlns="http://www.w3.org/2000/svg"
+                                                <svg class="ml-2 -mr-0.5 h-4 w-4 text-[#336699]" xmlns="http://www.w3.org/2000/svg"
                                                      fill="none"
                                                      viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round"
@@ -178,11 +178,11 @@
                         </div>
                     @else
                         <a href="{{ route('login') }}" x-on:click="showLoading = true"
-                           class="hidden md:block ml-2 lg:ml-4 text-blue-900 hover:text-blue-800 focus:outline focus:outline-2 focus:rounded-sm focus:outline-blue-900">{{ __('Log in') }}</a>
+                           class="hidden md:block ml-2 lg:ml-4 text-[#336699] hover:text-cyan-600 focus:outline focus:outline-2 focus:rounded-sm focus:outline-[#336699]">{{ __('Log in') }}</a>
 
                         @if (Route::has('register'))
                             <a href="{{ route('register') }}" x-on:click="showLoading = true"
-                               class="hidden md:block ml-4 text-blue-900 hover:text-blue-800 focus:outline focus:outline-2 focus:rounded-sm focus:outline-blue-900">{{ __('Register') }}</a>
+                               class="hidden md:block ml-4 text-[#336699] hover:text-cyan-600 focus:outline focus:outline-2 focus:rounded-sm focus:outline-[#336699]">{{ __('Register') }}</a>
                         @endif
                     @endauth
 
@@ -238,9 +238,9 @@
                                     @endif
                                     <div>
                                         <div
-                                            class="font-medium text-base text-blue-900">{{ Auth::user()->name }}</div>
+                                            class="font-medium text-base text-[#336699]">{{ Auth::user()->name }}</div>
                                         <div
-                                            class="font-medium text-sm text-blue-900">{{ Auth::user()->email }}</div>
+                                            class="font-medium text-sm text-[#336699]">{{ Auth::user()->email }}</div>
                                     </div>
                                 </div>
                             @endauth

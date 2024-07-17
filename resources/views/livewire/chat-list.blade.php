@@ -22,7 +22,7 @@
                                 </p>
                             </h3>
                             @if($lastMessage)
-                                <p @class(['text-xs font-sans text-blue-900 font-light mr-2', '!font-extrabold !text-green-500' => $hasNewMessages])>
+                                <p @class(['text-xs font-sans text-[#336699] font-light mr-2', '!font-extrabold !text-green-500' => $hasNewMessages])>
                                     {{ $lastMessage->created_at->diffForHumans() }}
                                 </p>
                             @endif
@@ -50,8 +50,8 @@
                                         </div>
                                     </div>
                                 @endif
-                                <div @class(['mr-3 text-blue-900 text-xs', 'font-extrabold' => $hasNewMessages])>
-                                    {{ Str::limit($lastMessage->message, 180, '...') }}
+                                <div @class(['mr-3 text-[#336699] text-sm', 'font-extrabold' => $hasNewMessages])>
+                                    {{ Str::limit($lastMessage->message, 150, '...') }}
                                 </div>
                             </div>
                         @endif

@@ -5,7 +5,7 @@
                 <div class="flex justify-between items-center space-x-4">
                     <img src="{{ $chat->getRecipient()->profile_photo_url }}"
                          class="w-11 rounded-full border border-[#7F9CF5]" alt="">
-                    <p class="text-blue-900 font-sans font-medium text-base">{{ $chat->getRecipient()->name }}</p>
+                    <p class="text-[#336699] font-sans font-medium text-base">{{ $chat->getRecipient()->name }}</p>
                 </div>
             </div>
         </div>
@@ -37,7 +37,7 @@
                                 </g>
                             </g>
                         </svg>
-                        <div class="mx-2 text-blue-900 text-xs">{{ __('Add more messages') }}</div>
+                        <div class="mx-2 text-[#336699] text-xs">{{ __('Add more messages') }}</div>
                     </div>
                 @endif
 
@@ -45,7 +45,7 @@
 
                 @foreach($sortedMessages as $index => $message)
                     @if(!isset($sortedMessages[$index-1]) || !$message->created_at->isSameDay($sortedMessages[$index-1]->created_at))
-                        <div class="mx-auto bg-white px-3 py-1 rounded-lg mx-2 text-blue-900 text-sm">{{ $message->created_at->format('d/m/Y') }}</div>
+                        <div class="mx-auto bg-white px-3 py-1 rounded-lg mx-2 text-[#336699] text-sm">{{ $message->created_at->format('d/m/Y') }}</div>
                     @endif
                     @if($message->user_id !== auth()->id() && !isset($message->read_at))
                         @php $message->update(['read_at' => now()]) @endphp
@@ -53,9 +53,9 @@
                     <div @class(['w-full flex mt-2 mb-2', 'justify-end' => $message->user_id === auth()->id(),  'justify-start' => $message->user_id !== auth()->id() ])>
                         <div class="flex items-center">
                             <div @if($index === count($messages) - 1) x-ref="lastMessage" @endif @if(isset($chatMessageId) &&  $chatMessageId == $message->id) x-ref="firstMessage" @endif
-                                @class(['px-2 py-1.5 rounded-lg shadow-sm text-blue-900 rounded-lg text-sm', 'bg-[#D9FDD3]' => $message->user_id === auth()->id(), 'bg-white' => $message->user_id !== auth()->id()])>
+                                @class(['px-2 py-1.5 rounded-lg shadow-sm text-[#336699] rounded-lg text-sm', 'bg-[#D9FDD3]' => $message->user_id === auth()->id(), 'bg-white' => $message->user_id !== auth()->id()])>
                                 {{ $message->message }}
-                                <div class="text-xs text-blue-900 text-right">{{ $message->created_at->format('H:i') }}</div>
+                                <div class="text-xs text-[#336699] text-right">{{ $message->created_at->format('H:i') }}</div>
                             </div>
                         </div>
                     </div>
@@ -69,7 +69,7 @@
         </div>
     @else
         <div class="flex justify-center items-center h-full">
-            <div class="text-2xl bg-white text-blue-900 rounded-lg px-5 py-3">{{ __('Select a chat to start talking') }}...</div>
+            <div class="text-2xl bg-white text-[#336699] rounded-lg px-5 py-3">{{ __('Select a chat to start talking') }}...</div>
         </div>
     @endif
 </div>

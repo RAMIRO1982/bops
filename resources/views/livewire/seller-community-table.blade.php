@@ -12,7 +12,7 @@
             </x-supplier-request-post>
         @empty
             <div class="bg-white p-4 rounded-md shadow text-center">
-                <p class="text-blue-900 font-bold uppercase">{{ __('No results found.') }}</p>
+                <p class="text-[#336699] font-bold uppercase">{{ __('No results found.') }}</p>
             </div>
         @endforelse
 

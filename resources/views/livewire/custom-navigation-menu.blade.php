@@ -180,11 +180,11 @@
                         </div>
                     @else
                         <a href="{{ route('login') }}" x-on:click="showLoading = true"
-                           class="hidden md:block ml-2 lg:ml-4 text-[#336699] hover:text-blue-800 focus:outline focus:outline-2 focus:rounded-sm focus:outline-[#336699]">{{ __('Log in') }}</a>
+                           class="hidden md:block ml-2 lg:ml-4 text-[#336699] hover:text-cyan-600 focus:outline focus:outline-2 focus:rounded-sm focus:outline-[#336699]">{{ __('Log in') }}</a>
 
                         @if (Route::has('register'))
                             <a href="{{ route('register') }}" x-on:click="showLoading = true"
-                               class="hidden md:block ml-4 text-[#336699] hover:text-blue-800 focus:outline focus:outline-2 focus:rounded-sm focus:outline-[#336699]">{{ __('Register') }}</a>
+                               class="hidden md:block ml-4 text-[#336699] hover:text-cyan-600 focus:outline focus:outline-2 focus:rounded-sm focus:outline-[#336699]">{{ __('Register') }}</a>
                         @endif
                     @endauth
 

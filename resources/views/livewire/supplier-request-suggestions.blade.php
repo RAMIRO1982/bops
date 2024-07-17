@@ -1,5 +1,5 @@
 <div>
-    <x-button type="button" wire:click="openModal" class="bg-yellow-400 hover:!bg-yellow-500 !text-gray-800 !px-2 !py-1">
+    <x-button type="button" wire:click="openModal" class="bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800 !px-2 !py-1">
         <span
             class="inline-flex items-center justify-center w-5 h-5 text-xs font-bold text-gray-800 bg-white rounded-full mr-1">
             {{ $this->suggestionCount > 99 ? '99' : $this->suggestionCount }}
@@ -11,11 +11,11 @@
             <div class="flex justify-end -mt-3">
                 <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6 mb-1 cursor-pointer" wire:click="hideModal('{{ !is_null(request('request_suggestion_id')) }}')">
                     <g clip-path="url(#clip0_429_11081)">
-                        <circle cx="12" cy="11.9999" r="9" class="stroke-blue-900" stroke-width="2.5" stroke-linecap="round"
+                        <circle cx="12" cy="11.9999" r="9" class="stroke-[#336699]" stroke-width="2.5" stroke-linecap="round"
                                 stroke-linejoin="round"/>
-                        <path d="M14 10.0001L10 14.0001" class="stroke-blue-900" stroke-width="2.5" stroke-linecap="round"
+                        <path d="M14 10.0001L10 14.0001" class="stroke-[#336699]" stroke-width="2.5" stroke-linecap="round"
                               stroke-linejoin="round"/>
-                        <path d="M10 10.0001L14 14.0001" class="stroke-blue-900" stroke-width="2.5" stroke-linecap="round"
+                        <path d="M10 10.0001L14 14.0001" class="stroke-[#336699]" stroke-width="2.5" stroke-linecap="round"
                               stroke-linejoin="round"/>
                     </g>
                     <defs>
@@ -27,8 +27,8 @@
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
                 <div class="hidden md:block">
-                    <p class="bg-blue-900 text-white text-lg font-semibold text-center mb-3">{{ __('Request Details') }}</p>
-                    <div class="pr-2 text-left overflow-y-auto h-96 text-blue-900">
+                    <p class="bg-[#336699] text-white text-lg font-semibold text-center mb-3">{{ __('Request Details') }}</p>
+                    <div class="pr-2 text-left overflow-y-auto h-96 text-[#336699]">
                         <p class="text-base font-bold text-center mt-1">{{ auth()->user()->name }}
                             - {{ auth()->user()->company->name }}</p>
                         <ul class="list-disc mt-3 space-y-3 pl-5">
@@ -63,10 +63,10 @@
                     </div>
                 </div>
                 <div class="text-left border-l-0 md:border-l pl-0 md:pl-2">
-                    <p class="bg-blue-900 text-white text-lg font-semibold text-center mb-3">{{ __('Supplier information') }}</p>
+                    <p class="bg-[#336699] text-white text-lg font-semibold text-center mb-3">{{ __('Supplier information') }}</p>
                     <div class="overflow-y-auto h-96 overflow-x-clip pb-5">
                         @foreach($suggestions as $suggestion)
-                            <ul class="list-disc mb-3 space-y-3 pl-5 text-blue-900">
+                            <ul class="list-disc mb-3 space-y-3 pl-5 text-[#336699]">
                                 @if(isset($suggestion->company))
                                     <li>{{ __('Company') }}:<span
                                             class="font-bold ml-1">{{ $suggestion->company->name }}</span></li>
@@ -97,7 +97,7 @@
                                 <p class="text-sm text-gray-600 mt-2">{{ __('Suggested By') }}</p>
                                 <x-user-post-signature :post="$suggestion"/>
                                 @if(isset($suggestion->user_id)  && auth()->check() && auth()->user()->id !== $suggestion->user_id)
-                                    <x-button class="bg-yellow-400 hover:!bg-yellow-500 !text-gray-800 mt-1.5 ml-1 capitalize !px-2 !py-1 !tracking-normal"
+                                    <x-button class="bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800 mt-1.5 ml-1 capitalize !px-2 !py-1 !tracking-normal"
                                               wire:click="contactRecommender({{ $suggestion->id }})">
                                         {{ __('Send message to whoever recommended') }}
                                     </x-button>
@@ -140,7 +140,7 @@
                             <p class="text-slate-500 group-hover:text-white text-xs md:text-sm">{{ __('Send your request to our advisors to receive extra help') }}</p>
                         </div>
                         <x-button
-                            class="bg-yellow-400 hover:!bg-yellow-400 !text-gray-800 !font-extrabold !px-1">{{ __('Click here') }}</x-button>
+                            class="bg-[#f8d525] hover:!bg-[#f8d525] !text-gray-800 !font-extrabold !px-1">{{ __('Click here') }}</x-button>
                     </div>
                 </div>
             @else

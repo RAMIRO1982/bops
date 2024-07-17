@@ -7,7 +7,7 @@
                     <div class="flex justify-center items-center w-11">
                         <img class="rounded-full border border-[#7F9CF5]" src="{{ auth()->user()->profile_photo_url }}" alt="profile">
                     </div>
-                    <div class="font-bold ml-2 capitalize text-blue-900">{{ __('Received messages') }}</div>
+                    <div class="font-bold ml-2 capitalize text-[#336699]">{{ __('Received messages') }}</div>
                 </div>
                 <livewire:chat-searcher />
                 <hr class="h-[0.01px] bg-slate-100">

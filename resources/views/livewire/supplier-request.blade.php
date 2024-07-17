@@ -3,7 +3,7 @@
         <x-slot name="title">
             <div class="flex items-center justify-between">
                 <p>{{ __('Supplier request') }}</p>
-                <svg fill="#1e40af" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" stroke="#1e40af" class="w-7 h-7 mb-1 fill-blue-900" stroke-width="0.24">
+                <svg fill="#336699" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" stroke="#336699" class="w-7 h-7 mb-1 fill-[#336699]" stroke-width="0.24">
                     <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
                     <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
                     <g id="SVGRepo_iconCarrier">
@@ -89,14 +89,14 @@
                             <input wire:model="form.network_buyers" id="network_buyers" type="checkbox"
                                    class="w-4 h-4 bg-gray-100 border-gray-300 rounded focus:ring-2">
                             <label for="network_buyers"
-                                   class="w-full py-4 ms-2 text-xs md:text-sm font-medium text-blue-900">{{ __('Network buyers') }}</label>
+                                   class="w-full py-4 ms-2 text-xs md:text-sm font-medium text-[#336699]">{{ __('Network buyers') }}</label>
                             @error('form.network_buyers')<div><span class="text-danger">{{ $message }}</span></div> @enderror
                         </div>
                         <div class="flex items-center ps-4 border border-gray-200 rounded">
                             <input wire:model="form.related_suppliers" id="related_suppliers" type="checkbox"
                                    class="w-4 h-4 bg-gray-100 border-gray-300 rounded">
                             <label for="related_suppliers"
-                                   class="w-full py-4 ms-2 me-2 text-xs md:text-sm font-medium text-blue-900">{{ __('Suppliers that may match the search') }}</label>
+                                   class="w-full py-4 ms-2 me-2 text-xs md:text-sm font-medium text-[#336699]">{{ __('Suppliers that may match the search') }}</label>
                             @error('form.related_suppliers')<div><span class="text-danger">{{ $message }}</span></div>@enderror
                         </div>
                     </div>

@@ -1,4 +1,4 @@
-<div {{ $attributes->merge(['class' => 'bg-white p-4 rounded-md shadow-lg text-blue-900']) }} wire:key="{{$supplierRequest->id}}">
+<div {{ $attributes->merge(['class' => 'bg-white p-4 rounded-md shadow-lg text-[#336699]']) }}>
     @if(!isset($user) || $user)
         <x-user-post-signature :post="$supplierRequest" :email="false" class="-ml-1" />
     @endif

@@ -30,17 +30,17 @@
                 class="relative w-full max-w-xl overflow-y-auto rounded-xl bg-white p-6 md:p-8 shadow-lg"
             >
                 <!-- Title -->
-                <h2 class="text-xl md:text-2xl font-bold text-blue-900 font-sans text-left" :id="$id('modal-title')">{{ __('You are not logged in') }}</h2>
+                <h2 class="text-xl md:text-2xl font-bold text-[#336699] font-sans text-left" :id="$id('modal-title')">{{ __('You are not logged in') }}</h2>
 
                 <!-- Content -->
-                <p class="mt-2 text-blue-900 text-sm md:text-base font-normal text-left">{{ $message }}</p>
+                <p class="mt-2 text-[#336699] text-sm md:text-base font-normal text-left">{{ $message }}</p>
 
                 <!-- Buttons -->
                 <div class="mt-8 flex space-x-6 justify-center">
                     <a href="{{ route('login') }}" x-on:click="showLoading = true"
-                            class="rounded-md bg-blue-900 hover:bg-blue-800 text-white px-5 py-2 font-semibold text-sm md:text-base w-fit">{{ __('Log in') }}</a>
+                            class="rounded-md bg-[#336699] hover:bg-blue-800 text-white px-5 py-2 font-semibold text-sm md:text-base w-fit">{{ __('Log in') }}</a>
                     <a href="{{ route('register') }}" x-on:click="showLoading = true"
-                            class="rounded-md border border-blue-900 bg-white hover:bg-blue-100 text-blue-900 px-5 py-2 font-semibold text-sm md:text-base w-fit">{{ __('Register') }}</a>
+                            class="rounded-md border border-[#336699] bg-white hover:bg-blue-100 text-[#336699] px-5 py-2 font-semibold text-sm md:text-base w-fit">{{ __('Register') }}</a>
                 </div>
             </div>
         </div>

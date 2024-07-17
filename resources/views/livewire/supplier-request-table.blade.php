@@ -2,7 +2,7 @@
     <div class="relative overflow-x-auto shadow-xl rounded-lg">
         <table class="w-full text-sm text-center text-gray-500 table-fixed">
             <thead
-                class="bg-blue-900 text-white text-xs uppercase">
+                class="bg-[#336699] text-white text-xs uppercase">
             <tr>
                 <th scope="col" class="hidden md:table-cell py-3 w-36">{{ __('Request Number') }}</th>
                 <th scope="col" class="hidden md:table-cell py-3 w-36">{{ __('Date') }}</th>
@@ -14,7 +14,7 @@
             </thead>
             <tbody>
             @forelse($supplierRequests as $i => $supplierRequest)
-                <tr class="border-b border-gray-200 text-blue-900 hover:bg-gray-50"
+                <tr class="border-b border-gray-200 text-[#336699] hover:bg-gray-50"
                     wire:key="{{ $supplierRequest->id }}">
                     <td class="hidden md:table-cell py-2 font-medium">{{ $supplierRequest->id }}</td>
                     <td class="hidden md:table-cell py-2">{{ $supplierRequest->created_at->format('d/m/Y') }}</td>
@@ -44,7 +44,7 @@
             @endforelse
             </tbody>
         </table>
-        <div class="px-6 py-5 bg-gray-200">
+        <div class="px-6 py-5 bg-blue-50">
             {{ $supplierRequests->links() }}
         </div>
     </div>

@@ -11,12 +11,12 @@
 
             <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
                 @if(isset($title))
-                    <h3 class="text-lg font-medium text-blue-900">
+                    <h3 class="text-lg font-medium text-[#336699]">
                         {{ $title }}
                     </h3>
                 @endif
 
-                <div class="mt-4 text-sm text-blue-900">
+                <div class="mt-4 text-sm text-[#336699]">
                     {{ $content }}
                 </div>
             </div>

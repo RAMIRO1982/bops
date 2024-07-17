@@ -22,7 +22,7 @@
 
                     <!-- Product/service compliance with requirements -->
                     <div class="flex justify-between gap-10">
-                        <div class="text-blue-900 text-base font-bold">{{ __('Product/service compliance with requirements') }}</div>
+                        <div class="text-[#336699] text-base font-bold">{{ __('Product/service compliance with requirements') }}</div>
                         <div class="flex flex-row items-center font-bold" x-data="{ product_service_rating: 0 }">
                             <div class="mr-1" x-text="product_service_rating"></div>
                             @for($rating = 0; $rating < 5; $rating++)
@@ -44,7 +44,7 @@
 
                     <!-- On-time delivery -->
                     <div class="flex justify-between">
-                        <div class="text-blue-900 text-base font-bold">{{ __('On-time delivery') }}</div>
+                        <div class="text-[#336699] text-base font-bold">{{ __('On-time delivery') }}</div>
                         <div class="flex flex-row items-center font-bold" x-data="{ punctuality: 0 }">
                             <div class="mr-1" x-text="punctuality"></div>
                             @for($rating = 0; $rating < 5; $rating++)
@@ -66,7 +66,7 @@
 
                     <!-- Clear communication -->
                     <div class="flex justify-between">
-                        <div class="text-blue-900 text-base font-bold">{{ __('Clear communication') }}</div>
+                        <div class="text-[#336699] text-base font-bold">{{ __('Clear communication') }}</div>
                         <div class="flex flex-row items-center font-bold" x-data="{ communication: 0 }">
                             <div class="mr-1" x-text="communication"></div>
                             @for($rating = 0; $rating < 5; $rating++)
@@ -88,7 +88,7 @@
 
                     <!-- Value for money -->
                     <div class="flex justify-between space-x-12">
-                        <div class="text-blue-900 text-base font-bold">{{ __('Value for money') }}</div>
+                        <div class="text-[#336699] text-base font-bold">{{ __('Value for money') }}</div>
                         <div class="flex flex-row items-center font-bold" x-data="{ value_for_money: 0 }">
                             <div class="mr-1" x-text="value_for_money"></div>
                             @for($rating = 0; $rating < 5; $rating++)
@@ -110,7 +110,7 @@
 
                     <!-- Customer support -->
                     <div class="flex justify-between space-x-12">
-                        <div class="text-blue-900 text-base font-bold">{{ __('Customer support') }}</div>
+                        <div class="text-[#336699] text-base font-bold">{{ __('Customer support') }}</div>
                         <div class="flex flex-row items-center font-bold" x-data="{ customer_support: 0 }">
                             <div class="mr-1" x-text="customer_support"></div>
                             @for($rating = 0; $rating < 5; $rating++)
