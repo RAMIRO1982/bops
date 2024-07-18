@@ -20,13 +20,18 @@ class BuyerCommunitySuggestion extends Component
     {
         $this->form->save();
         $this->showModal = false;
-        $this->dispatch('notify', content: __('Your suggestion has been sent successfully.'), type: 'success');
+
+        if($this->form->known == 'supplier' && !auth()->user()->leftReview($this->form->company_id)) {
+            $this->dispatch('rate-suggested-company', $this->form->company_id);
+        } else {
+            $this->dispatch('notify', content: __('Your suggestion has been sent successfully.'), type: 'success');
+        }
     }
 
     #[On('open-supplier-suggestion-modal')]
     public function openModal($id): void
     {
-        $this->form->clean();
+        $this->form->reset(['company', 'company_id', 'phone', 'email', 'website', 'known', 'description']);
         $this->form->supplierRequestId = $id;
         $this->showModal = true;
         $this->dispatch('hide-loading');

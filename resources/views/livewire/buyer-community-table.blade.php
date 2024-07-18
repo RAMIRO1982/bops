@@ -17,6 +17,7 @@
         @endforelse
 
         <livewire:buyer-community-suggestion/>
+        <livewire:rate-company lazy />
 
         @if($supplierRequests->hasMorePages())
             <div x-data="" x-intersect="$wire.loadMore()"></div>

@@ -15,13 +15,13 @@ class BuyerSuggestionForm extends Form
     public $company = '';
 
     #[Rule(['nullable', 'email'])]
-    public $email;
+    public $email = '';
 
     public $company_id = null;
-    public $phone;
-    public $known;
-    public $website;
-    public $description;
+    public $phone = '';
+    public $known = '';
+    public $website = '';
+    public $description = '';
 
     public function save(): void
     {
@@ -48,18 +48,5 @@ class BuyerSuggestionForm extends Form
             'description' => $this->description,
 
         ]);
-
-        $this->clean();
-    }
-
-    public function clean(): void
-    {
-        $this->company = '';
-        $this->company_id = null;
-        $this->phone = '';
-        $this->email = '';
-        $this->website = '';
-        $this->known = '';
-        $this->description = '';
     }
 }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Livewire\BuyerCommunitySuggestion;
 use App\Models\Company;
 use App\Models\SupplierRequest;
 use App\Models\User;
@@ -13,7 +14,7 @@ beforeEach(function () {
 });
 it('a buyer can suggest a new company in a supplier request', function () {
     // Given we have a buyer and a supplier request, when the buyer suggests the supplier request
-    livewire(\App\Livewire\BuyerCommunitySuggestion::class)
+    livewire(BuyerCommunitySuggestion::class)
         ->call('openModal', $this->supplierRequest->id)
         ->set('form.company', 'Company Name')
         ->assertSet('form.company', 'Company Name')
@@ -22,13 +23,14 @@ it('a buyer can suggest a new company in a supplier request', function () {
         ->assertSet('form.phone', '1234567890')
         ->set('form.email', 'company@email.com')
         ->assertSet('form.email', 'company@email.com')
-        ->set('form.known', 'supplier')
-        ->assertSet('form.known', 'supplier')
+        ->set('form.known', 'ads')
+        ->assertSet('form.known', 'ads')
         ->set('form.website', 'https://company.com')
         ->assertSet('form.website', 'https://company.com')
         ->set('form.description', 'I have had it as a supplier')
         ->assertSet('form.description', 'I have had it as a supplier')
-        ->call('save');
+        ->call('save')
+        ->assertDispatched('notify');
 
     // Then the company should be saved
     $this->assertDatabaseHas('companies', [
@@ -46,7 +48,7 @@ it('a buyer can suggest a new company in a supplier request', function () {
         'phone' => '1234567890',
         'email' => 'company@email.com',
         'website' => 'https://company.com',
-        'known' => 'supplier',
+        'known' => 'ads',
         'description' => 'I have had it as a supplier',
     ]);
 });
@@ -56,7 +58,7 @@ it('a buyer can suggest a stored company in a supplier request', function () {
     $company = Company::factory()->confirmed()->create();
 
     // When the buyer suggests the supplier request
-    livewire(\App\Livewire\BuyerCommunitySuggestion::class)
+    livewire(BuyerCommunitySuggestion::class)
         ->call('openModal', $this->supplierRequest->id)
         ->set('form.company', $company->name)
         ->assertSet('form.company', $company->name)
@@ -66,13 +68,14 @@ it('a buyer can suggest a stored company in a supplier request', function () {
         ->assertSet('form.phone', '1234567890')
         ->set('form.email', 'company@email.com')
         ->assertSet('form.email', 'company@email.com')
-        ->set('form.known', 'supplier')
-        ->assertSet('form.known', 'supplier')
+        ->set('form.known', 'colleagues')
+        ->assertSet('form.known', 'colleagues')
         ->set('form.website', 'https://company.com')
         ->assertSet('form.website', 'https://company.com')
         ->set('form.description', 'I have had it as a supplier')
         ->assertSet('form.description', 'I have had it as a supplier')
-        ->call('save');
+        ->call('save')
+        ->assertDispatched('notify');
 
     // Then the suggestion should be saved
     $this->assertDatabaseHas('request_suggestions', [
@@ -82,7 +85,7 @@ it('a buyer can suggest a stored company in a supplier request', function () {
         'phone' => '1234567890',
         'email' => 'company@email.com',
         'website' => 'https://company.com',
-        'known' => 'supplier',
+        'known' => 'colleagues',
         'description' => 'I have had it as a supplier',
     ]);
 });
@@ -94,7 +97,7 @@ it('a buyer can search a stored company', function () {
     $companyWithZ = Company::factory()->confirmed()->create(['name' => 'Company Z']);
 
     // When the buyer suggests the supplier request, then the buyer should see the searched companies
-    livewire(\App\Livewire\BuyerCommunitySuggestion::class)
+    livewire(BuyerCommunitySuggestion::class)
         ->call('openModal', $this->supplierRequest->id)
         ->set('form.company', 'B')
         ->assertSet('form.company', 'B')
@@ -115,7 +118,7 @@ it('a buyer can see the company confirm modal', function () {
     $company = Company::factory()->confirmed()->create();
 
     // When the buyer suggests the supplier request, then the buyer should see the company confirm modal
-    livewire(\App\Livewire\BuyerCommunitySuggestion::class)
+    livewire(BuyerCommunitySuggestion::class)
         ->call('openModal', $this->supplierRequest->id)
         ->set('form.company', $company->name)
         ->assertSet('form.company', $company->name)
@@ -132,7 +135,7 @@ it('a buyer can confirm a company', function () {
     $company = Company::factory()->confirmed()->create();
 
     // When the buyer suggests the supplier request, then the buyer can confirm a company
-    livewire(\App\Livewire\BuyerCommunitySuggestion::class)
+    livewire(BuyerCommunitySuggestion::class)
         ->call('openModal', $this->supplierRequest->id)
         ->set('form.company', $company->name)
         ->assertSet('form.company', $company->name)
@@ -152,7 +155,7 @@ it('a buyer can cancel confirm modal', function () {
     $company = Company::factory()->confirmed()->create();
 
     // When the buyer suggests the supplier request
-    livewire(\App\Livewire\BuyerCommunitySuggestion::class)
+    livewire(BuyerCommunitySuggestion::class)
         ->call('openModal', $this->supplierRequest->id)
         ->set('form.company', $company->name)
         ->assertSet('form.company', $company->name)
@@ -166,6 +169,17 @@ it('a buyer can cancel confirm modal', function () {
         ->assertSet('showConfirm', false);
 });
 
-test('', function () {
-
+test('if the buyer suggest a supplier whose was also his supplier, then he can leave a review if he already did not do so', function () {
+    // Given we have a buyer, a supplier request and a company
+    livewire(BuyerCommunitySuggestion::class)
+        ->call('openModal', $this->supplierRequest->id)
+        ->set('form.company', 'Company Name')
+        ->set('form.phone', '1234567890')
+        ->set('form.email', 'company@email.com')
+        ->assertSet('form.email', 'company@email.com')
+        ->set('form.known', 'supplier')
+        ->set('form.website', 'https://company.com')
+        ->set('form.description', 'I have had it as a supplier')
+        ->call('save')
+        ->assertDispatched('rate-suggested-company');
 });

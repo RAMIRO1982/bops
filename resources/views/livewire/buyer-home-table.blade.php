@@ -118,7 +118,6 @@
                 @endforelse
                 <livewire:contact-company :coverages="$coveragesCollection" lazy />
                 <livewire:company-reviews lazy/>
-                <livewire:rate-company lazy />
                 </tbody>
             </table>
             <div class="bg-blue-50 px-6 py-5">
