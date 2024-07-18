@@ -131,9 +131,11 @@ test('a buyer can contact the suggested supplier pressing the button "Contact su
     ]);
 });
 
-test('a buyer can contact the recommender pressing the button "Send message to whoever recommended"', function () {
+test('a buyer can contact the recommender pressing the button "Send message to whoever recommended" if the user who suggested is a buyer', function () {
     // Given a supplier request and a suggestion
     // When the user visits the supplier request suggestions page and press the "Send message to whoever recommended" button
+    $this->suggestion->update(['user_id' => User::factory()->buyer()->create()->id]);
+
     actingAs($this->buyer);
     livewire(SupplierRequestSuggestions::class, ['supplierRequest' => $this->supplierRequest])
         ->set('showModal', true)

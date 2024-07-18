@@ -2,7 +2,11 @@
     <x-dialog-modal wire:model.live="showModal" class="bg-cyan-100">
         <x-slot name="title">
             <div class="flex items-center justify-between">
-                <p>{{ __('Rate the supplier')}}</p>
+                @if($suggestedCompany)
+                    <p>{{ __('Thanks for your recommendation!')}}</p>
+                @else
+                    <p>{{ __('Rate the company')}}</p>
+                @endif
                 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 36 36"
                      fill="#f7da47" class="w-7 h-7 mb-1" preserveAspectRatio="xMidYMid meet"
                 >
@@ -16,6 +20,10 @@
 
         <x-slot name="content">
             <div class="container">
+
+                @if($suggestedCompany)
+                    <div class="text-[#336699] mb-4">{{ __('Your experience matters: Rate') }} <b>{{ $this->form->company->name }}</b> {{ __('and help the buying community make informed decisions!') }}</div>
+                @endif
 
                 <!-- RATINGS -->
                 <div class="flex flex-col mx-24 space-y-4">

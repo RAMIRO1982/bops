@@ -12,11 +12,20 @@ class RateCompany extends Component
     public RateCompanyForm $form;
     public $showModal = false;
     public $product_service_rating = 0;
+    public $suggestedCompany = false;
 
     #[On('rate-company')]
     public function rateCompany($companyId): void
     {
         $this->form->company = Company::find($companyId);
+        $this->showModal = true;
+    }
+
+    #[On('rate-suggested-company')]
+    public function rateSuggestedCompany($companyId): void
+    {
+        $this->form->company = Company::find($companyId);
+        $this->suggestedCompany = true;
         $this->showModal = true;
     }
 
