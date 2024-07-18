@@ -6,7 +6,7 @@ use App\Filament\Resources\CompanyResource;
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
 
-class EditCompany extends EditRecord
+class EditCompanyGeneralData extends EditRecord
 {
     protected static string $resource = CompanyResource::class;
 
