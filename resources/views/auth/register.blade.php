@@ -74,8 +74,7 @@
                 <div class="my-8">
                     <x-label for="terms">
                         <div class="flex items-center">
-                            <x-checkbox name="terms" id="terms" required/>
-
+                            <x-checkbox name="terms" id="terms" :checked="old('terms')" />
                             <div class="ml-2">
                                 {!! __('I agree to the :terms_of_service and :privacy_policy', [
                                         'terms_of_service' => '<a target="_blank" href="'.route('terms.show').'" class="underline text-sm text-[#336699] hover:text-cyan-600">'.__('Terms of Service').'</a>',
@@ -84,6 +83,9 @@
                             </div>
                         </div>
                     </x-label>
+                    <div>
+                        @error('terms') <span class="text-red-500">{{ $message }}</span> @enderror
+                    </div>
                 </div>
             @endif
 
