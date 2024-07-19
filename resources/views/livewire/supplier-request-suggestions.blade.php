@@ -1,23 +1,11 @@
 <div>
     <x-dialog-modal wire:model.live="showModal" max-width="4xl">
         <x-slot name="content">
-            <div class="flex justify-end -mt-3">
-                <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6 mb-1 cursor-pointer" x-data
-                     x-on:click="show = false; {{ !is_null(request('request_suggestion_id')) ? "document.location.href = '" . route('supplier-requests.index') . "'" : '' }}">
-                    <g clip-path="url(#clip0_429_11081)">
-                        <circle cx="12" cy="11.9999" r="9" class="stroke-[#336699]" stroke-width="2.5" stroke-linecap="round"
-                                stroke-linejoin="round"/>
-                        <path d="M14 10.0001L10 14.0001" class="stroke-[#336699]" stroke-width="2.5" stroke-linecap="round"
-                              stroke-linejoin="round"/>
-                        <path d="M10 10.0001L14 14.0001" class="stroke-[#336699]" stroke-width="2.5" stroke-linecap="round"
-                              stroke-linejoin="round"/>
-                    </g>
-                    <defs>
-                        <clipPath id="clip0_429_11081">
-                            <rect width="24" height="24" fill="white"/>
-                        </clipPath>
-                    </defs>
-                </svg>
+            <div class="flex justify-end -mt-3 mb-2">
+                <div class="cursor-pointer" x-data
+                   x-on:click="show = false; {{ !is_null(request('request_suggestion_id')) ? "document.location.href = '" . route('supplier-requests.index') . "'" : '' }}">
+                    <x-icons.x width="6" />
+                </div>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
                 <div class="hidden md:block">
