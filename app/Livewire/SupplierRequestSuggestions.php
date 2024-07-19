@@ -48,6 +48,7 @@ class SupplierRequestSuggestions extends Component
     #[On('show-supplier-suggestions-modal')]
     public function openModal($id): void
     {
+        $this->resetPage('suggestion-page');
         $this->supplierRequest = SupplierRequest::with('coverages.coverageable')->find($id);
         $this->showModal = true;
     }
