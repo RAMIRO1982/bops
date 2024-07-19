@@ -9,7 +9,7 @@
                 <th scope="col" class="hidden md:table-cell py-3 pl-6 text-left">{{ __('Segment') }}</th>
                 <th scope="col" class="hidden md:table-cell py-3 pl-6 text-left">{{ __('Coverage') }}</th>
                 <th scope="col" class="py-3">{{ __('Product/Service') }}</th>
-                <th scope="col" class="py-3 w-36">{{ __('Answers') }}</th>
+                <th scope="col" class="text-left w-28">{{ __('Answers') }}</th>
             </tr>
             </thead>
             <tbody>
@@ -33,16 +33,18 @@
                         </ul>
                     </td>
                     <td class="px-6 py-4 ml-6 overflow-auto">{{ $supplierRequest->required_product }}</td>
-                    <td>
-                        <x-button type="button" x-data
-                                  x-on:click="loading = true; $dispatch('show-supplier-suggestions-modal', {id: {{ $supplierRequest->id }} })"
-                                  class="bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800 !px-2 !py-1">
-                            <span
-                                class="inline-flex items-center justify-center w-5 h-5 text-xs font-bold text-gray-800 bg-white rounded-full mr-1">
-                                {{ $supplierRequest->suggestions_count > 99 ? '99' : $supplierRequest->suggestions_count }}
-                            </span>
-                            <div class="font-bold text-sm tracking-wider normal-case">{{ __('Messages') }}</div>
-                        </x-button>
+                    <td class="px-6 py-4">
+                        <div class="relative cursor-pointer w-fit"
+                             x-tooltip="{{ $supplierRequest->suggestions_count }} {{ __('Messages') }}"
+                             x-on:click="loading = true; $dispatch('show-supplier-suggestions-modal', {id: {{ $supplierRequest->id }} })">
+                            <div
+                                class="absolute -top-1.5 -left-2 h-4 w-4 rounded-full ring-2 ring-[#f8d525] bg-[#f8d525]">
+                                <div class="font-bold text-center w-4 -mt-0.5 text-gray-700">
+                                    {{ $supplierRequest->suggestions_count > 99 ? '99' : $supplierRequest->suggestions_count }}
+                                </div>
+                            </div>
+                            <x-icons.mail width="6"/>
+                        </div>
                     </td>
                 </tr>
             @empty
@@ -50,7 +52,7 @@
                     <td colspan="6" class="px-6 py-4 text-center font-bold uppercase">{{ __('No results found.') }}</td>
                 </tr>
             @endforelse
-            <livewire:supplier-request-suggestions />
+            <livewire:supplier-request-suggestions/>
             </tbody>
         </table>
         <div class="px-6 py-5 bg-blue-50">
