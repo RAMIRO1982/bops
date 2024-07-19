@@ -76,30 +76,30 @@ it('buyers can ask for help if they do not found suppliers', function () {
         ->assertSee(__('One of our advisors will contact you shortly to provide you with support'));
 });
 
-test('a buyer should see "Send message to whoever recommended" button under the user who recommended if the recommender is a buyer', function () {
+test('a buyer should see "Send message to suggester" button under the user who recommended if the recommender is a buyer', function () {
     // Given a supplier request and a suggestion, and the suggestion user is a buyer
     $this->suggestion->update(['user_id' => User::factory()->buyer()->create()->id]);
 
     // When the user visits the supplier request suggestions page
     actingAs($this->supplierRequest->user);
 
-    // Then the user should see the "Send message to whoever recommended" button
+    // Then the user should see the "Send message to suggester" button
     livewire(SupplierRequestSuggestions::class, ['supplierRequest' => $this->supplierRequest])
         ->set('showModal', true)
-        ->assertSee(__('Send message to whoever recommended'));
+        ->assertSee(__('Send message to suggester'));
 });
 
-test('user should not see "Send message to whoever recommended" button under the user who recommended if he is that user', function () {
+test('user should not see "Send message to suggester" button under the user who recommended if he is that user', function () {
     // Given a supplier request and a suggestion, and the suggestion user is the buyer
     $this->suggestion->update(['user_id' => $this->buyer->id]);
 
     // When the user visits the supplier request suggestions page
     actingAs($this->buyer);
 
-    // Then the user should not see the "Send message to whoever recommended" button
+    // Then the user should not see the "Send message to suggester" button
     livewire(SupplierRequestSuggestions::class, ['supplierRequest' => $this->supplierRequest])
         ->set('showModal', true)
-        ->assertDontSee(__('Send message to whoever recommended'));
+        ->assertDontSee(__('Send message to suggester'));
 });
 
 test('a buyer can contact the suggested supplier pressing the button "Contact supplier"', function () {
@@ -131,15 +131,15 @@ test('a buyer can contact the suggested supplier pressing the button "Contact su
     ]);
 });
 
-test('a buyer can contact the recommender pressing the button "Send message to whoever recommended" if the user who suggested is a buyer', function () {
+test('a buyer can contact the recommender pressing the button "Send message to suggester" if the user who suggested is a buyer', function () {
     // Given a supplier request and a suggestion
-    // When the user visits the supplier request suggestions page and press the "Send message to whoever recommended" button
+    // When the user visits the supplier request suggestions page and press the "Send message to suggester" button
     $this->suggestion->update(['user_id' => User::factory()->buyer()->create()->id]);
 
     actingAs($this->buyer);
     livewire(SupplierRequestSuggestions::class, ['supplierRequest' => $this->supplierRequest])
         ->set('showModal', true)
-        ->assertSee(__('Send message to whoever recommended'))
+        ->assertSee(__('Send message to suggester'))
         ->call('contactRecommender', $this->suggestion->id);
 
     $message = __('Hello, I\'m'). ' ';
@@ -157,7 +157,7 @@ test('a buyer can contact the recommender pressing the button "Send message to w
     ]);
 });
 
-test('if a seller made a supplier suggestion, the user should not see the "Send message to whoever recommended" button', function () {
+test('if a seller made a supplier suggestion, the user should not see the "Send message to suggester" button', function () {
     // Given a supplier request and a suggestion, and the suggestion user is a seller
     $this->suggestion->update(['user_id' => User::factory()->seller()->create()->id]);
     actingAs($this->supplierRequest->user);
@@ -165,6 +165,6 @@ test('if a seller made a supplier suggestion, the user should not see the "Send 
     // When the user visits the supplier request suggestions page
     livewire(SupplierRequestSuggestions::class)
         ->call('openModal', $this->supplierRequest->id)
-        ->assertDontSee(__('Send message to whoever recommended'));
+        ->assertDontSee(__('Send message to suggester'));
 
 });

@@ -213,8 +213,9 @@
                             </ul>
                             @if(auth()->check() && auth()->user()->need->type == 'buyer'
                                 && $company->id != auth()->user()->company_id)
-                                <x-button class="mt-4" @click="loading = true; $dispatch('show-contact-company', {id: {{ $company->id }}})">
-                                    {{ __('Contact') }}
+                                <x-button class="mt-4 space-x-1 !px-3" @click="loading = true; $dispatch('show-contact-company', {id: {{ $company->id }}})">
+                                    <x-icons.chat width="4"/>
+                                    <div>{{ __('Contact') }}</div>
                                 </x-button>
                                 <livewire:contact-company :$coverages lazy />
                             @endif

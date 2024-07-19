@@ -92,14 +92,18 @@
                             <div>
                                 <p class="text-sm text-gray-600 mt-2">{{ __('Suggested By') }}</p>
                                 <x-user-post-signature :post="$suggestion"/>
-                                @if(isset($suggestion->user_id) && $suggestion->user->need->type == 'buyer'  && auth()->check() && auth()->user()->id !== $suggestion->user_id)
-                                    <x-button class="bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800 mt-1.5 ml-1 capitalize !px-2 !py-1 !tracking-normal"
+                                @if(isset($suggestion->user_id)  && auth()->check() && auth()->user()->id !== $suggestion->user_id)
+                                    <x-button class="bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800 mt-1.5 ml-1 normal-case !px-2 !py-1 !tracking-normal space-x-1"
                                               wire:click="contactRecommender({{ $suggestion->id }})">
-                                        {{ __('Send message to whoever recommended') }}
+                                        <x-icons.chat width="4"/>
+                                        <div>{{ __('Send message to suggester') }}</div>
                                     </x-button>
                                 @endif
                                 @if(!$suggestion->contact_supplier)
-                                    <x-secondary-button class="mt-1.5 ml-1 capitalize !px-2 !py-1 !tracking-normal" wire:click="contactSupplier({{ $suggestion->id }})">{{ __('Contact supplier') }}</x-secondary-button>
+                                    <x-secondary-button class="mt-1.5 ml-1 capitalize !px-2 !py-1 !tracking-normal space-x-1" wire:click="contactSupplier({{ $suggestion->id }})">
+                                        <x-icons.chat width="4"/>
+                                        <div>{{ __('Contact supplier') }}</div>
+                                    </x-secondary-button>
                                 @endif
                             </div>
                         @endforeach

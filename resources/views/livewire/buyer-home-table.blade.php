@@ -28,9 +28,10 @@
                                     <span class="max-w-52 w-fit text-pretty" x-tooltip='{{ $supplier->name }}'>{{ $supplier->name }}</span>
                                 </a>
                                 @if(auth()->check() && auth()->user()->company_id !== $supplier->id)
-                                    <x-button class="bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800 !px-2 !py-1 mt-1.5 contact-company-button"
+                                    <x-button class="bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800 !px-2 !py-1 mt-1.5 contact-company-button space-x-1"
                                               @click="loading = true; $dispatch('show-contact-company', {id: {{ $supplier->id }} })">
-                                        {{ __('Contact') }}
+                                        <x-icons.chat width="4"/>
+                                        <div>{{ __('Contact') }}</div>
                                     </x-button>
                                 @endif
                             </div>
