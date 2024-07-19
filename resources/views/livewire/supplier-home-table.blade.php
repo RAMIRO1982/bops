@@ -21,6 +21,7 @@
                         <td class="hidden md:table-cell px-2 py-4 mr-5 font-medium text-gray-900 whitespace-nowrap capitalize"
                             title="{{ $supplierRequest->user->company->name }}">
                             <a href="{{ route('company.show', $supplierRequest->user->company) }}"
+                               x-on:click="loading = true"
                                class="inline-flex items-center justify-center p-5 text-base font-medium text-[#336699] rounded-lg bg-transparent hover:bg-blue-100 transition-colors duration-300">
                                 @if($supplierRequest->user->company->logo)
                                     <img src="{{ Storage::disk('s3')->url($supplierRequest->user->company->logo)  }}"

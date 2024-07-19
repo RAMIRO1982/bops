@@ -1,4 +1,4 @@
-<div {{ $attributes->class(['w-full h-full fixed top-0 left-0 bg-black opacity-50 z-50']) }}>
+<div {{ $attributes->class(['w-full h-full fixed top-0 left-0 bg-white opacity-50 z-50']) }}>
     <div class="flex justify-center items-center mt-[50vh]">
         <svg aria-hidden="true"
              class="inline w-8 h-8 text-gray-200 animate-spin dark:text-gray-600 fill-blue-600"

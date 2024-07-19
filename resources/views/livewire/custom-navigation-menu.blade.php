@@ -1,4 +1,4 @@
-<nav x-data="{ open: false, showLoading: false }" class="bg-white border-b border-gray-200 shadow-md">
+<nav x-data="{ open: false }" class="bg-white border-b border-gray-200 shadow-md">
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-20">
@@ -6,7 +6,7 @@
 
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
-                    <a href="{{ route('dashboard') }}" x-on:click="showLoading = true">
+                    <a href="{{ route('dashboard') }}" x-on:click="loading = true">
                         <x-application-mark />
                     </a>
                 </div>
@@ -21,7 +21,8 @@
 
                 @auth
                     <x-button class="!px-3">
-                        <a class="flex flex-row justify-center items-center relative" href="{{ route('chat.index') }}">
+                        <a class="flex flex-row justify-center items-center relative" href="{{ route('chat.index') }}"
+                           x-on:click="loading = true">
                             <livewire:chat-counter lazy />
                             <div class="inline-block mr-1">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6" viewBox="0 0 24 24" fill="none">
@@ -40,7 +41,7 @@
                     <!-- Buyer community -->
                     <x-button class="!py-1 !pl-2.5 !pr-3">
                         <a class="hidden md:flex md:flex-row items-center" href="{{ route('buyer-communities.index') }}"
-                           x-on:click="showLoading=true"
+                           x-on:click="loading=true"
                         >
                             <svg fill="white" class="w-8 h-8 -ml-1" viewBox="0 0 100 100">
                                 <g>
@@ -97,7 +98,7 @@
                         <a
                             class="hidden md:flex md:flex-row items-center"
                             href="{{ route('seller-opportunities.index') }}"
-                            x-on:click="showLoading = true"
+                            x-on:click="loading = true"
                         >
                             <x-recommended-opportunities-svg/>
                             <span class="ml-1">{{ __('Recommended opportunities') }}</span>
@@ -151,7 +152,7 @@
                                 </x-slot>
 
                                 <x-slot name="content">
-                                    <x-dropdown-link href="{{ route('profile.show') }}" x-on:click="showLoading = true">
+                                    <x-dropdown-link href="{{ route('profile.show') }}" x-on:click="loading = true">
                                         {{ __('Profile') }}
                                     </x-dropdown-link>
 
@@ -159,7 +160,7 @@
                                         <div class="border-t border-gray-200"></div>
 
                                         <x-dropdown-link href="{{ url('supplier-requests') }}"
-                                                         x-on:click="showLoading = true">
+                                                         x-on:click="loading = true">
                                             {{ __('Supplier Requests') }}
                                         </x-dropdown-link>
                                     @endif
@@ -179,11 +180,11 @@
                             </x-dropdown>
                         </div>
                     @else
-                        <a href="{{ route('login') }}" x-on:click="showLoading = true"
+                        <a href="{{ route('login') }}" x-on:click="loading = true"
                            class="hidden md:block ml-2 lg:ml-4 text-[#336699] hover:text-cyan-600 focus:outline focus:outline-2 focus:rounded-sm focus:outline-[#336699]">{{ __('Log in') }}</a>
 
                         @if (Route::has('register'))
-                            <a href="{{ route('register') }}" x-on:click="showLoading = true"
+                            <a href="{{ route('register') }}" x-on:click="loading = true"
                                class="hidden md:block ml-4 text-[#336699] hover:text-cyan-600 focus:outline focus:outline-2 focus:rounded-sm focus:outline-[#336699]">{{ __('Register') }}</a>
                         @endif
                     @endauth
@@ -250,7 +251,7 @@
                             <div class="space-y-1">
                                 @auth
                                     <!-- Account Management -->
-                                    <x-responsive-nav-link href="{{ route('profile.show') }}" x-on:click="showLoading = true"
+                                    <x-responsive-nav-link href="{{ route('profile.show') }}" x-on:click="loading = true"
                                                            :active="request()->routeIs('profile.show')">
                                         <p class="flex">
                                             <svg fill="{{ request()->routeIs('profile.show') ? 'rgb(67,56,202, 1)' : '#000000' }}" class="w-5 h-5 mt-0.5 mr-1" viewBox="0 0 24 24">
@@ -265,7 +266,7 @@
                                     @if(auth()->user()->need->type === 'seller')
                                         <!-- Seller opportunities -->
                                         <x-responsive-nav-link href="{{ route('seller-opportunities.index') }}"
-                                                               x-on:click="showLoading = true"
+                                                               x-on:click="loading = true"
                                                                :active="request()->routeIs('seller-opportunities.index')">
                                             <div class="flex items-center justify-left">
                                                 <svg fill="{{ request()->routeIs('seller-opportunities.index') ? 'rgb(67,56,202, 1)' : '#000000' }}" class="w-5 h-5 mt-0.5 mr-1" viewBox="0 0 24 24">
@@ -281,7 +282,7 @@
                                     @if(auth()->user()->need->type === 'buyer')
                                         <!-- User supplier requests -->
                                         <x-responsive-nav-link href="{{ url('supplier-requests') }}"
-                                                               x-on:click="showLoading = true"
+                                                               x-on:click="loading = true"
                                                                :active="request()->routeIs('supplier-requests')">
                                             <div class="flex items-center justify-left">
                                                 <svg fill="{{ request()->routeIs('supplier-requests') ? 'rgb(67,56,202, 1)' : '#000000' }}" class="w-5 h-5 mt-0.5 mr-1" viewBox="0 0 24 24">
@@ -295,7 +296,7 @@
 
                                         <!-- Buyer community -->
                                         <x-responsive-nav-link href="{{ route('buyer-communities.index') }}"
-                                                               x-on:click="showLoading = true"
+                                                               x-on:click="loading = true"
                                                                :active="request()->routeIs('buyer-communities.index')">
                                             <div class="flex items-center justify-left">
                                                 <svg fill="{{ request()->routeIs('buyer-communities.index') ? 'rgb(67,56,202, 1)' : '#000000' }}" class="w-5 h-5 mt-0.5 mr-1" viewBox="0 0 24 24">
@@ -313,7 +314,7 @@
                                         @csrf
 
                                         <x-responsive-nav-link href="{{ route('logout') }}"
-                                                               x-on:click="showLoading = true"
+                                                               x-on:click="loading = true"
                                                                @click.prevent="$root.submit();">
                                             <p class="flex">
                                                 <svg fill="#000000" class="w-5 h-5 mt-0.5 mr-1" viewBox="0 0 24 24">
@@ -326,7 +327,7 @@
                                         </x-responsive-nav-link>
                                     </form>
                                 @else
-                                    <x-responsive-nav-link href="{{ route('login') }}" x-on:click="showLoading = true">
+                                    <x-responsive-nav-link href="{{ route('login') }}" x-on:click="loading = true">
                                         <p class="flex">
                                             <svg fill="#000000" class="w-5 h-5 mt-0.5 mr-1" viewBox="0 0 24 24">
                                                 <path
@@ -336,7 +337,7 @@
                                             {{ __('Log in') }}
                                         </p>
                                     </x-responsive-nav-link>
-                                    <x-responsive-nav-link href="{{ route('register') }}" x-on:click="showLoading = true">
+                                    <x-responsive-nav-link href="{{ route('register') }}" x-on:click="loading = true">
                                         <p class="flex">
                                             <svg fill="#000000" class="w-5 h-5 mt-0.5 mr-1" viewBox="0 0 24 24">
                                                 <path
@@ -354,6 +355,5 @@
             </div>
         </div>
     </div>
-    <x-loading-page x-show="showLoading"/>
 </nav>
 

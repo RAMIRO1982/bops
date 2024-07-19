@@ -35,7 +35,7 @@
                     <td class="px-6 py-4 ml-6 overflow-auto">{{ $supplierRequest->required_product }}</td>
                     <td>
                         <x-button type="button" x-data
-                                  x-on:click="$dispatch('show-supplier-suggestions-modal', {id: {{ $supplierRequest->id }} })"
+                                  x-on:click="loading = true; $dispatch('show-supplier-suggestions-modal', {id: {{ $supplierRequest->id }} })"
                                   class="bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800 !px-2 !py-1">
                             <span
                                 class="inline-flex items-center justify-center w-5 h-5 text-xs font-bold text-gray-800 bg-white rounded-full mr-1">

@@ -51,6 +51,7 @@ class SupplierRequestSuggestions extends Component
         $this->resetPage('suggestion-page');
         $this->supplierRequest = SupplierRequest::with('coverages.coverageable')->find($id);
         $this->showModal = true;
+        $this->dispatch('hide-loading');
     }
 
     public function askForHelp(): void
