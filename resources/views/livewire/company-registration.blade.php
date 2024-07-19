@@ -1,5 +1,5 @@
 <div>
-    <div x-data="">
+    <div x-data>
         <x-input class="block mt-1 w-full" type="text" wire:keyup.debounce="search" wire:model="company_name"
                  name="company_name" :value="$company_name" autocomplete="off"
             @class([

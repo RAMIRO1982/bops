@@ -24,15 +24,8 @@
 
         <x-slot name="content">
             @if($reminder)
-                <div class="text-lg font-bold text-[#336699] mb-5 flex flex-row items-center space-x-1">
-                    <svg fill="#1e3a8a" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5">
-                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
-                        <g id="SVGRepo_iconCarrier">
-                            <path
-                                d="M11.178 19.569a.998.998 0 0 0 1.644 0l9-13A.999.999 0 0 0 21 5H3a1.002 1.002 0 0 0-.822 1.569l9 13z"></path>
-                        </g>
-                    </svg>
+                <div class="text-lg font-bold text-[#336699] mb-5 flex flex-row items-center">
+                    <x-icons.arrow.down width="5"/>
                     <div>{{ __('Company Details') }}</div>
                 </div>
             @endif
