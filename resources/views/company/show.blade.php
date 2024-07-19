@@ -44,185 +44,28 @@
                                                 class="text-sm font-semibold text-[#336699] uppercase">{{ $company->segments()->first()->industry->name }}</span>
                                         </div>
                                     </div>
-                                    <div class="flex flex-col pt-1.5 pb-2">
-                                        <dt class="mb-1 text-[#336699] md:text-md ">{{ __('Segments') }}:</dt>
-                                        <ul class="max-w-md space-y-1 list-inside  uppercase">
-                                            @foreach($company->segments as $segment)
-                                                <li class="flex items-center">
-                                                    <svg xmlns="http://www.w3.org/2000/svg"
-                                                         class="w-3 h-3 me-2 flex-shrink-0"
-                                                         xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512"
-                                                         fill="#1e3a8a"
-                                                         xml:space="preserve">
-                                                        <g>
-                                                            <path class="st0"
-                                                                  d="M469.402,35.492C334.09,110.664,197.114,324.5,197.114,324.5L73.509,184.176L0,254.336l178.732,222.172   l65.15-2.504C327.414,223.414,512,55.539,512,55.539L469.402,35.492z"/>
-                                                        </g>
-                                                    </svg>
-                                                    <dd class="font-semibold text-sm text-[#336699]">{{ $segment->name }}</dd>
-                                                </li>
-                                            @endforeach
-                                        </ul>
-                                    </div>
+                                    <x-company.attribute.list attributeName="Segments" :elements="$company->segments->map(fn($segment) => ['name' => $segment->name])"/>
                                 @endif
                                 @if($company->activities->count() > 0)
-                                    <div class="flex flex-col pt-1.5 pb-2">
-                                        <dt class="mb-1 text-[#336699] md:text-md ">{{ __('Activities') }}:</dt>
-                                        <ul class="max-w-md space-y-1 list-inside  uppercase">
-                                            @foreach($company->activities as $activity)
-                                                <li class="flex items-center">
-                                                    <svg xmlns="http://www.w3.org/2000/svg"
-                                                         class="w-3 h-3 me-2 flex-shrink-0 stroke-current"
-                                                         xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512"
-                                                         fill="#1e3a8a"
-                                                         xml:space="preserve">
-                                                        <g>
-                                                            <path class="st0"
-                                                                  d="M469.402,35.492C334.09,110.664,197.114,324.5,197.114,324.5L73.509,184.176L0,254.336l178.732,222.172   l65.15-2.504C327.414,223.414,512,55.539,512,55.539L469.402,35.492z"/>
-                                                        </g>
-                                                    </svg>
-                                                    <dd class="font-semibold text-sm text-[#336699]">{{ $activity->description }}</dd>
-                                                </li>
-                                            @endforeach
-                                        </ul>
-                                    </div>
+                                    <x-company.attribute.list attributeName="Activities" :elements="$company->activities->map(fn($activity) => ['name' => $activity->description])"/>
                                 @endif
                                 @if($company->locations->count() > 0)
-                                    <div class="flex flex-col pt-1.5 pb-2">
-                                        <dt class="mb-1 text-[#336699] md:text-md ">{{ __('Locations') }}:</dt>
-                                        <ul class="max-w-md space-y-1 list-inside  uppercase">
-                                            @foreach($company->locations as $location)
-                                                <li class="flex items-center">
-                                                    <svg xmlns="http://www.w3.org/2000/svg"
-                                                         class="w-3 h-3 me-2 flex-shrink-0 stroke-current"
-                                                         xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512"
-                                                         fill="#1e3a8a"
-                                                         xml:space="preserve">
-                                                        <g>
-                                                            <path class="st0"
-                                                                  d="M469.402,35.492C334.09,110.664,197.114,324.5,197.114,324.5L73.509,184.176L0,254.336l178.732,222.172   l65.15-2.504C327.414,223.414,512,55.539,512,55.539L469.402,35.492z"/>
-                                                        </g>
-                                                    </svg>
-                                                    <dd class="font-semibold text-sm text-[#336699]">{{ $location->name }}</dd>
-                                                </li>
-                                            @endforeach
-                                        </ul>
-                                    </div>
+                                    <x-company.attribute.list attributeName="Locations" :elements="$company->locations->map(fn($location) => ['name' => $location->name])"/>
                                 @endif
                                 @if($company->coverages->count() > 0)
-                                    <div class="flex flex-col pt-1.5 pb-2">
-                                        <dt class="mb-1 text-[#336699] md:text-md ">{{ __('Coverage') }}:</dt>
-                                        <ul class="max-w-md space-y-1 list-inside  uppercase">
-                                            @foreach($company->coverages as $coverage)
-                                                <li class="flex items-center">
-                                                    <svg xmlns="http://www.w3.org/2000/svg"
-                                                         class="w-3 h-3 me-2 flex-shrink-0 stroke-current"
-                                                         xmlns:xlink="http://www.w3.org/1999/xlink"
-                                                         viewBox="0 0 512 512"
-                                                         fill="#1e3a8a"
-                                                         xml:space="preserve">
-                                                        <g>
-                                                            <path class="st0"
-                                                                  d="M469.402,35.492C334.09,110.664,197.114,324.5,197.114,324.5L73.509,184.176L0,254.336l178.732,222.172   l65.15-2.504C327.414,223.414,512,55.539,512,55.539L469.402,35.492z"/>
-                                                        </g>
-                                                    </svg>
-                                                    <dd class="font-semibold text-sm text-[#336699]">{{ $coverage->getCustomName() }}</dd>
-                                                </li>
-                                            @endforeach
-                                        </ul>
-                                    </div>
+                                    <x-company.attribute.list attributeName="Coverage" :elements="$company->coverages->map(fn($coverage) => ['name' => $coverage->getCustomName()])"/>
                                 @endif
                                 @if($company->products->count() > 0)
-                                    <div class="flex flex-col pt-1.5 pb-2">
-                                        <dt class="mb-1 text-[#336699] md:text-md ">{{ __('Products and Services') }}:</dt>
-                                        <ul class="max-w-md space-y-1 list-inside  uppercase">
-                                            @foreach($company->products as $product)
-                                                <li class="flex items-center">
-                                                    <svg xmlns="http://www.w3.org/2000/svg"
-                                                         class="w-3 h-3 me-2 flex-shrink-0 stroke-current"
-                                                         xmlns:xlink="http://www.w3.org/1999/xlink"
-                                                         viewBox="0 0 512 512"
-                                                         fill="#1e3a8a"
-                                                         xml:space="preserve">
-                                                    <g>
-                                                        <path class="st0"
-                                                              d="M469.402,35.492C334.09,110.664,197.114,324.5,197.114,324.5L73.509,184.176L0,254.336l178.732,222.172   l65.15-2.504C327.414,223.414,512,55.539,512,55.539L469.402,35.492z"/>
-                                                    </g>
-                                                </svg>
-                                                    <dd class="font-semibold text-sm text-[#336699]">{{ $product->description }}</dd>
-                                                </li>
-                                            @endforeach
-                                        </ul>
-                                    </div>
+                                    <x-company.attribute.list attributeName="Products and Services" :elements="$company->products->map(fn($product) => ['name' => $product->description])"/>
                                 @endif
                                 @if($company->clients->count() > 0)
-                                    <div class="flex flex-col pt-1.5 pb-2">
-                                        <dt class="mb-1 text-[#336699] md:text-md ">{{ __('Clients') }}:</dt>
-                                        <ul class="max-w-md space-y-1 list-inside  uppercase">
-                                            @foreach($company->clients as $client)
-                                                <li class="flex items-center">
-                                                    <svg xmlns="http://www.w3.org/2000/svg"
-                                                         class="w-3 h-3 me-2 flex-shrink-0 stroke-current"
-                                                         xmlns:xlink="http://www.w3.org/1999/xlink"
-                                                         viewBox="0 0 512 512"
-                                                         fill="#1e3a8a"
-                                                         xml:space="preserve">
-                                                    <g>
-                                                        <path class="st0"
-                                                              d="M469.402,35.492C334.09,110.664,197.114,324.5,197.114,324.5L73.509,184.176L0,254.336l178.732,222.172   l65.15-2.504C327.414,223.414,512,55.539,512,55.539L469.402,35.492z"/>
-                                                    </g>
-                                                </svg>
-                                                    <dd class="font-semibold text-sm text-[#336699]">{{ $client->name }}</dd>
-                                                </li>
-                                            @endforeach
-                                        </ul>
-                                    </div>
+                                    <x-company.attribute.list attributeName="Clients" :elements="$company->clients->map(fn($client) => ['name' => $client->name])"/>
                                 @endif
                                 @if($company->certifications->count() > 0)
-                                    <div class="flex flex-col pt-1.5 pb-2">
-                                        <dt class="mb-1 text-[#336699] md:text-md ">{{ __('Certifications') }}:</dt>
-                                        <ul class="max-w-md space-y-1 list-inside  uppercase">
-                                            @foreach($company->certifications as $certification)
-                                                <li class="flex items-center">
-                                                    <svg xmlns="http://www.w3.org/2000/svg"
-                                                         class="w-3 h-3 me-2 flex-shrink-0 stroke-current"
-                                                         xmlns:xlink="http://www.w3.org/1999/xlink"
-                                                         viewBox="0 0 512 512"
-                                                         fill="#1e3a8a"
-                                                         xml:space="preserve">
-                                                    <g>
-                                                        <path class="st0"
-                                                              d="M469.402,35.492C334.09,110.664,197.114,324.5,197.114,324.5L73.509,184.176L0,254.336l178.732,222.172   l65.15-2.504C327.414,223.414,512,55.539,512,55.539L469.402,35.492z"/>
-                                                    </g>
-                                                </svg>
-                                                    <dd class="font-semibold text-sm text-[#336699]">{{ $certification->name }}</dd>
-                                                </li>
-                                            @endforeach
-                                        </ul>
-                                    </div>
+                                    <x-company.attribute.list attributeName="Certifications" :elements="$company->certifications->map(fn($certification) => ['name' => $certification->name])"/>
                                 @endif
                                 @if($company->payments->count() > 0)
-                                    <div class="flex flex-col pt-1.5 pb-2">
-                                        <dt class="mb-1 text-[#336699] md:text-md ">{{ __('Payment Method to Suppliers') }}:</dt>
-                                        <ul class="max-w-md space-y-1 list-inside  uppercase">
-                                            @foreach($company->payments as $payment)
-                                                <li class="flex items-center">
-                                                    <svg xmlns="http://www.w3.org/2000/svg"
-                                                         class="w-3 h-3 me-2 flex-shrink-0 stroke-current"
-                                                         xmlns:xlink="http://www.w3.org/1999/xlink"
-                                                         viewBox="0 0 512 512"
-                                                         fill="#1e3a8a"
-                                                         xml:space="preserve">
-                                                    <g>
-                                                        <path class="st0"
-                                                              d="M469.402,35.492C334.09,110.664,197.114,324.5,197.114,324.5L73.509,184.176L0,254.336l178.732,222.172   l65.15-2.504C327.414,223.414,512,55.539,512,55.539L469.402,35.492z"/>
-                                                    </g>
-                                                </svg>
-                                                    <dd class="font-semibold text-sm text-[#336699]">{{ $payment->detail }}</dd>
-                                                </li>
-                                            @endforeach
-                                        </ul>
-                                    </div>
+                                    <x-company.attribute.list attributeName="Payment Method to Suppliers" :elements="$company->payments->map(fn($payment) => ['name' => $payment->detail])"/>
                                 @endif
                                 @if(!empty($company->differential))
                                     <div class="flex flex-col pt-1.5 pb-2">
@@ -283,21 +126,7 @@
                                         <a target="_blank" href="{{ addHttpIfNeeded($company->website) }}"
                                            class="group flex text-sm font-medium text-[#336699] transition hover:text-cyan-600"
                                         >
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" stroke-width="3"
-                                                 fill="none"
-                                                 class="h-6 w-6 flex-none transition stroke-current text-[#336699] group-hover:text-cyan-600 hover:text-cyan-600">
-                                                <path
-                                                    d="M39.93,55.72A24.86,24.86,0,1,1,56.86,32.15a37.24,37.24,0,0,1-.73,6"/>
-                                                <path d="M37.86,51.1A47,47,0,0,1,32,56.7"/>
-                                                <path d="M32,7A34.14,34.14,0,0,1,43.57,30a34.07,34.07,0,0,1,.09,4.85"/>
-                                                <path d="M32,7A34.09,34.09,0,0,0,20.31,32.46c0,16.2,7.28,21,11.66,24.24"/>
-                                                <line x1="10.37" y1="19.9" x2="53.75" y2="19.9"/>
-                                                <line x1="32" y1="6.99" x2="32" y2="56.7"/>
-                                                <line x1="11.05" y1="45.48" x2="37.04" y2="45.48"/>
-                                                <line x1="7.14" y1="32.46" x2="56.86" y2="31.85"/>
-                                                <path
-                                                    d="M53.57,57,58,52.56l-8-8,4.55-2.91a.38.38,0,0,0-.12-.7L39.14,37.37a.39.39,0,0,0-.46.46L42,53.41a.39.39,0,0,0,.71.13L45.57,49Z"/>
-                                            </svg>
+                                            <x-icons.web width="6"/>
                                             <span class="ml-4">{{ __('Website') }}</span>
                                         </a>
                                     </li>
