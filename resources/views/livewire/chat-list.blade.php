@@ -6,7 +6,7 @@
                 $hasNewMessages = $lastMessage->user_id != auth()->id() && $chat->messages->where('read_at', null)->count() > 0;
             @endphp
             <div class="flex justify-start hover:bg-blue-50 cursor-pointer w-full"
-                 wire:click="selectChat({{ $chat->id }})">
+                 x-on:click="loading= true; $dispatch('select-chat', { id: {{ $chat->id }} })">
                 <img src="{{ $chat->getRecipient()->profile_photo_url }}" alt=""
                      class="ml-4 mr-2 mt-4 rounded-full w-10 h-10 border border-[#7F9CF5]">
                 <div class="flex justify-start border-b border-gray-200 w-full py-2">

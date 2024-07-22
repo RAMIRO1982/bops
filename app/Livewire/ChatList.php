@@ -3,13 +3,16 @@
 namespace App\Livewire;
 
 use App\Models\Chat;
+use Livewire\Attributes\On;
 use Livewire\Component;
 
 class ChatList extends Component
 {
-    public function selectChat($chatId): void
+    #[On('select-chat')]
+    public function selectChat($id): void
     {
-        $this->dispatch('chat-selected', $chatId)->to(\App\Livewire\ChatBox::class);
+        $this->dispatch('chat-selected', $id)->to(ChatBox::class);
+        $this->dispatch('hide-loading');
     }
 
     public function render()
