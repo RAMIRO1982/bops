@@ -3,7 +3,7 @@
         <x-slot name="title">
             <div class="flex items-center justify-between">
                 <p>{{ __('Contact company') }}</p>
-                <x-icons.chat width="6"/>
+                <x-icons.chat width="6" text-color="[#336699]"/>
             </div>
         </x-slot>
 

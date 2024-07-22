@@ -381,5 +381,8 @@
     "Company description": "Descripción de la empresa",
     "Spanish": "Español",
     "English": "Inglés",
-    "Language": "Idioma"
+    "Language": "Idioma",
+    "Searches": "Búsquedas",
+    "Requests": "Solicitudes",
+    "Search companies by keyword": "Buscar empresas por palabra clave"
 }
