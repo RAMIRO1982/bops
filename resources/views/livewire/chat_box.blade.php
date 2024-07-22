@@ -1,11 +1,25 @@
 <div class="h-full">
     @if(isset($chat))
+        @php $recipient = $chat->getRecipient() @endphp
         <div class="right-upper bg-[#F0F2F5] flex justify-between items-center px-4 py-[0.60rem]">
             <div class="flex items-center w-full cursor-pointer">
                 <div class="flex justify-between items-center space-x-4">
-                    <img src="{{ $chat->getRecipient()->profile_photo_url }}"
-                         class="w-11 rounded-full border border-[#7F9CF5]" alt="">
-                    <p class="text-[#336699] font-sans font-medium text-base">{{ $chat->getRecipient()->name }}</p>
+                    <img src="{{ $recipient->profile_photo_url }}"
+                         alt="{{ $recipient->full_name }}" class="rounded-full w-11 border border-[#7F9CF5]">
+                    <div class='flex flex-col justify-start'>
+                        <h2 class="font-bold text-sm md:text-base text-gray-800 float-left">
+                            {{ $recipient->full_name }}
+                        </h2>
+                        <p class="text-xs text-gray-500">
+                            @if(isset($recipient->position))
+                                <span class="inline-block">{{ $recipient->position->name }}&nbsp;|&nbsp;</span>
+                            @endif
+                            @if(isset($recipient->department))
+                                <span class="hidden md:inline-block">{{ $recipient->department->name }}&nbsp;|&nbsp;</span>
+                            @endif
+                            <span>{{ $recipient->company->name }}</span>
+                        </p>
+                    </div>
                 </div>
             </div>
         </div>

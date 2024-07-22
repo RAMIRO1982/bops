@@ -62,7 +62,7 @@ class ChatBox extends Component
     public function render()
     {
         if (isset($this->chatId)) {
-            $chat = Chat::with('users', 'messages')->find($this->chatId);
+            $chat = Chat::with(['messages', 'users' => ['position', 'department', 'company']])->find($this->chatId);
             $messages = ChatMessage::with('user')
                 ->where('chat_id', $this->chatId)
                 ->when($this->chatMessageId, function ($query) use ($chat) {

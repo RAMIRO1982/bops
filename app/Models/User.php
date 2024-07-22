@@ -197,4 +197,15 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
             ->where('user_id', '!=',$this->id)
             ->get();
     }
+
+    public function getFullNameAttribute(): string
+    {
+        $fullUserName = $this->name;
+
+        if ($this->lastname) {
+            $fullUserName .= ' ' . $this->lastname;
+        }
+
+        return $fullUserName;
+    }
 }
