@@ -51,16 +51,20 @@ class ProfileInformationTest extends TestCase
                 'city_id' => $city->id,
                 'whatsapp' => '1234567890',
                 'phone' => '1234567890',
+                'locale' => 'en',
             ])
             ->call('updateProfileInformation');
 
-        $this->assertEquals('Test Name', $user->fresh()->name);
-        $this->assertEquals('test@example.com', $user->fresh()->email);
-        $this->assertEquals($company->id, $user->fresh()->company_id);
-        $this->assertEquals($position->id, $user->fresh()->position_id);
-        $this->assertEquals($department->id, $user->fresh()->department_id);
-        $this->assertEquals($city->id, $user->fresh()->city_id);
-        $this->assertEquals('1234567890', $user->fresh()->whatsapp);
-        $this->assertEquals('1234567890', $user->fresh()->phone);
+        $this->assertDatabaseHas('users', [
+            'name' => 'Test Name',
+            'email' => 'test@example.com',
+            'company_id' => $company->id,
+            'position_id' => $position->id,
+            'department_id' => $department->id,
+            'city_id' => $city->id,
+            'whatsapp' => '1234567890',
+            'phone' => '1234567890',
+            'locale' => 'en'
+        ]);
     }
 }
