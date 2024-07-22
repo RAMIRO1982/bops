@@ -14,7 +14,7 @@
             <div
                 class="relative rounded-md focus-within:ring-indigo-500 focus:ring-indigo-500 shadow-sm">
                 <div
-                    class="absolute left-0 max-w-xs w-full max-h-60 mt-1 z-10 origin-top-right overflow-auto bg-white rounded-md shadow-md outline-none">
+                    class="absolute left-0 max-w-md w-full max-h-60 mt-1 z-10 origin-top-right overflow-auto bg-white rounded-md shadow-md outline-none">
                     <ul class="divide-y divide-gray-100">
                         @foreach($suggestions as $suggestion)
                             <li wire:click.prevent="setSuggestion({{ $suggestion->id }}, '{{ $suggestion->type }}')"
