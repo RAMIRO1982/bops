@@ -110,7 +110,7 @@
             </div>
             <div class="flex mt-4">
                 <div class="w-full">
-                    <x-label for="description" value="{{ __('Description') }}" required="true"/>
+                    <x-label for="description" value="{{ __('Company description') }}" required="true"/>
                     <x-textarea id="description" class="block mt-1 w-full" name="description"
                                 wire:model="form2.description"
                                 rows="2" class="block mt-1 w-full" />
