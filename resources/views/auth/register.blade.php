@@ -15,7 +15,18 @@
                         @error('name') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
-                <div class="w-full md:w-1/2">
+                <div class="w-full md:w-1/2 md:mb-0">
+                    <x-label for="lastname" value="{{ __('Lastname') }}" required="true"/>
+                    <x-input id="lastname" type="text" name="lastname" :value="old('lastname')" autofocus
+                             class="w-full mt-1 block"/>
+                    <div>
+                        @error('lastname') <span class="text-red-500">{{ $message }}</span> @enderror
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex mt-4">
+                <div class="w-full md:w-1/2 mb-4 md:mb-0 md:mr-4">
                     <x-label for="email" value="{{ __('Email') }}" required="true" help="{{ __('You must enter your personal email') }}"/>
                     <x-input id="email" type="text" name="email" :value="old('email')"
                              class="w-full mt-1 block"/>
@@ -23,16 +34,17 @@
                         @error('email') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
-            </div>
-
-            <div class="flex mt-4">
-                <div class="w-1/2 mr-4">
+                <div class="w-1/2">
                     <x-label for="company" value="{{ __('Company') }}" required="true"/>
                     <livewire:company-registration :company_id="old('company_id')" :company_name="old('company_name')"/>
                     <div>
                         @error('company_name') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
+            </div>
+
+            <livewire:industry-segments-registration :industry_id="old('industry_id')"/>
+            <div class="flex mt-4">
                 <div class="w-1/2">
                     <x-label for="needs" value="{{ __('How can BOPS help you?') }}" required="true"/>
                     <x-combo id="needs" name="needs" class="w-full">
@@ -48,8 +60,6 @@
                     </div>
                 </div>
             </div>
-
-            <livewire:industry-segments-registration :industry_id="old('industry_id')"/>
 
             <div class="flex mt-4">
                 <div class="w-1/2 mr-4">

@@ -60,6 +60,7 @@ class RegistrationTest extends TestCase
 
         $response = $this->post('/register', [
             'name' => 'Test User',
+            'lastname' => 'Test User Last Name',
             'email' => 'test@example.com',
             'company_name' => 'Test Company',
             'company_id' => '',
@@ -87,6 +88,7 @@ class RegistrationTest extends TestCase
 
         $response = $this->post('/register', [
             'name' => 'Test User',
+            'lastname' => 'Test User Last Name',
             'email' => 'test@example.com',
             'company' => $company->name,
             'company_id' => $company->id,
