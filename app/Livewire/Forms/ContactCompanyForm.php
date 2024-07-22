@@ -7,6 +7,7 @@ use App\Models\ChatMessage;
 use App\Models\Company;
 use App\Models\Coverage;
 use App\Models\SupplierRequest;
+use App\Models\User;
 use Livewire\Attributes\Validate;
 use Livewire\Form;
 
@@ -33,11 +34,12 @@ class ContactCompanyForm extends Form
     {
         $this->validate();
         $seller = Chat::getSeller($this->company);
+        $message = $this->getChatMessage($seller);
 
         ChatMessage::create([
             'user_id' => auth()->id(),
             'chat_id' => Chat::getInstance($seller)->id,
-            'message' => $this->getChatMessage(),
+            'message' => $message,
         ]);
 
         auth()->user()->company->contactedCompanies()->attach($this->company, ['contacted_at' => now()]);
@@ -47,7 +49,7 @@ class ContactCompanyForm extends Form
         redirect(route('chat.open', $seller->id));
     }
 
-    public function getChatMessage(): string
+    public function getChatMessage(User $seller): string
     {
         $message = auth()->user()->name;
 
@@ -71,6 +73,10 @@ class ContactCompanyForm extends Form
         $message .= __('please contact me by replying to this message'). ' ';
         if(!empty($this->purchase_email)) {
             $message .= __('or by email at'). ' '. $this->purchase_email;
+        }
+
+        if($seller->email === 'contactoproveedor@bops.com.co') {
+            $message .= ', ' . __('message to supplier') . ' ' . $this->company->name;
         }
 
         return $message;

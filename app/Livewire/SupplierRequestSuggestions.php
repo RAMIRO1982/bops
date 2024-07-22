@@ -4,8 +4,10 @@ namespace App\Livewire;
 
 use App\Models\Chat;
 use App\Models\ChatMessage;
+use App\Models\Company;
 use App\Models\RequestSuggestion;
 use App\Models\SupplierRequest;
+use App\Models\User;
 use Livewire\Attributes\On;
 use Livewire\Component;
 use Livewire\WithoutUrlPagination;
@@ -62,12 +64,14 @@ class SupplierRequestSuggestions extends Component
     public function contactSupplier(RequestSuggestion $requestSuggestion): void
     {
         $requestSuggestion->update(['contact_supplier' => 1]);
-        $seller = Chat::getSeller($requestSuggestion->company);
+        $company = $requestSuggestion->company;
+        $seller = Chat::getSeller($company);
+        $message = $this->getContactSupplierMessage($seller, $company);
 
         ChatMessage::create([
             'user_id' => auth()->id(),
             'chat_id' => Chat::getInstance($seller)->id,
-            'message' => $this->getContactSupplierMessage(),
+            'message' => $message,
         ]);
 
         auth()->user()->company->contactedCompanies()->attach($requestSuggestion->company, ['contacted_at' => now()]);
@@ -75,7 +79,7 @@ class SupplierRequestSuggestions extends Component
         redirect(route('chat.open', $seller->id));
     }
 
-    public function getContactSupplierMessage(): string
+    public function getContactSupplierMessage(User $seller, Company $company): string
     {
         $message = auth()->user()->name;
 
@@ -100,6 +104,10 @@ class SupplierRequestSuggestions extends Component
         $message .= __('please contact me by replying to this message'). ' ';
         if(!empty($this->supplierRequest->purchase_email)) {
             $message .= __('or by email at'). ' '. $this->supplierRequest->purchase_email;
+        }
+
+        if($seller->email === 'contactoproveedor@bops.com.co') {
+            $message .= ', ' . __('message to supplier') . ' ' . $company->name;
         }
 
         return $message;
