@@ -173,7 +173,7 @@
             </div>
 
             <div class="col-span-full">
-                <x-label for="address" value="{{ __('Address') }}"/>
+                <x-label for="address" value="{{ __('Company main address') }}"/>
                 <x-input id="address" type="text" class="mt-1 block w-full" wire:model="form.address"
                     :disabled="auth()->id() !== auth()->user()->company->user_id"
                     @class(['mt-1', 'block', 'w-full', 'bg-gray-200' => auth()->id() !== auth()->user()->company->user_id])

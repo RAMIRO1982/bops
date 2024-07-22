@@ -32,7 +32,7 @@
 
             <div class="flex">
                 <div class="w-full">
-                    <x-label for="address" value="{{ __('Main Address') }}"/>
+                    <x-label for="address" value="{{ __('Company main address') }}"/>
                     <x-input id="address" name="address" wire:model="form3.address" class="block mt-1 w-full"/>
                     <div>
                         @error('form3.address') <span class="text-red-500">{{ $message }}</span> @enderror
