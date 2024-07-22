@@ -24,6 +24,7 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
             'photo' => ['nullable', 'mimes:jpg,jpeg,png', 'max:1024'],
             'city_id' => ['required'],
             'whatsapp' => ['required'],
+            'locale' => ['required', 'string', Rule::in(['en', 'es'])],
         ])->validateWithBag('updateProfileInformation');
 
         if (isset($input['photo'])) {
@@ -43,8 +44,11 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
                 'city_id' => $input['city_id'],
                 'whatsapp' => $input['whatsapp'],
                 'phone' => $input['phone'],
+                'locale' => $input['locale'],
             ])->save();
         }
+
+        app()->setLocale($input['locale']);
     }
 
     /**
@@ -64,7 +68,10 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
             'city_id' => $input['city_id'],
             'whatsapp' => $input['whatsapp'],
             'phone' => $input['phone'],
+            'locale' => $input['locale'],
         ])->save();
+
+        app()->setLocale($input['locale']);
 
         $user->sendEmailVerificationNotification();
     }

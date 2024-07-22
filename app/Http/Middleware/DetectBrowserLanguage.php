@@ -8,7 +8,7 @@ class DetectBrowserLanguage
 {
     public function handle(Request $request, $next)
     {
-        $lang = $request->server('HTTP_ACCEPT_LANGUAGE') ?? config('app.lang.default');
+        $lang = auth()->check() ? auth()->user()->locale : config('app.locale');
         $preferredLanguage = substr($lang, 0, 2);
         app()->setLocale($preferredLanguage);
 

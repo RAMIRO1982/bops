@@ -46,6 +46,7 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
         'registration_reminder',
         'completed_registration_form',
         'admin',
+        'locale',
     ];
 
     /**

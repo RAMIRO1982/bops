@@ -87,13 +87,26 @@
             @endif
         </div>
 
+        <!-- Locale -->
+        <div class="col-span-3">
+            <x-label for="locale" value="{{ __('Language') }}" required="true"/>
+            <x-combo id="locale" type="text" class="mt-1 block w-full" wire:model="state.locale"
+                     required
+                     autocomplete="city_id">
+                <option value="">{{ __('- Please choose an option -') }}</option>
+                    <option value="es">{{ __('Spanish') }}</option>
+                    <option value="en">{{ __('English') }}</option>
+            </x-combo>
+            <x-input-error for="city_id" class="mt-2"/>
+        </div>
+
         <!-- City -->
         <div class="col-span-3">
             <x-label for="city_id" value="{{ __('City') }}" required="true"/>
             <x-combo id="city_id" type="text" class="mt-1 block w-full" wire:model="state.city_id"
                      required
                      autocomplete="city_id">
-                <option value="">Select a position</option>
+                <option value="">{{ __('- Please choose an option -') }}</option>
                 @foreach(\App\Models\City::orderBy('name')->get() as $city)
                     <option value="{{ $city->id }}">{{ $city->name }}</option>
                 @endforeach
@@ -136,7 +149,7 @@
             <x-label for="position_id" value="{{ __('Company Position') }}"/>
             <x-combo id="position_id" type="text" class="mt-1 block w-full" wire:model="state.position_id"
                      autocomplete="position_id">
-                <option value="">Select a position</option>
+                <option value="">{{ __('- Please choose an option -') }}</option>
                 @foreach(\App\Models\Position::orderBy('name')->get() as $position)
                     <option value="{{ $position->id }}">{{ $position->name }}</option>
                 @endforeach
@@ -149,7 +162,7 @@
             <x-label for="department_id" value="{{ __('Company Department') }}"/>
             <x-combo id="department_id" type="text" class="mt-1 block w-full" wire:model="state.department_id"
                      autocomplete="department_id">
-                <option value="">Select a department</option>
+                <option value="">{{ __('- Please choose an option -') }}</option>
                 @foreach(\App\Models\Department::orderBy('name')->get() as $department)
                     <option value="{{ $department->id }}">{{ $department->name }}</option>
                 @endforeach
