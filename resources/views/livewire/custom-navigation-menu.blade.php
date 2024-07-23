@@ -15,9 +15,9 @@
                 @if(auth()->user()->isBuyer())
                     <a href="{{ route('dashboard') }}" x-on:click="loading = true"
                         @class([
-                            'text-base hover:bg-gray-100 px-4 py-2 rounded-full',
-                            'font-extrabold text-gray-600' => $currentPage == 'dashboard',
-                            'text-gray-500 hover:text-gray-600' => $currentPage != 'dashboard'])
+                            'text-lg hover:bg-gray-100 px-4 py-2 rounded-full',
+                            'font-extrabold text-gray-700' => $currentPage == 'dashboard',
+                            'font-medium text-gray-500 hover:text-gray-600' => $currentPage != 'dashboard'])
                     >
                         {{ __('Searches') }}
                     </a>
@@ -26,9 +26,9 @@
 
                     <a href="{{ route('supplier-requests.index') }}" x-on:click="loading = true"
                         @class([
-                            'text-base hover:bg-gray-100 px-4 py-2 rounded-full',
-                            'font-extrabold text-gray-600' => $currentPage == 'supplier-requests.index',
-                            'text-gray-500 hover:text-gray-600' => $currentPage != 'supplier-requests.index'])
+                            'text-lg hover:bg-gray-100 px-4 py-2 rounded-full',
+                            'font-extrabold text-gray-700' => $currentPage == 'supplier-requests.index',
+                            'font-medium text-gray-500 hover:text-gray-600' => $currentPage != 'supplier-requests.index'])
                     >
                         {{ __('Requests') }}
                     </a>

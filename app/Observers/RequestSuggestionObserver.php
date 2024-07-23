@@ -9,7 +9,7 @@ class RequestSuggestionObserver
 {
     public function created(RequestSuggestion $requestSuggestion): void
     {
-        $notification = Notification::locale(config('app.lang.default'));
+        $notification = Notification::locale(auth()->user()->locale);
         $notification->send($requestSuggestion->supplierRequest->user, new \App\Notifications\SentRequestSuggestion($requestSuggestion));
 
         $requestSuggestion->supplierRequest->touch();
