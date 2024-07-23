@@ -60,7 +60,7 @@
     <select x-ref="select" class="w-32"></select>
     <style>
         .segment-filter .select2-selection__arrow {
-            display: none;
+            /*display: none;*/
         }
         .segment-filter .select2.select2-container.select2-container--default {
             width: 160px !important;
