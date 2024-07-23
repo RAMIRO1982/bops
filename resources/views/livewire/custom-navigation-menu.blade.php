@@ -353,13 +353,6 @@
                 </div>
             </div>
         </div>
-        @if($currentPage == 'dashboard' && auth()->user()->isBuyer())
-            <div class="flex justify-center items-center mb-3">
-                <div class="flex flex-col justify-center items-center">
-                    <livewire:home-searcher/>
-                </div>
-            </div>
-        @endif
     </div>
 </nav>
 

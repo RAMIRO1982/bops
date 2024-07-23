@@ -1,5 +1,12 @@
 <x-app-layout>
+    @if(request()->route()->getName() == 'dashboard' && auth()->user()->isBuyer())
+        <div class="flex justify-center items-center mb-2">
+            <livewire:home-searcher/>
+        </div>
+    @endif
+
     <livewire:company-registration-reminder :$segments :$coverages/>
+
     <div
         class="relative xs:flex sm:flex xs:overflow-x-scroll md:flex md:overflow-x-auto md:justify-start sm:justify-center min-h-fit bg-dots-darker bg-center selection:text-white">
         <div class="max-w-7xl mx-auto px-6 md:px-8">

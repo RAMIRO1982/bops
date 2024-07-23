@@ -9,7 +9,7 @@
                 </svg>
             </div>
             <input type="search" id="default-search" wire:model="inputSearch" wire:keydown.debounce="search" @search="$wire.search"
-                   class="block w-full h-14 p-2.5 pl-16 text-lg text-gray-900 border border-gray-300 rounded-full shadow-md strong focus:ring-cyan-600 focus:border-cyan-600 group-hover:border-cyan-600 transition-colors duration-300 placeholder:text-base"
+                   class="block w-full h-14 p-2.5 pl-16 text-lg text-gray-900 border border-gray-300 rounded-full shadow-md focus: strong focus:shadow-none focus:border-[#336699] group-hover:border-[#336699] transition-colors duration-300 placeholder:text-base"
                    placeholder="{{ __('Search companies by keyword') }}...">
             <div
                 class="relative rounded-md focus-within:ring-indigo-500 focus:ring-indigo-500 shadow-sm">
