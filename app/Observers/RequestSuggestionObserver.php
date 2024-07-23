@@ -3,14 +3,15 @@
 namespace App\Observers;
 
 use App\Models\RequestSuggestion;
+use App\Notifications\SentRequestSuggestion;
 use Illuminate\Support\Facades\Notification;
 
 class RequestSuggestionObserver
 {
     public function created(RequestSuggestion $requestSuggestion): void
     {
-        $notification = Notification::locale(auth()->user()->locale);
-        $notification->send($requestSuggestion->supplierRequest->user, new \App\Notifications\SentRequestSuggestion($requestSuggestion));
+        $notification = Notification::locale($requestSuggestion->user->locale);
+        $notification->send($requestSuggestion->supplierRequest->user, new SentRequestSuggestion($requestSuggestion));
 
         $requestSuggestion->supplierRequest->touch();
     }

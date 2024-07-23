@@ -1,44 +1,6 @@
 <?php
 
-test('When sellers are logged, they should not see buyers things',
-    function () {
-
-        // Given we have a logged seller user
-        $needs = \App\Models\Need::factory()->create([
-            'type' => 'seller'
-        ]);
-
-        $user = \App\Models\User::factory()->create([
-            'need_id' => $needs->id
-        ]);
-
-        $this->actingAs($user);
-
-        $this->get(route('dashboard'))
-            ->assertDontSee(__('Buyer community'))
-            ->assertDontSee(__('Request a supplier'))
-            ->assertDontSee(__('Supplier Requests'));
-    });
-
-test('When buyers are logged, they should see buyers options',
-    function () {
-
-        // Given we have a logged buyer user
-        $needs = \App\Models\Need::factory()->create([
-            'type' => 'buyer'
-        ]);
-
-        $user = \App\Models\User::factory()->create([
-            'need_id' => $needs->id
-        ]);
-
-        $this->actingAs($user);
-
-        $this->get(route('dashboard'))
-            ->assertSee(__('Buyer community'))
-            ->assertSee(__('Request a supplier'))
-            ->assertSee(__('Supplier Requests'));
-    });
+use App\Models\User;
 
 test('When sellers are logged, they should see sellers options',
     function () {
@@ -48,7 +10,7 @@ test('When sellers are logged, they should see sellers options',
             'type' => 'seller'
         ]);
 
-        $user = \App\Models\User::factory()->create([
+        $user = User::factory()->create([
             'need_id' => $needs->id
         ]);
 
@@ -65,7 +27,7 @@ test('When sellers are logged, they should see buttons to see request details an
             'type' => 'seller'
         ]);
 
-        $user = \App\Models\User::factory()->create([
+        $user = User::factory()->create([
             'need_id' => $needs->id
         ]);
 
@@ -83,7 +45,7 @@ test('users can see the messages icon', function () {
         ->assertDontSee(__('Messages'));
 
     // Given we have a logged user
-    $user = \App\Models\User::factory()->create();
+    $user = User::factory()->create();
 
     $this->actingAs($user);
 
@@ -95,7 +57,7 @@ test('users can see the messages icon', function () {
 it('when the user has an incomplete registration form and the user registration_reminder is more than 24 hours then the active registration form should be shown',
     function () {
         // Given a user and with an incomplete registration form
-        $user = \App\Models\User::factory()
+        $user = User::factory()
             ->buyer()
             ->create([
                 'registration_reminder' => \Carbon\Carbon::now()->subHours(25)

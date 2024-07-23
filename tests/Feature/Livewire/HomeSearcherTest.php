@@ -2,8 +2,10 @@
 
 use App\Models\Company;
 use App\Models\Keyword;
+use App\Models\User;
 use App\Livewire\HomeSearcher;
 use function Pest\Livewire\livewire;
+use function Pest\Laravel\actingAs;
 use function Pest\Laravel\get;
 
 it('HomeSearcher renders successfully', function () {
@@ -12,8 +14,8 @@ it('HomeSearcher renders successfully', function () {
 
 it('HomeSearcher is on the page', function () {
     // Given an authenticated user
-    $user = \App\Models\User::factory()->create();
-    \Pest\Laravel\actingAs($user);
+    $user = User::factory()->buyer()->create();
+    actingAs($user);
 
     // When the user visits the dashboard
     get(route('dashboard'))

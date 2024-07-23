@@ -155,7 +155,7 @@ test('a buyer can contact the recommender pressing the button "Send message to s
 
     $this->assertDatabaseHas('company_contacts', [
         'contacting_company_id' => $this->buyer->company_id,
-        'contacted_company_id' =>  $this->suggestion->user->company_id
+        'contacted_company_id' =>  $this->suggestion->refresh()->user->company_id
     ]);
 });
 

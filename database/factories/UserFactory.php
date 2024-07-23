@@ -41,12 +41,12 @@ class UserFactory extends Factory
             'registration_reminder' => now(),
             'admin' => false,
             'sales_email' => $this->faker->unique()->safeEmail(),
-
             'city_id' => City::factory(),
             'company_id' => Company::factory(),
             'need_id' => Need::factory(),
             'position_id' => Position::factory(),
             'department_id' => Department::factory(),
+            'locale' => $this->faker->randomElement(['en', 'es']),
         ];
     }
 

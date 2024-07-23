@@ -11,7 +11,7 @@ class SupplierRequestObserver
 {
     public function created(SupplierRequest $supplierRequest): void
     {
-        $notification = Notification::locale(auth()->user()->locale);
+        $notification = Notification::locale($supplierRequest->user->locale);
 
         if ($supplierRequest->related_suppliers == 1) {
 
