@@ -69,7 +69,10 @@ window.datepicker = datepicker;
 document.addEventListener('alpine:init', () => {
     // Magic: $tooltip
     Alpine.magic('tooltip', el => message => {
-        let instance = tippy(el, {content: message, trigger: 'manual'})
+        let instance = tippy(el, {
+            content: message,
+            trigger: 'manual'
+        })
 
         instance.show()
 
@@ -82,7 +85,15 @@ document.addEventListener('alpine:init', () => {
 
     // Directive: x-tooltip
     Alpine.directive('tooltip', (el, {expression}) => {
-        tippy(el, {content: expression})
+        tippy(el, {
+            content: expression,
+            onShow(instance) {
+                if (document.activeElement === el) {
+                    return el.matches(':hover');
+                }
+                return true;
+            }
+        })
     })
 })
 
