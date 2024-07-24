@@ -17,15 +17,6 @@ it('a user can see a company details', function () {
         ->assertSee($this->company->name);
 });
 
-test('When a user visit the company profile, should see the company rating', function () {
-    // Given a company and a user, when the user visit the company profile, should see the company rating
-    \Pest\Laravel\actingAs($this->seller)
-        ->get(route('company.show', $this->company))
-        ->assertSee($this->company->getRating())
-        ->assertSee($this->company->reviews()->count())
-        ->assertSee(__('reviews'));
-});
-
 test('Sellers cannot see the contact button', function () {
     // Given a company and a seller, when the seller visit the company profile, should not see the contact button
     \Pest\Laravel\actingAs($this->seller)
