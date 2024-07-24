@@ -13,7 +13,7 @@ class SupplierRequest extends Component
     public $arrayCoverages;
     public $segments;
     public $activities = [];
-    public $successMessage;
+    public $successMessage = false;
     public SupplierRequestForm $form;
 
     public function mount($coverages): void
@@ -78,13 +78,14 @@ class SupplierRequest extends Component
     public function save(): void
     {
         $this->form->save();
-        $this->showModal = false;
-        $this->dispatch('notify', content: __('Your request has been sent successfully.'), type: 'success');
+        $this->successMessage = true;
     }
 
     #[On('show-supplier-request-modal')]
     public function showModal(): void
     {
+        $this->successMessage = false;
+        $this->form->reset();
         $this->showModal = true;
         $this->dispatch('hide-loading');
     }

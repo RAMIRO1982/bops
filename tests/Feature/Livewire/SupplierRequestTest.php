@@ -130,6 +130,8 @@ it('When the form is fully fill and the "Send request" button is clicked, then n
             ->assertSet('form.description', 'Some description')
             ->call('save')
             ->assertHasNoErrors()
-            ->assertSet('showModal', false)
-            ->assertDispatched('notify');
+            ->assertSet('successMessage', true)
+            ->assertSee(__('Your request has been successfully published!'))
+            ->assertSee(__('You will be receiving recommendations from the community over the course of the next 6 hours.'))
+            ->assertSee(__('Close'));
     });

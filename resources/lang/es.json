@@ -389,5 +389,7 @@
     "Request": "Solicitar",
     "Recommend": "Recomendar",
     "Recommend a supplier": "Recomendar un proveedor",
-    "Remove selected filters": "Quitar filtros seleccionados"
+    "Remove selected filters": "Quitar filtros seleccionados",
+    "Your request has been successfully published!": "¡Tu solicitud ha sido publicada exitosamente!",
+    "You will be receiving recommendations from the community over the course of the next 6 hours.": "Recibirás recomendaciones de la comunidad durante las próximas 6 horas."
 }
