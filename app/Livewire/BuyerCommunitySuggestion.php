@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Livewire\Forms\BuyerSuggestionForm;
 use App\Models\Company;
+use App\Models\SupplierRequest;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -15,6 +16,7 @@ class BuyerCommunitySuggestion extends Component
     public $companySearch = '';
     public $foundCompanies = [];
     public BuyerSuggestionForm $form;
+    public $supplierRequest;
 
     public function save(): void
     {
@@ -32,6 +34,7 @@ class BuyerCommunitySuggestion extends Component
     public function openModal($id): void
     {
         $this->form->reset(['company', 'company_id', 'phone', 'email', 'website', 'known', 'description']);
+        $this->supplierRequest = SupplierRequest::find($id);
         $this->form->supplierRequestId = $id;
         $this->showModal = true;
         $this->dispatch('hide-loading');

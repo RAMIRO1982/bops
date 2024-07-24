@@ -8,6 +8,9 @@
             @if(isset($successMessage))
                 <div class="bg-green-200 rounded rounded-lg px-2 py-1 text-center">{{ $successMessage }}</div>
             @endif
+            @if(isset($supplierRequest))
+                <x-supplier-request-post class="-mt-2 mb-4 border pt-2 !shadow-md" :$supplierRequest />
+            @endif
             <div class="flex">
                 <div class="w-1/2 mr-4">
                     <x-label for="company" value="{{ __('Recommended supplier') }}" required="true"/>
