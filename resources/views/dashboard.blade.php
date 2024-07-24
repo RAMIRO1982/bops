@@ -23,4 +23,5 @@
             @endif
         </div>
     </div>
+    <livewire:supplier-request :$coverages :$segments />
 </x-app-layout>

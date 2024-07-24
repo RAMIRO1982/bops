@@ -1,5 +1,5 @@
 <div>
-    <x-dialog-modal id="supplier-request" wire:model.live="showModal">
+    <x-dialog-modal wire:model.live="showModal">
         <x-slot name="title">
             <div class="flex items-center justify-between">
                 <p>{{ __('Supplier request') }}</p>

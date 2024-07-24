@@ -75,44 +75,22 @@
                         <td colspan="4" class="px-6 py-4 text-center font-bold hidden md:table-cell lg:hidden">
                             <div class="uppercase">{{ __('No results found.') }}</div>
                             <div>
-                                @auth
-                                    <x-button type="button"
-                                              class="bg-sky-500 hover:bg-sky-600 text-white mt-2 !tracking-normal !capitalize !text-sm"
-                                              x-data x-on:click="$dispatch('show-supplier-request-modal')">
-                                        {{ __('Try to Request a supplier') }}
-                                    </x-button>
-                                @else
-                                    <x-not-logged-in-modal>
-                                        <x-slot:button>
-                                            <x-button type="button"
-                                                      class="bg-sky-500 hover:bg-sky-600 text-white mt-2 !tracking-normal !capitalize !text-sm">
-                                                {{ __('Try to Request a supplier') }}
-                                            </x-button>
-                                        </x-slot:button>
-                                        <x-slot:message>{{ __('To request a supplier on the platform you must be registered') }}</x-slot:message>
-                                    </x-not-logged-in-modal>
-                                @endauth
+                                <x-button type="button"
+                                          class="bg-sky-500 hover:bg-sky-600 text-white mt-2 !tracking-normal !capitalize !text-sm"
+                                          x-data x-on:click="$dispatch('show-supplier-request-modal')">
+                                    <x-icons.user.plus class="stroke-gray-800"/>
+                                    <div>{{ __('Try to Request a supplier') }}</div>
+                                </x-button>
                             </div>
                         </td>
                         <td colspan="7" class="px-6 py-4 text-center font-bold table-cell md:hidden lg:table-cell">
                             <div class="uppercase text-[#336699]">{{ __('No results found.') }}</div>
                             <div>
-                                @auth
-                                    <x-button type="button" class="bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800 mt-2 !text-sm !tracking-normal"
-                                              x-data x-on:click="loading = true; $dispatch('show-supplier-request-modal')">
-                                        {{ __('Try to Request a supplier') }}
-                                    </x-button>
-                                @else
-                                    <x-not-logged-in-modal>
-                                        <x-slot:button>
-                                            <x-button type="button"
-                                                      class="bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800 mt-2 !text-sm !tracking-normal">
-                                                {{ __('Try to Request a supplier') }}
-                                            </x-button>
-                                        </x-slot:button>
-                                        <x-slot:message>{{ __('To request a supplier on the platform you must be registered') }}</x-slot:message>
-                                    </x-not-logged-in-modal>
-                                @endauth
+                                <x-button type="button" class="flex flex-row space-x-1 bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800 mt-2 !text-sm !tracking-normal"
+                                          x-data x-on:click="loading = true; $dispatch('show-supplier-request-modal')">
+                                    <x-icons.user.plus class="stroke-gray-800"/>
+                                    <div>{{ __('Try to Request a supplier') }}</div>
+                                </x-button>
                             </div>
                         </td>
                     </tr>

@@ -24,6 +24,6 @@
                 </div>
             </div>
         </div>
-        <livewire:supplier-request :$coverages :$segments lazy />
+        <livewire:supplier-request :$coverages :$segments />
     </div>
 </x-app-layout>
