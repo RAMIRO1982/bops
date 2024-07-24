@@ -47,6 +47,32 @@ class BuyerCommunityTable extends Component
         $this->coverages = [];
     }
 
+    #[On('show-companies-in-my-interest')]
+    public function addUserPurchaseSegments(): void
+    {
+        $this->clearSegments();
+        auth()->user()->purchasingSegments->each(function ($segment) {
+            $this->dispatch('add-filter', $segment->id, 'segments', 'Segment');
+        });
+    }
+
+    #[On('show-companies-in-my-industry')]
+    public function addUserCompanySegments(): void
+    {
+        $this->clearSegments();
+        auth()->user()->company->segments->each(function ($segment) {
+            $this->dispatch('add-filter', $segment->id, 'segments', 'Segment');
+        });
+    }
+
+    #[On('clear-segments')]
+    public function clearSegments(): void
+    {
+        collect($this->segments)->each(function ($segment) {
+            $this->dispatch('remove-filter', $segment, 'segments', 'Segment');
+        });
+    }
+
     public function render()
     {
         $supplierRequests = \App\Models\SupplierRequest::with([

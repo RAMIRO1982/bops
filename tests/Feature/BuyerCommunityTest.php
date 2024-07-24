@@ -15,5 +15,5 @@ test('only buyers can see the buyer community page', function () {
 
     $this->actingAs($user)
         ->get(route('buyer-communities.index'))
-        ->assertSee('Buyer community');
+        ->assertSee(__('Buyers are asking for supplier recommendations'));
 });

@@ -25,7 +25,7 @@
             </span>
         </div>
     </ul>
-    <x-button @click="$dispatch('clear-filters')"
+    <x-button @click="$dispatch('clear-filters'); $dispatch('all')"
               class="hidden md:inline-flex !bg-gray-300 hover:!bg-gray-400 !text-gray-800 !py-1 !px-2 !tracking-tight mt-4">
         <x-icons.garbage class="w-5 mr-1" />
         <div>{{ __('Remove filter') }}</div>
