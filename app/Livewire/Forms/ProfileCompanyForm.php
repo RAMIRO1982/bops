@@ -3,6 +3,7 @@
 namespace App\Livewire\Forms;
 
 use Livewire\Attributes\Rule;
+use Livewire\Attributes\Validate;
 use Livewire\Form;
 
 class ProfileCompanyForm extends Form
@@ -43,8 +44,8 @@ class ProfileCompanyForm extends Form
     public $differential = '';
 
 
-    #[Rule(['nullable'])]
-    public $logo = '';
+    #[Validate('image|max:1024')]
+    public $logo;
 
     public $website = '';
     public $video_link = '';
@@ -103,7 +104,7 @@ class ProfileCompanyForm extends Form
             'video_link' => $this->video_link
         ]);
 
-        if (!empty($this->logo)) {
+        if (isset($this->logo) && in_array($this->logo->getClientOriginalExtension(), ['jpg', 'jpeg', 'png', 'gif'])) {
             $logoName = $this->logo->store('logos');
 
             $this->company->update([
