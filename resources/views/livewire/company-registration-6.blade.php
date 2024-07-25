@@ -57,6 +57,7 @@
                         <div>
                             @error('logo') <span class="text-red-500">{{ $message }}</span> @enderror
                         </div>
+                        <div class="flex flex-row items-center mt-5"><b class="text-red-500">*{{ __('Accepted formats:') }}</b>&nbsp;&nbsp;jpg, jpeg, png, gif</div>
                     </div>
                 </div>
             @else
