@@ -62,72 +62,72 @@
     </div>
     <nav class="lg:hidden w-full lg:w-auto mt-2 lg:flex lg:mt-0" x-cloak x-show="mobileMenu" x-transition>
         <div class="flex justify-left">
-            <div
-                x-data="{
-                                open: false,
-                                toggle() {
-                                    if (this.open) {
-                                        return this.close()
-                                    }
+{{--            <div--}}
+{{--                x-data="{--}}
+{{--                                open: false,--}}
+{{--                                toggle() {--}}
+{{--                                    if (this.open) {--}}
+{{--                                        return this.close()--}}
+{{--                                    }--}}
 
-                                    this.$refs.button.focus()
+{{--                                    this.$refs.button.focus()--}}
 
-                                    this.open = true
-                                },
-                                close(focusAfter) {
-                                    if (! this.open) return
+{{--                                    this.open = true--}}
+{{--                                },--}}
+{{--                                close(focusAfter) {--}}
+{{--                                    if (! this.open) return--}}
 
-                                    this.open = false
+{{--                                    this.open = false--}}
 
-                                    focusAfter && focusAfter.focus()
-                                }
-                            }"
-                x-on:keydown.escape.prevent.stop="close($refs.button)"
-                x-on:focusin.window="! $refs.panel.contains($event.target) && close()"
-                x-id="['dropdown-button']"
-                class="relative"
-            >
-                <!-- Button -->
-                <button
-                    x-ref="button"
-                    x-on:click="toggle()"
-                    :aria-expanded="open"
-                    :aria-controls="$id('dropdown-button')"
-                    type="button"
-                    class="flex items-center gap-2 bg-white text-[#336699] px-5 py-2.5 rounded-md shadow mr-10"
-                >
-                    {{ __('Solutions') }}
+{{--                                    focusAfter && focusAfter.focus()--}}
+{{--                                }--}}
+{{--                            }"--}}
+{{--                x-on:keydown.escape.prevent.stop="close($refs.button)"--}}
+{{--                x-on:focusin.window="! $refs.panel.contains($event.target) && close()"--}}
+{{--                x-id="['dropdown-button']"--}}
+{{--                class="relative"--}}
+{{--            >--}}
+{{--                <!-- Button -->--}}
+{{--                <button--}}
+{{--                    x-ref="button"--}}
+{{--                    x-on:click="toggle()"--}}
+{{--                    :aria-expanded="open"--}}
+{{--                    :aria-controls="$id('dropdown-button')"--}}
+{{--                    type="button"--}}
+{{--                    class="flex items-center gap-2 bg-white text-[#336699] px-5 py-2.5 rounded-md shadow mr-10"--}}
+{{--                >--}}
+{{--                    {{ __('Solutions') }}--}}
 
-                    <!-- Heroicon: chevron-down -->
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#336699]"
-                         viewBox="0 0 20 20" fill="currentColor">
-                        <path fill-rule="evenodd"
-                              d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                              clip-rule="evenodd"/>
-                    </svg>
-                </button>
+{{--                    <!-- Heroicon: chevron-down -->--}}
+{{--                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#336699]"--}}
+{{--                         viewBox="0 0 20 20" fill="currentColor">--}}
+{{--                        <path fill-rule="evenodd"--}}
+{{--                              d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"--}}
+{{--                              clip-rule="evenodd"/>--}}
+{{--                    </svg>--}}
+{{--                </button>--}}
 
-                <!-- Panel -->
-                <div
-                    x-ref="panel"
-                    x-show="open"
-                    x-transition.origin.top.left
-                    x-on:click.outside="close($refs.button)"
-                    :id="$id('dropdown-button')"
-                    style="display: none;"
-                    class="absolute left-0 mt-2 w-52 rounded-md bg-white shadow-md"
-                >
-                    <a href="{{ route('supplier_solutions') }}"
-                       class="flex items-center gap-2 w-full first-of-type:rounded-t-md last-of-type:rounded-b-md px-4 py-2.5 text-left text-sm hover:bg-gray-50 disabled:text-gray-500 cursor-pointer">
-                        {{ __('To Find Suppliers') }}
-                    </a>
+{{--                <!-- Panel -->--}}
+{{--                <div--}}
+{{--                    x-ref="panel"--}}
+{{--                    x-show="open"--}}
+{{--                    x-transition.origin.top.left--}}
+{{--                    x-on:click.outside="close($refs.button)"--}}
+{{--                    :id="$id('dropdown-button')"--}}
+{{--                    style="display: none;"--}}
+{{--                    class="absolute left-0 mt-2 w-52 rounded-md bg-white shadow-md"--}}
+{{--                >--}}
+{{--                    <a href="{{ route('supplier_solutions') }}"--}}
+{{--                       class="flex items-center gap-2 w-full first-of-type:rounded-t-md last-of-type:rounded-b-md px-4 py-2.5 text-left text-sm hover:bg-gray-50 disabled:text-gray-500 cursor-pointer">--}}
+{{--                        {{ __('To Find Suppliers') }}--}}
+{{--                    </a>--}}
 
-                    <a href="{{ route('client_solutions') }}"
-                       class="flex items-center gap-2 w-full first-of-type:rounded-t-md last-of-type:rounded-b-md px-4 py-2.5 text-left text-sm hover:bg-gray-50 disabled:text-gray-500 cursor-pointer">
-                        {{ __('To Get Clients') }}
-                    </a>
-                </div>
-            </div>
+{{--                    <a href="{{ route('client_solutions') }}"--}}
+{{--                       class="flex items-center gap-2 w-full first-of-type:rounded-t-md last-of-type:rounded-b-md px-4 py-2.5 text-left text-sm hover:bg-gray-50 disabled:text-gray-500 cursor-pointer">--}}
+{{--                        {{ __('To Get Clients') }}--}}
+{{--                    </a>--}}
+{{--                </div>--}}
+{{--            </div>--}}
         </div>
         <div class="lg:hidden flex items-center mt-3 gap-4">
             <a href="{{ route('login') }}"
@@ -138,74 +138,74 @@
     </nav>
     <div>
         <div class="hidden lg:flex items-center gap-4">
-            <div class="flex justify-center">
-                <div
-                    x-data="{
-                                open: false,
-                                toggle() {
-                                    if (this.open) {
-                                        return this.close()
-                                    }
+{{--            <div class="flex justify-center">--}}
+{{--                <div--}}
+{{--                    x-data="{--}}
+{{--                                open: false,--}}
+{{--                                toggle() {--}}
+{{--                                    if (this.open) {--}}
+{{--                                        return this.close()--}}
+{{--                                    }--}}
 
-                                    this.$refs.button.focus()
+{{--                                    this.$refs.button.focus()--}}
 
-                                    this.open = true
-                                },
-                                close(focusAfter) {
-                                    if (! this.open) return
+{{--                                    this.open = true--}}
+{{--                                },--}}
+{{--                                close(focusAfter) {--}}
+{{--                                    if (! this.open) return--}}
 
-                                    this.open = false
+{{--                                    this.open = false--}}
 
-                                    focusAfter && focusAfter.focus()
-                                }
-                            }"
-                    x-on:keydown.escape.prevent.stop="close($refs.button)"
-                    x-on:focusin.window="! $refs.panel.contains($event.target) && close()"
-                    x-id="['dropdown-button']"
-                    class="relative"
-                >
-                    <!-- Button -->
-                    <button
-                        x-ref="button"
-                        x-on:click="toggle()"
-                        :aria-expanded="open"
-                        :aria-controls="$id('dropdown-button')"
-                        type="button"
-                        class="flex items-center gap-2 bg-white text-[#336699] px-5 py-2.5 rounded-md shadow mr-10"
-                    >
-                        {{ __('Solutions') }}
+{{--                                    focusAfter && focusAfter.focus()--}}
+{{--                                }--}}
+{{--                            }"--}}
+{{--                    x-on:keydown.escape.prevent.stop="close($refs.button)"--}}
+{{--                    x-on:focusin.window="! $refs.panel.contains($event.target) && close()"--}}
+{{--                    x-id="['dropdown-button']"--}}
+{{--                    class="relative"--}}
+{{--                >--}}
+{{--                    <!-- Button -->--}}
+{{--                    <button--}}
+{{--                        x-ref="button"--}}
+{{--                        x-on:click="toggle()"--}}
+{{--                        :aria-expanded="open"--}}
+{{--                        :aria-controls="$id('dropdown-button')"--}}
+{{--                        type="button"--}}
+{{--                        class="flex items-center gap-2 bg-white text-[#336699] px-5 py-2.5 rounded-md shadow mr-10"--}}
+{{--                    >--}}
+{{--                        {{ __('Solutions') }}--}}
 
-                        <!-- Heroicon: chevron-down -->
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#336699]"
-                             viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd"
-                                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                                  clip-rule="evenodd"/>
-                        </svg>
-                    </button>
+{{--                        <!-- Heroicon: chevron-down -->--}}
+{{--                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#336699]"--}}
+{{--                             viewBox="0 0 20 20" fill="currentColor">--}}
+{{--                            <path fill-rule="evenodd"--}}
+{{--                                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"--}}
+{{--                                  clip-rule="evenodd"/>--}}
+{{--                        </svg>--}}
+{{--                    </button>--}}
 
-                    <!-- Panel -->
-                    <div
-                        x-ref="panel"
-                        x-show="open"
-                        x-transition.origin.top.left
-                        x-on:click.outside="close($refs.button)"
-                        :id="$id('dropdown-button')"
-                        style="display: none;"
-                        class="absolute left-0 mt-2 w-52 rounded-md bg-white text-[#336699] shadow-md"
-                    >
-                        <a href="{{ route('supplier_solutions') }}"
-                           class="flex items-center gap-2 w-full first-of-type:rounded-t-md last-of-type:rounded-b-md px-4 py-2.5 text-left text-sm hover:bg-blue-100 disabled:text-gray-500 cursor-pointer">
-                            {{ __('To Find Suppliers') }}
-                        </a>
+{{--                    <!-- Panel -->--}}
+{{--                    <div--}}
+{{--                        x-ref="panel"--}}
+{{--                        x-show="open"--}}
+{{--                        x-transition.origin.top.left--}}
+{{--                        x-on:click.outside="close($refs.button)"--}}
+{{--                        :id="$id('dropdown-button')"--}}
+{{--                        style="display: none;"--}}
+{{--                        class="absolute left-0 mt-2 w-52 rounded-md bg-white text-[#336699] shadow-md"--}}
+{{--                    >--}}
+{{--                        <a href="{{ route('supplier_solutions') }}"--}}
+{{--                           class="flex items-center gap-2 w-full first-of-type:rounded-t-md last-of-type:rounded-b-md px-4 py-2.5 text-left text-sm hover:bg-blue-100 disabled:text-gray-500 cursor-pointer">--}}
+{{--                            {{ __('To Find Suppliers') }}--}}
+{{--                        </a>--}}
 
-                        <a href="{{ route('client_solutions') }}"
-                           class="flex items-center gap-2 w-full first-of-type:rounded-t-md last-of-type:rounded-b-md px-4 py-2.5 text-left text-sm hover:bg-blue-100 disabled:text-gray-500 cursor-pointer">
-                            {{ __('To Get Clients') }}
-                        </a>
-                    </div>
-                </div>
-            </div>
+{{--                        <a href="{{ route('client_solutions') }}"--}}
+{{--                           class="flex items-center gap-2 w-full first-of-type:rounded-t-md last-of-type:rounded-b-md px-4 py-2.5 text-left text-sm hover:bg-blue-100 disabled:text-gray-500 cursor-pointer">--}}
+{{--                            {{ __('To Get Clients') }}--}}
+{{--                        </a>--}}
+{{--                    </div>--}}
+{{--                </div>--}}
+{{--            </div>--}}
             <a href="{{ route('login') }}" class="text-[#336699] hover:underline">{{ __('Log in') }}</a>
             <a href="{{ route('register') }}"
                class="rounded text-center transition focus-visible:ring-2 ring-offset-2 ring-gray-200 px-4 py-2 bg-[#336699] text-white hover:bg-cyan-600 border-2 border-transparent">{{ __('Sign up') }}</a>
