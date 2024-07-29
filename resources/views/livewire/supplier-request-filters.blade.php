@@ -39,7 +39,7 @@
         </span>
 
         <div x-on:click="$dispatch('clear-filters')" x-tooltip="{{ __('Remove selected filters') }}" class="cursor-pointer">
-            <x-icons.garbage class="size-6 stroke-gray-600 hover:stroke-black"/>
+            <x-icons.garbage class="size-7 stroke-gray-600 hover:stroke-black"/>
         </div>
     </div>
 </div>

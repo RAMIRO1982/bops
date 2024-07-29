@@ -45,15 +45,15 @@
 
             <div class="flex space-x-3 items-center">
                 <div @click="otherFilters=!otherFilters" class="cursor-pointer">
-                    <x-icons.vertical-adjustments class="stroke-gray-600 hover:stroke-black"
+                    <x-icons.vertical-adjustments class="size-8 stroke-gray-600 hover:stroke-black"
                                                   x-bind:class="{'hidden' : otherFilters === true}"
                                                   x-tooltip="{{ __('Other Filters') }}" />
-                    <x-icons.minus-circle class="stroke-gray-600 hover:stroke-black"
+                    <x-icons.minus-circle class="size-8 stroke-gray-600 hover:stroke-black"
                                           x-bind:class="{'hidden' : otherFilters === false}"/>
                 </div>
                 <div @click="$dispatch('clear-filters'); search=''; $dispatch('clearFilters')" x-tooltip="{{ __('Remove selected filters') }}"
                      class="cursor-pointer">
-                    <x-icons.garbage class="size-6 stroke-gray-600 hover:stroke-black"/>
+                    <x-icons.garbage class="size-7 stroke-gray-600 hover:stroke-black"/>
                 </div>
             </div>
         </div>
