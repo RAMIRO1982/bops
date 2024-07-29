@@ -63,7 +63,8 @@ it('a company can be deleted', function () {
     $this->company->coverages()->attach(\App\Models\Coverage::factory()->create());
     $this->company->segments()->attach(\App\Models\Segment::factory()->create());
     $this->company->certifications()->attach(\App\Models\Certification::factory()->create());
-    $this->company->payments()->attach(\App\Models\Payment::factory()->create());
+    $this->company->buyerPaymentTerms()->attach(\App\Models\Payment::factory()->create());
+    $this->company->sellerPaymentTerms()->attach(\App\Models\Payment::factory()->create());
     $this->company->user()->associate(\App\Models\User::factory()->create());
     $this->company->challenges()->attach(\App\Models\Challenge::factory()->create());
     $this->company->products()->attach(\App\Models\Product::factory()->create());
@@ -97,7 +98,10 @@ it('a company can be deleted', function () {
     $this->assertDatabaseMissing('certification_company', [
         'company_id' => $this->company->id
     ]);
-    $this->assertDatabaseMissing('company_payment', [
+    $this->assertDatabaseMissing('company_buyer_payment', [
+        'company_id' => $this->company->id
+    ]);
+    $this->assertDatabaseMissing('company_seller_payment', [
         'company_id' => $this->company->id
     ]);
     $this->assertDatabaseMissing('challenge_company', [

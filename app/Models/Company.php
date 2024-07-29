@@ -61,9 +61,14 @@ class Company extends Model
         return $this->belongsToMany(Certification::class);
     }
 
-    public function payments(): BelongsToMany
+    public function buyerPaymentTerms(): BelongsToMany
     {
-        return $this->belongsToMany(Payment::class);
+        return $this->belongsToMany(Payment::class, 'company_buyer_payment');
+    }
+
+    public function sellerPaymentTerms(): BelongsToMany
+    {
+        return $this->belongsToMany(Payment::class, 'company_seller_payment');
     }
 
     public function user(): BelongsTo

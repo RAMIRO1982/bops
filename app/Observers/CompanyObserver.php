@@ -42,7 +42,8 @@ class CompanyObserver
         $company->coverages()->detach();
         $company->segments()->detach();
         $company->certifications()->detach();
-        $company->payments()->detach();
+        $company->sellerPaymentTerms()->detach();
+        $company->buyerPaymentTerms()->detach();
         $company->challenges()->detach();
         $company->products()->detach();
         $company->clients()->detach();

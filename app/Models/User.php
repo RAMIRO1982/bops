@@ -165,7 +165,7 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
         return $this->need->type == 'buyer';
     }
 
-    public function isSupplier(): bool
+    public function isSeller(): bool
     {
         return $this->need->type == 'seller';
     }

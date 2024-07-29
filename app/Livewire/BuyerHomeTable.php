@@ -195,8 +195,8 @@ class BuyerHomeTable extends Component
             })
             ->when($this->certifications, fn($query) => $query->whereHas('certifications',
                 fn($query) => $query->whereIn('certifications.id', $this->certifications)))
-            ->when($this->payments, fn($query) => $query->whereHas('payments',
-                fn($query) => $query->whereIn('payment_id', $this->payments)))
+            ->when($this->payments, fn($query) => $query->whereHas('sellerPaymentTerms',
+                fn($query) => $query->whereIn('payments.id', $this->payments)))
             ->when($this->activities, fn($query) => $query->whereHas('activities',
                 fn($query) => $query->whereIn('activities.id', $this->activities)))
             ->paginate(5);

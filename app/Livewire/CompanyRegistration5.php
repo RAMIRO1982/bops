@@ -68,16 +68,28 @@ class CompanyRegistration5 extends Component
         $this->form5->removeCertifications();
     }
 
-    #[On('add-payments')]
-    public function addPayments($id): void
+    #[On('add-buyer_payment_terms')]
+    public function addBuyerPaymentTerm($id): void
     {
-        $this->form5->addPayment($id);
+        $this->form5->addBuyerPaymentTerm($id);
     }
 
-    #[On('remove-payments')]
-    public function removePayments(): void
+    #[On('remove-buyer_payment_terms')]
+    public function removeBuyerPaymentTerms(): void
     {
-        $this->form5->removePayments();
+        $this->form5->removeBuyerPaymentTerms();
+    }
+
+    #[On('add-seller_payment_terms')]
+    public function addSellerPaymentTerm($id): void
+    {
+        $this->form5->addSellerPaymentTerm($id);
+    }
+
+    #[On('remove-seller_payment_terms')]
+    public function removeSellerPaymentTerms(): void
+    {
+        $this->form5->removeSellerPaymentTerms();
     }
 
     public function render()

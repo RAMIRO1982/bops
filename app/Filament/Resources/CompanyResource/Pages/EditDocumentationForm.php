@@ -28,9 +28,15 @@ class EditDocumentationForm extends EditRecord
             TextInput::make('employees')
                 ->numeric(),
 
-            Select::make('payments')
+            Select::make('buyerPaymentTerms')
                 ->multiple()
-                ->relationship('payments', 'detail')
+                ->relationship('buyerPaymentTerms', 'detail')
+                ->searchable()
+                ->preload(),
+
+            Select::make('sellerPaymentTerms')
+                ->multiple()
+                ->relationship('sellerPaymentTerms', 'detail')
                 ->searchable()
                 ->preload(),
 

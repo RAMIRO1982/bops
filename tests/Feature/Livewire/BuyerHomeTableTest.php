@@ -234,13 +234,13 @@ it('see the company that has the payment method I chose it', function () {
 
     $payments = Payment::factory(3)->create();
 
-    $fakeBops->payments()->attach($payments[1]);
-    $anotherCompany->payments()->attach($payments[2]);
+    $fakeBops->sellerPaymentTerms()->attach($payments[1]);
+    $anotherCompany->sellerPaymentTerms()->attach($payments[2]);
 
     // When I search a foundation range, I should see the company details that has the foundation range in the search results
     livewire(BuyerHomeTable::class, ['coveragesCollection' => $this->coverages])
-        ->call('addFilter', $fakeBops->payments->first()->id, 'payments')
-        ->assertSet('payments', [$fakeBops->payments->first()->id])
+        ->call('addFilter', $fakeBops->sellerPaymentTerms->first()->id, 'payments')
+        ->assertSet('payments', [$fakeBops->sellerPaymentTerms->first()->id])
         ->assertSee($fakeBops->name)
         ->assertDontSee($anotherCompany->name);
 });

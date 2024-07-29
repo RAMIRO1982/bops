@@ -58,11 +58,19 @@
                     </div>
                 </div>
                 <div class="w-full md:w-1/2 mt-4 md:mt-0">
-                    <x-label for="payments" value="{{ __('Payment Method to Suppliers') }}"/>
-                    <x-livewire-combobox-multiple :options="$payments" :selected="$form5->payments" name="payments"/>
-                    <div>
-                        @error('form5.payments') <span class="text-red-500">{{ $message }}</span> @enderror
-                    </div>
+                    @if(auth()->user()->isBuyer())
+                        <x-label for="buyer_payment_terms" value="{{ __('Payment term to suppliers') }}"/>
+                        <x-livewire-combobox-multiple :options="$payments" :selected="$form5->buyerPaymentTerms" name="buyer_payment_terms"/>
+                        <div>
+                            @error('form5.buyerPaymentTerms') <span class="text-red-500">{{ $message }}</span> @enderror
+                        </div>
+                    @else
+                        <x-label for="seller_payment_terms" value="{{ __('Payment term accepted') }}"/>
+                        <x-livewire-combobox-multiple :options="$payments" :selected="$form5->sellerPaymentTerms" name="seller_payment_terms"/>
+                        <div>
+                            @error('form5.sellerPaymentTerms') <span class="text-red-500">{{ $message }}</span> @enderror
+                        </div>
+                    @endif
                 </div>
             </div>
             <div class="flex mt-6 mr-4">

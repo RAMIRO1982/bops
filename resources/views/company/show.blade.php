@@ -20,7 +20,7 @@
                                         <livewire:company-rating :$company :showUserRating="true" :static="false" lazy />
                                     </span>
 
-                                    @if(auth()->check() && auth()->user()->need->type == 'buyer' && !auth()->user()->leftReview($company->id))
+                                    @if(auth()->user()->isBuyer() && !auth()->user()->leftReview($company->id))
                                         <x-button type="button" x-data="" x-on:click="$dispatch('rate-company', {companyId: {{ $company->id }} })"
                                                   @refresh-rating.window="location.reload()"
                                                   class="bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800 ml-4 !py-0 !px-2 h-8"
@@ -64,8 +64,11 @@
                                 @if($company->certifications->count() > 0)
                                     <x-company.attribute.list attributeName="Certifications" :elements="$company->certifications->map(fn($certification) => ['name' => $certification->name])"/>
                                 @endif
-                                @if($company->payments->count() > 0)
-                                    <x-company.attribute.list attributeName="Payment Method to Suppliers" :elements="$company->payments->map(fn($payment) => ['name' => $payment->detail])"/>
+                                @if(auth()->user()->isBuyer() && $company->sellerPaymentTerms()->count() > 0)
+                                    <x-company.attribute.list attributeName="Payment term accepted" :elements="$company->sellerPaymentTerms->map(fn($payment) => ['name' => $payment->detail])"/>
+                                @endif
+                                @if(auth()->user()->isSeller() && $company->buyerPaymentTerms()->count() > 0)
+                                    <x-company.attribute.list attributeName="Payment term to suppliers" :elements="$company->buyerPaymentTerms->map(fn($payment) => ['name' => $payment->detail])"/>
                                 @endif
                                 @if(!empty($company->differential))
                                     <div class="flex flex-col pt-1.5 pb-2">
@@ -153,7 +156,7 @@
                                         </a>
                                     </li>
                                 @endif
-                                @if(auth()->check() && auth()->user()->need->type == 'buyer')
+                                @if(auth()->user()->isBuyer())
                                     @foreach($company->sellers as $seller)
                                         @if(!empty($seller->sales_email))
                                             <li class="mt-4 flex">
@@ -211,9 +214,9 @@
                                     </li>
                                 @endif
                             </ul>
-                            @if(auth()->check() && auth()->user()->need->type == 'buyer'
+                            @if(auth()->check() && auth()->user()->isBuyer()
                                 && $company->id != auth()->user()->company_id)
-                                <x-button class="mt-4 space-x-1 !px-3" @click="loading = true; $dispatch('show-contact-company', {id: {{ $company->id }}})">
+                                <x-button class="mt-4 space-x-1 !px-3 contact-button" @click="loading = true; $dispatch('show-contact-company', {id: {{ $company->id }}})">
                                     <x-icons.chat width="5" text-color="white"/>
                                     <div>{{ __('Contact') }}</div>
                                 </x-button>

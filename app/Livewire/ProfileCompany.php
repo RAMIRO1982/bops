@@ -173,16 +173,28 @@ class ProfileCompany extends Component
         $this->form->removeCertifications();
     }
 
-    #[On('add-payments')]
-    public function addPayments($id): void
+    #[On('add-buyer-payment-terms')]
+    public function addBuyerPaymentTerms($id): void
     {
-        $this->form->addPayment($id);
+        $this->form->addBuyerPaymentTerm($id);
     }
 
-    #[On('remove-payments')]
+    #[On('remove-buyer-payment-terms')]
     public function removePayments(): void
     {
-        $this->form->removePayments();
+        $this->form->removeBuyerPaymentTerms();
+    }
+
+    #[On('add-seller-payment-terms')]
+    public function addSellerPaymentTerms($id): void
+    {
+        $this->form->addSellerPaymentTerm($id);
+    }
+
+    #[On('remove-seller-payment-terms')]
+    public function removeSellerPaymentTerms(): void
+    {
+        $this->form->removeSellerPaymentTerms();
     }
 
     public function save(): void

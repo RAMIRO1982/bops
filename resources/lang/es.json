@@ -36,7 +36,6 @@
     "Already registered?": "¿Ya estás registrado?",
     "Remember me": "Recordarme",
     "Forgot your password?": "¿Olvidaste tu contraseña?",
-    "Complete your company information": "Completa la información de tu empresa",
     "A little more info will help us customize your experience": "Un poco más de información nos ayudará a personalizar tu experiencia",
     "Remind me later": "Recordarme más tarde",
     "Yes, sure!": "Sí, vamos!",
@@ -405,5 +404,7 @@
     "supplier search request": "solicitud de búsqueda de proveedor",
     "and receive recommendations from the community or proposals from companies that meet your requirements": "y recibe recomendaciones de la comunidad o propuestas de empresas que cumplan con tus requerimientos",
     "Help community buyers connect with suppliers you know or have worked with": "Ayuda a los compradores de la comunidad a conectarse con proveedores que conoces o con los que has trabajado",
-    "Accepted formats:": "Formatos aceptados:"
+    "Accepted formats:": "Formatos aceptados:",
+    "Payment term to suppliers": "Plazo de pago a proveedores",
+    "Payment term accepted": "Plazo de pago que acepta"
 }

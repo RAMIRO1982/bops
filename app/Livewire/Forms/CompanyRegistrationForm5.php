@@ -12,7 +12,8 @@ class CompanyRegistrationForm5 extends Form
 {
     public Company $company;
 
-    public $payments;
+    public $sellerPaymentTerms = [];
+    public $buyerPaymentTerms = [];
     public $public;
 
     #[Validate(new RequiredForSellerRule())]
@@ -28,7 +29,8 @@ class CompanyRegistrationForm5 extends Form
     {
         $this->company = $company;
         $this->certifications = $company->certifications->pluck('id')->toArray();
-        $this->payments = $company->payments->pluck('id')->toArray();
+        $this->sellerPaymentTerms = $company->sellerPaymentTerms->pluck('id')->toArray();
+        $this->buyerPaymentTerms = $company->buyerPaymentTerms->pluck('id')->toArray();
         $this->sales = $company->sales;
         $this->employees = $company->employees;
         $this->public = $company->public;
@@ -49,9 +51,15 @@ class CompanyRegistrationForm5 extends Form
             }
         }
 
-        foreach ($this->payments as $paymentId) {
-            if (!$this->company->payments()->where('payment_id', $paymentId)->exists()) {
-                $this->company->payments()->attach($paymentId);
+        foreach ($this->sellerPaymentTerms as $paymentId) {
+            if (!$this->company->sellerPaymentTerms()->where('payment_id', $paymentId)->exists()) {
+                $this->company->sellerPaymentTerms()->attach($paymentId);
+            }
+        }
+
+        foreach ($this->buyerPaymentTerms as $paymentId) {
+            if (!$this->company->buyerPaymentTerms()->where('payment_id', $paymentId)->exists()) {
+                $this->company->buyerPaymentTerms()->attach($paymentId);
             }
         }
     }
@@ -70,18 +78,32 @@ class CompanyRegistrationForm5 extends Form
         $this->company->certifications()->detach();
     }
 
-    public function addPayment($id): void
+    public function addSellerPaymentTerm($id): void
     {
-        if (!$this->company->payments()->where('payment_id', $id)->exists()) {
-            $this->company->payments()->attach($id);
-            $this->payments = $this->company->payments()->pluck('payments.id')->toArray();
+        if (!$this->company->sellerPaymentTerms()->where('payment_id', $id)->exists()) {
+            $this->company->sellerPaymentTerms()->attach($id);
+            $this->sellerPaymentTerms = $this->company->sellerPaymentTerms()->pluck('payments.id')->toArray();
         }
     }
 
-    public function removePayments(): void
+    public function removeSellerPaymentTerms(): void
     {
-        $this->payments = [];
-        $this->company->payments()->detach();
+        $this->sellerPaymentTerms = [];
+        $this->company->sellerPaymentTerms()->detach();
+    }
+
+    public function addBuyerPaymentTerm($id): void
+    {
+        if (!$this->company->buyerPaymentTerms()->where('payment_id', $id)->exists()) {
+            $this->company->buyerPaymentTerms()->attach($id);
+            $this->buyerPaymentTerms = $this->company->buyerPaymentTerms()->pluck('payments.id')->toArray();
+        }
+    }
+
+    public function removeBuyerPaymentTerms(): void
+    {
+        $this->buyerPaymentTerms = [];
+        $this->company->buyerPaymentTerms()->detach();
     }
 
     public function saveForm(): void
