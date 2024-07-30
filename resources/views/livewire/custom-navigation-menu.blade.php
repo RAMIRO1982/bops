@@ -1,4 +1,12 @@
-<nav x-data="{ open: false }" class="bg-white">
+<nav x-data="{ open: false, scrolled: false }"
+     x-init="() => {
+         window.addEventListener('scroll', () => {
+           scrolled = window.scrollY > 0;
+         });
+       }"
+     :class="{ 'border-b border-gray-200 shadow': scrolled }"
+     class="bg-white sticky top-0 z-40 ">
+
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-3 h-20">
