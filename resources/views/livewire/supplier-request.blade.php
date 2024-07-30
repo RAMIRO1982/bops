@@ -107,7 +107,7 @@
 
         <x-slot name="footer">
             @if($successMessage)
-                <x-secondary-button x-on:click="show = false">
+                <x-secondary-button x-on:click="{{ $refreshPageOnClose ? 'window.location.reload();' : '' }} show = false">
                     {{ __('Close') }}
                 </x-secondary-button>
             @else

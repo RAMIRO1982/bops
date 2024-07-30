@@ -14,6 +14,7 @@ class SupplierRequest extends Component
     public $segments;
     public $activities = [];
     public $successMessage = false;
+    public $refreshPageOnClose = false;
     public SupplierRequestForm $form;
 
     public function mount($coverages): void
@@ -84,6 +85,7 @@ class SupplierRequest extends Component
     #[On('show-supplier-request-modal')]
     public function showModal(): void
     {
+        $this->refreshPageOnClose = auth()->user()->supplierRequests()->count() === 0;
         $this->successMessage = false;
         $this->form->reset();
         $this->showModal = true;
