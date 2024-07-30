@@ -89,7 +89,7 @@
                                 <x-button type="button" class="flex flex-row space-x-1 bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800 mt-2 !text-sm !tracking-normal"
                                           x-data x-on:click="loading = true; $dispatch('show-supplier-request-modal')">
                                     <x-icons.user.plus class="stroke-gray-800"/>
-                                    <div>{{ __('Try to Request a supplier') }}</div>
+                                    <div>{{ __('Post a Supplier Request') }}</div>
                                 </x-button>
                             </div>
                         </td>

@@ -41,7 +41,7 @@
             <div class="flex items-start">
                 <!-- Icons -->
                 <div x-show="notification.type === 'info'" class="flex-shrink-0 pl-2">
-                    <span aria-hidden="true" class="inline-flex h-6 w-6 items-center justify-center rounded-full border-2 border-gray-400 text-xl font-bold text-white bg-gray-400">!</span>
+                    <span aria-hidden="true" class="inline-flex h-6 w-6 items-center justify-center rounded-full border-2 border-yellow-500 text-xl font-bold text-white bg-yellow-500">!</span>
                     <span class="sr-only">Information:</span>
                 </div>
 
