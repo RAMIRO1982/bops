@@ -2,7 +2,9 @@
 
 namespace App\Livewire;
 
+use App\Models\Company;
 use App\Models\Coverage;
+use App\Models\SupplierRequest;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -17,6 +19,7 @@ class BuyerCommunityTable extends Component
     public $date_ranges = [];
     public $segments = [];
     public $coverages = [];
+    public $companies = [];
     public $perPage = 10;
 
     #[On('add-filter')]
@@ -45,24 +48,33 @@ class BuyerCommunityTable extends Component
         $this->date_ranges = [];
         $this->segments = [];
         $this->coverages = [];
+        $this->companies = [];
     }
 
-    #[On('show-companies-in-my-interest')]
+    #[On('show-request-in-my-interest')]
     public function addUserPurchaseSegments(): void
     {
         $this->clearSegments();
+        $this->clearCompanies();
+
         auth()->user()->purchasingSegments->each(function ($segment) {
             $this->dispatch('add-filter', $segment->id, 'segments', 'Segment');
         });
     }
 
     #[On('show-companies-in-my-industry')]
-    public function addUserCompanySegments(): void
+    public function addUserCompanies(): void
     {
         $this->clearSegments();
-        auth()->user()->company->segments->each(function ($segment) {
-            $this->dispatch('add-filter', $segment->id, 'segments', 'Segment');
-        });
+        $this->clearCompanies();
+
+        Company::whereHas('segments', function ($query) {
+            $query->whereIn('segments.id', auth()->user()->company->segments->pluck('id'));
+        })
+            ->get()
+            ->each(function ($company) {
+                $this->dispatch('add-filter', $company->id, 'companies', 'Company');
+            });
     }
 
     #[On('clear-segments')]
@@ -73,9 +85,17 @@ class BuyerCommunityTable extends Component
         });
     }
 
+    #[On('clear-companies')]
+    public function clearCompanies(): void
+    {
+        collect($this->companies)->each(function ($company) {
+            $this->dispatch('remove-filter', $company, 'companies', 'Company');
+        });
+    }
+
     public function render()
     {
-        $supplierRequests = \App\Models\SupplierRequest::with([
+        $supplierRequests = SupplierRequest::with([
             'segments', 'coverages.coverageable', 'activities', 'buyerCommunityShortUrl',
             'user' => ['position', 'department', 'company'],
         ])
@@ -106,6 +126,11 @@ class BuyerCommunityTable extends Component
         ->when($this->coverages, function ($query) {
             $query->whereHas('coverages', function ($query) {
                 $query->whereIn('coverages.id', Coverage::getCoveragesWithRelatedCoverages($this->coverages));
+            });
+        })
+        ->when($this->companies, function ($query) {
+            $query->whereHas('user', function ($query) {
+                $query->whereIn('company_id', $this->companies);
             });
         })
         ->where('network_buyers', 1)

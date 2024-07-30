@@ -15,4 +15,9 @@
             <x-remove-filter :element-id="$segment->id" :element-name="$segment->name" filter="segments"
                                      class="Segment" />
         @endforeach
+
+        @foreach($companies as $company)
+            <x-remove-filter :element-id="$company->id" :element-name="$company->name" filter="companies"
+                             class="Company" />
+        @endforeach
 </div>

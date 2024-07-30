@@ -11,6 +11,7 @@ class CommunitySearches extends Component
     public $date_ranges = [];
     public $segments = [];
     public $coverages = [];
+    public $companies = [];
 
     #[On('add-filter')]
     public function addFilter($id, $filter, $class): void
@@ -38,6 +39,7 @@ class CommunitySearches extends Component
         $this->coverages = [];
         $this->segments = [];
         $this->date_ranges = [];
+        $this->companies = [];
     }
 
     public function render()

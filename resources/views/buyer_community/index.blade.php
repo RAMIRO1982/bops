@@ -8,11 +8,11 @@
                     <div class="flex flex-row text-[#336699] text-base items-center" x-data="{ all: true, my_interest: false, my_industry: false }">
                         <div class="font-extrabold mr-2">{{ __('View requests') }}:</div>
                         <div @all.window="all = true; my_interest = false; my_industry = false"
-                             x-on:click="all = true; my_interest = false; my_industry = false; $dispatch('clear-segments')"
+                             x-on:click="all = true; my_interest = false; my_industry = false; $dispatch('clear-segments'); $dispatch('clear-companies')"
                              :class="{ 'text-[#336699]': all, 'text-gray-500': !all, 'bg-blue-100': all, 'bg-transparent': !all }"
                              class="text-gray-500 cursor-pointer rounded-full px-2 hover:bg-blue-100 hover:text-[#336699]">{{ __('All') }}</div>
                         <div class="mx-0.5 font-extrabold text-gray-300">|</div>
-                        <div x-on:click="all = false; my_interest = true; my_industry = false; $dispatch('show-companies-in-my-interest')"
+                        <div x-on:click="all = false; my_interest = true; my_industry = false; $dispatch('show-request-in-my-interest')"
                              :class="{ 'text-[#336699]': my_interest, 'text-gray-500': !my_interest, 'bg-blue-100': my_interest, 'bg-transparent': !my_interest }"
                              class="text-gray-500 cursor-pointer rounded-full px-2 hover:bg-blue-100 hover:text-[#336699]">{{ __('My interest categories') }}</div>
                         <div class="mx-0.5 font-extrabold text-gray-300">|</div>
