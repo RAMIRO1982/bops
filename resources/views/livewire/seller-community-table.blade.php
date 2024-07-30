@@ -6,7 +6,7 @@
                     <button class="border border-gray-200 text-gray-500 p-2 rounded-md shadow-md cursor-pointer w-fit md:w-72 text-xs md:md:text-base text-left"
                             x-on:click="loading = true; $dispatch('show-supplier-suggestion-modal', { id: {{ $supplierRequest->id }} })">
                         {{ __('Apply as a supplier') }}...</button>
-                    <x-share-buttons :message="__('Hey! check out this sales opportunity on BOPS')"
+                    <x-share-buttons :message="__('Check out this supplier request in BOPS')"
                         :shortUrl="$supplierRequest->sellerCommunityShortUrl->default_short_url"/>
                 </x-slot>
             </x-supplier-request-post>
