@@ -98,13 +98,13 @@
             </div>
 
             <div class="col-span-full md:col-span-3">
-                <x-label for="seller_payment_terms" value="{{ __('Payment Method to Suppliers') }}"/>
+                <x-label for="seller_payment_terms" value="{{ __('Payment term accepted') }}"/>
                 <x-livewire-combobox-multiple :options="$payments" :selected="$form->sellerPaymentTerms" :widthXs="187" :widthMd="365" name="seller_payment_terms" :disabled="auth()->id() !== auth()->user()->company->user_id" />
                 <x-input-error for="form.sellerPaymentTerms" class="mt-2"/>
             </div>
 
             <div class="col-span-full md:col-span-3">
-                <x-label for="buyer_payment_terms" value="{{ __('Payment term accepted') }}"/>
+                <x-label for="buyer_payment_terms" value="{{ __('Payment Method to Suppliers') }}"/>
                 <x-livewire-combobox-multiple :options="$payments" :selected="$form->buyerPaymentTerms" :widthXs="187" :widthMd="365" name="buyer_payment_terms" :disabled="auth()->id() !== auth()->user()->company->user_id" />
                 <x-input-error for="form.buyerPaymentTerms" class="mt-2"/>
             </div>
