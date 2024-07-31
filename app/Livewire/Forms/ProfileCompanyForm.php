@@ -271,7 +271,7 @@ class ProfileCompanyForm extends Form
     {
         if (!$this->company->sellerPaymentTerms()->where('payment_id', $id)->exists()) {
             $this->company->sellerPaymentTerms()->attach($id);
-            $this->sellerPaymentTerms = $this->company->payments()->pluck('payments.id')->toArray();
+            $this->sellerPaymentTerms = $this->company->sellerPaymentTerms()->pluck('payments.id')->toArray();
         }
     }
 
@@ -285,7 +285,7 @@ class ProfileCompanyForm extends Form
     {
         if (!$this->company->buyerPaymentTerms()->where('payment_id', $id)->exists()) {
             $this->company->buyerPaymentTerms()->attach($id);
-            $this->buyerPaymentTerms = $this->company->payments()->pluck('payments.id')->toArray();
+            $this->buyerPaymentTerms = $this->company->sellerPaymentTerms()->pluck('payments.id')->toArray();
         }
     }
 
