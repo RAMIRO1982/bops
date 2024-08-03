@@ -9,7 +9,7 @@
                 <th scope="col" class="hidden md:table-cell py-3 pl-6 text-left">{{ __('Segment') }}</th>
                 <th scope="col" class="hidden md:table-cell py-3 pl-6 text-left">{{ __('Coverage') }}</th>
                 <th scope="col" class="py-3">{{ __('Product/Service') }}</th>
-                <th scope="col" class="text-left w-24">{{ __('Answers') }}</th>
+                <th scope="col" class="text-left w-24"><span class="hidden md:block">{{ __('Answers') }}</span></th>
             </tr>
             </thead>
             <tbody>

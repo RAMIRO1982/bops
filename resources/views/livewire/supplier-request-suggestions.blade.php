@@ -81,14 +81,14 @@
                                 <p class="text-sm text-gray-600 mt-2">{{ __('Suggested By') }}</p>
                                 <x-user-post-signature :post="$suggestion"/>
                                 @if(isset($suggestion->user_id) && $suggestion->user->need->type == 'buyer' && auth()->check() && auth()->user()->id !== $suggestion->user_id)
-                                    <x-button class="bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800 mt-1.5 ml-1 normal-case !px-2 !py-1 !tracking-normal space-x-1"
+                                    <x-button class="hidden md:inline-flex bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800 mt-1.5 ml-1 normal-case !px-2 !py-1 !tracking-normal space-x-1"
                                               wire:click="contactRecommender({{ $suggestion->id }})">
                                         <x-icons.chat width="4" text-color="gray-800"/>
                                         <div>{{ __('Send message to suggester') }}</div>
                                     </x-button>
                                 @endif
                                 @if(!$suggestion->contact_supplier)
-                                    <x-secondary-button class="mt-1.5 ml-1 capitalize !px-2 !py-1 !tracking-normal space-x-1" wire:click="contactSupplier({{ $suggestion->id }})">
+                                    <x-secondary-button class="hidden md:inline-flex mt-1.5 ml-1 capitalize !px-2 !py-1 !tracking-normal space-x-1" wire:click="contactSupplier({{ $suggestion->id }})">
                                         <x-icons.chat width="4" text-color="[#336699]"/>
                                         <div>{{ __('Contact supplier') }}</div>
                                     </x-secondary-button>

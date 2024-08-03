@@ -12,7 +12,7 @@
                         <x-icons.user.plus/>
                         <div class="text-sm text-[#336699] font-medium">{{ __('Request') }}</div>
                     </button>
-                    <button class="flex flex-col items-center group rounded-full bg-blue-50 px-4 py-1 hover:bg-blue-100 w-[115px]"
+                    <button class="hidden md:flex flex-col items-center group rounded-full bg-blue-50 px-4 py-1 hover:bg-blue-100 w-[115px]"
                             x-tooltip="{{ __('Recommend a supplier') }}"
                             x-on:click="loading = true; document.location.href='{{ route('buyer-communities.index') }}'"
                     >
