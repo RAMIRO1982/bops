@@ -23,18 +23,18 @@
                 @if(auth()->user()->isBuyer())
                     <a href="{{ route('dashboard') }}" x-on:click="loading = true"
                         @class([
-                            'text-lg hover:bg-gray-100 px-4 py-2 rounded-full',
+                            'hidden md:block text-lg hover:bg-gray-100 px-4 py-2 rounded-full',
                             'font-extrabold text-gray-700' => $currentPage == 'dashboard',
                             'font-medium text-gray-500 hover:text-gray-600' => $currentPage != 'dashboard'])
                     >
                         {{ __('Searches') }}
                     </a>
 
-                    <div class="text-lg text-gray-300">|</div>
+                    <div class="hidden md:block text-lg text-gray-300">|</div>
 
                     <a href="{{ route('supplier-requests.index') }}" x-on:click="loading = true"
                         @class([
-                            'text-lg hover:bg-gray-100 px-4 py-2 rounded-full',
+                            'hidden md:block text-lg hover:bg-gray-100 px-4 py-2 rounded-full',
                             'font-extrabold text-gray-700' => $currentPage == 'supplier-requests.index',
                             'font-medium text-gray-500 hover:text-gray-600' => $currentPage != 'supplier-requests.index'])
                     >
@@ -115,7 +115,7 @@
 
                 <div class="flex sm:items-center">
                     @auth
-                        <button class="inline-block relative w-9 mr-2"
+                        <button class="hidden md:inline-block relative w-9 mr-2"
                            x-tooltip="{{ __('Messages') }}"
                            x-on:click="loading = true; document.location.href = '{{ route('chat.index') }}'">
                             <livewire:chat-counter lazy />
@@ -258,18 +258,6 @@
                             <div class="space-y-1">
                                 @auth
                                     <!-- Account Management -->
-                                    <x-responsive-nav-link href="{{ route('profile.show') }}" x-on:click="loading = true"
-                                                           :active="request()->routeIs('profile.show')">
-                                        <p class="flex">
-                                            <svg fill="{{ request()->routeIs('profile.show') ? 'rgb(67,56,202, 1)' : '#000000' }}" class="w-5 h-5 mt-0.5 mr-1" viewBox="0 0 24 24">
-                                                <path
-                                                    d="M11.999 1.993c-5.514.001-10 4.487-10 10.001s4.486 10 10.001 10c5.513 0 9.999-4.486 10-10 0-5.514-4.486-10-10.001-10.001zM12 19.994c-4.412 0-8.001-3.589-8.001-8s3.589-8 8-8.001C16.411 3.994 20 7.583 20 11.994c-.001 4.411-3.59 8-8 8z"/>
-                                                <path d="M12 10.994H8v2h4V16l4.005-4.005L12 7.991z"/>
-                                            </svg>
-                                            {{ __('Profile') }}
-                                        </p>
-                                    </x-responsive-nav-link>
-
                                     @if(auth()->user()->need->type === 'seller')
                                         <!-- Seller opportunities -->
                                         <x-responsive-nav-link href="{{ route('seller-opportunities.index') }}"
@@ -311,10 +299,22 @@
                                                         d="M11.999 1.993c-5.514.001-10 4.487-10 10.001s4.486 10 10.001 10c5.513 0 9.999-4.486 10-10 0-5.514-4.486-10-10.001-10.001zM12 19.994c-4.412 0-8.001-3.589-8.001-8s3.589-8 8-8.001C16.411 3.994 20 7.583 20 11.994c-.001 4.411-3.59 8-8 8z"/>
                                                     <path d="M12 10.994H8v2h4V16l4.005-4.005L12 7.991z"/>
                                                 </svg>
-                                                <div>{{ __('Buyer community') }}</div>
+                                                <div>{{ __('Recommend') }}</div>
                                             </div>
                                         </x-responsive-nav-link>
                                     @endif
+
+                                    <x-responsive-nav-link href="{{ route('profile.show') }}" x-on:click="loading = true"
+                                                           :active="request()->routeIs('profile.show')">
+                                        <p class="flex">
+                                            <svg fill="{{ request()->routeIs('profile.show') ? 'rgb(67,56,202, 1)' : '#000000' }}" class="w-5 h-5 mt-0.5 mr-1" viewBox="0 0 24 24">
+                                                <path
+                                                    d="M11.999 1.993c-5.514.001-10 4.487-10 10.001s4.486 10 10.001 10c5.513 0 9.999-4.486 10-10 0-5.514-4.486-10-10.001-10.001zM12 19.994c-4.412 0-8.001-3.589-8.001-8s3.589-8 8-8.001C16.411 3.994 20 7.583 20 11.994c-.001 4.411-3.59 8-8 8z"/>
+                                                <path d="M12 10.994H8v2h4V16l4.005-4.005L12 7.991z"/>
+                                            </svg>
+                                            {{ __('Profile') }}
+                                        </p>
+                                    </x-responsive-nav-link>
 
                                     <!-- Authentication -->
                                     <form method="POST" action="{{ route('logout') }}" x-data>
