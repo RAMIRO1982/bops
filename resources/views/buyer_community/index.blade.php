@@ -3,9 +3,9 @@
         class="relative xs:flex sm:flex xs:overflow-x-scroll md:flex md:overflow-x-auto md:justify-start sm:justify-center min-h-screen bg-dots-darker bg-center selection:text-white">
         <div class="max-w-7xl mx-auto w-full">
             <div class="flex justify-between items-center mb-8 border-b p-5 shadow-md">
-                <div>
-                    <div class="text-2xl font-bold text-[#336699]">{{ __('Buyers are asking for supplier recommendations') }}</div>
-                    <div class="flex flex-row text-[#336699] text-base items-center" x-data="{ all: true, my_interest: false, my_industry: false }">
+                <div class="mr-1 md:mr-0">
+                    <div class="text-lg md:text-2xl font-bold text-[#336699]">{{ __('Buyers are asking for supplier recommendations') }}</div>
+                    <div class="hidden md:flex flex-row text-[#336699] text-base items-center" x-data="{ all: true, my_interest: false, my_industry: false }">
                         <div class="font-extrabold mr-2">{{ __('View requests') }}:</div>
                         <div @all.window="all = true; my_interest = false; my_industry = false"
                              x-on:click="all = true; my_interest = false; my_industry = false; $dispatch('clear-segments'); $dispatch('clear-companies')"
@@ -29,7 +29,7 @@
                         <x-icons.user.plus/>
                         <div class="text-sm text-[#336699] font-medium">{{ __('Request') }}</div>
                     </button>
-                    <button class="flex flex-col items-center group rounded-full bg-blue-50 px-4 py-1 hover:bg-blue-100 w-[125px]"
+                    <button class="hidden md:flex flex-col items-center group rounded-full bg-blue-50 px-4 py-1 hover:bg-blue-100 w-[125px]"
                             x-tooltip="{{ __('Go to my requests') }}"
                             x-on:click="loading = true; document.location.href='{{ route('supplier-requests.index') }}'"
                     >
