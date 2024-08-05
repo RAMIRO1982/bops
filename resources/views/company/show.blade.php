@@ -64,7 +64,7 @@
                                 @if($company->certifications->count() > 0)
                                     <x-company.attribute.list attributeName="Certifications" :elements="$company->certifications->map(fn($certification) => ['name' => $certification->name])"/>
                                 @endif
-                                @if(!auth()->check() ||  auth()->user()->isBuyer() && $company->sellerPaymentTerms()->count() > 0)
+                                @if((!auth()->check() || auth()->user()->isBuyer()) && $company->sellerPaymentTerms()->count() > 0)
                                     <x-company.attribute.list attributeName="Payment term accepted" :elements="$company->sellerPaymentTerms->map(fn($payment) => ['name' => $payment->detail])"/>
                                 @endif
                                 @if(auth()->check() && auth()->user()->isSeller() && $company->buyerPaymentTerms()->count() > 0)
