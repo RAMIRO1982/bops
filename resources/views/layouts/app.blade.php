@@ -11,8 +11,8 @@
 
     @php $og = new Butschster\Head\Packages\Entities\OpenGraphPackage('bops') @endphp
     {!!
-        $og->setTitle(__('Bops'))
-            ->setSiteName('Bops')
+        $og->setTitle(__('BOPS'))
+            ->setSiteName('BOPS')
             ->setDescription('Tu aliado para comprar y vender con éxito. Conéctate directamente con proveedores confiables y encuentra nuevos clientes potenciales. ¡Regístrate gratis y descubre un mundo de posibilidades!')
             ->setUrl(env('APP_URL', 'https://bops.com.co'))
             ->setType('website')
@@ -26,7 +26,7 @@
 
     {!!
         $card->setType('summary')
-            ->setTitle(__('Bops'))
+            ->setTitle(__('BOPS'))
             ->setDescription('Tu aliado para comprar y vender con éxito. Conéctate directamente con proveedores confiables y encuentra nuevos clientes potenciales. ¡Regístrate gratis y descubre un mundo de posibilidades!')
             ->setSite('@bops')
             ->setImage(env('APP_URL', 'https://bops.com.co') . '/logo.png')
