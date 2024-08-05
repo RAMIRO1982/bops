@@ -6,7 +6,7 @@
                 <div class="mx-auto max-w-2xl lg:max-w-5xl">
                     <div class="grid grid-cols-1 gap-y-2 lg:grid-cols-2 lg:grid-rows-[auto_1fr] md:gap-y-4">
                         <div class="lg:pl-20">
-                            <div class="max-w-xs px-2.5 lg:max-w-none">
+                            <div class="hidden md:block max-w-xs px-2.5 lg:max-w-none">
                                 @if($company->logo)
                                     <img alt="" loading="lazy" decoding="async" data-nimg="1"
                                          class="rounded-2xl w-52 -ml-2 mb-2"
@@ -20,7 +20,7 @@
                                         <livewire:company-rating :$company :showUserRating="true" :static="false" lazy />
                                     </span>
 
-                                    @if(auth()->user()->isBuyer() && !auth()->user()->leftReview($company->id))
+                                    @if(auth()->check() && auth()->user()->isBuyer() && !auth()->user()->leftReview($company->id))
                                         <x-button type="button" x-data="" x-on:click="$dispatch('rate-company', {companyId: {{ $company->id }} })"
                                                   @refresh-rating.window="location.reload()"
                                                   class="bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800 ml-4 !py-0 !px-2 h-8"
@@ -64,10 +64,10 @@
                                 @if($company->certifications->count() > 0)
                                     <x-company.attribute.list attributeName="Certifications" :elements="$company->certifications->map(fn($certification) => ['name' => $certification->name])"/>
                                 @endif
-                                @if(auth()->user()->isBuyer() && $company->sellerPaymentTerms()->count() > 0)
+                                @if(!auth()->check() ||  auth()->user()->isBuyer() && $company->sellerPaymentTerms()->count() > 0)
                                     <x-company.attribute.list attributeName="Payment term accepted" :elements="$company->sellerPaymentTerms->map(fn($payment) => ['name' => $payment->detail])"/>
                                 @endif
-                                @if(auth()->user()->isSeller() && $company->buyerPaymentTerms()->count() > 0)
+                                @if(auth()->check() && auth()->user()->isSeller() && $company->buyerPaymentTerms()->count() > 0)
                                     <x-company.attribute.list attributeName="Payment term to suppliers" :elements="$company->buyerPaymentTerms->map(fn($payment) => ['name' => $payment->detail])"/>
                                 @endif
                                 @if(!empty($company->differential))
@@ -156,7 +156,7 @@
                                         </a>
                                     </li>
                                 @endif
-                                @if(auth()->user()->isBuyer())
+                                @if(!auth()->check() || auth()->user()->isBuyer())
                                     @foreach($company->sellers as $seller)
                                         @if(!empty($seller->sales_email))
                                             <li class="mt-4 flex">
@@ -220,7 +220,10 @@
                                     <x-icons.chat width="5" text-color="white"/>
                                     <div>{{ __('Contact') }}</div>
                                 </x-button>
-                                <livewire:contact-company :$coverages lazy />
+
+                                @if(isset($coverages))
+                                    <livewire:contact-company :$coverages lazy />
+                                @endif
                             @endif
                             @if(count($similarCompanies) > 0)
                                 <div class="mt-10 flex border border-gray-400 rounded p-2 grid grid-cols-1">
