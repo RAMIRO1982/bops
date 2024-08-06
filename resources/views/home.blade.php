@@ -65,7 +65,7 @@
                     </div>
                     <div class="flex gap-4 items-start">
                         <div class="mt-1 bg-[#f8d525] rounded-full p-2 w-8 h-8 shrink-0">
-                            <x-icons.thumb.up class="text-gray-800 size-5 -mt-[1px] -ml-[1px]"/>
+                            <x-icons.thumb.up class="text-gray-800 size-5"/>
                         </div>
                         <div>
                             <h3 class="font-semibold text-lg">{{ __('Giving and receiving recommendations') }}</h3>
@@ -74,7 +74,7 @@
                     </div>
                     <div class="flex gap-4 items-start">
                         <div class="mt-1 bg-[#f8d525] rounded-full  p-2 w-8 h-8 shrink-0">
-                            <x-icons.chat class="text-gray-800 size-5 -mt-[1px] -ml-[1px]"/>
+                            <x-icons.chat class="text-gray-800 size-5"/>
                         </div>
                         <div>
                             <h3 class="font-semibold text-lg">{{ __('Connect') }}</h3>
