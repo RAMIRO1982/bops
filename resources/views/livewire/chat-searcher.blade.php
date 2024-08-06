@@ -19,17 +19,19 @@
                     class="absolute left-0 w-full max-h-60 mt-2 z-10 origin-top-right overflow-auto bg-white rounded-md shadow-md outline-none">
                     <ul class="divide-y divide-gray-300">
                         @foreach($messages as $message)
-                            <li class="flex items-center cursor-default justify-between gap-2 w-full px-3 py-2 text-sm text-[#336699] hover:bg-blue-50"
-                                wire:click.prevent="setMessage({{ $message->id }})">
-                                <a href="#"
-                                   class="flex flex-col transition easy-in-out duration-100 px-3 py-1 text-sm w-full">
-                                    <div class="flex justify-between mb-1">
-                                        <div class="font-bold">{{ $message->chat->getRecipient()->name }}</div>
-                                        <div class="text-xs text-[#336699]">{{ $message->created_at->format('d/m/Y H:i') }}</div>
-                                    </div>
-                                    <div>{!! "<p>".str_ireplace($inputSearch, "<span class='bg-green-400 font-extrabold'>".$inputSearch."</span>", $message->message)."</p>" !!}</div>
-                                </a>
-                            </li>
+                            @if($message->chat->getRecipient() != null)
+                                <li class="flex items-center cursor-default justify-between gap-2 w-full px-3 py-2 text-sm text-[#336699] hover:bg-blue-50"
+                                    wire:click.prevent="setMessage({{ $message->id }})">
+                                    <a href="#"
+                                       class="flex flex-col transition easy-in-out duration-100 px-3 py-1 text-sm w-full">
+                                        <div class="flex justify-between mb-1">
+                                            <div class="font-bold">{{ $message->chat->getRecipient()->name }}</div>
+                                            <div class="text-xs text-[#336699]">{{ $message->created_at->format('d/m/Y H:i') }}</div>
+                                        </div>
+                                        <div>{!! "<p>".str_ireplace($inputSearch, "<span class='bg-green-400 font-extrabold'>".$inputSearch."</span>", $message->message)."</p>" !!}</div>
+                                    </a>
+                                </li>
+                            @endif
                         @endforeach
                     </ul>
                 </div>

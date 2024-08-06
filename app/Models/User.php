@@ -126,6 +126,11 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
         return $this->belongsTo(Position::class);
     }
 
+    public function chats(): BelongsToMany
+    {
+        return $this->belongsToMany(Chat::class);
+    }
+
     public function canAccessPanel(Panel $panel): bool
     {
 //        return str_ends_with($this->email, '@yourdomain.com') && $this->hasVerifiedEmail();

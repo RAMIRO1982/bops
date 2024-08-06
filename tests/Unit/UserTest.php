@@ -28,6 +28,8 @@ it('When a user can be deleted', function () {
         'user_id' => $user->id
     ]);
 
+    $user->chats()->attach(\App\Models\Chat::factory()->create()->id);
+
     // When the user is deleted
     $user->delete();
 
@@ -45,6 +47,10 @@ it('When a user can be deleted', function () {
     ]);
 
     $this->assertDatabaseMissing('companies', [
+        'user_id' => $user->id,
+    ]);
+
+    $this->assertDatabaseMissing('chat_user', [
         'user_id' => $user->id,
     ]);
 });
