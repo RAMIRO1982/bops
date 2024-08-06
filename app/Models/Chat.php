@@ -21,7 +21,7 @@ class Chat extends Model
         return $this->hasMany(ChatMessage::class);
     }
 
-    public function getRecipient(): User
+    public function getRecipient(): User|null
     {
         return $this->users->where('id', '!=', auth()->id())->first();
     }
