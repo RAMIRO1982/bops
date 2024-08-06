@@ -47,7 +47,7 @@
                 <div class="grid sm:grid-cols-2 md:grid-cols-2 mt-8 gap-8">
                     <div class="flex gap-4 items-start">
                         <div class="mt-1 bg-[#f8d525] rounded-full p-2 w-8 h-8 shrink-0">
-                            <x-icons.search class="text-gray-800 size-5 -mt-[1px] -ml-[1px]" />
+                            <x-icons.search class="text-gray-800 !size-5 -mt-[1px] -ml-[1px]" />
                         </div>
                         <div>
                             <h3 class="font-semibold text-lg">{{ __('Search') }}</h3>
@@ -65,7 +65,7 @@
                     </div>
                     <div class="flex gap-4 items-start">
                         <div class="mt-1 bg-[#f8d525] rounded-full pt-1 pl-1 w-8 h-8 shrink-0">
-                            <x-icons.thumb.up class="text-gray-800 size-5 mt-0.5 ml-0.5"/>
+                            <x-icons.thumb.up class="text-gray-800 !size-5 mt-0.5 ml-0.5"/>
                         </div>
                         <div>
                             <h3 class="font-semibold text-lg">{{ __('Giving and receiving recommendations') }}</h3>
@@ -74,7 +74,7 @@
                     </div>
                     <div class="flex gap-4 items-start">
                         <div class="mt-1 bg-[#f8d525] rounded-full pt-1 pl-1 w-8 h-8 shrink-0">
-                            <x-icons.chat class="text-gray-800 size-5 mt-0.5 ml-0.5"/>
+                            <x-icons.chat class="text-gray-800 !size-5 mt-0.5 ml-0.5"/>
                         </div>
                         <div>
                             <h3 class="font-semibold text-lg">{{ __('Connect') }}</h3>
@@ -98,7 +98,7 @@
                 <div class="grid sm:grid-cols-2 md:grid-cols-2 mt-8 gap-8">
                     <div class="flex gap-4 items-start">
                         <div class="mt-1 bg-[#f8d525] rounded-full w-8 h-8 shrink-0">
-                            <x-icons.chart.bar class="text-gray-800 size-5 mt-[6px] ml-[6px]"/>
+                            <x-icons.chart.bar class="text-gray-800 !size-5 mt-[6px] ml-[6px]"/>
                         </div>
                         <div>
                             <h3 class="font-semibold text-lg">{{ __('Have visibility') }}</h3>
@@ -107,7 +107,7 @@
                     </div>
                     <div class="flex gap-4 items-start">
                         <div class="mt-1 bg-[#f8d525] rounded-full pt-1 pl-1 w-8 h-8 shrink-0">
-                            <x-icons.maletin class="text-gray-800 size-5 mt-0.5 ml-0.5" />
+                            <x-icons.maletin class="text-gray-800 !size-5 mt-0.5 ml-0.5" />
                         </div>
                         <div><h3 class="font-semibold text-lg">{{ __('Find leads') }}</h3>
                             <p class="mt-1 leading-relaxed">{{ __('Accessing and applying for active sales opportunities') }}</p>
@@ -115,7 +115,7 @@
                     </div>
                     <div class="flex gap-4 items-start">
                         <div class="mt-1 bg-[#f8d525] rounded-full pt-1 pl-1 w-8 h-8 shrink-0">
-                            <x-icons.link class="text-gray-800 size-5 mt-0.5 ml-0.5"/>
+                            <x-icons.link class="text-gray-800 !size-5 mt-0.5 ml-0.5"/>
                         </div>
                         <div>
                             <h3 class="font-semibold text-lg">{{ __('Connect') }}</h3>
