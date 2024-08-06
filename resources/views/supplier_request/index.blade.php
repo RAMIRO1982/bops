@@ -16,7 +16,7 @@
                             x-tooltip="{{ __('Recommend a supplier') }}"
                             x-on:click="loading = true; document.location.href='{{ route('buyer-communities.index') }}'"
                     >
-                        <x-icons.thumb.up/>
+                        <x-icons.thumb.up class="stroke-[#336699]"/>
                         <div class="text-sm text-[#336699] font-medium">{{ __('Recommend') }}</div>
                     </button>
                 </div>

@@ -121,7 +121,7 @@
                            x-tooltip="{{ __('Messages') }}"
                            x-on:click="loading = true; document.location.href = '{{ route('chat.index') }}'">
                             <livewire:chat-counter lazy />
-                            <x-icons.chat width="7" text-color="[#336699]"/>
+                            <x-icons.chat class="size-7 text-[#336699]"/>
                         </button>
 
                         <button class="inline-block relative w-9" x-tooltip="{{ __('Notifications') }}"

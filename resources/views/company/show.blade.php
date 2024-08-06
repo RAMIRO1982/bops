@@ -198,7 +198,7 @@
                                         <a target="_blank" href="{{ addHttpIfNeeded($company->catalog) }}"
                                            class="group flex text-sm font-medium text-[#336699] transition hover:text-cyan-600  "
                                         >
-                                            <x-icons.link width="6"/>
+                                            <x-icons.link/>
                                             <span class="ml-4">{{ __('Catalog URL') }}</span>
                                         </a>
                                     </li>
@@ -217,7 +217,7 @@
                             @if(auth()->check() && auth()->user()->isBuyer()
                                 && $company->id != auth()->user()->company_id)
                                 <x-button class="mt-4 space-x-1 !px-3 contact-button" @click="loading = true; $dispatch('show-contact-company', {id: {{ $company->id }}})">
-                                    <x-icons.chat width="5" text-color="white"/>
+                                    <x-icons.chat class="size-5 text-white"/>
                                     <div>{{ __('Contact') }}</div>
                                 </x-button>
 
