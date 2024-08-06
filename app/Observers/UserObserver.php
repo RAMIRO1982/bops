@@ -23,6 +23,7 @@ class UserObserver
         $user->supplierRequests->each->delete();
         $user->requestSuggestions->each->delete();
         $user->ownerCompanies()->each(fn($company) => $company->update(['user_id' => null]));
+        $user->chats()->each(fn($chat) => $chat->delete());
     }
 
     public function deleted(User $user): void

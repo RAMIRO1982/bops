@@ -2,6 +2,7 @@
 
 namespace Tests\Unit;
 
+use App\Models\Chat;
 use App\Models\RequestSuggestion;
 use App\Models\Segment;
 use App\Models\User;
@@ -28,7 +29,8 @@ it('When a user can be deleted', function () {
         'user_id' => $user->id
     ]);
 
-    $user->chats()->attach(\App\Models\Chat::factory()->create()->id);
+    $chat = Chat::factory()->create();
+    $user->chats()->attach($chat->id);
 
     // When the user is deleted
     $user->delete();
@@ -52,6 +54,10 @@ it('When a user can be deleted', function () {
 
     $this->assertDatabaseMissing('chat_user', [
         'user_id' => $user->id,
+    ]);
+
+    $this->assertDatabaseMissing('chats', [
+        'id' => $chat->id,
     ]);
 });
 
