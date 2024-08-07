@@ -33,7 +33,7 @@
                         <td class="pl-3 w-1/12"
                             wire:click="delete('{{$notification->id}}')"
                             wire:confirm="Are you sure you want to delete this notification?">
-                            <x-icons.garbage height="6" />
+                            <x-icons.garbage />
                         </td>
                     </tr>
                 @empty
