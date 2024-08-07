@@ -52,6 +52,10 @@
 <x-banner/>
 
 <div class="min-h-fit">
+    <div class="md:hidden flex flex-row w-full justify-center items-center space-x-2 bg-yellow-200 text-sm">
+        <x-icons.exclamation class="text-yellow-800 size-20"/>
+        <div class="text-yellow-800">{{ __('We invite you to visit our Web version to have access to more features and better visualization of the platform.') }}</div>
+    </div>
 {{--    @livewire('navigation-menu')--}}
     <livewire:custom-navigation-menu />
 
