@@ -59,15 +59,10 @@
                             @endif
                         </td>
                         <td class="px-5 py-3 w-full">
-                            <svg viewBox="0 0 512 512" class="w-8 h-8 cursor-pointer" x-data
-                                 x-tooltip="{{ __('Request details') }}"
-                                 x-on:click="loading = true; $dispatch('show-supplier-home-suggestion-modal', { id: {{ $supplierRequest->id }} })">
-                                <g id="Page-1" stroke="#1E3A8A" stroke-width="1" fill="none" fill-rule="evenodd">
-                                    <g id="Combined-Shape" class="fill-[#336699]" transform="translate(64.000000, 64.000000)">
-                                        <path d="M384,64 L384,384 L64,384 L64,64 L384,64 Z M341.333333,106.666667 L106.666667,106.666667 L106.666667,341.333333 L341.333333,341.333333 L341.333333,106.666667 Z M320,1.42108547e-14 L320,42.6666667 L42.666,42.666 L42.6666667,320 L1.42108547e-14,320 L1.42108547e-14,1.42108547e-14 L320,1.42108547e-14 Z M298.666667,234.666667 L298.666667,277.333333 L149.333333,277.333333 L149.333333,234.666667 L298.666667,234.666667 Z M298.666667,149.333333 L298.666667,192 L149.333333,192 L149.333333,149.333333 L298.666667,149.333333 Z"></path>
-                                    </g>
-                                </g>
-                            </svg>
+                            <x-icons.paper-airplane class="cursor-pointer" x-data
+                                                    x-tooltip="{{ __('Request details') }}"
+                                                    x-on:click="loading = true; $dispatch('show-supplier-home-suggestion-modal', { id: {{ $supplierRequest->id }} })"
+                            />
                         </td>
                     </tr>
                 @empty
