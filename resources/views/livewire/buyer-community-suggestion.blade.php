@@ -1,7 +1,10 @@
 <div>
     <x-dialog-modal wire:model.live="showModal">
         <x-slot name="title">
-            <div class="text-center">{{ __('Supplier Suggestion') }}</div>
+            <div class="flex items-center justify-between">
+                <p>{{ __('Supplier Suggestion') }}</p>
+                <x-icons.thumb.up/>
+            </div>
         </x-slot>
 
         <x-slot name="content">
