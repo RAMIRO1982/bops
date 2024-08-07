@@ -2,7 +2,7 @@
     <div
         class="relative xs:flex sm:flex xs:overflow-x-scroll md:flex md:overflow-x-auto md:justify-start sm:justify-center min-h-screen bg-dots-darker bg-center selection:text-white">
         <div class="max-w-7xl mx-auto">
-            <div class="flex flex-col md:flex-row justify-between mt-16">
+            <div class="flex flex-col md:flex-row justify-between mt-0 space-y-6 md:mt-16 md:space-y-0">
                 <div class="flex flex-col w-full md:w-1/2 items-center space-y-4 border rounded-xl px-6 py-3 shadow-lg mr-10">
                     <div class="text-2xl font-bold text-[#336699]">{{ __('Connect with the suppliers you need') }}</div>
                     <div class="text-lg text-center flex-grow">{{ __('Publish your') }} <span class="font-bold">{{ __('supplier search request') }}</span> {{ __('and receive recommendations from the community or proposals from companies that meet your requirements') }}</div>
