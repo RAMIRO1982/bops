@@ -4,12 +4,40 @@ namespace App\Http\Controllers;
 
 use App\Models\Company;
 use Butschster\Head\Facades\Meta;
+use Butschster\Head\Packages\Entities\OpenGraphPackage;
+use Butschster\Head\Packages\Entities\TwitterCardPackage;
 
 class CompanyController extends Controller
 {
     public function __invoke(Company $company)
     {
-        Meta::prependTitle($company->name);
+        if($company->name !== config('app.name')) {
+            Meta::prependTitle($company->name);
+        }
+
+        Meta::setDescription($company->description)
+            ->setKeywords($company->segments->pluck('name')->toArray())
+            ->setCanonical(config('app.url') . '/companies/' . $company->slug)
+            ->setFavicon(config('app.url') . '/favicon.ico');
+
+        $og = new OpenGraphPackage($company->name);
+        $og->setTitle($company->name !== config('app.name') ? $company->name . ' - ' . config('app.name') : config('app.name'))
+            ->setSiteName(config('app.name'))
+            ->setDescription($company->description)
+            ->setUrl(config('app.url') . '/companies/' . $company->slug)
+            ->setType('website')
+            ->addImage(config('app.url') . '/logo.png', ['secure_url' => config('app.url') . '/logo.png', 'type' => 'image/png', 'width' => 236, 'height' => 170])
+            ->setLocale('es_LA')
+            ->addAlternateLocale('en_US');
+        Meta::registerPackage($og);
+
+//        $card = new TwitterCardPackage($company->name);
+//        $card->setType('summary')
+//            ->setTitle($company->name !== config('app.name') ? $company->name . ' - ' . config('app.name') : config('app.name'))
+//            ->setDescription($company->description)
+//            ->setSite('@bops')
+//            ->setImage(config('app.url') . '/logo.png');
+//        Meta::registerPackage($card);
 
         $company->load('activities', 'locations', 'coverages', 'sellerPaymentTerms', 'buyerPaymentTerms', 'coverages.coverageable', 'segments', 'products', 'clients');
 
