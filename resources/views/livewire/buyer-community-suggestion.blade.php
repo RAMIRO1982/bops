@@ -11,8 +11,8 @@
             @if(isset($supplierRequest))
                 <x-supplier-request-post class="-mt-2 mb-4 border pt-2 !shadow-md" :$supplierRequest />
             @endif
-            <div class="flex">
-                <div class="w-1/2 mr-4">
+            <div class="md:flex">
+                <div class="w-full md:w-1/2 md:mr-4">
                     <x-label for="company" value="{{ __('Recommended supplier') }}" required="true"/>
                     <x-input id="company" wire:model="form.company" wire:keydown.debounce="search"
                              wire:click.outside="hideFoundCompanies" wire:keydown.escape="hideFoundCompanies"
@@ -52,7 +52,7 @@
                         @error('form.company') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
-                <div class="w-1/2">
+                <div class="w-full mt-6 md:w-1/2 md:mt-0 md:mr-4">
                     <x-label for="phone" value="{!! __('Supplier\'s phone/WhatsApp') !!}"/>
                     <x-input id="phone" name="phone" wire:model="form.phone" autocomplete="off"
                              class="block mt-1 w-full"/>
@@ -69,7 +69,7 @@
                         @error('form.email') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
-                <div class="w-1/2 mt-6 md:mt-0">
+                <div class="w-full md:w-1/2 mt-6 md:mt-0">
                     <x-label for="known" value="{{ __('How did you know it?') }}"/>
                     <x-combo id="known" name="known" wire:model="form.known" class="w-full mt-1">
                         <option value="">{{ __('- Please choose an option -') }}</option>
