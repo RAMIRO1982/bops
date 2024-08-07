@@ -37,14 +37,14 @@
                 </div>
             </main>
             <div x-cloak x-ref="findSuppliers" x-show="findSuppliers == true" x-transition
-                 class="mb-10 px-5 py-4 bg-gray-100 text-[#336699] rounded-2xl">
-                <div class="mt-16 md:mt-0">
+                 class="mb-10 p-10 bg-gray-100 text-[#336699] rounded-2xl">
+                <div>
                     <h2 class="text-4xl lg:text-5xl font-bold lg:tracking-tight">{{ __('Find suppliers') }}</h2>
                     <p class="text-lg mt-4">
                         {{ __('Find the allies you need to take your business to the next level. Here you can:') }}
                     </p>
                 </div>
-                <div class="grid sm:grid-cols-2 md:grid-cols-2 mt-8 gap-8">
+                <div class="grid sm:grid-cols-2 md:grid-cols-2 mt-8 gap-x-12 gap-y-6">
                     <div class="flex gap-4 items-start">
                         <div class="mt-1 bg-[#f8d525] rounded-full p-2 w-8 h-8 shrink-0">
                             <x-icons.search class="text-gray-800 !size-5 -mt-[1px] -ml-[1px]" />
@@ -88,14 +88,14 @@
                 </div>
             </div>
             <div x-cloak x-ref="getClients" x-show="getClients == true" x-transition
-                 class="mb-10 px-5 py-4 bg-gray-100 text-[#336699] rounded-2xl">
-                <div class="mt-16 md:mt-0">
+                 class="mb-10 p-10 bg-gray-100 text-[#336699] rounded-2xl">
+                <div>
                     <h2 class="text-4xl lg:text-5xl font-bold lg:tracking-tight">{{ __('Get clients') }}</h2>
                     <p class="text-lg mt-4 text-[#336699]">
                         {{ __('Attract and connect with the best customers for your brand. Here you can:') }}
                     </p>
                 </div>
-                <div class="grid sm:grid-cols-2 md:grid-cols-2 mt-8 gap-8">
+                <div class="grid sm:grid-cols-2 md:grid-cols-2 mt-8 gap-x-12 gap-y-6">
                     <div class="flex gap-4 items-start">
                         <div class="mt-1 bg-[#f8d525] rounded-full w-8 h-8 shrink-0">
                             <x-icons.chart.bar class="text-gray-800 !size-5 mt-[6px] ml-[6px]"/>
