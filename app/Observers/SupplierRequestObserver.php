@@ -19,7 +19,6 @@ class SupplierRequestObserver
                 ->whereHas('need', function ($need) {
                     $need->where('type', 'seller');
                 })
-                ->whereIn('email', ['ramirorimoldi@gmail.com', 'andresf.rojasl@gmail.com', 'dolmusm@gmail.com'])
                 ->get();
 
             $notification->send($users, new SentSupplierRequest($supplierRequest));
@@ -31,7 +30,6 @@ class SupplierRequestObserver
                 ->whereHas('need', function ($need) {
                     $need->where('type', 'buyer');
                 })
-                ->whereIn('email', ['ramirorimoldi@gmail.com', 'andresf.rojasl@gmail.com', 'dolmusm@gmail.com'])
                 ->get();
 
             $notification->send($users, new SentSupplierRequest($supplierRequest));
