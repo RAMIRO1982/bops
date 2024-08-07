@@ -41,6 +41,17 @@
                         >
                             {{ __('Requests') }}
                         </a>
+
+                        <div class="hidden md:block text-lg text-gray-300">|</div>
+
+                        <a href="{{ route('buyer-communities.index') }}" x-on:click="loading = true"
+                            @class([
+                                'hidden md:block text-lg hover:bg-gray-100 px-4 py-2 rounded-full',
+                                'font-extrabold text-gray-700' => $currentPage == 'buyer-communities.index',
+                                'font-medium text-gray-500 hover:text-gray-600' => $currentPage != 'buyer-communities.index'])
+                        >
+                            {{ __('Recommendations') }}
+                        </a>
                     @endif
                 @endauth
             </div>
