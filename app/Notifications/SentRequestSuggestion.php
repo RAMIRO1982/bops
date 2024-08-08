@@ -42,7 +42,7 @@ class SentRequestSuggestion extends Notification implements ShouldQueue
         return [
             'request_suggestion_id' => $this->requestSuggestion->id,
             'supplier_request_id' => $this->requestSuggestion->supplier_request_id,
-            'user' => $this->requestSuggestion->user->name,
+            'user' => $this->requestSuggestion->user->full_name,
             'company' => $this->requestSuggestion->user->company->name,
             'description' => $this->requestSuggestion->description,
         ];

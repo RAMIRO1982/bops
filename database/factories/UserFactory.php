@@ -26,8 +26,8 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => $this->faker->name(),
-            'lastname' => $this->faker->lastName(),
+            'name' => $this->faker->firstName . ' ' . $this->faker->firstName(),
+            'lastname' => $this->faker->lastName() . ' ' . $this->faker->lastName(),
             'email' => $this->faker->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => 'password',
