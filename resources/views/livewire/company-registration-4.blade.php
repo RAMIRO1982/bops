@@ -40,7 +40,7 @@
                     </div>
                 </div>
             </div>
-            <div class="md:flex mt-6">
+            <div class="hidden mt-6">
                 <div class="w-full md:w-1/2 md:mr-4">
                     <x-label for="products" value="{{ __('Products and Services') }}" />
                     <x-livewire-combobox-multiple :options="$products" :selected="$form4->products" name="products" />
