@@ -24,7 +24,7 @@
                                 <a href="#"
                                    class="flex flex-col transition easy-in-out duration-100 px-3 py-1 text-sm w-full">
                                     <div class="flex justify-between mb-1">
-                                        <div class="font-bold">{{ $message->chat->getRecipient()->name }}</div>
+                                        <div class="font-bold">{{ $message->chat->getRecipient()->full_name }}</div>
                                         <div class="text-xs text-[#336699]">{{ $message->created_at->format('d/m/Y H:i') }}</div>
                                     </div>
                                     <div>{!! "<p>".str_ireplace($inputSearch, "<span class='bg-green-400 font-extrabold'>".$inputSearch."</span>", $message->message)."</p>" !!}</div>

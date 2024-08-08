@@ -4,22 +4,23 @@
             @php
                 $lastMessage = $chat->messages->last();
                 $hasNewMessages = $lastMessage->user_id != auth()->id() && $chat->messages->where('read_at', null)->count() > 0;
+                $recipient = $chat->getRecipient();
             @endphp
 
             <div class="flex justify-start hover:bg-blue-50 cursor-pointer w-full"
                  x-on:click="loading= true; $dispatch('select-chat', { id: {{ $chat->id }} })">
-                <img src="{{ $chat->getRecipient()->profile_photo_url }}" alt=""
+                <img src="{{ $recipient->profile_photo_url }}" alt=""
                      class="ml-4 mr-2 mt-4 rounded-full w-10 h-10 border border-[#7F9CF5]">
                 <div class="flex justify-start border-b border-gray-200 w-full py-2">
                     <div class="flex flex-col w-full" wire:poll.visible>
                         <div class="flex justify-between items-center w-full mt-1">
                             <h3 class="text-md text-gray-700 font-sans font-normal">
-                                <p @class(['font-extrabold' => $hasNewMessages])>{{ $chat->getRecipient()->name }}</p>
+                                <p @class(['font-extrabold' => $hasNewMessages])>{{ $recipient->full_name }}</p>
                                 <p @class(['text-xs text-gray-500', 'font-extrabold !text-black' => $hasNewMessages ])>
-                                    @if(isset($chat->getRecipient()->position))
-                                        <span>{{ $chat->getRecipient()->position->name }}</span>
+                                    @if(isset($recipient->position))
+                                        <span>{{ $recipient->position->name }}</span>
                                     @endif
-                                    <span>{{ __('from') }} {{ $chat->getRecipient()->company->name }}</span>
+                                    <span>{{ __('from') }} {{ $recipient->company->name }}</span>
                                 </p>
                             </h3>
                             @if($lastMessage)
