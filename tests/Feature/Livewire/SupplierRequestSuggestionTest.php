@@ -114,7 +114,7 @@ test('a buyer can contact the suggested supplier pressing the button "Contact su
 
     $this->assertEquals($this->suggestion->refresh()->contact_supplier, 1);
 
-    $message = $this->buyer->name.' | '.$this->buyer->position->name.' | '.$this->buyer->department->name.' | '.$this->buyer->company->name.', ';
+    $message = $this->buyer->full_name.' | '.$this->buyer->position->name.' | '.$this->buyer->department->name.' | '.$this->buyer->company->name.', ';
     $message .= __('is requiring') . ' ' . $this->supplierRequest->required_product . ', ';
     $message .= __('in'). ' '. $this->supplierRequest->coverages[0]->coverageable->name . ', ';
     $message .= __('is a request for').' '.strtolower(__(SupplierRequest::REQUEST_TYPE[$this->supplierRequest->request_type])).', ';
@@ -145,7 +145,7 @@ test('a buyer can contact the recommender pressing the button "Send message to s
         ->call('contactRecommender', $this->suggestion->id);
 
     $message = __('Hello, I\'m'). ' ';
-    $message .= $this->buyer->name.' | '.$this->buyer->position->name.' | '.$this->buyer->department->name.' | '.$this->buyer->company->name.'. ';
+    $message .= $this->buyer->full_name.' | '.$this->buyer->position->name.' | '.$this->buyer->department->name.' | '.$this->buyer->company->name.'. ';
     $message .= __('Thank you for supporting me in my search for suppliers. I would like to consult you..');
 
     $this->assertDatabaseHas('chat_messages', [
