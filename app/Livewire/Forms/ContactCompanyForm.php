@@ -51,7 +51,7 @@ class ContactCompanyForm extends Form
 
     public function getChatMessage(User $seller): string
     {
-        $message = auth()->user()->name;
+        $message = auth()->user()->full_name;
 
         if(isset(auth()->user()->position)) {
             $message .= ' | ' . auth()->user()->position->name;

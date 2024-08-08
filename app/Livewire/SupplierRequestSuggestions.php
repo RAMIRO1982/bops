@@ -81,7 +81,7 @@ class SupplierRequestSuggestions extends Component
 
     public function getContactSupplierMessage(User $seller, Company $company): string
     {
-        $message = auth()->user()->name;
+        $message = auth()->user()->full_name;
 
         if(isset(auth()->user()->position)) {
             $message .= ' | ' . auth()->user()->position->name;
@@ -130,7 +130,7 @@ class SupplierRequestSuggestions extends Component
 
     public function getContactRecommenderMessage(): string
     {
-        $message = __('Hello, I\'m'). ' '. auth()->user()->name;
+        $message = __('Hello, I\'m'). ' '. auth()->user()->full_name;
 
         if(isset(auth()->user()->position)) {
             $message .= ' | ' . auth()->user()->position->name;

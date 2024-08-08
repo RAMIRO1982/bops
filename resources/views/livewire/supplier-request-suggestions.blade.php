@@ -11,7 +11,7 @@
                 <div class="hidden md:block">
                     <p class="bg-[#336699] text-white text-lg font-semibold text-center mb-3">{{ __('Request Details') }}</p>
                     <div class="pr-2 text-left overflow-y-auto h-96 text-[#336699]">
-                        <p class="text-base font-bold text-center mt-1">{{ auth()->user()->name }}
+                        <p class="text-base font-bold text-center mt-1">{{ auth()->user()->full_name }}
                             - {{ auth()->user()->company->name }}</p>
                         @if(isset($supplierRequest))
                             <ul class="list-disc mt-3 space-y-3 pl-5">
@@ -79,7 +79,7 @@
                             </ul>
                             <div>
                                 <p class="text-sm text-gray-600 mt-2">{{ __('Suggested By') }}</p>
-                                <x-user-post-signature :post="$suggestion"/>
+                                <x-user-post-signature :post="$suggestion" :email='false' />
                                 @if(isset($suggestion->user_id) && $suggestion->user->need->type == 'buyer' && auth()->check() && auth()->user()->id !== $suggestion->user_id)
                                     <x-button class="hidden md:inline-flex bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800 mt-1.5 ml-1 normal-case !px-2 !py-1 !tracking-normal space-x-1"
                                               wire:click="contactRecommender({{ $suggestion->id }})">

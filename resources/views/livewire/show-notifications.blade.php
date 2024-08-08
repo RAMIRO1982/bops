@@ -16,11 +16,11 @@
                         @elseif($notification->type == \App\Notifications\SentRequestSuggestion::class)
                             @php $link = route('supplier-requests.index').'?request_numbers[0]='.$notification->data['supplier_request_id'].'&request_suggestion_id='.$notification->data['request_suggestion_id'] @endphp
                         @endif
-                        <td @click="window.location='{{$link}}'" class="text-left pt-2 pb-1 w-4/12 md:w-3/12 truncate">
+                        <td @click="window.location='{{$link}}'" class="text-left pt-2 pb-1 w-4/12 truncate">
                             <p class="">{{ $notification->data['user'] }}</p>
                             <p>{{ $notification->data['company'] }}</p>
                         </td>
-                        <td @click="window.location='{{$link}}'" class="text-left pl-3 w-7/12 md:w-6/12 pt-2 pb-1">
+                        <td @click="window.location='{{$link}}'" class="text-left pl-3 w-6/12 pt-2 pb-1">
                             @if($notification->type == \App\Notifications\SentSupplierRequest::class)
                                 <x-primary-pill>{{ __('Supplier request') }}</x-primary-pill>
                             @elseif($notification->type == \App\Notifications\SentRequestSuggestion::class)

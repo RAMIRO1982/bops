@@ -1,10 +1,10 @@
 <div {{ $attributes->merge(['class' => 'flex items-center text-left']) }}>
     <img src="{{ $post->user->profile_photo_url }}"
-         alt="{{ $post->user->name }}" class="hidden md:block rounded-full mr-2 w-10 h-10">
+         alt="{{ $post->user->full_name }}" class="hidden md:block rounded-full mr-2 w-10 h-10">
     <div>
         <div @class(['flex space-x-4' => isset($company)])>
             <h2 class="font-bold text-sm md:text-base text-gray-800">
-                {{ $post->user->name }}
+                {{ $post->user->full_name }}
                 @if(!isset($company) && (!isset($email) || $email))
                     <span class="font-thin text-xs">{{ '<'.$post->user->email.'>' }}</span>
                 @endif
