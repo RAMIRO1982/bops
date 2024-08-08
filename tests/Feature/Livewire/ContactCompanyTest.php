@@ -79,7 +79,7 @@ it('When the form is fully fill and the "Contact" button is clicked, then no err
             ->assertHasNoErrors()
             ->assertRedirect(route('chat.open', $this->company->user_id));
 
-        $message = $this->buyer->name.' | '.$this->buyer->position->name.' | '.$this->buyer->department->name.' | '.$this->buyer->company->name.', ';
+        $message = $this->buyer->full_name.' | '.$this->buyer->position->name.' | '.$this->buyer->department->name.' | '.$this->buyer->company->name.', ';
         $message .= __('is requiring').' Some product, ';
         $message .= __('in'). ' '. $this->coverages[0]->coverageable->name. ', '. $this->coverages[2]->coverageable->name . ', ';
         $message .= __('is a request for').' '.strtolower(__(\App\Models\SupplierRequest::REQUEST_TYPE['regular_purchase'])).', ';
@@ -118,7 +118,7 @@ it('When the company to contact does not have a seller, then the message should 
             ->assertHasNoErrors()
             ->assertRedirect(route('chat.open', $contactUser->id));
 
-        $message = $this->buyer->name.' | '.$this->buyer->position->name.' | '.$this->buyer->department->name.' | '.$this->buyer->company->name.', ';
+        $message = $this->buyer->full_name.' | '.$this->buyer->position->name.' | '.$this->buyer->department->name.' | '.$this->buyer->company->name.', ';
         $message .= __('is requiring').' Some product, ';
         $message .= __('in'). ' '. $this->coverages[0]->coverageable->name. ', '. $this->coverages[2]->coverageable->name . ', ';
         $message .= __('is a request for').' '.strtolower(__(\App\Models\SupplierRequest::REQUEST_TYPE['regular_purchase'])).', ';
