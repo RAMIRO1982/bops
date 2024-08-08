@@ -63,7 +63,11 @@ class CompanyTableSeeder extends Seeder
                     $cities->random(rand(1, 3))->pluck('id')->toArray()
                 );
 
-                $company->payments()->attach(
+                $company->buyerPaymentTerms()->attach(
+                    $payments->random(rand(1, 3))->pluck('id')->toArray()
+                );
+
+                $company->sellerPaymentTerms()->attach(
                     $payments->random(rand(1, 3))->pluck('id')->toArray()
                 );
 
