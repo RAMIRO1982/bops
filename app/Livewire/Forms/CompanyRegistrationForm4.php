@@ -16,10 +16,10 @@ class CompanyRegistrationForm4 extends Form
     public $video_link;
     public $catalog;
 
-    #[Validate(new RequiredForSellerRule())]
+//    #[Validate(new RequiredForSellerRule())]
     public $products;
 
-    #[Validate(new RequiredForSellerRule())]
+//    #[Validate(new RequiredForSellerRule())]
     public $clients;
 
     public function setCompany(Company $company): void
@@ -56,7 +56,7 @@ class CompanyRegistrationForm4 extends Form
 
     public function saveForm(): void
     {
-        $this->validate();
+//        $this->validate();
         $this->saveCompany();
     }
 
