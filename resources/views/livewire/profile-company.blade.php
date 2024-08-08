@@ -79,13 +79,13 @@
                 <x-input-error for="form.coverages" class="mt-2"/>
             </div>
 
-            <div class="col-span-full md:col-span-3">
+            <div class="hidden col-span-full md:col-span-3">
                 <x-label for="products" value="{{ __('Products and Services') }}"/>
                 <x-livewire-combobox-multiple :options="$products" :selected="$form->products" :widthXs="187" :widthMd="365" name="products" :disabled="auth()->id() !== auth()->user()->company->user_id" />
                 <x-input-error for="form.products" class="mt-2"/>
             </div>
 
-            <div class="col-span-full md:col-span-3">
+            <div class="hidden col-span-full md:col-span-3">
                 <x-label for="clients" value="{{ __('Clients') }}" />
                 <x-livewire-combobox-multiple :options="$clients" :selected="$form->clients" :widthXs="187" :widthMd="365" name="clients" :disabled="auth()->id() !== auth()->user()->company->user_id" />
                 <x-input-error for="form.clients" class="mt-2"/>
