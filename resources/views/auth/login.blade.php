@@ -32,16 +32,22 @@
                 </label>
             </div>
 
-            <div class="flex items-center justify-end mt-4">
-                @if (Route::has('password.request'))
-                    <a class="underline text-sm text-[#336699] hover:text-cyan-600 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-800" href="{{ route('password.request') }}">
-                        {{ __('Forgot your password?') }}
-                    </a>
-                @endif
+            <div class="flex flex-row justify-between">
+                <x-secondary-button x-data x-on:click="document.location.href='{{ route('register') }}'" class="mt-4">
+                    {{ __('Register') }}
+                </x-secondary-button>
 
-                <x-button class="ml-4">
-                    {{ __('Log in') }}
-                </x-button>
+                <div class="flex items-center justify-end mt-4">
+                    @if (Route::has('password.request'))
+                        <a class="hidden md:block underline text-sm text-[#336699] hover:text-cyan-600 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-800" href="{{ route('password.request') }}">
+                            {{ __('Forgot your password?') }}
+                        </a>
+                    @endif
+
+                    <x-button class="ml-4">
+                        {{ __('Log in') }}
+                    </x-button>
+                </div>
             </div>
         </form>
     </x-authentication-card>
