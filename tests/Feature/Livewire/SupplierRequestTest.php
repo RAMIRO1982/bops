@@ -109,6 +109,28 @@ it('When the description field is empty, and the "Send request" button is clicke
             ->assertHasErrors('form.description');
     });
 
+it('When the description field is longer then 1000 character, and the "Send request" button is clicked, then an error message should be shown',
+    function () {
+        // Given a user, coverages, and activities, when the "Send request" button is clicked and the form is completed, then an error message should be shown
+        livewire(SupplierRequest::class, ['coverages' => $this->coverages, 'segments' => $this->segments])
+            ->set('showModal', true)
+            ->set('form.required_product', 'Some product')
+            ->assertSet('form.required_product', 'Some product')
+            ->set('form.coverages', [$this->coverages[0]->id])
+            ->assertSet('form.coverages', [$this->coverages[0]->id])
+            ->set('form.purchase_email', 'purchase@email.com')
+            ->assertSet('form.purchase_email', 'purchase@email.com')
+            ->set('form.segments', [$this->segments[0]->id])
+            ->assertSet('form.segments', [$this->segments[0]->id])
+            ->set('form.activities', [$this->activities[0]->id])
+            ->assertSet('form.activities', [$this->activities[0]->id])
+            ->set('form.request_type', 'regular_purchase')
+            ->assertSet('form.request_type', 'regular_purchase')
+            ->set('form.description', 'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fugit ipsum, laboriosam molestias non quam quidem sapiente. Ab animi commodi corporis cumque cupiditate dolorum error molestiae praesentium ratione, saepe tempore veniam.Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fugit ipsum, laboriosam molestias non quam quidem sapiente. Ab animi commodi corporis cumque cupiditate dolorum error molestiae praesentium ratione, saepe tempore veniam.Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fugit ipsum, laboriosam molestias non quam quidem sapiente. Ab animi commodi corporis cumque cupiditate dolorum error molestiae praesentium ratione, saepe tempore veniam.Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fugit ipsum, laboriosam molestias non quam quidem sapiente. Ab animi commodi corporis cumque cupiditate dolorum error molestiae praesentium ratione, saepe tempore veniam.Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fugit ipsum, laboriosam molestias non quam quidem sapiente. Ab animi commodi corporis cumque cupiditate dolorum error molestiae praesentium ratione, saepe tempore veniam.')
+            ->call('save')
+            ->assertHasErrors('form.description');
+    });
+
 it('When the form is fully fill and the "Send request" button is clicked, then no error message should be shown',
     function () {
         // Given a user, coverages, and activities, when the "Send request" button is clicked and the form is completed, then an error message should be shown

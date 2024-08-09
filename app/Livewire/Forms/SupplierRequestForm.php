@@ -4,7 +4,6 @@ namespace App\Livewire\Forms;
 
 use App\Models\Company;
 use App\Models\SupplierRequest;
-use App\Notifications\SentSupplierRequest;
 use Livewire\Attributes\Rule;
 use Livewire\Form;
 
@@ -27,7 +26,7 @@ class SupplierRequestForm extends Form
     public $activities = [];
     public $request_type;
 
-    #[Rule('required')]
+    #[Rule(['required', 'max:1000'])]
     public $description;
 
     public $network_buyers = true;
