@@ -5,6 +5,7 @@ namespace App\Livewire\Forms;
 use App\Models\Company;
 use App\Rules\RequiredForSellerRule;
 use Livewire\Attributes\On;
+use Livewire\Attributes\Rule;
 use Livewire\Attributes\Validate;
 use Livewire\Form;
 
@@ -12,8 +13,13 @@ class CompanyRegistrationForm4 extends Form
 {
     public Company $company;
 
+    #[Rule(['nullable', 'max:1000'])]
     public $differential;
+
+    #[Rule(['nullable', 'max:255'])]
     public $video_link;
+
+    #[Rule(['nullable', 'max:255'])]
     public $catalog;
 
 //    #[Validate(new RequiredForSellerRule())]
@@ -56,7 +62,7 @@ class CompanyRegistrationForm4 extends Form
 
     public function saveForm(): void
     {
-//        $this->validate();
+        $this->validate();
         $this->saveCompany();
     }
 
