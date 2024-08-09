@@ -16,7 +16,7 @@ class Feedback extends Component
     #[Rule('required|email')]
     public $email;
 
-    #[Rule('required')]
+    #[Rule('required|max:1000')]
     public $description;
 
     public function save(): void
