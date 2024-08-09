@@ -4,6 +4,7 @@ namespace App\Livewire\Forms;
 
 use App\Models\Company;
 use Livewire\Attributes\On;
+use Livewire\Attributes\Rule;
 use Livewire\Attributes\Validate;
 use Livewire\Form;
 use App\Rules\FoundationYearRule;
@@ -12,6 +13,7 @@ class CompanyRegistrationForm2 extends Form
 {
     public Company $company;
 
+    #[Rule(['nullable', 'max:255'])]
     public $website = '';
     public $tax_id;
 
@@ -30,7 +32,7 @@ class CompanyRegistrationForm2 extends Form
     #[Validate(['nullable', 'integer', 'min:1500', 'max:2050', new FoundationYearRule()])]
     public $foundation_year;
 
-    #[Validate(['required'])]
+    #[Rule(['required', 'max:1000'])]
     public $description;
 
     public function setCompany(Company $company): void

@@ -314,6 +314,78 @@ it('When the description field is empty, when the "Next" button is clicked, then
             ->assertHasErrors('form2.description');
     });
 
+it('When the description field is larger than 1000 characters, when the "Next" button is clicked, then the error message should be shown',
+    function () {
+        // Given a user and an incomplete company with a segment
+        $company = \App\Models\Company::factory()->create();
+
+        $user = \App\Models\User::factory()
+            ->for($company)
+            ->create();
+
+        $segments = \App\Models\Segment::factory()->count(2)->create();
+        $company->segments()->attach($segments[0]->id);
+
+        $activity = \App\Models\Activity::factory()->create();
+        $company->activities()->attach($activity->id);
+
+        // When the "Next" button is clicked and the form is completed and the description is empty, then the error message should be shown
+        actingAs($user);
+
+        livewire(\App\Livewire\CompanyRegistration2::class)
+            ->set('form2.website', 'https://www.bops.com')
+            ->assertSet('form2.website', 'https://www.bops.com')
+            ->set('form2.industry', $segments[0]->industry_id)
+            ->assertSet('form2.industry', $segments[0]->industry_id)
+            ->assertSet('form2.segments', [$segments[0]->id])
+            ->assertSet('form2.activities', [$activity->id])
+            ->set('form2.type_clients', 'B2C')
+            ->assertSet('form2.type_clients', 'B2C')
+            ->set('form2.foundation_year', 2024)
+            ->assertSet('form2.foundation_year', 2024)
+            ->set('form2.tax_id', '123456789')
+            ->assertSet('form2.tax_id', '123456789')
+            ->set('form2.description', 'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fugit ipsum, laboriosam molestias non quam quidem sapiente. Ab animi commodi corporis cumque cupiditate dolorum error molestiae praesentium ratione, saepe tempore veniam.Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fugit ipsum, laboriosam molestias non quam quidem sapiente. Ab animi commodi corporis cumque cupiditate dolorum error molestiae praesentium ratione, saepe tempore veniam.Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fugit ipsum, laboriosam molestias non quam quidem sapiente. Ab animi commodi corporis cumque cupiditate dolorum error molestiae praesentium ratione, saepe tempore veniam.Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fugit ipsum, laboriosam molestias non quam quidem sapiente. Ab animi commodi corporis cumque cupiditate dolorum error molestiae praesentium ratione, saepe tempore veniam.Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fugit ipsum, laboriosam molestias non quam quidem sapiente. Ab animi commodi corporis cumque cupiditate dolorum error molestiae praesentium ratione, saepe tempore veniam.')
+            ->call('save')
+            ->assertHasErrors('form2.description');
+    });
+
+it('When the website field is larger than 255 characters, when the "Next" button is clicked, then the error message should be shown',
+    function () {
+        // Given a user and an incomplete company with a segment
+        $company = \App\Models\Company::factory()->create();
+
+        $user = \App\Models\User::factory()
+            ->for($company)
+            ->create();
+
+        $segments = \App\Models\Segment::factory()->count(2)->create();
+        $company->segments()->attach($segments[0]->id);
+
+        $activity = \App\Models\Activity::factory()->create();
+        $company->activities()->attach($activity->id);
+
+        // When the "Next" button is clicked and the form is completed and the description is empty, then the error message should be shown
+        actingAs($user);
+        livewire(\App\Livewire\CompanyRegistration2::class)
+            ->set('form2.website', 'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fugit ipsum, laboriosam molestias non quam quidem sapiente. Ab animi commodi corporis cumque cupiditate dolorum error molestiae praesentium ratione, saepe tempore veniam.Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fugit ipsum, laboriosam molestias non quam quidem sapiente. Ab animi commodi corporis cumque cupiditate dolorum error molestiae praesentium ratione, saepe tempore veniam.Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fugit ipsum, laboriosam molestias non quam quidem sapiente. Ab animi commodi corporis cumque cupiditate dolorum error molestiae praesentium ratione, saepe tempore veniam.Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fugit ipsum, laboriosam molestias non quam quidem sapiente. Ab animi commodi corporis cumque cupiditate dolorum error molestiae praesentium ratione, saepe tempore veniam.Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fugit ipsum, laboriosam molestias non quam quidem sapiente. Ab animi commodi corporis cumque cupiditate dolorum error molestiae praesentium ratione, saepe tempore veniam.')
+            ->assertSet('form2.website', 'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fugit ipsum, laboriosam molestias non quam quidem sapiente. Ab animi commodi corporis cumque cupiditate dolorum error molestiae praesentium ratione, saepe tempore veniam.Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fugit ipsum, laboriosam molestias non quam quidem sapiente. Ab animi commodi corporis cumque cupiditate dolorum error molestiae praesentium ratione, saepe tempore veniam.Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fugit ipsum, laboriosam molestias non quam quidem sapiente. Ab animi commodi corporis cumque cupiditate dolorum error molestiae praesentium ratione, saepe tempore veniam.Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fugit ipsum, laboriosam molestias non quam quidem sapiente. Ab animi commodi corporis cumque cupiditate dolorum error molestiae praesentium ratione, saepe tempore veniam.Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fugit ipsum, laboriosam molestias non quam quidem sapiente. Ab animi commodi corporis cumque cupiditate dolorum error molestiae praesentium ratione, saepe tempore veniam.')
+            ->set('form2.industry', $segments[0]->industry_id)
+            ->assertSet('form2.industry', $segments[0]->industry_id)
+            ->assertSet('form2.segments', [$segments[0]->id])
+            ->assertSet('form2.activities', [$activity->id])
+            ->set('form2.type_clients', 'B2C')
+            ->assertSet('form2.type_clients', 'B2C')
+            ->set('form2.foundation_year', 2024)
+            ->assertSet('form2.foundation_year', 2024)
+            ->set('form2.tax_id', '123456789')
+            ->assertSet('form2.tax_id', '123456789')
+            ->set('form2.description', 'Some description')
+            ->call('save')
+            ->assertHasErrors('form2.website');
+
+    });
+
 it('if it is a reminder, reminder text should be shown', function () {
     // Given a user and an incomplete company
     $user = \App\Models\User::factory()
