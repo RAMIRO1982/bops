@@ -13,7 +13,7 @@ class ProfileCompanyForm extends Form
     #[Rule(['required'])]
     public $name = '';
 
-    #[Rule(['nullable'])]
+    #[Rule(['nullable', 'max:1000'])]
     public $description = '';
 
     #[Rule(['nullable', 'boolean'])]
@@ -37,18 +37,22 @@ class ProfileCompanyForm extends Form
     #[Rule(['nullable'])]
     public $tax_id = '';
 
-    #[Rule(['nullable'])]
+    #[Rule(['nullable', 'max:255'])]
     public $address = '';
 
-    #[Rule(['nullable'])]
+    #[Rule(['nullable', 'max:1000'])]
     public $differential = '';
 
 
-    #[Validate('image|max:1024')]
+    #[Validate('nullable|image|max:1024')]
     public $logo;
 
-    public $website = '';
+    #[Rule(['nullable', 'max:255'])]
     public $video_link = '';
+
+    #[Rule(['nullable', 'max:255'])]
+    public $website = '';
+
     public $industry = '';
     public $segments = [];
     public $activities = [];
@@ -90,6 +94,8 @@ class ProfileCompanyForm extends Form
 
     public function updateCompany(): void
     {
+        $this->validate();
+
         $this->company->update([
             'name' => $this->name,
             'description' => $this->description,
