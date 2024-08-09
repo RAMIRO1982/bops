@@ -183,3 +183,18 @@ test('if the buyer suggest a supplier whose was also his supplier, then he can l
         ->call('save')
         ->assertDispatched('rate-suggested-company');
 });
+
+test('users cannot insert descriptions longer that 1000 characters', function () {
+    // Given we have a buyer, a supplier request and a company, when the buyer add a big description, then an error message should be shown
+    livewire(BuyerCommunitySuggestion::class)
+        ->call('openModal', $this->supplierRequest->id)
+        ->set('form.company', 'Company Name')
+        ->set('form.phone', '1234567890')
+        ->set('form.email', 'company@email.com')
+        ->assertSet('form.email', 'company@email.com')
+        ->set('form.known', 'supplier')
+        ->set('form.website', 'https://company.com')
+        ->set('form.description', 'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fugit ipsum, laboriosam molestias non quam quidem sapiente. Ab animi commodi corporis cumque cupiditate dolorum error molestiae praesentium ratione, saepe tempore veniam.Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fugit ipsum, laboriosam molestias non quam quidem sapiente. Ab animi commodi corporis cumque cupiditate dolorum error molestiae praesentium ratione, saepe tempore veniam.Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fugit ipsum, laboriosam molestias non quam quidem sapiente. Ab animi commodi corporis cumque cupiditate dolorum error molestiae praesentium ratione, saepe tempore veniam.Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fugit ipsum, laboriosam molestias non quam quidem sapiente. Ab animi commodi corporis cumque cupiditate dolorum error molestiae praesentium ratione, saepe tempore veniam.Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fugit ipsum, laboriosam molestias non quam quidem sapiente. Ab animi commodi corporis cumque cupiditate dolorum error molestiae praesentium ratione, saepe tempore veniam.')
+        ->call('save')
+        ->assertHasErrors('form.description');
+});

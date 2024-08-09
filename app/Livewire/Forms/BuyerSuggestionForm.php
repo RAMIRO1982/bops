@@ -21,6 +21,8 @@ class BuyerSuggestionForm extends Form
     public $phone = '';
     public $known = '';
     public $website = '';
+
+    #[Rule('max:1000')]
     public $description = '';
 
     public function save(): void
