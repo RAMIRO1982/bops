@@ -30,7 +30,7 @@
                                     @endif
                                 </a>
                                 @if(auth()->check() && auth()->user()->company_id !== $supplier->id)
-                                    <x-button class="hidden md:inline-flex bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800 !px-2 !py-1 mt-1.5 contact-company-button space-x-1"
+                                    <x-button class="hidden md:inline-flex bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800 !px-2 !py-1 mt-0 contact-company-button space-x-1"
                                               @click="loading = true; $dispatch('show-contact-company', {id: {{ $supplier->id }} })">
                                         <x-icons.chat class="size-4 text-gray-800"/>
                                         <div>{{ __('Contact') }}</div>
