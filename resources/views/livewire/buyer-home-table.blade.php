@@ -10,7 +10,7 @@
                     <th scope="col" class="hidden md:table-cell px-6 py-3">{{ __('Industry') }}</th>
                     <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Segment') }}</th>
                     <th scope="col" class="hidden lg:table-cell px-6 py-3 text-left">{{ __('Location') }}</th>
-                    <th scope="col" class="hidden lg:table-cell px-6 py-3 text-left">{{ __('Coverage') }}</th>
+                    <th scope="col" class="hidden lg:table-cell pl-6 py-3 text-left">{{ __('Coverage') }}</th>
                     <th scope="col" class="w-full md:w-fit"></th>
                 </tr>
                 </thead>
@@ -81,7 +81,7 @@
                                 </div>
                             @endif
                         </td>
-                        <td class="hidden lg:table-cell px-6 py-4 text-left">
+                        <td class="hidden lg:table-cell pl-6 py-4 text-left">
                             <ul class="list-disc text-left mb-2">
                                 @foreach($supplier->coverages as $i => $coverage)
                                     @php if ($i > 5) break; @endphp
@@ -96,7 +96,7 @@
                                 </div>
                             @endif
                         </td>
-                        <td class="px-3 py-3" x-data
+                        <td class="pr-3 py-3" x-data
                             x-on:click="loading = true; $dispatch('show-reviews', { companyId: {{ $supplier->id }} })">
                             <livewire:company-rating :company="$supplier" :rating="$supplier->getRating()"
                                                      :reviews="$supplier->reviews()->count()" :static="false"
