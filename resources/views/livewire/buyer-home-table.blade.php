@@ -26,7 +26,9 @@
                                              alt="{{ $supplier->name }}" x-tooltip="{{ $supplier->name }}"
                                              class="max-h-40 max-w-40"/>
                                     @else
-                                        <span class="max-w-52 w-fit text-base" >{{ $supplier->name }}</span>
+                                        <span class="text-base" x-tooltip="{{ $supplier->name }}">
+                                            {{ Str::limit($supplier->name, 25) }}
+                                        </span>
                                     @endif
                                 </a>
                                 @if(auth()->check() && auth()->user()->company_id !== $supplier->id)
