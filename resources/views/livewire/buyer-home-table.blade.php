@@ -20,13 +20,14 @@
                         <td class="p-1 md:p-3 mr-5 font-medium capitalize">
                             <div class="flex flex-col justify-center items-center">
                                 <a href="{{ route('company.show', $supplier) }}" x-on:click="loading = true"
-                                   class="flex items-center justify-center px-4 py-2 font-medium rounded-lg bg-transparent hover:bg-blue-100 transition-colors duration-300">
+                                   class="flex items-center justify-center px-4 py-2 font-medium rounded-lg bg-transparent hover:bg-blue-100 transition-colors duration-300"
+                                   x-tooltip="{{ $supplier->name }}">
                                     @if($supplier->logo)
                                         <img src="{{ Storage::disk('s3')->url($supplier->logo)  }}"
-                                             alt="{{ $supplier->name }}" x-tooltip="{{ $supplier->name }}"
+                                             alt="{{ $supplier->name }}"
                                              class="max-h-40 max-w-40"/>
                                     @else
-                                        <span class="text-base" x-tooltip="{{ $supplier->name }}">
+                                        <span class="text-base">
                                             {{ Str::limit($supplier->name, 25) }}
                                         </span>
                                     @endif

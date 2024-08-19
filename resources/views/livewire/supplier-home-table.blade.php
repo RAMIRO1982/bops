@@ -21,16 +21,14 @@
                         <td class="hidden md:table-cell px-2 py-4 mr-5 font-medium text-gray-900 whitespace-nowrap capitalize"
                             title="{{ $supplierRequest->user->company->name }}">
                             <a href="{{ route('company.show', $supplierRequest->user->company) }}"
-                               x-on:click="loading = true"
+                               x-on:click="loading = true" x-tooltip="{{ $supplierRequest->user->company->name }}"
                                class="items-center justify-center px-4 py-2 text-base font-medium text-[#336699] rounded-lg bg-transparent hover:bg-blue-100 transition-colors duration-300">
                                 @if($supplierRequest->user->company->logo)
                                     <img src="{{ Storage::disk('s3')->url($supplierRequest->user->company->logo)  }}"
                                          alt="{{ $supplierRequest->user->company->name }}"
-                                         x-tooltip="{{ $supplierRequest->user->company->name }}"
                                          class="hidden lg:block max-h-40 max-w-40"/>
                                 @else
-                                    <span class="text-base"
-                                          x-tooltip="{{ $supplierRequest->user->company->name }}">
+                                    <span class="text-base">
                                         {{ Str::limit($supplierRequest->user->company->name, 25) }}
                                     </span>
                                 @endif
