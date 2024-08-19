@@ -4,6 +4,7 @@ use App\Models\Company;
 use App\Models\Payment;
 use App\Models\User;
 use function Pest\Laravel\actingAs;
+use function Pest\Laravel\get;
 
 beforeEach(function () {
     $this->company = Company::factory()->confirmed()->create([
@@ -86,4 +87,12 @@ test('buyer should see seller payment terms and not see buyers payment terms', f
         ->get(route('company.show', $this->company))
         ->assertSee(__('Payment term accepted'))
         ->assertDontSee(__('Payment term to suppliers'));
+});
+
+test('if a company has no description, then no error should have shown', function () {
+    // Given a company with no description, when a user visit the company profile, should not show any error
+    $this->company->update(['description' => null]);
+
+    get(route('company.show', $this->company))
+        ->assertOk();
 });

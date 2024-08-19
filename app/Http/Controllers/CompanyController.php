@@ -23,12 +23,16 @@ class CompanyController extends Controller
         $og = new OpenGraphPackage($company->name);
         $og->setTitle($company->name !== config('app.name') ? $company->name . ' - ' . config('app.name') : config('app.name'))
             ->setSiteName(config('app.name'))
-            ->setDescription($company->description)
             ->setUrl(config('app.url') . '/companies/' . $company->slug)
             ->setType('website')
             ->addImage(config('app.url') . '/logo.png', ['secure_url' => config('app.url') . '/logo.png', 'type' => 'image/png', 'width' => 236, 'height' => 170])
             ->setLocale('es_LA')
             ->addAlternateLocale('en_US');
+
+        if ($company->description) {
+            $og->setDescription($company->description);
+        }
+
         Meta::registerPackage($og);
 
 //        $card = new TwitterCardPackage($company->name);
