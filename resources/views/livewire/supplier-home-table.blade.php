@@ -22,12 +22,15 @@
                             title="{{ $supplierRequest->user->company->name }}">
                             <a href="{{ route('company.show', $supplierRequest->user->company) }}"
                                x-on:click="loading = true"
-                               class="inline-flex items-center justify-center space-x-1 p-5 text-base font-medium text-[#336699] rounded-lg bg-transparent hover:bg-blue-100 transition-colors duration-300">
+                               class="items-center justify-center p-5 text-base font-medium text-[#336699] rounded-lg bg-transparent hover:bg-blue-100 transition-colors duration-300">
                                 @if($supplierRequest->user->company->logo)
                                     <img src="{{ Storage::disk('s3')->url($supplierRequest->user->company->logo)  }}"
-                                         alt="logo" class="hidden md:block h-8 me-1"/>
+                                         alt="{{ $supplierRequest->user->company->name }}"
+                                         x-tooltip="{{ $supplierRequest->user->company->name }}"
+                                         class="hidden md:block h-8 me-1"/>
+                                @else
+                                    <span class="max-w-52 w-fit text-base">{{ $supplierRequest->user->company->name }}</span>
                                 @endif
-                                <span class="max-w-52 w-fit text-pretty text-base">{{ $supplierRequest->user->company->name }}</span>
                             </a>
                         </td>
                         <td class="hidden md:table-cell px-6 py-4 text-center">{{ $supplierRequest->created_at->diffForHumans() }}</td>
