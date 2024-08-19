@@ -67,7 +67,7 @@
 
         @if(!$completed)
             <x-slot name="footer">
-                <x-secondary-button wire:click="$dispatch('remind-me-later')" wire:loading.attr="disabled">
+                <x-secondary-button x-on:click="show = false; $dispatch('remind-me-later')" wire:loading.attr="disabled">
                     {{ __('Remind me later') }}
                 </x-secondary-button>
 
