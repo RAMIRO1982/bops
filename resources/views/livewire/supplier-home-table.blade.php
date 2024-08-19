@@ -29,7 +29,7 @@
                                          x-tooltip="{{ $supplierRequest->user->company->name }}"
                                          class="hidden lg:block max-h-40 max-w-40"/>
                                 @else
-                                    <span class="max-w-52 w-fit text-base">{{ $supplierRequest->user->company->name }}</span>
+                                    <span class="max-w-52 w-fit text-base truncate">{{ $supplierRequest->user->company->name }}</span>
                                 @endif
                             </a>
                         </td>
