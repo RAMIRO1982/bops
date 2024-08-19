@@ -6,7 +6,7 @@
                     class="text-xs uppercase bg-[#336699] text-white">
                 <tr>
                     <th scope="col" class="px-6 py-3 w-52 md:w-60">{{ __('Company') }}</th>
-                    <th scope="col" class="hidden lg:table-cell px-6 py-3 w-60">{{ __('Description') }}</th>
+                    <th scope="col" class="hidden lg:table-cell pr-6 py-3 w-60">{{ __('Description') }}</th>
                     <th scope="col" class="hidden md:table-cell px-6 py-3">{{ __('Industry') }}</th>
                     <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Segment') }}</th>
                     <th scope="col" class="hidden lg:table-cell px-6 py-3 text-left">{{ __('Location') }}</th>
@@ -38,7 +38,7 @@
                                 @endif
                             </div>
                         </td>
-                        <td class="hidden lg:table-cell px-6 py-4 ml-6 overflow-auto text-left">
+                        <td class="hidden lg:table-cell pr-6 py-4 ml-6 overflow-auto text-left">
                                 {!! Str::limit($supplier->description, 400) !!}
                                 @if(strlen($supplier->description) > 400)
                                     <div x-on:click="document.location.href='{{ route('company.show', $supplier) }}'; loading = true"
