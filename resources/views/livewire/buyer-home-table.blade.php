@@ -36,32 +36,65 @@
                                 @endif
                             </div>
                         </td>
-                        <td class="hidden lg:table-cell px-6 py-4 ml-6 overflow-auto">{!! Str::limit($supplier->description, 400) !!}</td>
+                        <td class="hidden lg:table-cell px-6 py-4 ml-6 overflow-auto">
+                                {!! Str::limit($supplier->description, 400) !!}
+                                @if(strlen($supplier->description) > 400)
+                                    <div x-on:click="document.location.href='{{ route('company.show', $supplier) }}'; loading = true"
+                                         x-tooltip="{{ __('See more') }}"
+                                         class="mx-auto w-fit px-2 rounded bg-blue-100 hover:bg-blue-300 cursor-pointer">
+                                        <x-icons.more.horizontal />
+                                    </div>
+                                @endif
+                        </td>
                         <td class="hidden md:table-cell px-6 py-4 text-left">
                             @if($supplier->segments->count())
                                 {{ $supplier->segments->first()->industry->name }}
                             @endif
                         </td>
                         <td class="hidden md:table-cell px-6 py-4 text-left">
-                            <ul class="list-disc">
-                                @foreach($supplier->segments as $segment)
+                            <ul class="list-disc mb-2">
+                                @foreach($supplier->segments as $i => $segment)
+                                    @php if ($i > 5) break; @endphp
                                     <li>{{ $segment->name }}</li>
                                 @endforeach
                             </ul>
+                            @if($supplier->segments->count() > 5)
+                                <div x-on:click="document.location.href='{{ route('company.show', $supplier) }}'; loading = true"
+                                    x-tooltip="{{ __('See more') }}"
+                                    class="w-fit px-2 rounded bg-blue-100 hover:bg-blue-300 cursor-pointer">
+                                    <x-icons.more.horizontal />
+                                </div>
+                            @endif
                         </td>
                         <td class="hidden lg:table-cell px-6 py-4 text-left">
-                            <ul class="list-disc text-left">
-                                @foreach($supplier->locations as $city)
+                            <ul class="list-disc text-left mb-2">
+                                @foreach($supplier->locations as $i => $city)
+                                    @php if ($i > 5) break; @endphp
                                     <li>{{ $city->getNameWithCountry() }}</li>
                                 @endforeach
                             </ul>
+                            @if($supplier->locations->count() > 5)
+                                <div x-on:click="document.location.href='{{ route('company.show', $supplier) }}'; loading = true"
+                                     x-tooltip="{{ __('See more') }}"
+                                     class="w-fit px-2 rounded bg-blue-100 hover:bg-blue-300 cursor-pointer">
+                                    <x-icons.more.horizontal />
+                                </div>
+                            @endif
                         </td>
                         <td class="hidden lg:table-cell px-6 py-4 text-left">
-                            <ul class="list-disc text-left">
-                                @foreach($supplier->coverages as $coverage)
+                            <ul class="list-disc text-left mb-2">
+                                @foreach($supplier->coverages as $i => $coverage)
+                                    @php if ($i > 5) break; @endphp
                                     <li>{{ $coverage->getCustomName() }}</li>
                                 @endforeach
                             </ul>
+                            @if($supplier->coverages->count() > 5)
+                                <div x-on:click="document.location.href='{{ route('company.show', $supplier) }}'; loading = true"
+                                     x-tooltip="{{ __('See more') }}"
+                                     class="w-fit px-2 rounded bg-blue-100 hover:bg-blue-300 cursor-pointer">
+                                    <x-icons.more.horizontal />
+                                </div>
+                            @endif
                         </td>
                         <td class="px-3 py-3" x-data
                             x-on:click="loading = true; $dispatch('show-reviews', { companyId: {{ $supplier->id }} })">
