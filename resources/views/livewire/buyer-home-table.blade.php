@@ -36,7 +36,7 @@
                                 @endif
                             </div>
                         </td>
-                        <td class="hidden lg:table-cell px-6 py-4 ml-6 overflow-auto">{!! $supplier->description !!}</td>
+                        <td class="hidden lg:table-cell px-6 py-4 ml-6 overflow-auto">{!! Str::limit($supplier->description, 400) !!}</td>
                         <td class="hidden md:table-cell px-6 py-4 text-left">
                             @if($supplier->segments->count())
                                 {{ $supplier->segments->first()->industry->name }}
