@@ -24,7 +24,7 @@
                                     @if($supplier->logo)
                                         <img src="{{ Storage::disk('s3')->url($supplier->logo)  }}"
                                              alt="{{ $supplier->name }}" x-tooltip="{{ $supplier->name }}"
-                                             class="hidden lg:block h-8"/>
+                                             class="hidden lg:block max-h-40 max-w-40"/>
                                     @else
                                         <span class="max-w-52 w-fit text-base" >{{ $supplier->name }}</span>
                                     @endif
