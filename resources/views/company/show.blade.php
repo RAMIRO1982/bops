@@ -76,11 +76,13 @@
                                         <dd class="text-sm font-semibold text-[#336699]">{{ $company->differential }}</dd>
                                     </div>
                                 @endif
-                                <div class="flex flex-col pt-1.5 pb-2">
-                                    <div class="mb-1 text-[#336699] md:text-md ">{{ __('Type of Clients') }}: <span
-                                            class="font-semibold text-[#336699] text-sm">{{ $company->type_clients }}</span>
+                                @if(!empty($company->type_clients))
+                                    <div class="flex flex-col pt-1.5 pb-2">
+                                        <div class="mb-1 text-[#336699] md:text-md ">{{ __('Type of Clients') }}: <span
+                                                class="font-semibold text-[#336699] text-sm">{{ $company->type_clients }}</span>
+                                        </div>
                                     </div>
-                                </div>
+                                @endif
                                 @if(!empty($company->foundation_year))
                                     <div class="flex flex-col pt-1.5 pb-2">
                                         <div class="mb-1 text-[#336699] md:text-md ">{{ __('Foundation') }}: <span
