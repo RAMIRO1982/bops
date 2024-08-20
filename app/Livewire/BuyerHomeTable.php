@@ -199,8 +199,8 @@ class BuyerHomeTable extends Component
                 fn($query) => $query->whereIn('payments.id', $this->payments)))
             ->when($this->activities, fn($query) => $query->whereHas('activities',
                 fn($query) => $query->whereIn('activities.id', $this->activities)))
-            ->orderBy('logo', 'desc')
-            ->orderByRaw('UPPER(name)')
+            ->orderByRaw('ISNULL(logo)')
+            ->orderByRaw('LOWER(name)')
             ->paginate(5);
 
         return view('livewire.buyer-home-table', compact('suppliers'));
