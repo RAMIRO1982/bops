@@ -8,9 +8,9 @@
                     <th scope="col" class="px-6 py-3 w-52 md:w-60">{{ __('Company') }}</th>
                     <th scope="col" class="hidden md:table-cell pr-6 py-3">{{ __('Date') }}</th>
                     <th scope="col" class="pr-6 py-3">{{ __('Product/Service') }}</th>
-                    <th scope="col" class="hidden md:table-cell px-6 py-3">{{ __('Segment') }}</th>
-                    <th scope="col" class="hidden md:table-cell px-6 py-3">{{ __('Coverage') }}</th>
-                    <th scope="col" class="hidden md:table-cell px-6 py-3">{{ __('Activity') }}</th>
+                    <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Segment') }}</th>
+                    <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Coverage') }}</th>
+                    <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Activity') }}</th>
                     <th scope="col" class="hidden md:table-cell p-3">{{ __('Request Type') }}</th>
                     <th scope="col" class="w-16 md:w-20">{{ __('Apply') }}</th>
                 </tr>
