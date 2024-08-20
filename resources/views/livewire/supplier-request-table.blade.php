@@ -4,7 +4,7 @@
             <thead
                 class="bg-[#336699] text-white text-xs uppercase">
             <tr>
-                <th scope="col" class="hidden md:table-cell py-3 w-36">{{ __('Request Number') }}</th>
+                <th scope="col" class="hidden md:table-cell py-3 w-36">#</th>
                 <th scope="col" class="hidden md:table-cell py-3 w-36">{{ __('Date') }}</th>
                 <th scope="col" class="hidden md:table-cell py-3 pl-6 text-left">{{ __('Segment') }}</th>
                 <th scope="col" class="hidden md:table-cell py-3 pl-6 text-left">{{ __('Coverage') }}</th>
