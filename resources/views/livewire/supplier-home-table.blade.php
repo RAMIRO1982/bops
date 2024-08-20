@@ -12,7 +12,7 @@
                     <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Coverage') }}</th>
                     <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Activity') }}</th>
                     <th scope="col" class="hidden md:table-cell p-3">{{ __('Request Type') }}</th>
-                    <th scope="col" class="w-16 md:w-20">{{ __('Apply') }}</th>
+                    <th scope="col" class="w-16 md:w-20"><span class="hidden md:block">{{ __('Apply') }}</span></th>
                 </tr>
                 </thead>
                 <tbody>
