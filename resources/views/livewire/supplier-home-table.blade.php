@@ -5,13 +5,13 @@
                 <thead
                     class="text-xs bg-[#336699] text-white uppercase">
                 <tr>
-                    <th scope="col" class="hidden md:table-cell px-6 py-3 w-52 md:w-60">{{ __('Company') }}</th>
-                    <th scope="col" class="hidden md:table-cell px-6 py-3">{{ __('Date') }}</th>
-                    <th scope="col" class="px-6 py-3 w-full md:w-60">{{ __('Product/Service') }}</th>
+                    <th scope="col" class="px-6 py-3 w-52 md:w-60">{{ __('Company') }}</th>
+                    <th scope="col" class="hidden md:table-cell pr-6 py-3">{{ __('Date') }}</th>
+                    <th scope="col" class="pr-6 py-3">{{ __('Product/Service') }}</th>
                     <th scope="col" class="hidden md:table-cell px-6 py-3">{{ __('Segment') }}</th>
                     <th scope="col" class="hidden md:table-cell px-6 py-3">{{ __('Coverage') }}</th>
                     <th scope="col" class="hidden md:table-cell px-6 py-3">{{ __('Activity') }}</th>
-                    <th scope="col" class="hidden md:table-cell px-6 py-3">{{ __('Request Type') }}</th>
+                    <th scope="col" class="hidden md:table-cell p-3">{{ __('Request Type') }}</th>
                     <th scope="col" class="w-16 md:w-20">{{ __('Apply') }}</th>
                 </tr>
                 </thead>
@@ -21,7 +21,7 @@
                         <td class="p-1 md:p-3 mr-5 font-medium">
                             <a href="{{ route('company.show', $supplierRequest->user->company) }}"
                                x-on:click="loading = true"
-                               class="flex w-fit items-center mx-auto px-4 py-2 font-medium rounded-lg bg-transparent hover:bg-blue-100 transition-colors duration-300">
+                               class="flex w-fit items-center mx-auto px-4 py-2 font-medium rounded-lg bg-transparent hover:bg-blue-100">
                                 @if($supplierRequest->user->company->logo)
                                     <img src="{{ Storage::disk('s3')->url($supplierRequest->user->company->logo)  }}"
                                          alt="{{ $supplierRequest->user->company->name }}"
@@ -34,8 +34,8 @@
                                 @endif
                             </a>
                         </td>
-                        <td class="hidden md:table-cell px-6 py-4 text-center">{{ $supplierRequest->created_at->diffForHumans() }}</td>
-                        <td class="px-6 py-4 overflow-auto">{{ $supplierRequest->required_product }}</td>
+                        <td class="hidden md:table-cell pr-6 py-4 text-center">{{ $supplierRequest->created_at->diffForHumans() }}</td>
+                        <td class="pr-6 py-4 overflow-auto">{{ $supplierRequest->required_product }}</td>
                         <td class="hidden md:table-cell px-6 py-4 text-left">
                             <ul class="list-disc">
                                 @foreach($supplierRequest->segments as $segment)
@@ -57,16 +57,17 @@
                                 @endforeach
                             </ul>
                         </td>
-                        <td class="hidden md:table-cell px-6 py-4">
+                        <td class="hidden md:table-cell p-4">
                             @if(!empty($supplierRequest->request_type) && isset(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type]))
                                 {{ __(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type]) }}
                             @endif
                         </td>
-                        <td class="px-5 py-3 w-full">
-                            <x-icons.paper-airplane class="cursor-pointer" x-data
-                                                    x-tooltip="{{ __('Request details') }}"
-                                                    x-on:click="loading = true; $dispatch('show-supplier-home-suggestion-modal', { id: {{ $supplierRequest->id }} })"
-                            />
+                        <td class="table-cell w-full">
+                            <div class="p-2 rounded-lg bg-transparent hover:bg-blue-100 cursor-pointer" x-data
+                                 x-tooltip="{{ __('Request details') }}"
+                                 x-on:click="loading = true; $dispatch('show-supplier-home-suggestion-modal', { id: {{ $supplierRequest->id }} })">
+                                <x-icons.paper-airplane class="mx-auto" />
+                            </div>
                         </td>
                     </tr>
                 @empty
