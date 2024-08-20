@@ -52,7 +52,7 @@
                                     </div>
                                 @endif
                         </td>
-                        <td class="hidden md:table-cell p-3 text-left">
+                        <td class="hidden md:table-cell p-3 text-center">
                             @if($supplier->segments->count())
                                 {{ $supplier->segments->first()->industry->name }}
                             @endif
