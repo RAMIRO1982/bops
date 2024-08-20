@@ -18,18 +18,18 @@
                 <tbody>
                 @forelse($supplierRequests as $i => $supplierRequest)
                     <tr class="border-b border-gray-200 text-[#336699] hover:bg-gray-50" wire:key="{{ $supplierRequest->id }}">
-                        <td class="hidden md:table-cell px-2 py-4 mr-5 font-medium text-gray-900 whitespace-nowrap capitalize"
-                            title="{{ $supplierRequest->user->company->name }}">
+                        <td class="p-1 md:p-3 mr-5 font-medium">
                             <a href="{{ route('company.show', $supplierRequest->user->company) }}"
-                               x-on:click="loading = true" x-tooltip="{{ $supplierRequest->user->company->name }}"
-                               class="items-center justify-center px-4 py-2 text-base font-medium text-[#336699] rounded-lg bg-transparent hover:bg-blue-100 transition-colors duration-300">
+                               x-on:click="loading = true"
+                               class="flex w-fit items-center mx-auto px-4 py-2 font-medium rounded-lg bg-transparent hover:bg-blue-100 transition-colors duration-300">
                                 @if($supplierRequest->user->company->logo)
                                     <img src="{{ Storage::disk('s3')->url($supplierRequest->user->company->logo)  }}"
                                          alt="{{ $supplierRequest->user->company->name }}"
-                                         class="hidden lg:block max-h-40 max-w-40"/>
+                                         x-tooltip="{{ $supplierRequest->user->company->name }}"
+                                         class="max-h-40 max-w-40"/>
                                 @else
-                                    <span class="text-base">
-                                        {{ Str::limit($supplierRequest->user->company->name, 25) }}
+                                    <span class="flex text-base text-wrap justify-center">
+                                        {{ $supplierRequest->user->company->name }}
                                     </span>
                                 @endif
                             </a>

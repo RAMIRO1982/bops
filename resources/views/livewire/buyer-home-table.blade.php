@@ -17,18 +17,19 @@
                 <tbody>
                 @forelse($suppliers as $i => $supplier)
                     <tr class="border-b border-gray-200 text-[#336699] hover:bg-gray-50" wire:key="{{ $supplier->id }}">
-                        <td class="p-1 md:p-3 mr-5 font-medium capitalize">
+                        <td class="p-1 md:p-3 mr-5 font-medium">
                             <div class="flex flex-col justify-center items-center">
                                 <a href="{{ route('company.show', $supplier) }}" x-on:click="loading = true"
                                    class="flex items-center justify-center px-4 py-2 font-medium rounded-lg bg-transparent hover:bg-blue-100 transition-colors duration-300"
-                                   x-tooltip="{{ $supplier->name }}">
+                                >
                                     @if($supplier->logo)
                                         <img src="{{ Storage::disk('s3')->url($supplier->logo)  }}"
                                              alt="{{ $supplier->name }}"
+                                             x-tooltip="{{ $supplier->name }}"
                                              class="max-h-40 max-w-40"/>
                                     @else
-                                        <span class="text-base">
-                                            {{ Str::limit($supplier->name, 25) }}
+                                        <span class="flex text-base text-wrap justify-center">
+                                            {{ $supplier->name }}
                                         </span>
                                     @endif
                                 </a>
