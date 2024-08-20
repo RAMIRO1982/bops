@@ -18,7 +18,7 @@
                         @endif
                         <td @click="window.location='{{$link}}'" class="text-left pt-2 pb-1 w-4/12 truncate">
                             <p class="">{{ $notification->data['user'] }}</p>
-                            <p>{{ $notification->data['company'] }}</p>
+                            <p class="text-wrap">{{ $notification->data['company'] }}</p>
                         </td>
                         <td @click="window.location='{{$link}}'" class="text-left pl-3 w-6/12 pt-2 pb-1">
                             @if($notification->type == \App\Notifications\SentSupplierRequest::class)
