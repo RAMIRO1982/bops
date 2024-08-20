@@ -200,7 +200,7 @@ class BuyerHomeTable extends Component
             ->when($this->activities, fn($query) => $query->whereHas('activities',
                 fn($query) => $query->whereIn('activities.id', $this->activities)))
             ->orderBy('logo', 'desc')
-            ->orderBy('name', 'asc')
+            ->orderByRaw('LOWER(name)')
             ->paginate(5);
 
         return view('livewire.buyer-home-table', compact('suppliers'));
