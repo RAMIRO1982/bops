@@ -1,13 +1,21 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 @php
+
+    if (request()->routeIs('register')) {
+        Meta::prependTitle(__('Registrate'));
+    }
+    elseif (request()->routeIs('login')) {
+        Meta::prependTitle(__('Inicia sesión'));
+    }
+    elseif (request()->routeIs('password.request')) {
+        Meta::prependTitle(__('Recupera contraseña'));
+    } else {
+        Meta::setTitle(config('app.name') . ' | Business Opportunities');
+    }
+
     $company = \App\Models\Company::where('name', config('app.name'))->first();
     if (isset($company)) {
-
-        if($company->name !== config('app.name')) {
-            Meta::prependTitle($company->name);
-        }
-
         Meta::setDescription($company->description)
             ->setKeywords($company->segments->pluck('name')->toArray())
             ->setCanonical(config('app.url') . '/companies/' . $company->slug)

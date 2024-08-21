@@ -13,10 +13,19 @@ class CompanyController extends Controller
     {
         if($company->name !== config('app.name')) {
             Meta::prependTitle($company->name);
+        } else {
+            Meta::setTitle(config('app.name') . ' | Business Opportunities');
         }
 
+        $segments = $company->segments;
+        $industry = $segments->first()->industry;
+        $segments = $company->segments->pluck('name')->toArray();
+        $activities = $company->activities->pluck('description')->toArray();
+
+        $keywords = array_merge([$company->name], [$industry->name], $segments, $activities);
+
         Meta::setDescription($company->description)
-            ->setKeywords($company->segments->pluck('name')->toArray())
+            ->setKeywords($keywords)
             ->setCanonical(config('app.url') . '/companies/' . $company->slug)
             ->setFavicon(config('app.url') . '/favicon.ico');
 
