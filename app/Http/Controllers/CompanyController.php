@@ -11,6 +11,8 @@ class CompanyController extends Controller
 {
     public function __invoke(Company $company)
     {
+        $company->load('activities', 'locations', 'coverages', 'sellerPaymentTerms', 'buyerPaymentTerms', 'coverages.coverageable', 'segments', 'products', 'clients');
+
         if($company->name !== config('app.name')) {
             Meta::prependTitle($company->name);
         } else {
@@ -19,10 +21,10 @@ class CompanyController extends Controller
 
         $segments = $company->segments;
         $industry = $segments->first()->industry;
-        $segments = $company->segments->pluck('name')->toArray();
+        $segmentsArray = $segments->pluck('name')->toArray();
         $activities = $company->activities->pluck('description')->toArray();
 
-        $keywords = array_merge([$company->name], [$industry->name], $segments, $activities);
+        $keywords = array_merge([$company->name], [$industry->name], $segmentsArray, $activities);
 
         Meta::setDescription($company->description)
             ->setKeywords($keywords)
@@ -52,9 +54,8 @@ class CompanyController extends Controller
 //            ->setImage(config('app.url') . '/logo.png');
 //        Meta::registerPackage($card);
 
-        $company->load('activities', 'locations', 'coverages', 'sellerPaymentTerms', 'buyerPaymentTerms', 'coverages.coverageable', 'segments', 'products', 'clients');
 
-        $companySegments = $company->segments->pluck('segments.id')->toArray();
+        $companySegments = $segments->pluck('segments.id')->toArray();
         $companyLocations = $company->locations->pluck('cities.id')->toArray();
 
         $similarCompanies = Company::whereHas('segments', function ($query) use ($companySegments) {
