@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Forms;
 
+use App\Models\Certification;
 use App\Models\Company;
 use App\Rules\RequiredForSellerRule;
 use Livewire\Attributes\On;
@@ -66,7 +67,7 @@ class CompanyRegistrationForm5 extends Form
 
     public function addCertification($id): void
     {
-        if (!$this->company->certifications()->where('certification_id', $id)->exists()) {
+        if (Certification::where('id', $id)->exists() && !$this->company->certifications()->where('certification_id', $id)->exists()) {
             $this->company->certifications()->attach($id);
             $this->certifications = $this->company->certifications()->pluck('certifications.id')->toArray();
         }
