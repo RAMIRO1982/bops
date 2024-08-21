@@ -10,8 +10,6 @@
     }
     elseif (request()->routeIs('password.request')) {
         Meta::prependTitle(__('Recupera contraseña'));
-    } else {
-        Meta::setTitle(config('app.name') . ' | Business Opportunities');
     }
 
     $company = \App\Models\Company::where('name', config('app.name'))->first();

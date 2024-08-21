@@ -15,8 +15,6 @@ class CompanyController extends Controller
 
         if($company->name !== config('app.name')) {
             Meta::prependTitle(\Str::title(strtolower($company->name)));
-        } else {
-            Meta::setTitle(config('app.name') . ' | Business Opportunities');
         }
 
         $segments = $company->segments;
