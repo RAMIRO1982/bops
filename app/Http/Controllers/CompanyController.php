@@ -32,7 +32,7 @@ class CompanyController extends Controller
             ->setFavicon(config('app.url') . '/favicon.ico');
 
         $og = new OpenGraphPackage($company->name);
-        $og->setTitle($company->name !== config('app.name') ? $company->name . ' - ' . config('app.name') : config('app.name'))
+        $og->setTitle($company->name !== config('app.name') ? \Str::title(strtolower($company->name)) . ' - ' . config('app.name') : config('app.name'))
             ->setSiteName(config('app.name'))
             ->setUrl(config('app.url') . '/companies/' . $company->slug)
             ->setType('website')
