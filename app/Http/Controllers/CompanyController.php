@@ -14,7 +14,7 @@ class CompanyController extends Controller
         $company->load('activities', 'locations', 'coverages', 'sellerPaymentTerms', 'buyerPaymentTerms', 'coverages.coverageable', 'segments', 'products', 'clients');
 
         if($company->name !== config('app.name')) {
-            Meta::prependTitle(\Str::camel($company->name));
+            Meta::prependTitle(\Str::ucfirst($company->name));
         } else {
             Meta::setTitle(config('app.name') . ' | Business Opportunities');
         }
@@ -24,7 +24,7 @@ class CompanyController extends Controller
         $segmentsArray = $segments->pluck('name')->toArray();
         $activities = $company->activities->pluck('description')->toArray();
 
-        $keywords = array_merge([\Str::camel($company->name)], [$industry->name], $segmentsArray, $activities);
+        $keywords = array_merge([\Str::ucfirst($company->name)], [$industry->name], $segmentsArray, $activities);
 
         Meta::setDescription($company->description)
             ->setKeywords($keywords)
