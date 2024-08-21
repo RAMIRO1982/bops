@@ -18,11 +18,11 @@ class CompanyController extends Controller
         }
 
         $segments = $company->segments;
-        $industry = $segments->first()->industry;
+        $industry = is_null($segments->first()) ? [] : $segments->first()->industry->name;
         $segmentsArray = $segments->pluck('name')->toArray();
         $activities = $company->activities->pluck('description')->toArray();
 
-        $keywords = array_merge([\Str::title(strtolower($company->name))], [$industry->name], $segmentsArray, $activities);
+        $keywords = array_merge([\Str::title(strtolower($company->name))], $industry, $segmentsArray, $activities);
 
         Meta::setDescription($company->description)
             ->setKeywords($keywords)
