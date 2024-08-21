@@ -18,7 +18,7 @@ class CompanyController extends Controller
         }
 
         $segments = $company->segments;
-        $industry = is_null($segments->first()) ? [] : $segments->first()->industry->name;
+        $industry = is_null($segments->first()) ? [] : [$segments->first()->industry->name];
         $segmentsArray = $segments->pluck('name')->toArray();
         $activities = $company->activities->pluck('description')->toArray();
 
