@@ -89,7 +89,7 @@ class CompanyResource extends Resource
                     ->sortable()
                     ->alignCenter(),
 
-                Tables\Columns\TextColumn::make('user.name')
+                Tables\Columns\TextColumn::make('user.full_name')
                     ->description(fn (Company $record) => isset($record->user) ? $record->user->need->type : '')
                     ->sortable(),
 
