@@ -59,15 +59,12 @@ class CompanyResource extends Resource
                         modifyQueryUsing: fn (Builder $query) => $query->orderBy('name')->orderBy('lastname'),
                     )
                     ->getOptionLabelFromRecordUsing(fn (Model $record) => "{$record->name} {$record->lastname}")
-                    ->searchable(['name', 'lastname'])
-                    ->searchable()
-                    ->preload(),
+                    ->searchable(['name', 'lastname']),
 
                 Forms\Components\Select::make('segments')
                     ->multiple()
                     ->relationship('segments', 'name')
                     ->searchable()
-                    ->preload()
                     ->columnSpanFull(),
 
                 Forms\Components\TextInput::make('email')
@@ -92,6 +89,8 @@ class CompanyResource extends Resource
 
                 Tables\Columns\IconColumn::make('suggested')
                     ->boolean()
+                    ->trueIcon('heroicon-o-check-circle')
+                    ->falseIcon('')
                     ->sortable()
                     ->alignCenter(),
 

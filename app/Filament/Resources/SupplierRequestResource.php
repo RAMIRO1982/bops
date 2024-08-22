@@ -11,6 +11,7 @@ use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use App\Filament\Resources\SupplierRequestResource\RelationManagers;
 
@@ -25,11 +26,18 @@ class SupplierRequestResource extends Resource
         return $form
             ->schema([
                 Forms\Components\Select::make('user_id')
-                    ->relationship('user', 'name')
+                    ->relationship(
+                        name: 'user',
+                        modifyQueryUsing: fn (Builder $query) => $query->orderBy('name')->orderBy('lastname'),
+                    )
+                    ->getOptionLabelFromRecordUsing(fn (Model $record) => "{$record->name} {$record->lastname}")
+                    ->searchable(['name', 'lastname'])
                     ->required(),
+
                 Forms\Components\TextInput::make('required_product')
                     ->required()
                     ->maxLength(255),
+
                 Forms\Components\Select::make('coverages')
                     ->multiple()
                     ->relationship('coverages')
@@ -37,19 +45,22 @@ class SupplierRequestResource extends Resource
                         Coverage::all()->pluck('coverageable.name', 'id')->toArray()
                     )
                     ->searchable()
-                    ->required()
-                    ->preload(),
+                    ->required(),
+
                 Forms\Components\TextInput::make('purchase_email')
                     ->email()
                     ->required()
                     ->maxLength(255),
+
                 Forms\Components\Select::make('segments')
                     ->multiple()
                     ->relationship('segments', 'name')
                     ->required(),
+
                 Forms\Components\Select::make('activities')
                     ->multiple()
                     ->relationship('activities', 'description'),
+
                 Forms\Components\Select::make('request_type')
                     ->options([
                         'urgent_purchase' => 'Urgent purchase',
@@ -58,11 +69,13 @@ class SupplierRequestResource extends Resource
                         'market_quotation' => 'Market price quotation',
                         'bidding_process' => 'Bidding process',
                     ]),
+
                 Forms\Components\Textarea::make('description')
                     ->required()
                     ->columnSpanFull(),
 
                 Forms\Components\Checkbox::make('network_buyers'),
+
                 Forms\Components\Checkbox::make('related_suppliers'),
             ]);
     }
