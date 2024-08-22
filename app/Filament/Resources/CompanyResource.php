@@ -17,6 +17,7 @@ use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Filament\Forms\Components\MorphToSelect;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class CompanyResource extends Resource
@@ -53,7 +54,12 @@ class CompanyResource extends Resource
 
                 Forms\Components\Select::make('user_id')
                     ->label('Administrator')
-                    ->relationship('user', 'name')
+                    ->relationship(
+                        name: 'user',
+                        modifyQueryUsing: fn (Builder $query) => $query->orderBy('name')->orderBy('lastname'),
+                    )
+                    ->getOptionLabelFromRecordUsing(fn (Model $record) => "{$record->name} {$record->lastname}")
+                    ->searchable(['name', 'lastname'])
                     ->searchable()
                     ->preload(),
 
@@ -90,7 +96,8 @@ class CompanyResource extends Resource
                     ->alignCenter(),
 
                 Tables\Columns\TextColumn::make('user.full_name')
-                    ->description(fn (Company $record) => isset($record->user) ? $record->user->need->type : '')
+                    ->label('Admin')
+                    ->description(fn (Company $record) => isset($record->user) ? __(\Str::ucwords($record->user->need->type)) : '')
                     ->sortable(),
 
                 Tables\Columns\TextColumn::make('created_at')
