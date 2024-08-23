@@ -21,6 +21,7 @@ class CompanyRegistrationForm3 extends Form
     public function rules(): array
     {
         return [
+            'address' => 'max:255',
             'locations' => 'required',
             'coverages' => new RequiredForSellerRule(),
         ];
