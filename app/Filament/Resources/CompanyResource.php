@@ -17,6 +17,7 @@ use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Filament\Forms\Components\MorphToSelect;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class CompanyResource extends Resource
@@ -53,15 +54,17 @@ class CompanyResource extends Resource
 
                 Forms\Components\Select::make('user_id')
                     ->label('Administrator')
-                    ->relationship('user', 'name')
-                    ->searchable()
-                    ->preload(),
+                    ->relationship(
+                        name: 'user',
+                        modifyQueryUsing: fn (Builder $query) => $query->orderBy('name')->orderBy('lastname'),
+                    )
+                    ->getOptionLabelFromRecordUsing(fn (Model $record) => "{$record->name} {$record->lastname}")
+                    ->searchable(['name', 'lastname']),
 
                 Forms\Components\Select::make('segments')
                     ->multiple()
                     ->relationship('segments', 'name')
                     ->searchable()
-                    ->preload()
                     ->columnSpanFull(),
 
                 Forms\Components\TextInput::make('email')
@@ -86,11 +89,14 @@ class CompanyResource extends Resource
 
                 Tables\Columns\IconColumn::make('suggested')
                     ->boolean()
+                    ->trueIcon('heroicon-o-check-circle')
+                    ->falseIcon('')
                     ->sortable()
                     ->alignCenter(),
 
-                Tables\Columns\TextColumn::make('user.name')
-                    ->description(fn (Company $record) => isset($record->user) ? $record->user->need->type : '')
+                Tables\Columns\TextColumn::make('user.full_name')
+                    ->label('Admin')
+                    ->description(fn (Company $record) => isset($record->user) ? __(\Str::ucwords($record->user->need->type)) : '')
                     ->sortable(),
 
                 Tables\Columns\TextColumn::make('created_at')

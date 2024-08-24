@@ -55,6 +55,32 @@ it('When the "Next" button is clicked and the form is completed, then the form 4
     ]);
 });
 
+it('When the address input is longer than 255 characters and the "Next" button is clicked, then the error message should be shown',
+    function () {
+        // Given a user and an incomplete company with a segment
+        $user = User::factory()->for($this->company)->create();
+
+        $locations = City::factory(2)->create();
+        $this->company->locations()->attach($locations[0]->id);
+
+        $coverages = Coverage::all();
+        $this->company->coverages()->attach($coverages[1]->id);
+
+        // When the "Next" button is clicked and the form is completed and the location is empty, then the error message should be shown
+        actingAs($user);
+
+        livewire(CompanyRegistration3::class, ['coverages' => $this->coverages])
+            ->set('form3.locations', [$locations[0]->id])
+            ->assertSet('form3.locations', [$locations[0]->id])
+            ->set('form3.address', str_repeat('a', 256))
+            ->assertSet('form3.address', str_repeat('a', 256))
+            ->set('form3.coverages', [$coverages[1]->id])
+            ->assertSet('form3.coverages', [$coverages[1]->id])
+            ->call('save')
+            ->assertHasErrors('form3.address');
+    });
+
+
 it('When the location input is empty and the "Next" button is clicked, then the error message should be shown',
     function () {
         // Given a user and an incomplete company with a segment
