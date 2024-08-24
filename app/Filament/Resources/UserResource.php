@@ -133,6 +133,10 @@ class UserResource extends Resource
                     ->searchable()
                     ->sortable(),
 
+                Tables\Columns\TextColumn::make('email')
+                    ->searchable()
+                    ->sortable(),
+
                 Tables\Columns\TextColumn::make('company.name')
                     ->searchable()
                     ->sortable(),
