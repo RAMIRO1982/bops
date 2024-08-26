@@ -23,6 +23,8 @@ class SupplierHomeTable extends Component
     public array $date_ranges = [];
     public array $request_types = [];
 
+    public $perPage = 10;
+
     #[On('add-filter')]
     public function addFilter($id, $filter): void
     {
@@ -138,7 +140,12 @@ class SupplierHomeTable extends Component
                 ->when($this->request_types, fn($query) => $query->whereIn('request_type', $this->request_types))
                 ->where('related_suppliers', 1)
                 ->orderBy('created_at', 'desc')
-                ->paginate(5)
+                ->cursorPaginate($this->perPage)
         ]);
+    }
+
+    public function loadMore(): void
+    {
+        $this->perPage += 5;
     }
 }

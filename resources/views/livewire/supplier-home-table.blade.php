@@ -78,9 +78,9 @@
                 <livewire:supplier-home-suggestion  />
                 </tbody>
             </table>
-            <div class="bg-blue-50 px-6 py-5">
-                {{ $supplierRequests->links() }}
-            </div>
+            @if($supplierRequests->hasMorePages())
+                <div x-data="" x-intersect="$wire.loadMore()"></div>
+            @endif
         </div>
         <div wire:loading>
             <x-loading-page/>
