@@ -34,11 +34,11 @@
                     </td>
                     <td class="px-6 py-4 ml-6 overflow-auto">{{ $supplierRequest->required_product }}</td>
                     <td class="px-6 py-4">
-                        <div class="relative cursor-pointer w-fit"
+                        <div class="relative cursor-pointer w-fit p-1 rounded-lg hover:bg-blue-200"
                              x-tooltip="{{ $supplierRequest->suggestions_count }} {{ __('Messages') }}"
                              x-on:click="loading = true; $dispatch('show-supplier-suggestions-modal', {id: {{ $supplierRequest->id }} })">
                             <div
-                                class="absolute -top-1.5 -left-2 h-4 w-4 rounded-full ring-2 ring-yellow-500 bg-[#f8d525]">
+                                class="absolute -top-1 -left-1 h-4 w-4 rounded-full ring-2 ring-yellow-500 bg-[#f8d525]">
                                 <div class="font-bold text-center ml-[1px] w-4 text-gray-700 text-xs">
                                     {{ $supplierRequest->suggestions_count > 99 ? '99' : $supplierRequest->suggestions_count }}
                                 </div>

@@ -38,7 +38,8 @@
             </x-company-filter>
         </span>
 
-        <div x-on:click="$dispatch('clear-filters')" x-tooltip="{{ __('Remove selected filters') }}" class="cursor-pointer">
+        <div x-on:click="$dispatch('clear-filters')" x-tooltip="{{ __('Remove selected filters') }}"
+             class="cursor-pointer p-1 rounded-lg hover:bg-blue-100">
             <x-icons.garbage class="size-7 stroke-gray-600 hover:stroke-black"/>
         </div>
     </div>
