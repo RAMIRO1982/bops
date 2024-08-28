@@ -28,6 +28,7 @@ class SupplierRequest extends Model
         'sos',
         'buyer_community_short_url_id',
         'seller_community_short_url_id',
+        'state',
     ];
 
     CONST REQUEST_TYPE = [

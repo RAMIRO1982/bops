@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Livewire\Forms\SupplierRequestForm;
 use App\Models\Activity;
+use App\Models\SupplierRequest;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -88,8 +89,20 @@ class EditSupplierRequest extends Component
         $this->form->setSupplierRequest($id);
         $this->showModal = true;
         $this->dispatch('hide-loading');
-        $this->successMessage = false;
     }
+
+    #[On('change-state-supplier-request')]
+    public function changeStateSupplierRequest($id): void
+    {
+        $supplierRequest = SupplierRequest::find($id);
+        $newState = $supplierRequest->state == 'active' ? 'finished' : 'active';
+        $supplierRequest->update(['state' => $newState]);
+
+        $this->dispatch('hide-loading');
+        $this->dispatch('update-supplier-request-table')->to(SupplierRequestTable::class);
+        $this->dispatch('notify', content: __('Supplier request updated successfully'), type: 'success');
+    }
+
 
     public function render()
     {

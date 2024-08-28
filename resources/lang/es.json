@@ -424,5 +424,9 @@
     "request_types": "tipo solicitud",
     "Seller": "Vendedor",
     "Edit": "Editar",
-    "supplier request": "solicitud de proveedor"
+    "supplier request": "solicitud de proveedor",
+    "State": "Estado",
+    "Activate": "Activar",
+    "finished": "finalizado",
+    "active": "activo"
 }

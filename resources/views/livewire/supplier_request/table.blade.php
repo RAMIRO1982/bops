@@ -6,6 +6,7 @@
             <tr>
                 <th scope="col" class="hidden md:table-cell py-3 w-36">#</th>
                 <th scope="col" class="hidden md:table-cell py-3 w-36">{{ __('Date') }}</th>
+                <th scope="col" class="hidden md:table-cell py-3 w-32">{{ __('State') }}</th>
                 <th scope="col" class="hidden md:table-cell py-3 pl-6 text-left">{{ __('Segment') }}</th>
                 <th scope="col" class="hidden md:table-cell py-3 pl-6 text-left">{{ __('Coverage') }}</th>
                 <th scope="col" class="py-3">{{ __('Product/Service') }}</th>
@@ -19,6 +20,21 @@
                     wire:key="{{ $supplierRequest->id }}">
                     <td class="hidden md:table-cell py-2 font-medium">{{ $supplierRequest->id }}</td>
                     <td class="hidden md:table-cell py-2">{{ $supplierRequest->created_at->format('d/m/Y') }}</td>
+                    <td class="hidden md:table-cell">
+                        <div class="mx-auto w-fit">
+                            @if($supplierRequest->state == 'active')
+                                <x-success-pill class="flex flex-row justify-between items-center space-x-1 w-20 !mb-0">
+                                    <x-icons.volt class="!size-5"/>
+                                    {{ Str::ucfirst(__($supplierRequest->state)) }}
+                                </x-success-pill>
+                            @else
+                                <x-primary-pill class="flex flex-row justify-between items-center space-x-1 w-24 !mb-0">
+                                    <x-icons.check class="!size-5"/>
+                                    {{ Str::ucfirst(__($supplierRequest->state)) }}
+                                </x-primary-pill>
+                            @endif
+                        </div>
+                    </td>
                     <td class="hidden md:table-cell px-6 py-4 text-left">
                         <ul class="list-disc text-left">
                             @foreach($supplierRequest->segments as $segment)
@@ -60,7 +76,12 @@
                                         x-on:click="loading = true; $dispatch('show-edit-supplier-request-modal', {id: {{ $supplierRequest->id }}})">
                                         {{ __('Edit') }}
                                     </div>
-                                    <div class="block w-full px-4 py-2 text-left text-sm leading-5 text-[#336699] hover:bg-blue-100 focus:outline-none focus:bg-blue-100 transition duration-150 ease-in-out cursor-pointer">{{ __('Finish') }}</div>
+                                    <div
+                                        class="block w-full px-4 py-2 text-left text-sm leading-5 text-[#336699] hover:bg-blue-100 focus:outline-none focus:bg-blue-100 transition duration-150 ease-in-out cursor-pointer"
+                                        x-on:click="loading = true; $dispatch('change-state-supplier-request', {id: {{ $supplierRequest->id }}})"
+                                    >
+                                        @if($supplierRequest->state == 'active') {{ __('Finish') }} @else {{ __('Activate') }} @endif
+                                    </div>
                                 </div>
                             </x-slot>
                         </x-dropdown>
@@ -75,7 +96,7 @@
             <livewire:supplier-request-suggestions/>
             </tbody>
         </table>
-        <div class="px-6 py-5 bg-blue-50">
+        <div class="px-6 py-8 bg-blue-50 h-50">
             {{ $supplierRequests->links() }}
         </div>
     </div>

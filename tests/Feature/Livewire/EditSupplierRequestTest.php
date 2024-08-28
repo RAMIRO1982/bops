@@ -107,3 +107,24 @@ it('When the form is fully fill and the "Send request" button is clicked, then n
             ->assertDispatched('notify')
             ->assertSet('showModal', false);
     });
+
+it('A user can change the state of a Supplier Request',
+    function () {
+        // Given a user, coverages, and activities, when the user click the "Finish" button, then the state of the supplier request should be changed to inactive
+        livewire(EditSupplierRequest::class, ['coverages' => $this->coverages, 'segments' => $this->segments])
+            ->call('changeStateSupplierRequest', $this->supplierRequest->id);
+
+        $this->assertDatabaseHas('supplier_requests', [
+            'id' => $this->supplierRequest->id,
+            'state' => 'inactive'
+        ]);
+
+        // Given a user, coverages, and activities, when the user click the "Active" button, then the state of the supplier request should be changed to active
+        livewire(EditSupplierRequest::class, ['coverages' => $this->coverages, 'segments' => $this->segments])
+            ->call('changeStateSupplierRequest', $this->supplierRequest->id);
+
+        $this->assertDatabaseHas('supplier_requests', [
+            'id' => $this->supplierRequest->id,
+            'state' => 'active'
+        ]);
+    });
