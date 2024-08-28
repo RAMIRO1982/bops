@@ -46,7 +46,7 @@ class SupplierRequestSearches extends Component
 
     public function render()
     {
-        return view('livewire.supplier-request-searches');
+        return view('livewire.supplier_request.searches');
     }
 
     /**

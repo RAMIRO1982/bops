@@ -2,14 +2,13 @@
 
 namespace App\Livewire\Forms;
 
-use App\Models\Company;
 use App\Models\SupplierRequest;
 use Livewire\Attributes\Rule;
 use Livewire\Form;
 
 class SupplierRequestForm extends Form
 {
-    public $company;
+    public $supplierRequest = null;
 
     #[Rule('required')]
     public $required_product;
@@ -44,38 +43,59 @@ class SupplierRequestForm extends Form
         });
     }
 
-    public function setCompany(Company $company): void
+    public function setSupplierRequest($id): void
     {
-        $this->company = $company;
+        $this->supplierRequest = SupplierRequest::find($id);
+        $this->required_product = $this->supplierRequest->required_product;
+        $this->purchase_email = $this->supplierRequest->purchase_email;
+        $this->request_type = $this->supplierRequest->request_type;
+        $this->description = $this->supplierRequest->description;
+        $this->network_buyers = $this->supplierRequest->network_buyers === 1;
+        $this->related_suppliers = $this->supplierRequest->related_suppliers === 1;
+        $this->coverages = $this->supplierRequest->coverages->pluck('id')->toArray();
+        $this->activities = $this->supplierRequest->activities->pluck('id')->toArray();
+        $this->segments = $this->supplierRequest->segments->pluck('id')->toArray();
     }
 
     public function save(): void
     {
         $this->validate();
 
-        $supplierRequest = SupplierRequest::create([
-            'user_id' => \Auth::id(),
-            'required_product' => $this->required_product,
-            'purchase_email' => $this->purchase_email,
-            'request_type' => $this->request_type,
-            'description' => $this->description,
-            'network_buyers' => $this->network_buyers,
-            'related_suppliers' => $this->related_suppliers,
-        ]);
+        if($this->supplierRequest) {
+            $this->supplierRequest->update([
+                'required_product' => $this->required_product,
+                'purchase_email' => $this->purchase_email,
+                'request_type' => $this->request_type,
+                'description' => $this->description,
+                'network_buyers' => $this->network_buyers,
+                'related_suppliers' => $this->related_suppliers,
+            ]);
+        } else {
+            $this->supplierRequest = SupplierRequest::create([
+                'user_id' => \Auth::id(),
+                'required_product' => $this->required_product,
+                'purchase_email' => $this->purchase_email,
+                'request_type' => $this->request_type,
+                'description' => $this->description,
+                'network_buyers' => $this->network_buyers,
+                'related_suppliers' => $this->related_suppliers,
+            ]);
+        }
 
+        $this->supplierRequest->coverages()->detach();
         foreach ($this->coverages as $coverageId) {
-            $supplierRequest->coverages()->attach($coverageId);
+            $this->supplierRequest->coverages()->attach($coverageId);
         }
 
+        $this->supplierRequest->activities()->detach();
         foreach ($this->activities as $activityId) {
-            $supplierRequest->activities()->attach($activityId);
+            $this->supplierRequest->activities()->attach($activityId);
         }
 
+        $this->supplierRequest->segments()->detach();
         foreach ($this->segments as $segmentId) {
-            $supplierRequest->segments()->attach($segmentId);
+            $this->supplierRequest->segments()->attach($segmentId);
         }
-
-        $this->reset('required_product', 'request_type', 'description');
     }
 
     public function addCoverage($id): void

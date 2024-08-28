@@ -7,7 +7,7 @@ use App\Models\Activity;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
-class SupplierRequest extends Component
+class EditSupplierRequest extends Component
 {
     public $showModal = false;
     public $arrayCoverages;
@@ -27,8 +27,6 @@ class SupplierRequest extends Component
                     'name' => $coverage->getCustomName(),
                 ];
             });
-
-        $this->form->setCompany(auth()->user()->company);
 
         $this->activities = Activity::orderBy('description')
             ->get()
@@ -79,21 +77,22 @@ class SupplierRequest extends Component
     public function save(): void
     {
         $this->form->save();
-        $this->successMessage = true;
+        $this->dispatch('update-supplier-request-table')->to(SupplierRequestTable::class);
+        $this->dispatch('notify', content: __('Supplier request updated successfully'), type: 'success');
+        $this->showModal = false;
     }
 
-    #[On('show-supplier-request-modal')]
-    public function showModal(): void
+    #[On('show-edit-supplier-request-modal')]
+    public function showEditSupplierRequestModal($id): void
     {
-        $this->refreshPageOnClose = auth()->user()->supplierRequests()->count() === 0;
-        $this->successMessage = false;
-        $this->form->reset();
+        $this->form->setSupplierRequest($id);
         $this->showModal = true;
         $this->dispatch('hide-loading');
+        $this->successMessage = false;
     }
 
     public function render()
     {
-        return view('livewire.supplier-request');
+        return view('livewire.supplier_request.edit');
     }
 }

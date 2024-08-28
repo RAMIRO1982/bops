@@ -2,6 +2,11 @@
 
 use function Pest\Livewire\livewire;
 
+beforeEach(function () {
+    $this->coverages = \App\Models\Coverage::factory(3)->create();
+    $this->segments = \App\Models\Segment::factory(3)->create();
+});
+
 it('given a the supplier request and the supplier request owner, the supplier request should appear on the table list', function () {
 
     // Given a user and 2 supplier requests
@@ -15,7 +20,7 @@ it('given a the supplier request and the supplier request owner, the supplier re
     \Pest\Laravel\actingAs($user);
 
     // the supplier request of the logged user should appear in the livewire component
-    livewire(\App\Livewire\SupplierRequestTable::class)
+    livewire(\App\Livewire\SupplierRequestTable::class, ['arrayCoverages' => $this->coverages, 'arraySegments' => $this->segments])
         ->assertSee($loggedUserSupplierRequest->required_product)
         ->assertDontSee($otherSupplierRequest->required_product);
 });
@@ -33,7 +38,7 @@ it('when a supplier request id is searched, the correct supplier request should 
     \Pest\Laravel\actingAs($user);
 
     // When a supplier request id is searched, the correct supplier request should appear on the table list
-    livewire(\App\Livewire\SupplierRequestTable::class)
+    livewire(\App\Livewire\SupplierRequestTable::class, ['arrayCoverages' => $this->coverages, 'arraySegments' => $this->segments])
         ->call('addFilter', $loggedUserSupplierRequest->id, 'request_numbers')
         ->assertSee($loggedUserSupplierRequest->required_product)
         ->assertDontSee($otherSupplierRequest->required_product);
@@ -52,7 +57,7 @@ it('when a date range is searched, the correct supplier request should appear on
     \Pest\Laravel\actingAs($user);
 
     // When a date range is searched, the correct supplier request should appear on the table list
-    livewire(\App\Livewire\SupplierRequestTable::class)
+    livewire(\App\Livewire\SupplierRequestTable::class, ['arrayCoverages' => $this->coverages, 'arraySegments' => $this->segments])
         ->call('addFilter', \Carbon\Carbon::now()->subMonths(4)->format('d/m/Y').' - '. \Carbon\Carbon::now()->format('d/m/Y'), 'date_ranges')
         ->assertSee($loggedUserSupplierRequest->required_product)
         ->assertDontSee($otherSupplierRequest->required_product);
@@ -74,7 +79,7 @@ it('when a segment is searched, the correct supplier request should appear on th
     \Pest\Laravel\actingAs($user);
 
     // When a segment is searched, the correct supplier request should appear on the table list
-    livewire(\App\Livewire\SupplierRequestTable::class)
+    livewire(\App\Livewire\SupplierRequestTable::class, ['arrayCoverages' => $this->coverages, 'arraySegments' => $this->segments])
         ->call('addFilter', $segments[0]->id, 'segments')
         ->assertSee($segments[0]->name)
         ->assertDontSee($segments[1]->name);
@@ -96,7 +101,7 @@ it('when a coverage is searched, the correct supplier request should appear on t
     \Pest\Laravel\actingAs($user);
 
     // When a coverage is searched, the correct supplier request should appear on the table list
-    livewire(\App\Livewire\SupplierRequestTable::class)
+    livewire(\App\Livewire\SupplierRequestTable::class, ['arrayCoverages' => $this->coverages, 'arraySegments' => $this->segments])
         ->call('addFilter', $coverage->id, 'coverages')
         ->assertSee($loggedUserSupplierRequest->required_product)
         ->assertDontSee($otherSupplierRequest->required_product);
@@ -116,7 +121,7 @@ it('when a supplier request required_product is searched, the correct supplier r
     \Pest\Laravel\actingAs($user);
 
     // When a required_product is searched, the correct supplier request should appear on the table list
-    livewire(\App\Livewire\SupplierRequestTable::class)
+    livewire(\App\Livewire\SupplierRequestTable::class, ['arrayCoverages' => $this->coverages, 'arraySegments' => $this->segments])
         ->call('addFilter', $loggedUserSupplierRequest->required_product, 'required_products')
         ->assertSee($loggedUserSupplierRequest->required_product)
         ->assertDontSee($otherSupplierRequest->required_product);
@@ -138,7 +143,7 @@ it('When the clean filters button is clicked, no filter is set', function () {
     \Pest\Laravel\actingAs($user);
 
     // When a required_product is searched, the correct supplier request should appear on the table list
-    livewire(\App\Livewire\SupplierRequestTable::class)
+    livewire(\App\Livewire\SupplierRequestTable::class, ['arrayCoverages' => $this->coverages, 'arraySegments' => $this->segments])
         ->set('request_numbers', [$loggedUserSupplierRequest->id])
         ->set('date_ranges', [\Carbon\Carbon::now()->subDay()->format('d/m/Y').' - '. \Carbon\Carbon::now()->format('d/m/Y')])
         ->set('segments', [$loggedUserSupplierRequest->segment_id])

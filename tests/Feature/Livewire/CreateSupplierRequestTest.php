@@ -1,6 +1,6 @@
 <?php
 
-use App\Livewire\SupplierRequest;
+use App\Livewire\CreateSupplierRequest;
 use App\Models\Activity;
 use App\Models\Coverage;
 use App\Models\Segment;
@@ -20,7 +20,7 @@ beforeEach(function () {
 it('When the required_product field is empty, and the "Send request" button is clicked, then an error message should be shown',
     function () {
         // Given a user, coverages, and activities, when the "Send request" button is clicked and the form is completed, then an error message should be shown
-        livewire(SupplierRequest::class, ['coverages' => $this->coverages, 'segments' => $this->segments])
+        livewire(CreateSupplierRequest::class, ['coverages' => $this->coverages, 'segments' => $this->segments])
             ->set('showModal', true)
             ->set('form.required_product', '')
             ->assertSet('form.required_product', '')
@@ -43,7 +43,7 @@ it('When the required_product field is empty, and the "Send request" button is c
 it('When the coverage field is empty, and the "Send request" button is clicked, then an error message should be shown',
     function () {
         // Given a user, coverages, and activities, when the "Send request" button is clicked and the form is completed, then an error message should be shown
-        livewire(SupplierRequest::class, ['coverages' => $this->coverages, 'segments' => $this->segments])
+        livewire(CreateSupplierRequest::class, ['coverages' => $this->coverages, 'segments' => $this->segments])
             ->set('showModal', true)
             ->set('form.required_product', 'Some product')
             ->assertSet('form.required_product', 'Some product')
@@ -66,7 +66,7 @@ it('When the coverage field is empty, and the "Send request" button is clicked, 
 it('When the segments field is empty, and the "Send request" button is clicked, then an error message should be shown',
     function () {
         // Given a user, coverages, and activities, when the "Send request" button is clicked and the form is completed, then an error message should be shown
-        livewire(SupplierRequest::class, ['coverages' => $this->coverages, 'segments' => $this->segments])
+        livewire(CreateSupplierRequest::class, ['coverages' => $this->coverages, 'segments' => $this->segments])
             ->set('showModal', true)
             ->set('form.required_product', 'Some product')
             ->assertSet('form.required_product', 'Some product')
@@ -89,7 +89,7 @@ it('When the segments field is empty, and the "Send request" button is clicked, 
 it('When the description field is empty, and the "Send request" button is clicked, then an error message should be shown',
     function () {
         // Given a user, coverages, and activities, when the "Send request" button is clicked and the form is completed, then an error message should be shown
-        livewire(SupplierRequest::class, ['coverages' => $this->coverages, 'segments' => $this->segments])
+        livewire(CreateSupplierRequest::class, ['coverages' => $this->coverages, 'segments' => $this->segments])
             ->set('showModal', true)
             ->set('form.required_product', 'Some product')
             ->assertSet('form.required_product', 'Some product')
@@ -112,7 +112,7 @@ it('When the description field is empty, and the "Send request" button is clicke
 it('When the description field is longer then 1000 character, and the "Send request" button is clicked, then an error message should be shown',
     function () {
         // Given a user, coverages, and activities, when the "Send request" button is clicked and the form is completed, then an error message should be shown
-        livewire(SupplierRequest::class, ['coverages' => $this->coverages, 'segments' => $this->segments])
+        livewire(CreateSupplierRequest::class, ['coverages' => $this->coverages, 'segments' => $this->segments])
             ->set('showModal', true)
             ->set('form.required_product', 'Some product')
             ->assertSet('form.required_product', 'Some product')
@@ -134,7 +134,7 @@ it('When the description field is longer then 1000 character, and the "Send requ
 it('When the form is fully fill and the "Send request" button is clicked, then no error message should be shown',
     function () {
         // Given a user, coverages, and activities, when the "Send request" button is clicked and the form is completed, then an error message should be shown
-        livewire(SupplierRequest::class, ['coverages' => $this->coverages, 'segments' => $this->segments])
+        livewire(CreateSupplierRequest::class, ['coverages' => $this->coverages, 'segments' => $this->segments])
             ->set('showModal', true)
             ->set('form.required_product', 'Some product')
             ->assertSet('form.required_product', 'Some product')

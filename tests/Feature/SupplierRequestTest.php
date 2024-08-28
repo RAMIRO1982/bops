@@ -10,12 +10,12 @@ beforeEach(function () {
 
 test('only buyers can see the supplier requests', function () {
 
-    get('/supplier-requests')
+    get(route('supplier-requests.index'))
         ->assertRedirect('/login');
 
     actingAs($this->user)
-        ->get('/supplier-requests')
-        ->assertSee(__('Supplier Requests'));
+        ->get(route('supplier-requests.index'))
+        ->assertSee(__('My Requests'));
 });
 
 it('when the user clicked a suggestion in the notification modal, should appeared the current modal with the suggestion', function () {
