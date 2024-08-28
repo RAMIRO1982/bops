@@ -24,9 +24,8 @@
                             @if($notification->type == \App\Notifications\SentSupplierRequest::class)
                                 <x-primary-pill>{{ __('Supplier request') }}</x-primary-pill>
                             @elseif($notification->type == \App\Notifications\SentRequestSuggestion::class)
-                                <x-success-pill>{{ __('Supplier suggestion') }}</x-success-pill>
+                                <p class="ml-2">🎯 {{ __("New recommendation! Check out a supplier suggestion for your search") }}</p>
                             @endif
-                            <p class="ml-2">{{ $notification->data['description'] }}</p>
                         </td>
                         <td @click="window.location='{{$link}}'"
                             class="text-center w-2/12 hidden md:table-cell">{{ $notification->created_at->diffForHumans() }}</td>
