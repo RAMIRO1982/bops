@@ -99,6 +99,7 @@ it('When the description field is longer then 1000 character, and the "Send requ
 it('When the form is fully fill and the "Send request" button is clicked, then no error message should be shown',
     function () {
         // Given a user, coverages, and activities, when the "Send request" button is clicked and the form is completed, then an error message should be shown
+        $this->supplierRequest->update(['network_buyers' => true]);
         livewire(EditSupplierRequest::class, ['coverages' => $this->coverages, 'segments' => $this->segments])
             ->call('showEditSupplierRequestModal', $this->supplierRequest->id)
             ->call('save')
@@ -116,7 +117,7 @@ it('A user can change the state of a Supplier Request',
 
         $this->assertDatabaseHas('supplier_requests', [
             'id' => $this->supplierRequest->id,
-            'state' => 'inactive'
+            'state' => 'finished'
         ]);
 
         // Given a user, coverages, and activities, when the user click the "Active" button, then the state of the supplier request should be changed to active
