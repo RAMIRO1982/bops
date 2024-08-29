@@ -64,7 +64,6 @@ class SentSupplierRequest extends Notification implements ShouldQueue
             'supplier_request_id' => $this->supplierRequest->id,
             'user' => $this->supplierRequest->user->full_name,
             'company' => $this->supplierRequest->user->company->name,
-            'description' => $this->supplierRequest->required_product
         ];
     }
 }

@@ -22,7 +22,7 @@
                         </td>
                         <td @click="window.location='{{$link}}'" class="text-left pl-3 w-6/12 pt-2 pb-1">
                             @if($notification->type == \App\Notifications\SentSupplierRequest::class)
-                                <x-primary-pill>{{ __('Supplier request') }}</x-primary-pill>
+                                <p class="ml-2">🚀 {{ __("New supplier request in your category!") }}</p>
                             @elseif($notification->type == \App\Notifications\SentRequestSuggestion::class)
                                 <p class="ml-2">🎯 {{ __("New recommendation! Check out a supplier suggestion for your search") }}</p>
                             @endif
@@ -32,7 +32,9 @@
                         <td class="pl-3 w-1/12"
                             wire:click="delete('{{$notification->id}}')"
                             wire:confirm="Are you sure you want to delete this notification?">
-                            <x-icons.garbage />
+                            <div class="cursor-pointer p-1 rounded-lg hover:bg-red-200 w-fit">
+                                <x-icons.garbage />
+                            </div>
                         </td>
                     </tr>
                 @empty
