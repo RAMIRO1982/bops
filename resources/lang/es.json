@@ -429,5 +429,9 @@
     "Activate": "Activar",
     "finished": "finalizado",
     "active": "activo",
-    "New recommendation! Check out a supplier suggestion for your search": "¡Nueva recomendación! Revisa la sugerencia de un proveedor para tu búsqueda"
+    "New recommendation! Check out a supplier suggestion for your search": "¡Nueva recomendación! Revisa la sugerencia de un proveedor para tu búsqueda",
+    "\uD83C\uDFAF You have a new supplier recommendation!": "\uD83C\uDFAF ¡Tienes una nueva recomendación de proveedor!",
+    "If you do not wish to receive further emails or notifications for this supplier search, you can manage this in the section": "Si no deseas recibir más emails o notificaciones para esta búsqueda de proveedores, puedes gestionarlo en la sección",
+    "or by clicking": "o haciendo clic",
+    "here": "aquí"
 }
