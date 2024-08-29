@@ -19,6 +19,9 @@ class SupplierRequestObserver
                 ->whereHas('need', function ($need) {
                     $need->where('type', 'seller');
                 })
+                ->whereHas('company.segments', function ($segment) use ($supplierRequest) {
+                    $segment->whereIn('segment_id', $supplierRequest->segments->pluck('id'));
+                })
                 ->get();
 
             $notification->send($users, new SentSupplierRequest($supplierRequest));
@@ -29,6 +32,9 @@ class SupplierRequestObserver
             $users = User::where('id', '!=', \Auth::id())
                 ->whereHas('need', function ($need) {
                     $need->where('type', 'buyer');
+                })
+                ->whereHas('purchasingSegments', function ($segment) use ($supplierRequest) {
+                    $segment->whereIn('segment_id', $supplierRequest->segments->pluck('id'));
                 })
                 ->get();
 
