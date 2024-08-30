@@ -313,7 +313,7 @@
     "Contact Supplier": "Contactar Proveedor",
     "Message to supplier": "Mensaje al proveedor",
     "Your message was sent successfully!": "¡Tu mensaje fue enviado exitosamente!",
-    "Unconfirmed Companies": "Empresas no confirmadas",
+    "Unconfirmed companies with complete registration": "Empresas no confirmadas con registro completo",
     "Requests for help": "Solicitudes de ayuda",
     "Help with a request": "Ayuda con una solicitud",
     "Supplier contact": "Contacto del proveedor",
@@ -469,5 +469,6 @@
     "Completing your profile is easy:": "Completar tu perfil es fácil:",
     "Go to the \"Profile\" section at the top right.": "Ve a la sección \"Perfil\" en la parte superior derecha.",
     "Update your company data to improve your positioning.": "Actualiza los datos de tu empresa para mejorar tu posicionamiento.",
-    "Thank you for being part of BOPS!": "¡Gracias por ser parte de BOPS!"
+    "Thank you for being part of BOPS!": "¡Gracias por ser parte de BOPS!",
+    "Companies to review": "Empresas a revisar"
 }

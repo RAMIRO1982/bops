@@ -15,7 +15,13 @@ class DashboardStats extends BaseWidget
     protected function getStats(): array
     {
         return [
-            Stat::make(__('Unconfirmed Companies'), Company::where('confirmed', false)->count())
+            Stat::make(__('Companies to review'),
+                Company::where('confirmed', false)
+                    ->whereHas('companyRegistrationForms', function($query) {
+                        $query->where('form', 5)->where('completed', 1);
+                    })
+                    ->count())
+                ->description(__('Unconfirmed companies with complete registration'))
                 ->icon('heroicon-o-building-storefront')
                 ->url('admin/companies?activeTab=Not+Confirmed'),
             Stat::make(__('Help with a request'), SupplierRequest::where('sos', true)->count())
