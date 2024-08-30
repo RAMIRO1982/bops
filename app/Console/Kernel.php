@@ -3,6 +3,7 @@
 namespace App\Console;
 
 use App\Models\User;
+use App\Notifications\CompleteProfileSellerNotification;
 use App\Notifications\PostFirstSupplierRequestNotification;
 use Carbon\Carbon;
 use Illuminate\Console\Scheduling\Schedule;
@@ -36,6 +37,20 @@ class Kernel extends ConsoleKernel
                 ->get()
                 ->each(function ($user) {
                     $user->notify(new PostFirstSupplierRequestNotification($user->locale));
+                });
+        })->dailyAt('9:00');
+
+        $schedule->call(function () {
+            $startDate = Carbon::now()->subDays(2)->startOfDay();
+            $endDate = Carbon::now()->subDays(2)->endOfDay();
+
+            User::whereHas('need', function ($query) {
+                $query->where('type', 'seller');
+            })
+                ->whereBetween('created_at', [$startDate, $endDate])
+                ->get()
+                ->each(function ($user) {
+                    $user->notify(new CompleteProfileSellerNotification($user->locale));
                 });
         })->dailyAt('9:00');
     }
