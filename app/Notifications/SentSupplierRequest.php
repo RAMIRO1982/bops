@@ -20,7 +20,7 @@ class SentSupplierRequest extends Notification implements ShouldQueue
      */
     public function __construct(SupplierRequest $supplierRequest)
     {
-        $this->supplierRequest = $supplierRequest->load('user', 'coverages', 'segments', 'activities');
+        $this->supplierRequest = $supplierRequest->load('user');
     }
 
     /**
