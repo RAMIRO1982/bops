@@ -12,7 +12,11 @@
                 @forelse($notifications as $notification)
                     <tr x-data class="flex items-center bg-white border-b text-center hover:bg-blue-50 cursor-pointer">
                         @if($notification->type == \App\Notifications\SentSupplierRequest::class)
-                            @php $link = route('buyer-communities.index').'?request_numbers[0]='.$notification->data['supplier_request_id'] @endphp
+                            @if(auth()->user()->isBuyer())
+                                @php $link = route('buyer-communities.index').'?request_numbers[0]='.$notification->data['supplier_request_id'] @endphp
+                            @else
+                                @php $link = route('seller-opportunities.index').'?request_numbers[0]='.$notification->data['supplier_request_id'] @endphp
+                            @endif
                         @elseif($notification->type == \App\Notifications\SentRequestSuggestion::class)
                             @php $link = route('supplier-requests.index').'?request_numbers[0]='.$notification->data['supplier_request_id'].'&request_suggestion_id='.$notification->data['request_suggestion_id'] @endphp
                         @endif
