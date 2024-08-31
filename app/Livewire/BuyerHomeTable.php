@@ -33,7 +33,7 @@ class BuyerHomeTable extends Component
     public array $payments = [];
     public array $activities = [];
 
-    public $perPage = 5;
+    public $perPage = 10;
 
     #[On('add-filter')]
     public function addFilter($id, $filter): void
