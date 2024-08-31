@@ -35,7 +35,7 @@ class SentRequestSuggestion extends Notification implements ShouldQueue
             ->subject(__('🎯 You have a new supplier recommendation!'))
             ->greeting(__('Hello').' '.$notifiable->name.'!')
             ->line(__('A user has suggested a supplier for your request. To see it, you can follow the following link:'))
-            ->action(strtoupper(__('View supplier suggestion')), SupplierRequest::getShortUrl(route('supplier-requests.index').'?request_numbers[0]='.$this->requestSuggestion->supplier_request_id.'&request_suggestion_id='.$this->requestSuggestion->id))
+            ->action(('View supplier suggestion'), SupplierRequest::getShortUrl(route('supplier-requests.index').'?request_numbers[0]='.$this->requestSuggestion->supplier_request_id.'&request_suggestion_id='.$this->requestSuggestion->id))
             ->line(new HtmlString('<p>'.__('If you do not wish to receive further emails or notifications for this supplier search, you can manage this in the section') . ' <a href="'.route('supplier-requests.index').'" style="color:#336699; text-decoration:underline;">' . __('Mis Solicitudes') . '</a> ' . __('or by clicking') . ' <a href="' . route('finalize-request',  md5($this->requestSuggestion->supplier_request_id . "bops")) . '" target="_blank" style="color:#336699; text-decoration:underline;">' . __('here') . '</a>.</p>'));
     }
 
