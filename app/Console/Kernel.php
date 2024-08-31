@@ -36,7 +36,7 @@ class Kernel extends ConsoleKernel
                 ->each(function ($user) {
                     $user->notify(new WelcomeBuyerNotification());
                 });
-        })->dailyAt('8:40');
+        })->dailyAt('8:50');
 
 //        $schedule->call(function () {
 //            User::whereHas('need', function ($query) {
