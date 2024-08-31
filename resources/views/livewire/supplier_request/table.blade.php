@@ -96,7 +96,7 @@
             <livewire:supplier-request-suggestions/>
             </tbody>
         </table>
-        <div class="px-6 py-8 bg-blue-50 h-52">
+        <div class="px-6 py-8 bg-blue-50 h-20">
             {{ $supplierRequests->links() }}
         </div>
     </div>
