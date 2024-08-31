@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Notifications\CompleteProfileSellerNotification;
 use App\Notifications\PostFirstSupplierRequestNotification;
 use App\Notifications\WelcomeBuyerNotification;
+use App\Notifications\WelcomeSellerNotification;
 use Carbon\Carbon;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
@@ -29,13 +30,14 @@ class Kernel extends ConsoleKernel
 
         $schedule->call(function () {
             User::whereHas('need', function ($query) {
-                    $query->where('type', 'buyer');
+                    $query->where('type', 'seller');
                 })
+                ->where('email', 'ramirorimoldi@gmail.com')
                 ->get()
                 ->each(function ($user) {
-                    $user->notify(new WelcomeBuyerNotification());
+                    $user->notify(new WelcomeSellerNotification());
                 });
-        })->dailyAt('10:05');
+        })->dailyAt('10:15');
 
 //        $schedule->call(function () {
 //            User::whereHas('need', function ($query) {
