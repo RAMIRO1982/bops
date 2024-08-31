@@ -140,7 +140,7 @@
                 </tbody>
             </table>
             @if($suppliers->hasMorePages())
-                <div x-data="" x-intersect="$wire.loadMore()"></div>
+                <div x-data x-intersect="$wire.loadMore()"></div>
             @endif
         </div>
         <div wire:loading>
