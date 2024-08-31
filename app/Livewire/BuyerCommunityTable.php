@@ -144,6 +144,6 @@ class BuyerCommunityTable extends Component
 
     public function loadMore(): void
     {
-        $this->perPage += 5;
+        $this->perPage += 10;
     }
 }
