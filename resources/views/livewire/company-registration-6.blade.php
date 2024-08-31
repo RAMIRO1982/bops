@@ -43,7 +43,7 @@
                         <input type="file" wire:model="logo"/>
                         <div wire:loading wire:target="logo">
                             {{ __('Uploading...') }}
-                            <x-icons.spinner width="5" height="5" />
+                            <x-icons.spinner class="!w-5" />
                         </div>
                         <div>
                             @error('logo') <span class="text-red-500">{{ $message }}</span> @enderror
@@ -74,7 +74,7 @@
                 <x-button class="ml-4" wire:click="save" wire:loading.attr="disabled">
                     {{ __('Finish') }}
                     <div wire:loading wire:target="save" class="ml-1">
-                        <x-icons.spinner width="4" height="4"/>
+                        <x-icons.spinner class="!w-4"/>
                     </div>
                 </x-button>
             </x-slot>

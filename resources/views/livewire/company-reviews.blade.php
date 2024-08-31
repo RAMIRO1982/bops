@@ -79,7 +79,7 @@
                             <div x-data="" x-intersect="$wire.loadMore()">&nbsp;</div>
                         @endif
                         <div wire:loading>
-                            <x-icons.spinner width="8" height="8"/>
+                            <x-icons.spinner class="!w-8"/>
                         </div>
                     </div>
                 @endif
