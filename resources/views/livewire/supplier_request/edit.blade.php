@@ -21,7 +21,7 @@
             <x-button class="ml-4" wire:click="save" wire:loading.attr="disabled">
                 {{ __('Send request') }}
                 <div wire:loading wire:target="save">
-                    <x-icons.spinner width="4" height="4"/>
+                    <x-icons.spinner class="!w-4 ml-1"/>
                 </div>
             </x-button>
         </x-slot>

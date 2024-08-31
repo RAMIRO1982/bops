@@ -31,12 +31,11 @@ class Kernel extends ConsoleKernel
             User::whereHas('need', function ($query) {
                     $query->where('type', 'buyer');
                 })
-                ->where('email', 'ramirorimoldi@gmail.com')
                 ->get()
                 ->each(function ($user) {
                     $user->notify(new WelcomeBuyerNotification());
                 });
-        })->dailyAt('9:20');
+        })->dailyAt('10:05');
 
 //        $schedule->call(function () {
 //            User::whereHas('need', function ($query) {
