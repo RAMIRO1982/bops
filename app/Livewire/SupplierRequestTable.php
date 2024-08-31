@@ -18,6 +18,8 @@ class SupplierRequestTable extends Component
     public $segments = [];
     public $coverages = [];
     public $required_products = [];
+    public $arrayCoverages;
+    public $arraySegments;
 
     #[On('add-filter')]
     public function addFilter($id, $filter): void
@@ -28,6 +30,8 @@ class SupplierRequestTable extends Component
             $this->$filter[] = $id;
         }
     }
+
+    protected $listeners = ['update-supplier-request-table' => '$refresh'];
 
     #[On('remove-filter')]
     public function removeFilter($id, $filter): void
@@ -51,7 +55,7 @@ class SupplierRequestTable extends Component
 
     public function render()
     {
-        return view('livewire.supplier-request-table', [
+        return view('livewire.supplier_request.table', [
             'supplierRequests' => \App\Models\SupplierRequest::with('segments', 'coverages.coverageable', 'activities')
                 ->withCount('suggestions')
                 ->where('user_id', auth()->id())

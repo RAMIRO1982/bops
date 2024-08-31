@@ -11,7 +11,7 @@ use Flowframe\Trend\TrendValue;
 class DashboardStatsSupplierRequestChart extends ChartWidget
 {
     protected static ?string $heading = 'Supplier Requests';
-    public ?string $filter = '3months';
+    public ?string $filter = 'month';
     protected static string $color = 'success';
     protected static ?string $maxHeight = '200px';
 

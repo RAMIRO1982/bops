@@ -33,6 +33,8 @@ class BuyerHomeTable extends Component
     public array $payments = [];
     public array $activities = [];
 
+    public $perPage = 5;
+
     #[On('add-filter')]
     public function addFilter($id, $filter): void
     {
@@ -201,8 +203,13 @@ class BuyerHomeTable extends Component
                 fn($query) => $query->whereIn('activities.id', $this->activities)))
             ->orderByRaw('ISNULL(logo)')
             ->orderByRaw('LOWER(name)')
-            ->paginate(5);
+            ->cursorPaginate($this->perPage);
 
         return view('livewire.buyer-home-table', compact('suppliers'));
+    }
+
+    public function loadMore(): void
+    {
+        $this->perPage += 5;
     }
 }

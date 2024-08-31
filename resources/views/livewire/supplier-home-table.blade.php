@@ -62,12 +62,12 @@
                                 {{ __(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type]) }}
                             @endif
                         </td>
-                        <td class="table-cell w-full">
-                            <div class="p-2 rounded-lg bg-transparent hover:bg-blue-100 cursor-pointer" x-data
-                                 x-tooltip="{{ __('Request details') }}"
-                                 x-on:click="loading = true; $dispatch('show-supplier-home-suggestion-modal', { id: {{ $supplierRequest->id }} })">
-                                <x-icons.paper-airplane class="mx-auto" />
-                            </div>
+                        <td class="mx-auto">
+                            <x-button x-tooltip="{{ __('Request details') }}"
+                                      x-on:click="loading = true; $dispatch('show-supplier-home-suggestion-modal', { id: {{ $supplierRequest->id }} })"
+                            class="bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800 !px-2 !py-1">
+                                <x-icons.paper-airplane class="!size-[22px]"/>
+                            </x-button>
                         </td>
                     </tr>
                 @empty
@@ -78,9 +78,9 @@
                 <livewire:supplier-home-suggestion  />
                 </tbody>
             </table>
-            <div class="bg-blue-50 px-6 py-5">
-                {{ $supplierRequests->links() }}
-            </div>
+            @if($supplierRequests->hasMorePages())
+                <div x-data="" x-intersect="$wire.loadMore()"></div>
+            @endif
         </div>
         <div wire:loading>
             <x-loading-page/>

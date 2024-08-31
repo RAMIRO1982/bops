@@ -2,7 +2,7 @@
     <x-dialog-modal wire:model.live="showModal" max-width="4xl">
         <x-slot name="content">
             <div class="flex justify-end -mt-3 mb-2">
-                <div class="cursor-pointer" x-data
+                <div class="cursor-pointer p-1 rounded-lg hover:bg-blue-100 w-fit" x-data
                    x-on:click="show = false; {{ !is_null(request('request_suggestion_id')) ? "document.location.href = '" . route('supplier-requests.index') . "'" : '' }}">
                     <x-icons.x width="6" />
                 </div>

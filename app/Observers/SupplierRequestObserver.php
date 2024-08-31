@@ -3,38 +3,11 @@
 namespace App\Observers;
 
 use App\Models\SupplierRequest;
-use App\Models\User;
-use App\Notifications\SentSupplierRequest;
-use Illuminate\Support\Facades\Notification;
 
 class SupplierRequestObserver
 {
     public function created(SupplierRequest $supplierRequest): void
     {
-        $notification = Notification::locale($supplierRequest->user->locale);
-
-        if ($supplierRequest->related_suppliers == 1) {
-
-            $users = User::where('id', '!=', \Auth::id())
-                ->whereHas('need', function ($need) {
-                    $need->where('type', 'seller');
-                })
-                ->get();
-
-            $notification->send($users, new SentSupplierRequest($supplierRequest));
-        }
-
-        if ($supplierRequest->network_buyers == 1) {
-
-            $users = User::where('id', '!=', \Auth::id())
-                ->whereHas('need', function ($need) {
-                    $need->where('type', 'buyer');
-                })
-                ->get();
-
-            $notification->send($users, new SentSupplierRequest($supplierRequest));
-        }
-
         $buyerCommunityShortURL = app(\AshAllenDesign\ShortURL\Classes\Builder::class)
             ->destinationUrl(route('buyer-communities.index') . '?request_numbers[0]=' . $supplierRequest->id)
             ->make();

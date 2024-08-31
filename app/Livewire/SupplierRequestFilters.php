@@ -21,6 +21,6 @@ class SupplierRequestFilters extends Component
     }
     public function render()
     {
-        return view('livewire.supplier-request-filters');
+        return view('livewire.supplier_request.filters');
     }
 }

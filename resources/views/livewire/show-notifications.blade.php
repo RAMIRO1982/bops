@@ -12,7 +12,11 @@
                 @forelse($notifications as $notification)
                     <tr x-data class="flex items-center bg-white border-b text-center hover:bg-blue-50 cursor-pointer">
                         @if($notification->type == \App\Notifications\SentSupplierRequest::class)
-                            @php $link = route('buyer-communities.index').'?request_numbers[0]='.$notification->data['supplier_request_id'] @endphp
+                            @if(auth()->user()->isBuyer())
+                                @php $link = route('buyer-communities.index').'?request_numbers[0]='.$notification->data['supplier_request_id'] @endphp
+                            @else
+                                @php $link = route('seller-opportunities.index').'?request_numbers[0]='.$notification->data['supplier_request_id'] @endphp
+                            @endif
                         @elseif($notification->type == \App\Notifications\SentRequestSuggestion::class)
                             @php $link = route('supplier-requests.index').'?request_numbers[0]='.$notification->data['supplier_request_id'].'&request_suggestion_id='.$notification->data['request_suggestion_id'] @endphp
                         @endif
@@ -22,18 +26,19 @@
                         </td>
                         <td @click="window.location='{{$link}}'" class="text-left pl-3 w-6/12 pt-2 pb-1">
                             @if($notification->type == \App\Notifications\SentSupplierRequest::class)
-                                <x-primary-pill>{{ __('Supplier request') }}</x-primary-pill>
+                                <p class="ml-2">🚀 {{ __("New supplier request in your category!") }}</p>
                             @elseif($notification->type == \App\Notifications\SentRequestSuggestion::class)
-                                <x-success-pill>{{ __('Supplier suggestion') }}</x-success-pill>
+                                <p class="ml-2">🎯 {{ __("New recommendation! Check out a supplier suggestion for your search") }}</p>
                             @endif
-                            <p class="ml-2">{{ $notification->data['description'] }}</p>
                         </td>
                         <td @click="window.location='{{$link}}'"
                             class="text-center w-2/12 hidden md:table-cell">{{ $notification->created_at->diffForHumans() }}</td>
                         <td class="pl-3 w-1/12"
                             wire:click="delete('{{$notification->id}}')"
                             wire:confirm="Are you sure you want to delete this notification?">
-                            <x-icons.garbage />
+                            <div class="cursor-pointer p-1 rounded-lg hover:bg-red-200 w-fit">
+                                <x-icons.garbage />
+                            </div>
                         </td>
                     </tr>
                 @empty

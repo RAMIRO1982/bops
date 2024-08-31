@@ -14,14 +14,14 @@
                     @if(($stars - $rating) >= 1)
                         <x-full-star :starColor="isset($userRating) ? '#38BDF8' : '#f7da47'" :$rating checked="true"
                                      :starBorderColor="isset($userRating) ? '#1095ce' : '#938d13'"
-                                     :userRating="isset($userRating)"/>
+                                     :userRating="isset($userRating)" wire:key="{{ $rating }}-full"/>
                     @elseif(($stars - $rating) >= 0.5)
                         <x-half-star :starColor="isset($userRating) ? '#38BDF8' : '#f7da47'" :$rating checked="true"
                                      :starBorderColor="isset($userRating) ? '#1095ce' : '#938d13'"
-                                     :userRating="isset($userRating)"/>
+                                     :userRating="isset($userRating)" wire:key="{{ $rating }}-half"/>
                     @else
                         <x-full-star starColor="none" :$rating checked="false" :starBorderColor="isset($userRating) ? '#1095ce' : '#938d13'"
-                                     :userRating="isset($userRating)"/>
+                                     :userRating="isset($userRating)" wire:key="{{ $rating }}-full"/>
                     @endif
                 @endfor
             </div>

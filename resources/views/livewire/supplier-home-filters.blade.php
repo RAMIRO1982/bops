@@ -43,8 +43,8 @@
                 </div>
             </span>
 
-            <div class="flex space-x-3 items-center">
-                <div @click="otherFilters=!otherFilters" class="cursor-pointer">
+            <div class="flex space-x-1 items-center">
+                <div @click="otherFilters=!otherFilters" class="cursor-pointer p-1 rounded-lg hover:bg-blue-100">
                     <x-icons.vertical-adjustments class="size-8 stroke-gray-600 hover:stroke-black"
                                                   x-bind:class="{'hidden' : otherFilters === true}"
                                                   x-tooltip="{{ __('Other Filters') }}" />
@@ -52,7 +52,7 @@
                                           x-bind:class="{'hidden' : otherFilters === false}"/>
                 </div>
                 <div @click="$dispatch('clear-filters'); search=''; $dispatch('clearFilters')" x-tooltip="{{ __('Remove selected filters') }}"
-                     class="cursor-pointer">
+                     class="cursor-pointer p-1 rounded-lg hover:bg-blue-100">
                     <x-icons.garbage class="size-7 stroke-gray-600 hover:stroke-black"/>
                 </div>
             </div>

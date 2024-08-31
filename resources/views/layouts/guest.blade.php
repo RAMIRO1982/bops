@@ -14,8 +14,15 @@
 
     $company = \App\Models\Company::where('name', config('app.name'))->first();
     if (isset($company)) {
+        $segments = $company->segments;
+        $industry = is_null($segments->first()) ? [] : [$segments->first()->industry->name];
+        $segmentsArray = $segments->pluck('name')->toArray();
+        $activities = $company->activities->pluck('description')->toArray();
+
+        $keywords = array_merge([\Str::title(strtolower($company->name))], $industry, $segmentsArray, $activities);
+
         Meta::setDescription($company->description)
-            ->setKeywords($company->segments->pluck('name')->toArray())
+            ->setKeywords($keywords)
             ->setCanonical(config('app.url') . '/companies/' . $company->slug)
             ->setFavicon(config('app.url') . '/favicon.ico');
 

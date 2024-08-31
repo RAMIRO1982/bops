@@ -9,8 +9,8 @@ use Flowframe\Trend\TrendValue;
 
 class DashboardStatsCompaniesChart extends ChartWidget
 {
-    protected static ?string $heading = 'Companies';
-    public ?string $filter = '3months';
+    protected static ?string $heading = 'Registered companies';
+    public ?string $filter = 'month';
     protected static string $color = 'info';
     protected static ?string $maxHeight = '200px';
 
@@ -28,21 +28,27 @@ class DashboardStatsCompaniesChart extends ChartWidget
         $filter = $this->filter;
 
         match($filter) {
-            'week' => $data = Trend::model(Company::class)
+            'week' => $data = Trend::query(
+                    Company::query()->where('suggested', false)
+                )
                 ->between(
                     start: now()->subWeek(),
-                    end: now(),
+                    end: now()
                 )
                 ->perDay()
                 ->count(),
-            'month' => $data = Trend::model(Company::class)
+            'month' => $data = Trend::query(
+                    Company::query()->where('suggested', false)
+                )
                 ->between(
                     start: now()->subMonth(),
                     end: now(),
                 )
                 ->perDay()
                 ->count(),
-            '3months' => $data = Trend::model(Company::class)
+            '3months' => $data = Trend::query(
+                    Company::query()->where('suggested', false)
+                )
                 ->between(
                     start: now()->subMonths(3),
                     end: now(),

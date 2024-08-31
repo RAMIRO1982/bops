@@ -42,7 +42,7 @@ class SupplierRequestSuggestions extends Component
             $this->supplierRequest = $this->supplierRequest ?? $suggestions->first()->supplierRequest;
         }
 
-        return view('livewire.supplier-request-suggestions', [
+        return view('livewire.supplier_request.suggestions', [
             'suggestions' => $suggestions,
         ]);
     }

@@ -139,9 +139,9 @@
                 <livewire:rate-company lazy />
                 </tbody>
             </table>
-            <div class="bg-blue-50 px-6 py-5">
-                {{ $suppliers->links() }}
-            </div>
+            @if($suppliers->hasMorePages())
+                <div x-data="" x-intersect="$wire.loadMore()"></div>
+            @endif
         </div>
         <div wire:loading>
             <x-loading-page/>

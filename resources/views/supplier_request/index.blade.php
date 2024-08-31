@@ -25,10 +25,10 @@
             <livewire:supplier-request-filters :$coverages :$segments lazy />
             <div class="mt-4">
                 <div class="flex">
-                    <livewire:supplier-request-table/>
+                    <livewire:supplier-request-table :arrayCoverages="$coverages" :arraySegments="$segments" />
                 </div>
             </div>
         </div>
-        <livewire:supplier-request :$coverages :$segments />
+        <livewire:create-supplier-request :$coverages :$segments />
     </div>
 </x-app-layout>

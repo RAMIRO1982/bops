@@ -20,7 +20,7 @@ class SentSupplierRequest extends Notification implements ShouldQueue
      */
     public function __construct(SupplierRequest $supplierRequest)
     {
-        $this->supplierRequest = $supplierRequest->load('user', 'coverages', 'segments', 'activities');
+        $this->supplierRequest = $supplierRequest->load('user');
     }
 
     /**
@@ -64,7 +64,6 @@ class SentSupplierRequest extends Notification implements ShouldQueue
             'supplier_request_id' => $this->supplierRequest->id,
             'user' => $this->supplierRequest->user->full_name,
             'company' => $this->supplierRequest->user->company->name,
-            'description' => $this->supplierRequest->required_product
         ];
     }
 }

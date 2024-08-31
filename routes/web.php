@@ -64,3 +64,11 @@ Route::middleware([
     Route::get('chat/open/{user}', [ChatController::class, 'open'])
         ->name('chat.open');
 });
+
+Route::get('finalize-request/{id}', function ($id) {
+    $supplierRequest = App\Models\SupplierRequest::whereRaw('MD5(CONCAT(id, "bops")) = ?', [$id])->firstOrFail();
+    $supplierRequest->update(['state' => 'finalized']);
+
+    return 'You have successfully finalized the request.';
+})->name('finalize-request');
+

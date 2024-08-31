@@ -3,9 +3,9 @@
         @forelse($supplierRequests as $supplierRequest)
             <x-supplier-request-short-post :$supplierRequest>
                 <x-slot name="footer">
-                    <button class="border border-gray-200 text-gray-500 p-2 rounded-md shadow-md cursor-pointer w-fit md:w-72 text-xs md:md:text-base text-left"
+                    <x-button class="bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800 w-min md:w-fit"
                             x-on:click="loading = true; $dispatch('open-supplier-suggestion-modal', {id: {{ $supplierRequest->id }}})">
-                        {{ __('Enter recommendation...') }}</button>
+                        {{ __('Enter recommendation') }}</x-button>
                     <x-share-buttons :message="__('Check out this supplier request in BOPS')"
                         :shortUrl="$supplierRequest->buyerCommunityShortUrl->default_short_url"/>
                 </x-slot>
