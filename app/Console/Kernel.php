@@ -28,25 +28,6 @@ class Kernel extends ConsoleKernel
     {
         // $schedule->command('inspire')->hourly();
 
-        $schedule->call(function () {
-            User::whereHas('need', function ($query) {
-                    $query->where('type', 'seller');
-                })
-                ->get()
-                ->each(function ($user) {
-                    $user->notify(new WelcomeSellerNotification());
-                });
-        })->dailyAt('11:15');
-
-//        $schedule->call(function () {
-//            User::whereHas('need', function ($query) {
-//                    $query->where('type', 'buyer');
-//                })
-//                ->get()
-//                ->each(function ($user) {
-//                    $user->notify(new WelcomeBuyerNotification());
-//                });
-//        })->dailyAt('5:25');
 
 //        $schedule->call(function () {
 //            $startDate = Carbon::now()->subDays(2)->startOfDay();
@@ -61,7 +42,7 @@ class Kernel extends ConsoleKernel
 //                    $user->notify(new PostFirstSupplierRequestNotification($user->locale));
 //                });
 //        })->dailyAt('9:00');
-//
+
 //        $schedule->call(function () {
 //            $startDate = Carbon::now()->subDays(2)->startOfDay();
 //            $endDate = Carbon::now()->subDays(2)->endOfDay();
