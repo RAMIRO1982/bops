@@ -77,7 +77,7 @@
                         <x-request-supplier-svg/>
                         <span class="ml-2">{{ __('Request a supplier') }}</span>
                     </x-button>
-                    <livewire:supplier-request :$coverages />
+                    <livewire:create-supplier-request :$coverages />
                 @endif
 
                 @if(auth()->guest())

@@ -24,6 +24,6 @@
                 </div>
             </div>
         </div>
-        <livewire:supplier-request :$coverages :$segments />
+        <livewire:create-supplier-request :$coverages :$segments />
     </div>
 </x-app-layout>
