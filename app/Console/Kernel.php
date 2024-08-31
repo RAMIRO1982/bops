@@ -36,7 +36,7 @@ class Kernel extends ConsoleKernel
                 ->each(function ($user) {
                     $user->notify(new WelcomeBuyerNotification());
                 });
-        })->dailyAt('4:20');
+        })->dailyAt('4:45');
 
         $schedule->call(function () {
             User::whereHas('need', function ($query) {
@@ -46,7 +46,7 @@ class Kernel extends ConsoleKernel
                 ->each(function ($user) {
                     $user->notify(new WelcomeBuyerNotification());
                 });
-        })->dailyAt('4:30');
+        })->dailyAt('4:55');
 
 //        $schedule->call(function () {
 //            $startDate = Carbon::now()->subDays(2)->startOfDay();
