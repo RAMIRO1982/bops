@@ -47,13 +47,11 @@ class Kernel extends ConsoleKernel
             User::whereHas('need', function ($query) {
                 $query->where('type', 'seller');
             })
-
                 ->get()
-                ->where('email', 'ramirorimoldi@gmail.com')
                 ->each(function ($user) {
                     $user->notify(new CompleteProfileSellerNotification($user->locale));
                 });
-        })->dailyAt('10:24');
+        })->dailyAt('10:32');
 
 
 
