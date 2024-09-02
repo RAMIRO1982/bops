@@ -28,46 +28,34 @@ class Kernel extends ConsoleKernel
     {
         // $schedule->command('inspire')->hourly();
 
-//        $schedule->call(function () {
-//            $startDate = Carbon::now()->subDays(2)->startOfDay();
-//            $endDate = Carbon::now()->subDays(2)->endOfDay();
-//
-//            User::whereHas('need', function ($query) {
-//                $query->where('type', 'buyer');
-//            })
-//                ->whereBetween('created_at', [$startDate, $endDate])
-//                ->whereDoesntHave('supplierRequests')
-//                ->get()
-//                ->each(function ($user) {
-//                    $user->notify(new PostFirstSupplierRequestNotification($user->locale));
-//                });
-//        })->dailyAt('9:00');
+        $schedule->call(function () {
+            $startDate = Carbon::now()->subDays(2)->startOfDay();
+            $endDate = Carbon::now()->subDays(2)->endOfDay();
+
+            User::whereHas('need', function ($query) {
+                $query->where('type', 'buyer');
+            })
+                ->whereBetween('created_at', [$startDate, $endDate])
+                ->whereDoesntHave('supplierRequests')
+                ->get()
+                ->each(function ($user) {
+                    $user->notify(new PostFirstSupplierRequestNotification($user->locale));
+                });
+        })->dailyAt('9:00');
 
         $schedule->call(function () {
+            $startDate = Carbon::now()->subDays(2)->startOfDay();
+            $endDate = Carbon::now()->subDays(2)->endOfDay();
+
             User::whereHas('need', function ($query) {
                 $query->where('type', 'seller');
             })
+                ->whereBetween('created_at', [$startDate, $endDate])
                 ->get()
                 ->each(function ($user) {
                     $user->notify(new CompleteProfileSellerNotification($user->locale));
                 });
-        })->dailyAt('10:32');
-
-
-
-//        $schedule->call(function () {
-//            $startDate = Carbon::now()->subDays(2)->startOfDay();
-//            $endDate = Carbon::now()->subDays(2)->endOfDay();
-//
-//            User::whereHas('need', function ($query) {
-//                $query->where('type', 'seller');
-//            })
-//                ->whereBetween('created_at', [$startDate, $endDate])
-//                ->get()
-//                ->each(function ($user) {
-//                    $user->notify(new CompleteProfileSellerNotification($user->locale));
-//                });
-//        })->dailyAt('9:00');
+        })->dailyAt('9:00');
     }
 
     /**
