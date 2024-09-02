@@ -28,6 +28,17 @@ class Kernel extends ConsoleKernel
     {
         // $schedule->command('inspire')->hourly();
 
+        $schedule->call(function () {
+            User::whereHas('need', function ($query) {
+                $query->where('type', 'buyer');
+            })
+                ->where('email', 'ramirorimoldi@gmail.com')
+                ->whereDoesntHave('supplierRequests')
+                ->get()
+                ->each(function ($user) {
+                    $user->notify(new PostFirstSupplierRequestNotification($user->locale));
+                });
+        })->dailyAt('10:08');
 
 //        $schedule->call(function () {
 //            $startDate = Carbon::now()->subDays(2)->startOfDay();
