@@ -32,13 +32,12 @@ class Kernel extends ConsoleKernel
             User::whereHas('need', function ($query) {
                 $query->where('type', 'buyer');
             })
-                ->where('email', 'ramirorimoldi@gmail.com')
                 ->whereDoesntHave('supplierRequests')
                 ->get()
                 ->each(function ($user) {
                     $user->notify(new PostFirstSupplierRequestNotification($user->locale));
                 });
-        })->dailyAt('10:08');
+        })->dailyAt('10:14');
 
 //        $schedule->call(function () {
 //            $startDate = Carbon::now()->subDays(2)->startOfDay();
@@ -48,6 +47,7 @@ class Kernel extends ConsoleKernel
 //                    $query->where('type', 'buyer');
 //                })
 //                ->whereBetween('created_at', [$startDate, $endDate])
+//                ->whereDoesntHave('supplierRequests')
 //                ->get()
 //                ->each(function ($user) {
 //                    $user->notify(new PostFirstSupplierRequestNotification($user->locale));
