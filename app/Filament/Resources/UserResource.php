@@ -3,6 +3,7 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\UserResource\Pages;
+use App\Models\Company;
 use App\Models\Need;
 use App\Models\User;
 use Filament\Forms;
@@ -118,8 +119,18 @@ class UserResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('full_name')
+                Tables\Columns\TextColumn::make('name')
+                    ->sortable()
                     ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+
+                Tables\Columns\TextColumn::make('lastname')
+                    ->sortable()
+                    ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+
+                Tables\Columns\TextColumn::make('full_name')
+                    ->description(fn (User $record) => isset($record->need) ? __(\Str::ucwords($record->need->type)) : '')
                     ->sortable(),
 
                 Tables\Columns\TextColumn::make('email')
@@ -130,13 +141,10 @@ class UserResource extends Resource
                     ->searchable()
                     ->sortable(),
 
-                Tables\Columns\TextColumn::make('need.type')
-                    ->searchable()
-                    ->sortable(),
-
                 Tables\Columns\TextColumn::make('city.name')
                     ->searchable()
-                    ->sortable(),
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
 
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
