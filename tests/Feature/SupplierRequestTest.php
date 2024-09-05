@@ -15,7 +15,7 @@ test('only buyers can see the supplier requests', function () {
 
     actingAs($this->user)
         ->get(route('supplier-requests.index'))
-        ->assertSee(__('My Requests'));
+        ->assertSee(__('Request a supplier'));
 });
 
 it('when the user clicked a suggestion in the notification modal, should appeared the current modal with the suggestion', function () {
