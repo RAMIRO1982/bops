@@ -61,9 +61,6 @@ class UserResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\Toggle::make('admin')
-                    ->label('Is admin?'),
-
                 Forms\Components\Select::make('need_id')
                     ->label('User type')
                     ->relationship('need', 'type')
@@ -114,10 +111,6 @@ class UserResource extends Resource
                     ->relationship('purchasingSegments', 'name')
                     ->preload()
                     ->multiple(),
-
-                Forms\Components\TextInput::make('password')
-                    ->password()
-                    ->required(),
             ]);
     }
 
