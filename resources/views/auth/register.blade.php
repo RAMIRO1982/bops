@@ -42,8 +42,11 @@
                     </div>
                 </div>
             </div>
-
-            <livewire:industry-segments-registration :industry_id="old('industry_id')"/>
+            <div id="serviceSegmentBlock" x-data @hide-industry.window="$('#serviceSegmentBlock').slideUp(150)"
+                @choose-industry.window="$('#serviceSegmentBlock').slideDown(300)"
+                @class(['mt-4', 'hidden' => !is_null(old('company_id')) && is_numeric(old('company_id')) ])>
+                <livewire:industry-segments-registration :industry_id="old('industry_id')" />
+            </div>
             <div class="md:flex mt-4">
                 <div class="w-full md:w-1/2">
                     <x-label for="needs" value="{{ __('How can BOPS help you?') }}" required="true"/>
@@ -111,4 +114,12 @@
             </div>
         </form>
     </x-authentication-card>
+    @push('js')
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"
+                integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg=="
+                crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet"/>
+        <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/i18n/es.min.js"></script>
+    @endpush
 </x-guest-layout>
