@@ -90,7 +90,7 @@ class RegistrationTest extends TestCase
             'name' => 'Test User',
             'lastname' => 'Test User Last Name',
             'email' => 'test@example.com',
-            'company' => $company->name,
+            'company_name' => $company->name,
             'company_id' => $company->id,
             'segments' => null,
             'needs' => Need::factory()->create()->id,

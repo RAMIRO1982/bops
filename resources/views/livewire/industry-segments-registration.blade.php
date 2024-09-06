@@ -1,4 +1,6 @@
-<div class="mt-4" x-data="" id="serviceSegmentBlock" style="{{ is_null(old('company_id')) ? '' : 'display:none' }}">
+<div class="mt-4" id="serviceSegmentBlock" x-data @hide-industry.window="$('#serviceSegmentBlock').slideUp(150)"
+     @choose-industry.window="$('#serviceSegmentBlock').slideDown(300)"
+     style="{{ is_null(old('company_id')) ? '' : 'display:none' }}">
     <div class="w-full">
         <x-label for="industry_id" value="{{ __('Industry') }}"/>
         <span wire:ignore>
@@ -21,18 +23,3 @@
         </div>
     </div>
 </div>
-@script
-<script>
-    $wire.on('hide-component', () => {
-        $('#serviceSegmentBlock').slideUp(150);
-    });
-    $wire.on('show-component', () => {
-        $('#serviceSegmentBlock').slideDown(300);
-    });
-    $(document).ready(function () {
-        $('input[name=industry_id]').change(function () {
-            $wire.dispatch('change-industry-id', {industryId: $(this).val()});
-        });
-    });
-</script>
-@endscript

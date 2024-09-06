@@ -36,7 +36,7 @@
                 </div>
                 <div class="w-full md:w-1/2 md:mb-0">
                     <x-label for="company" value="{{ __('Company') }}" required="true"/>
-                    <livewire:company-registration :company_id="old('company_id')" :company_name="old('company_name')"/>
+                    <x-registration.company-dropdown />
                     <div>
                         @error('company_name') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>

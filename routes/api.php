@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Company;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -16,4 +17,18 @@ use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
+});
+
+Route::get('/companies', function (Request $request) {
+    return Company::select('id', 'name')
+        ->when($request->query('name'), function ($query) use ($request) {
+            $query->where('name', 'like', "%{$request->query('name')}%");
+        })
+        ->get()
+        ->map(function ($company) {
+            return [
+                'id' => $company->id,
+                'text' => $company->name,
+            ];
+        });
 });
