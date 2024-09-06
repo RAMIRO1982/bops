@@ -12,7 +12,9 @@
                 <div class="bg-green-200 rounded rounded-lg px-2 py-1 text-center">{{ $successMessage }}</div>
             @endif
             @if(isset($supplierRequest))
-                <x-supplier-request-post class="-mt-2 mb-4 border pt-2 !shadow-md" :$supplierRequest />
+                <x-supplier-request-post :$supplierRequest
+                    @class(['-mt-2 mb-4 border pt-2', '!bg-gray-200 !shadow-none' => $supplierRequest->state == 'finished', '!shadow-md' => $supplierRequest->state == 'active'])
+                />
             @endif
             <div class="md:flex">
                 <div class="w-full md:w-1/2 md:mr-4">
