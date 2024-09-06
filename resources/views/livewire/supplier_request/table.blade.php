@@ -22,17 +22,7 @@
                     <td class="hidden md:table-cell py-2">{{ $supplierRequest->created_at->format('d/m/Y') }}</td>
                     <td class="hidden md:table-cell">
                         <div class="mx-auto w-fit">
-                            @if($supplierRequest->state == 'active')
-                                <x-success-pill class="flex flex-row justify-between items-center space-x-1 w-20 !mb-0">
-                                    <x-icons.volt class="!size-5"/>
-                                    {{ Str::ucfirst(__($supplierRequest->state)) }}
-                                </x-success-pill>
-                            @else
-                                <x-primary-pill class="flex flex-row justify-between items-center space-x-1 w-24 !mb-0">
-                                    <x-icons.check class="!size-5"/>
-                                    {{ Str::ucfirst(__($supplierRequest->state)) }}
-                                </x-primary-pill>
-                            @endif
+                            <x-supplier-request.state :$supplierRequest/>
                         </div>
                     </td>
                     <td class="hidden md:table-cell px-6 py-4 text-left">
