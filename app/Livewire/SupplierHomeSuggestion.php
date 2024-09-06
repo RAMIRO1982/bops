@@ -37,6 +37,7 @@ class SupplierHomeSuggestion extends Component
     {
         $this->supplierRequest = SupplierRequest::with('coverages.coverageable')->find($id);
         $this->form->setSupplierRequest($this->supplierRequest);
+        $this->sentApplication = false;
         $this->showModal = true;
         $this->dispatch('hide-loading');
     }
