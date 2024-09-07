@@ -40,7 +40,6 @@ class UserFactory extends Factory
             'phone' => $this->faker->phoneNumber(),
             'completed_registration_form' => 0,
             'registration_reminder' => now(),
-            'admin' => false,
             'sales_email' => $this->faker->unique()->safeEmail(),
             'city_id' => City::factory(),
             'company_id' => Company::factory(),

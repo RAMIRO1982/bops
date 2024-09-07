@@ -24,17 +24,13 @@ class CreateNewUser implements CreatesNewUsers
             'name' => ['required', 'string', 'max:100'],
             'lastname' => ['required', 'string', 'max:100'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-            'company_name' => [
-                Rule::requiredIf(empty(request('company_id'))),
-                'string',
-                'max:150'
-            ],
+            'company_name' => ['required', 'string', 'max:150'],
             'needs' => ['required'],
             'password' => $this->passwordRules(),
             'terms' => Jetstream::hasTermsAndPrivacyPolicyFeature() ? ['accepted', 'required'] : '',
         ])->validate();
 
-        if (is_null($input['company_id'])) {
+        if (!is_numeric($input['company_id'])) {
             $company = Company::create(['name' => $input['company_name']]);
 
             if(!empty($input['segments'])) {

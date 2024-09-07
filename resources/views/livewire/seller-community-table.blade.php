@@ -1,7 +1,9 @@
 <div>
     <div class="space-y-4">
         @forelse($supplierRequests as $supplierRequest)
-            <x-supplier-request-post :$supplierRequest>
+            <x-supplier-request-post :$supplierRequest
+                                     @class(['!bg-gray-200 !shadow-none' => $supplierRequest->state == 'finished'])
+            >
                 <x-slot name="footer">
                     <x-button class="bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800 w-fit mr-10 md:mr-0"
                             x-on:click="loading = true; $dispatch('show-supplier-suggestion-modal', { id: {{ $supplierRequest->id }} })">

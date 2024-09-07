@@ -16,7 +16,9 @@
         <x-slot name="content">
             @if($sentApplication === false)
                 @if(isset($supplierRequest))
-                    <x-supplier-request-post class="-mt-2 mb-4 border pt-2 !shadow-md" :$supplierRequest />
+                    <x-supplier-request-post :$supplierRequest
+                        @class(['-mt-2 mb-4 border pt-2', '!bg-gray-200 !shadow-none' => $supplierRequest->state == 'finished', 'bg-transparent !shadow-md' => $supplierRequest->state == 'active'])
+                    />
                 @endif
                 <div class="flex">
                     <div class="w-1/2 mr-4">

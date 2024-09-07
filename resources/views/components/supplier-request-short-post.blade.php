@@ -1,7 +1,10 @@
 <div {{ $attributes->merge(['class' => 'bg-white p-4 rounded-md shadow-lg text-[#336699]']) }}>
-    @if(!isset($user) || $user)
-        <x-user-post-signature :post="$supplierRequest" :email="false" class="-ml-1" />
-    @endif
+    <div class="flex justify-between items-start w-full">
+        @if(!isset($user) || $user)
+            <x-user-post-signature :post="$supplierRequest" :email="false" class="-ml-1" />
+        @endif
+        <x-supplier-request.state :$supplierRequest/>
+    </div>
     <p class="text-left text-xs md:text-base font-semibold my-2">
         {{ $supplierRequest->required_product }}
         @if($supplierRequest->coverages->count() > 0)

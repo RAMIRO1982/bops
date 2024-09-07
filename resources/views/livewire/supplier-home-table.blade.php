@@ -5,9 +5,9 @@
                 <thead
                     class="text-xs bg-[#336699] text-white uppercase">
                 <tr>
-                    <th scope="col" class="px-6 py-3 w-52 md:w-60">{{ __('Company') }}</th>
-                    <th scope="col" class="hidden md:table-cell pr-6 py-3">{{ __('Date') }}</th>
+                    <th scope="col" class="hidden md:table-cell px-6 py-3 w-52 md:w-60">{{ __('Company') }}</th>
                     <th scope="col" class="pr-6 py-3">{{ __('Product/Service') }}</th>
+                    <th scope="col" class="pr-6 py-3">{{ __('State') }}</th>
                     <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Segment') }}</th>
                     <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Coverage') }}</th>
                     <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Activity') }}</th>
@@ -17,8 +17,13 @@
                 </thead>
                 <tbody>
                 @forelse($supplierRequests as $i => $supplierRequest)
-                    <tr class="border-b border-gray-200 text-[#336699] hover:bg-gray-50" wire:key="{{ $supplierRequest->id }}">
-                        <td class="p-1 md:p-3 mr-5 font-medium">
+                    <tr @class([
+                        'border-b border-gray-200 text-[#336699]',
+                        'bg-gray-200 shadow-none' => $supplierRequest->state == 'finished',
+                        'bg-transparent' => $supplierRequest->state == 'active'
+                        ])"
+                        wire:key="{{ $supplierRequest->id }}">
+                        <td class="hidden md:table-cell p-1 md:p-3 mr-5 font-medium">
                             <a href="{{ route('company.show', $supplierRequest->user->company) }}"
                                x-on:click="loading = true"
                                class="flex w-fit items-center mx-auto px-4 py-2 font-medium rounded-lg bg-transparent hover:bg-blue-100">
@@ -34,8 +39,15 @@
                                 @endif
                             </a>
                         </td>
-                        <td class="hidden md:table-cell pr-6 py-4 text-center">{{ $supplierRequest->created_at->diffForHumans() }}</td>
                         <td class="pr-6 py-4 overflow-auto">{{ $supplierRequest->required_product }}</td>
+                        <td class="pr-6 py-4 text-center">
+                            <div class="flex flex-col items-center">
+                                <div class="w-fit">
+                                    <x-supplier-request.state :$supplierRequest/>
+                                </div>
+                                <div class="text-xs"><b>{{ __('Published') }}:</b> {{ $supplierRequest->created_at->diffForHumans() }}</div>
+                            </div>
+                        </td>
                         <td class="hidden md:table-cell px-6 py-4 text-left">
                             <ul class="list-disc">
                                 @foreach($supplierRequest->segments as $segment)

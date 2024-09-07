@@ -54,7 +54,6 @@ class CompanyRegistration extends Component
         }
 
         $this->companies = Company::where('name', 'like', "%{$this->company_name}%")
-            ->where('confirmed', 1)
             ->limit(10)
             ->get();
     }

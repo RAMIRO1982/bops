@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Models\Segment;
 use App\Models\Industry;
+use Illuminate\Support\Collection;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -12,24 +13,23 @@ class IndustrySegmentsRegistration extends Component
     public $industry_id = '';
     public $segmentOptions = [];
 
-    public function mount(): void
+    public function mount()
     {
-        if(!empty($this->industry_id)) {
-            $this->segmentOptions = Segment::query()->industry($this->industry_id)->orderBy('name')->get();
-        }
+        $this->segmentOptions = $this->getSegmentsOptions();
     }
 
-    #[On('change-industry-id')]
-    public function updateSegments($industryId): void
+    public function updatedIndustryId(): void
     {
-        if ($industryId === '') {
-            $this->segmentOptions = [];
-        } else {
-            $this->segmentOptions = Segment::query()->industry($industryId)->orderBy('name')->get();
-        }
+        $this->segmentOptions = $this->getSegmentsOptions();
         $this->dispatch('update-segments', $this->segmentOptions);
     }
 
+    private function getSegmentsOptions(): array|Collection
+    {
+        return empty($this->industry_id)
+            ? []
+            : Segment::query()->industry($this->industry_id)->orderBy('name')->get();
+    }
     public function render()
     {
         return view('livewire.industry-segments-registration', [

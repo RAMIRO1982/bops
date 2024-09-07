@@ -61,20 +61,6 @@ it('When a user can be deleted', function () {
     ]);
 });
 
-it('user can be administrators', function () {
-    // Given a user
-    $user = User::factory()->create();
-
-    // Then the user cannot access to the admin panel
-    expect($user->admin)->toBeFalse();
-
-    // When the user is an administrator
-    $user->update(['admin' => true]);
-
-    // Then the user can access to the admin panel
-    expect($user->admin)->toBeTrue();
-});
-
 it('leftReview method returns if the user left a review to a company', function () {
     // Given a user, a company and a review
     $user = User::factory()->create();

@@ -13,7 +13,7 @@
     }
 
     $company = \App\Models\Company::where('name', config('app.name'))->first();
-    if (isset($company)) {
+    if (isset($company) && config('app.env') !== 'local') {
         $segments = $company->segments;
         $industry = is_null($segments->first()) ? [] : [$segments->first()->industry->name];
         $segmentsArray = $segments->pluck('name')->toArray();

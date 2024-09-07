@@ -124,7 +124,8 @@ class CompanyResource extends Resource
             ->headerActions([
                 Tables\Actions\ImportAction::make()
                     ->importer(CompanyImporter::class)
-            ]);
+            ])
+            ->defaultSort('created_at', 'desc');
     }
 
     public static function getRelations(): array
