@@ -65,26 +65,21 @@ class UserResource extends Resource
                 Forms\Components\Select::make('need_id')
                     ->label('User type')
                     ->relationship('need', 'type')
-                    ->required()
                     ->live(),
 
                 Forms\Components\TextInput::make('name')
-                    ->required()
                     ->maxLength(255),
 
                 Forms\Components\TextInput::make('lastname')
-                    ->required()
                     ->maxLength(255),
 
                 Forms\Components\TextInput::make('email')
                     ->email()
-                    ->required()
                     ->maxLength(255)
                     ->unique(ignoreRecord: true),
 
                 Forms\Components\TextInput::make('sales_email')
                     ->email()
-                    ->required()
                     ->maxLength(255)
                     ->hidden(fn (Forms\Get $get): bool => !empty($get('need_id')) && Need::find($get('need_id'))->type == 'buyer'),
 
@@ -96,8 +91,7 @@ class UserResource extends Resource
                 Forms\Components\TextInput::make('phone'),
 
                 Forms\Components\Select::make('company_id')
-                    ->relationship('company', 'name')
-                    ->required(),
+                    ->relationship('company', 'name'),
 
                 Forms\Components\Select::make('department_id')
                     ->relationship('department', 'name'),
