@@ -89,11 +89,9 @@ class UserResource extends Resource
                     ->hidden(fn (Forms\Get $get): bool => !empty($get('need_id')) && Need::find($get('need_id'))->type == 'buyer'),
 
                 Forms\Components\Select::make('city')
-                    ->relationship('city', 'name')
-                    ->required(),
+                    ->relationship('city', 'name'),
 
-                Forms\Components\TextInput::make('whatsapp')
-                    ->required(),
+                Forms\Components\TextInput::make('whatsapp'),
 
                 Forms\Components\TextInput::make('phone'),
 
