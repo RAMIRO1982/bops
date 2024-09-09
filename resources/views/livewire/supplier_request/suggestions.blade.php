@@ -80,7 +80,7 @@
                             <div>
                                 <p class="text-sm text-gray-600 mt-2">{{ __('Suggested By') }}</p>
                                 <x-user-post-signature :post="$suggestion" :email='false' />
-                                @if(isset($suggestion->user_id) && $suggestion->user->need->type == 'buyer' && auth()->check() && auth()->user()->id !== $suggestion->user_id)
+                                @if(isset($suggestion->user_id) && $suggestion->user->isBuyer() && auth()->check() && auth()->user()->id !== $suggestion->user_id)
                                     <x-button class="hidden md:inline-flex bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800 mt-1.5 ml-1 normal-case !px-2 !py-1 !tracking-normal space-x-1"
                                               wire:click="contactRecommender({{ $suggestion->id }})">
                                         <x-icons.chat class="size-4 text-gray-800"/>

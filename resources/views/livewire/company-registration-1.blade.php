@@ -3,14 +3,14 @@
         <x-slot:title>
             @if($reminder)
                 <div class="font-bold">
-                    @if(auth()->user()->need->type == 'buyer')
+                    @if(auth()->user()->isBuyer())
                         {{ __('Make your searches more efficient!') }}
                     @else
                         {{ __('Increase your sales opportunities!') }}
                     @endif
                 </div>
                 <div class="text-xs text-[#336699] -mt-1">
-                    @if(auth()->user()->need->type == 'buyer')
+                    @if(auth()->user()->isBuyer())
                         {{ __('A little more information will allow us to provide more relevant data and connections.') }}
                     @else
                         {{ __('A little more information will allow you to stand out and be contacted easily.') }}
@@ -18,7 +18,7 @@
                     {{ __('It will only take you a few minutes.') }}
                 </div>
             @else
-                @if(auth()->user()->need->type == 'buyer')
+                @if(auth()->user()->isBuyer())
                     {{ __('Buyer Information') }}
                 @else
                     {{ __('Seller Information') }}
@@ -30,7 +30,7 @@
                 <div class="text-lg font-bold text-[#336699] mb-5 flex flex-row items-center">
                     <x-icons.arrow.down width="5"/>
                     <div>
-                        @if(auth()->user()->need->type == 'buyer')
+                        @if(auth()->user()->isBuyer())
                             {{ __('Buyer Information') }}
                         @else
                             {{ __('Seller Information') }}
@@ -38,7 +38,7 @@
                     </div>
                 </div>
             @endif
-            @if(auth()->user()->need->type == 'buyer')
+            @if(auth()->user()->isBuyer())
                 <div class="flex">
                     <div class="w-full">
                         <x-label for="purchasing_segments" value="{{ __('Interest Categories') }}" required="true"/>
@@ -61,7 +61,7 @@
                 </div>
             @endif
 
-            @if(auth()->user()->need->type == 'buyer')
+            @if(auth()->user()->isBuyer())
                 <div class="flex mt-6">
                     <div class="w-1/2 mr-4">
                         <x-label for="position_id" value="{{ __('Position') }}"/>

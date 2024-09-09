@@ -46,6 +46,7 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
         'registration_reminder',
         'completed_registration_form',
         'locale',
+        'type',
     ];
 
     /**
@@ -166,12 +167,12 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
 
     public function isBuyer(): bool
     {
-        return $this->need->type == 'buyer';
+        return $this->type == 'buyer';
     }
 
     public function isSeller(): bool
     {
-        return $this->need->type == 'seller';
+        return $this->type == 'seller';
     }
 
     public function leftReview($companyId): bool

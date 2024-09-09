@@ -28,7 +28,7 @@ class SuggestionsRelationManager extends RelationManager
 
                 Forms\Components\Placeholder::make('user_id')
                     ->label('Who suggested this?')
-                    ->content(fn (RequestSuggestion $record): string => $record->user->name.' - '.\Str::ucfirst($record->user->need->type))
+                    ->content(fn (RequestSuggestion $record): string => $record->user->name.' - '.\Str::ucfirst($record->user->type))
                     ->extraAttributes(['class' => 'text-xl']),
 
                 Forms\Components\TextInput::make('phone')

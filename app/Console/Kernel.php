@@ -32,9 +32,7 @@ class Kernel extends ConsoleKernel
             $startDate = Carbon::now()->subDays(2)->startOfDay();
             $endDate = Carbon::now()->subDays(2)->endOfDay();
 
-            User::whereHas('need', function ($query) {
-                $query->where('type', 'buyer');
-            })
+            User::where('type', 'buyer')
                 ->whereBetween('created_at', [$startDate, $endDate])
                 ->whereDoesntHave('supplierRequests')
                 ->get()
@@ -47,9 +45,7 @@ class Kernel extends ConsoleKernel
             $startDate = Carbon::now()->subDays(2)->startOfDay();
             $endDate = Carbon::now()->subDays(2)->endOfDay();
 
-            User::whereHas('need', function ($query) {
-                $query->where('type', 'seller');
-            })
+            User::where('type', 'seller')
                 ->whereBetween('created_at', [$startDate, $endDate])
                 ->get()
                 ->each(function ($user) {

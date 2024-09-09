@@ -43,7 +43,7 @@ class UserFactory extends Factory
             'sales_email' => $this->faker->unique()->safeEmail(),
             'city_id' => City::factory(),
             'company_id' => Company::factory(),
-            'need_id' => Need::factory(),
+            'type' => $this->faker->randomElement(['buyer', 'seller']),
             'position_id' => Position::factory(),
             'department_id' => Department::factory(),
             'locale' => $this->faker->randomElement(['en', 'es']),
@@ -87,7 +87,7 @@ class UserFactory extends Factory
     {
         return $this->state(function (array $attributes) {
             return [
-                'need_id' => Need::factory()->buyer(),
+                'type' => 'buyer',
             ];
         });
     }
@@ -96,7 +96,7 @@ class UserFactory extends Factory
     {
         return $this->state(function (array $attributes) {
             return [
-                'need_id' => Need::factory()->seller(),
+                'type' => 'seller',
                 'sales_email' => $this->faker->unique()->safeEmail(),
             ];
         });

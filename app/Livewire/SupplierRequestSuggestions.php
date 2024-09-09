@@ -30,7 +30,7 @@ class SupplierRequestSuggestions extends Component
 
         if(!is_null(request('request_suggestion_id')) || isset($this->supplierRequest)) {
             $suggestions = RequestSuggestion::with(
-                ['user' => ['company', 'department', 'position', 'need'], 'company'])
+                ['user' => ['company', 'department', 'position'], 'company'])
                 ->when($this->supplierRequest, function($query) {
                     return $query->where('supplier_request_id', $this->supplierRequest->id);
                 })

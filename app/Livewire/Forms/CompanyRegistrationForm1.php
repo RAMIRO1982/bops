@@ -20,8 +20,8 @@ class CompanyRegistrationForm1 extends Form
     public function rules(): array
     {
         return [
-            'sales_email' => Rule::when(auth()->user()->need->type === 'seller', ['required', 'email']),
-            'whatsapp' => Rule::when(auth()->user()->need->type === 'seller', ['required']),
+            'sales_email' => Rule::when(auth()->user()->isSeller(), ['required', 'email']),
+            'whatsapp' => Rule::when(auth()->user()->isSeller(), ['required']),
             'purchasing_segments' => new RequiredForBuyerRule(),
         ];
     }

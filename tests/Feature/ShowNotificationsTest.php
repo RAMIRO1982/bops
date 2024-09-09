@@ -2,12 +2,7 @@
 
 test('given a request suggestion, a link to the suggestion should be shown', function () {
     // Given we have a buyer that made a supplier request and a suggestion to that request
-    $needs = \App\Models\Need::factory()->create([
-        'type' => 'buyer'
-    ]);
-    $user = \App\Models\User::factory()->create([
-        'need_id' => $needs->id
-    ]);
+    $user = \App\Models\User::factory()->buyer()->create();
 
     $supplierRequest = \App\Models\SupplierRequest::factory()->create([
         'user_id' => $user->id

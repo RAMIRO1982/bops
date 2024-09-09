@@ -2,13 +2,7 @@
 
 it('can add purchasing segments', function () {
     // Given we have a buyer and a segment
-    $needs = \App\Models\Need::factory()->create([
-        'type' => 'buyer',
-    ]);
-
-    $user = \App\Models\User::factory()->create([
-        'need_id' => $needs->id,
-    ]);
+    $user = \App\Models\User::factory()->buyer()->create();
 
     $segment = \App\Models\Segment::factory()->create();
 

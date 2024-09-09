@@ -27,7 +27,8 @@
 
             <div class="md:flex mt-4">
                 <div class="w-full md:w-1/2 mb-4 md:mb-0 md:mr-4">
-                    <x-label for="email" value="{{ __('Email') }}" required="true" help="{{ __('You must enter your personal email') }}"/>
+                    <x-label for="email" value="{{ __('Email') }}" required="true"
+                             help="{{ __('You must enter your personal email') }}"/>
                     <x-input id="email" type="text" name="email" :value="old('email')"
                              class="w-full mt-1 block"/>
                     <div>
@@ -36,30 +37,50 @@
                 </div>
                 <div class="w-full md:w-1/2 md:mb-0">
                     <x-label for="company" value="{{ __('Company') }}" required="true"/>
-                    <x-registration.company-dropdown />
+                    <x-registration.company-dropdown/>
                     <div>
                         @error('company_name') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
             </div>
             <div id="serviceSegmentBlock" x-data @hide-industry.window="$('#serviceSegmentBlock').slideUp(150)"
-                @choose-industry.window="$('#serviceSegmentBlock').slideDown(300)"
+                 @choose-industry.window="$('#serviceSegmentBlock').slideDown(300)"
                 @class(['mt-4', 'hidden' => !is_null(old('company_id')) && is_numeric(old('company_id')) ])>
-                <livewire:industry-segments-registration :industry_id="old('industry_id')" />
+                <livewire:industry-segments-registration :industry_id="old('industry_id')"/>
             </div>
             <div class="md:flex mt-4">
-                <div class="w-full md:w-1/2">
-                    <x-label for="needs" value="{{ __('How can BOPS help you?') }}" required="true"/>
-                    <x-combo id="needs" name="needs" class="w-full">
-                        <option value="">{{ __('- Please choose an option -') }}</option>
-                        @foreach(\App\Models\Need::orderBy('description')->get() as $need)
-                            <option value="{{ $need->id }}" {{ !is_null(old('needs')) && old('needs') == $need->id ? 'selected' : '' }}>
-                                {{ $need->description }}
-                            </option>
-                        @endforeach
-                    </x-combo>
+                <div class="w-full md:w-full">
+                    <x-label for="user_type_buyer" value="{{ __('How can BOPS help you?') }}" required="true"/>
+                    <div class="flex flex-col md:flex-row space-y-1 md:space-y-0 md:space-x-2 mt-1">
+                        <div class="flex border border-gray-200 rounded p-3 w-full md:w-1/2">
+                            <div class="flex items-center h-5">
+                                <input id="user_type_buyer" aria-describedby="user_type_buyer_text" type="radio" value="buyer"
+                                       name="user_type" @checked(old('user_type', 'buyer') === 'buyer')
+                                       class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                            </div>
+                            <div class="ms-2 text-sm">
+                                <label for="helper-radio"
+                                       class="font-medium text-gray-900 dark:text-gray-300">{{ __('I am a Buyer') }}</label>
+                                <p id="helper-radio-text"
+                                   class="text-xs font-normal text-gray-500 dark:text-gray-300">{{ __('I am looking for connect with B2B suppliers') }}</p>
+                            </div>
+                        </div>
+                        <div class="flex border border-gray-200 rounded p-3 w-full md:w-1/2">
+                            <div class="flex items-center h-5">
+                                <input id="user_type_seller" aria-describedby="user_type_seller_text" type="radio" value="seller"
+                                       name="user_type" @checked(old('user_type', 'buyer') === 'seller')
+                                       class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                            </div>
+                            <div class="ms-2 text-sm">
+                                <label for="helper-radio"
+                                       class="font-medium text-gray-900 dark:text-gray-300">{{ __('I am a Seller') }}</label>
+                                <p id="helper-radio-text"
+                                   class="text-xs font-normal text-gray-500 dark:text-gray-300">{{ __('I am looking for connect with B2B customers') }}</p>
+                            </div>
+                        </div>
+                    </div>
                     <div>
-                        @error('needs') <span class="text-red-500">{{ $message }}</span> @enderror
+                        @error('user_type') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
             </div>
@@ -87,7 +108,7 @@
                 <div class="my-8">
                     <x-label for="terms">
                         <div class="flex items-center">
-                            <x-checkbox name="terms" id="terms" :checked="old('terms')" />
+                            <x-checkbox name="terms" id="terms" :checked="old('terms')"/>
                             <div class="ml-2">
                                 {!! __('I agree to the :terms_of_service and :privacy_policy', [
                                         'terms_of_service' => '<a target="_blank" href="'.route('terms.show').'" class="underline text-sm text-[#336699] hover:text-cyan-600">'.__('Terms of Service').'</a>',

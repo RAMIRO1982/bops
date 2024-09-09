@@ -9,7 +9,7 @@ class SellerMiddleware
 {
     public function handle(Request $request, Closure $next)
     {
-        if(\auth()->check() && \auth()->user()->need->type == 'seller') {
+        if(\auth()->check() && \auth()->user()->isSeller()) {
             return $next($request);
         }
 

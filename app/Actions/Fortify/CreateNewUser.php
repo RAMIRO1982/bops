@@ -25,7 +25,7 @@ class CreateNewUser implements CreatesNewUsers
             'lastname' => ['required', 'string', 'max:100'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'company_name' => ['required', 'string', 'max:150'],
-            'needs' => ['required'],
+            'user_type' => ['required', Rule::in(['buyer', 'seller'])],
             'password' => $this->passwordRules(),
             'terms' => Jetstream::hasTermsAndPrivacyPolicyFeature() ? ['accepted', 'required'] : '',
         ])->validate();
@@ -46,7 +46,7 @@ class CreateNewUser implements CreatesNewUsers
             'lastname' => $input['lastname'],
             'email' => $input['email'],
             'company_id' => $companyId ?? $input['company_id'],
-            'need_id' => $input['needs'],
+            'type' => $input['user_type'],
             'password' => $input['password'],
         ]);
 
