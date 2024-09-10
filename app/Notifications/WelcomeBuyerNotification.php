@@ -24,7 +24,7 @@ class WelcomeBuyerNotification extends Notification implements ShouldQueue
     public function toMail($notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject(__('Welcome to the BOPS Buyer Community! Post, recommend and explore'))
+            ->subject(__('Welcome to the BOPS Buyer Community! Post, recommend and explore 😊'))
             ->greeting(__('Hello').' '.$notifiable->name.'!')
             ->line(__('We are excited to have you at BOPS. Together, we will build the most valuable buyer community in Colombia.'))
             ->line(__('To get started, here\'s a look at the key features you can explore:'))
