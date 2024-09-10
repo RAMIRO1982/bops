@@ -4,6 +4,7 @@ namespace App\Filament\Resources\SupplierRequestResource\RelationManagers;
 
 use App\Models\Company;
 use App\Models\RequestSuggestion;
+use App\Models\User;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\RelationManagers\RelationManager;
@@ -21,15 +22,15 @@ class SuggestionsRelationManager extends RelationManager
     {
         return $form
             ->schema([
-                Forms\Components\Placeholder::make('company_id')
+                Forms\Components\Select::make('company_id')
                     ->label('Suggested Company')
-                    ->content(fn (RequestSuggestion $record): string => isset($record->company) ? $record->company->name : 'No company')
-                    ->extraAttributes(['class' => 'text-xl']),
+                    ->relationship('company', 'name'),
 
-                Forms\Components\Placeholder::make('user_id')
+                Forms\Components\Select::make('user_id')
                     ->label('Who suggested this?')
-                    ->content(fn (RequestSuggestion $record): string => $record->user->name.' - '.\Str::ucfirst($record->user->need->type))
-                    ->extraAttributes(['class' => 'text-xl']),
+                    ->relationship('user', 'name')
+                    ->getOptionLabelFromRecordUsing(fn (User $user) => $user->name . ' ' . $user->lastname),
+
 
                 Forms\Components\TextInput::make('phone')
                     ->maxLength(255),
@@ -42,9 +43,9 @@ class SuggestionsRelationManager extends RelationManager
                     ->maxLength(255),
 
                 Forms\Components\Select::make('known')
-                    ->options(['' => '- Please choose an option -'] + RequestSuggestion::KNOWN_TYPES),
+                    ->options(RequestSuggestion::KNOWN_TYPES),
 
-                Forms\Components\Textarea::make('description'),
+                Forms\Components\Textarea::make('description')->columnSpanFull(),
 
                 Forms\Components\Hidden::make('user_id')->default(auth()->id()),
             ]);
@@ -55,13 +56,14 @@ class SuggestionsRelationManager extends RelationManager
         return $table
             ->recordTitleAttribute('Supplier')
             ->columns([
-                Tables\Columns\TextColumn::make('company.name'),
+                Tables\Columns\TextColumn::make('company.name')->sortable(),
+                Tables\Columns\TextColumn::make('user.full_name')->sortable(),
                 Tables\Columns\IconColumn::make('contact_supplier')
                     ->boolean()
                     ->trueIcon('heroicon-o-hand-raised')
                     ->falseIcon('')
                     ->alignCenter(),
-                Tables\Columns\TextColumn::make('created_at')->date()
+                Tables\Columns\TextColumn::make('created_at')->sortable()
             ])
             ->filters([
                 //
@@ -77,6 +79,7 @@ class SuggestionsRelationManager extends RelationManager
                 Tables\Actions\BulkActionGroup::make([
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
-            ]);
+            ])
+            ->defaultSort('created_at', 'desc');
     }
 }
