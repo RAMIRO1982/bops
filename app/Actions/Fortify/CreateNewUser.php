@@ -30,7 +30,7 @@ class CreateNewUser implements CreatesNewUsers
             'terms' => Jetstream::hasTermsAndPrivacyPolicyFeature() ? ['accepted', 'required'] : '',
         ])->validate();
 
-        if (!is_numeric($input['company_id'])) {
+        if (!is_numeric($input['company_id']) || !Company::find($input['company_id'])) {
             $company = Company::create(['name' => $input['company_name']]);
 
             if(!empty($input['segments'])) {
