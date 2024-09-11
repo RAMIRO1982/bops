@@ -31,7 +31,7 @@ class WelcomeBuyerNotification extends Notification implements ShouldQueue
             ->line(new HtmlString('<ul><li><b>'.__('Search').':</b> '.__('Explore recommended suppliers.').'</li><li><b>'.__('Requests').':</b> '.__('Post supplier searches and receive recommendations.').'</li><li><b>'.__('Recommendations').':</b> '.__('Help other buyers by sharing your experiences.').'</li><li><b>'.__('Messaging').':</b> '.__('Connect with other buyers and suppliers through internal messaging.').'</li></ul>'))
             ->line(__('Your participation is key to strengthening the community, so we encourage you to:'))
             ->line(new HtmlString('<ul><li>'.__('Share your supplier recommendations with buyers who are actively searching.').'</li><li>'.__('Posting your first supplier request').'</li></ul>'))
-            ->action(('Start exploring'), url(route('dashboard')));
+            ->action(__('Start exploring'), url(route('dashboard')));
     }
 
     public function toArray($notifiable): array

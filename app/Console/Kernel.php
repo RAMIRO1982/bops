@@ -5,6 +5,7 @@ namespace App\Console;
 use App\Models\User;
 use App\Notifications\CompleteProfileSellerNotification;
 use App\Notifications\PostFirstSupplierRequestNotification;
+use App\Notifications\SuggestSellersNotification;
 use App\Notifications\WelcomeBuyerNotification;
 use App\Notifications\WelcomeSellerNotification;
 use Carbon\Carbon;
@@ -50,6 +51,18 @@ class Kernel extends ConsoleKernel
                 ->get()
                 ->each(function ($user) {
                     $user->notify(new CompleteProfileSellerNotification($user->locale));
+                });
+        })->dailyAt('9:00');
+
+        $schedule->call(function () {
+            $startDate = Carbon::now()->subDays(4)->startOfDay();
+            $endDate = Carbon::now()->subDays(4)->endOfDay();
+
+            User::where('type', 'buyer')
+                ->whereBetween('created_at', [$startDate, $endDate])
+                ->get()
+                ->each(function ($user) {
+                    $user->notify(new SuggestSellersNotification($user->locale));
                 });
         })->dailyAt('9:00');
     }
