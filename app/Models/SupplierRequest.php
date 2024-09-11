@@ -88,4 +88,15 @@ class SupplierRequest extends Model
 
         return $shortURLObject->default_short_url;
     }
+
+    public function finalize(): void
+    {
+        $this->update(['state' => 'finished']);
+    }
+
+    public function toggleState(): void
+    {
+        $this->state = $this->state === 'active' ? 'finished' : 'active';
+        $this->save();
+    }
 }
