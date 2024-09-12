@@ -8,7 +8,7 @@
         </x-slot>
 
         <x-slot name="content">
-            @if(isset($successMessage))
+        @if(isset($successMessage))
                 <div class="bg-green-200 rounded rounded-lg px-2 py-1 text-center">{{ $successMessage }}</div>
             @endif
             @if(isset($supplierRequest))
@@ -19,45 +19,28 @@
             <div class="md:flex">
                 <div class="w-full md:w-1/2 md:mr-4">
                     <x-label for="company" value="{{ __('Recommended supplier') }}" required="true"/>
-                    <x-input id="company" wire:model="form.company" wire:keydown.debounce="search"
-                             wire:click.outside="hideFoundCompanies" wire:keydown.escape="hideFoundCompanies"
-                             autocomplete="off" class="block mt-1 w-full"/>
-                    <div
-                        class="relative rounded-md focus-within:ring-indigo-500 focus:ring-indigo-500 shadow-sm">
-                        <div
-                            class="absolute left-0 max-w-xs w-full max-h-60 mt-1 z-10 origin-top-right overflow-auto bg-white rounded-md shadow-xl outline-none">
-                            <ul class="divide-y divide-gray-200">
-                                @foreach($foundCompanies as $foundCompany)
-                                    <li
-                                        wire:click="openConfirmCompany({{ $foundCompany->id }})"
-                                        class="flex items-center cursor-pointer justify-between gap-2 w-full px-3 py-2 text-sm text-[#336699] font-bold bg-gray-50 hover:bg-blue-100 border-l border-r border-gray-200">
-                                        {{ $foundCompany->name }}
-                                    </li>
-                                @endforeach
-                                <x-confirmation-modal wire:model.live="showConfirm">
-                                    <x-slot:title>
-                                        @if(isset($confirmCompany))
-                                            <div class="text-sm"><span class="text-base font-bold mr-1">{{ $confirmCompany->name }}:</span>{{ $confirmCompany->description }}</div>
-                                        @endif
-                                    </x-slot:title>
-                                    <x-slot:content>
-                                        <div class="text-center text-base font-bold">{{ __('Is this the company you want to recommend?') }}</div>
-                                    </x-slot:content>
-                                    <x-slot:footer>
-                                        <div class="flex space-x-2">
-                                            <x-button type="button" wire:click="confirm">{{ __('Yes') }}</x-button>
-                                            <x-secondary-button type="button" wire:click="hideConfirm">{{ __('No') }}</x-secondary-button>
-                                        </div>
-                                    </x-slot:footer>
-                                </x-confirmation-modal>
-                            </ul>
-                        </div>
-                    </div>
+                    <x-supplier_suggestion.company-dropdown :$companies />
+                    <x-confirmation-modal wire:model.live="showConfirmationModal">
+                        <x-slot:title>
+                            @if(isset($confirmedCompany))
+                                <div class="text-sm"><span class="text-base font-bold mr-1">{{ $confirmedCompany->name }}:</span>{{ $confirmedCompany->description }}</div>
+                            @endif
+                        </x-slot:title>
+                        <x-slot:content>
+                            <div class="text-center text-base font-bold">{{ __('Is this the company you want to recommend?') }}</div>
+                        </x-slot:content>
+                        <x-slot:footer>
+                            <div class="flex space-x-2">
+                                <x-button type="button" wire:click="confirmCompany">{{ __('Yes') }}</x-button>
+                                <x-secondary-button type="button" x-on:click="$dispatch('clear_company_dropdown'); show = false">{{ __('No') }}</x-secondary-button>
+                            </div>
+                        </x-slot:footer>
+                    </x-confirmation-modal>
                     <div>
-                        @error('form.company') <span class="text-red-500">{{ $message }}</span> @enderror
+                        @error('form.company_name') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
-                <div class="w-full mt-6 md:w-1/2 md:mt-0 md:mr-4">
+                <div class="w-full mt-6 md:w-1/2 md:mt-0">
                     <x-label for="phone" value="{!! __('Supplier\'s phone/WhatsApp') !!}"/>
                     <x-input id="phone" name="phone" wire:model="form.phone" autocomplete="off"
                              class="block mt-1 w-full"/>

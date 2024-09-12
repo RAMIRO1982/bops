@@ -12,12 +12,13 @@ class BuyerSuggestionForm extends Form
     public $supplierRequestId;
 
     #[Rule('required')]
-    public $company = '';
+    public $company_name = '';
+
+    public $company_id = null;
 
     #[Rule(['nullable', 'email'])]
     public $email = '';
 
-    public $company_id = null;
     public $phone = '';
     public $known = '';
     public $website = '';
@@ -30,13 +31,9 @@ class BuyerSuggestionForm extends Form
         $this->validate();
 
         if(!isset($this->company_id)) {
-            $company = Company::create([
-                'name' => $this->company,
-                'website' => $this->website,
-                'suggested' => true,
-            ]);
-
-            $this->company_id = $company->id;
+            $this->company_id = $this->createCompany();
+        } else {
+            $this->updateCompanyWebsite();
         }
 
         RequestSuggestion::create([
@@ -50,5 +47,24 @@ class BuyerSuggestionForm extends Form
             'description' => $this->description,
 
         ]);
+    }
+
+    private function createCompany(): int
+    {
+        $company = Company::create([
+            'name' => $this->company_name,
+            'website' => $this->website,
+            'suggested' => true,
+        ]);
+
+        return $company->id;
+    }
+
+    private function updateCompanyWebsite(): void
+    {
+        $company = Company::find($this->company_id);
+        if ($company->website === null) {
+            $company->update(['website' => $this->website]);
+        }
     }
 }
