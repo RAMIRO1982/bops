@@ -1,8 +1,5 @@
 <div
-    wire:ignore
-    class="mt-1"
-    id="companies"
-    x-cloak
+    wire:ignore class="mt-1 max-w-sm w-full" id="companies" x-cloak
     x-data="{
         value: null,
         options: [
@@ -19,13 +16,10 @@
                     addItemText: (value) => '{{ __('Press Enter to add') }} <b>' + value + '</b>',
                     itemSelectText: '',
                     shouldSort: false,
-                    searchFn: function(searchString, key) {
-                        return key.label.toLowerCase().includes(searchString.toLowerCase());
-                    },
                 })
 
                 let refreshChoices = () => {
-                    let selection = [this.value]
+                    let selection = [this.value];
 
                     choices.clearStore()
                     choices.setChoices(this.options.map(({ value, label }) => ({
@@ -39,21 +33,25 @@
 
                 this.$refs.companies.addEventListener('change', () => {
 
+                    $dispatch('remove-confirm-company')
+
                     // is a number or undefined
                     if(!isNaN(choices.getValue(true)) || choices.getValue(true) == undefined) {
                         this.value = choices.getValue(true)
                     }
 
+                    // if the value is not undefined, then open the confirmation modal
                     if(choices.getValue(true) != undefined) {
                         $dispatch('open-company-confirmation-modal', {id: choices.getValue(true)})
-                    } else {
-                        $dispatch('remove-confirm-company')
                     }
                 })
 
-                document.addEventListener('clear_company_dropdown', (event) => {
-                    this.value = null;
-                    $dispatch('remove-confirm-company')
+                document.addEventListener('clear-selected-company', (event) => {
+                    this.value = null
+                });
+
+                document.addEventListener('select-company', (event) => {
+                    this.value = event.detail[0];
                 });
 
                 this.$watch('value', () => refreshChoices())
@@ -61,7 +59,6 @@
             })
         }
     }"
-    class="max-w-sm w-full"
 >
     <select x-ref="companies"></select>
     <style>

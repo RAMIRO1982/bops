@@ -13,7 +13,6 @@ class BuyerCommunitySuggestion extends Component
     public $showModal = false;
     public $showConfirmationModal = false;
     public $confirmedCompany = null;
-    public $companySearch = '';
     public $companies = [];
     public BuyerSuggestionForm $form;
     public $supplierRequest;
@@ -28,8 +27,8 @@ class BuyerCommunitySuggestion extends Component
     #[On('open-supplier-suggestion-modal')]
     public function openModal($id): void
     {
-        $this->dispatch('clear_company_dropdown');
-        $this->form->reset(['company_name', 'company_id', 'phone', 'email', 'website', 'known', 'description']);
+        $this->dispatch('clear-selected-company');
+        $this->form->reset();
         $this->supplierRequest = SupplierRequest::find($id);
         $this->form->supplierRequestId = $id;
         $this->showModal = true;
@@ -39,7 +38,7 @@ class BuyerCommunitySuggestion extends Component
     #[On('open-company-confirmation-modal')]
     public function openCompanyConfirmationModal($id): void
     {
-        $this->confirmedCompany = $this->getConfirmedCompany($id);
+        $this->setConfirmedCompany($id);
 
         if(isset($this->confirmedCompany)) {
             if(isset($this->confirmedCompany->description)) {
@@ -58,13 +57,15 @@ class BuyerCommunitySuggestion extends Component
         $this->showConfirmationModal = false;
         $this->form->company_id = $this->confirmedCompany->id;
         $this->form->company_name = $this->confirmedCompany->name;
+        $this->form->website = $this->confirmedCompany->website;
+        $this->dispatch('select-company', $this->confirmedCompany->id);
     }
 
     #[On('remove-confirm-company')]
     public function removeConfirmCompany(): void
     {
-        $this->form->company_id = null;
-        $this->form->company_name = '';
+        $this->confirmedCompany = null;
+        $this->form->reset(['company_id', 'company_name', 'phone', 'email', 'website', 'description']);
     }
 
     public function save(): void
@@ -88,13 +89,11 @@ class BuyerCommunitySuggestion extends Component
         }
     }
 
-    private function getConfirmedCompany($id): null|Company
+    private function setConfirmedCompany($id): void
     {
-        $company = Company::find($id);
-        if (isset($company)) {
-            return $company;
+        $this->confirmedCompany = Company::find($id);
+        if (!isset($this->confirmedCompany)) {
+            $this->confirmedCompany = Company::where('name', $id)->first();
         }
-
-        return Company::where('name', $id)->first();
     }
 }
