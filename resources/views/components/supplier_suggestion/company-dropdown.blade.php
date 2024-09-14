@@ -67,6 +67,7 @@
         }
         #companies .choices__inner {
             min-height: 42px;
+            max-height: 42px;
             border-color: rgb(214, 218, 223);
             border-radius: 0.375rem;
         }

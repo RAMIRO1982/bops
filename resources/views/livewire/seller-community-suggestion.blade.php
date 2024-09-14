@@ -11,7 +11,7 @@
         <x-slot name="content">
             @if($sentApplication === false)
                 <div class="flex">
-                    <div class="w-1/2 mr-4">
+                    <div class="w-full md:w-1/2 md:mr-4">
                         <x-label for="company" value="{{ __('Company') }}" required="true"/>
                         <x-supplier_suggestion.company-dropdown :$companies />
                         <x-supplier_suggestion.company_confirmation_modal :$confirmedCompany/>
@@ -19,7 +19,7 @@
                             @error('form.company_name') <span class="text-red-500">{{ $message }}</span> @enderror
                         </div>
                     </div>
-                    <div class="w-1/2">
+                    <div class="w-full md:w-1/2">
                         <x-label for="phone" value="{{ __('Phone').'/Whatsapp' }}" required="true"/>
                         <x-input id="phone" name="phone" wire:model.blur="form.phone" autocomplete="off"
                                  class="block mt-1 w-full"/>
