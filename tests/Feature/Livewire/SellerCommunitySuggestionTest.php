@@ -17,7 +17,7 @@ it('a seller can suggest a its own company in a supplier request', function () {
     // Given we have a seller and a supplier request, when the seller suggests the supplier request
     livewire(SellerCommunitySuggestion::class)
         ->call('openModal', $this->supplierRequest->id)
-        ->assertSet('form.company', $this->user->company->name)
+        ->assertSet('form.company_name', $this->user->company->name)
         ->assertSet('form.company_id', $this->user->company->id)
         ->assertSet('form.phone', $this->user->whatsapp)
         ->assertSet('form.email', $this->user->sales_email)
@@ -42,8 +42,8 @@ it('a seller can suggest a new company in a supplier request', function () {
     // Given we have a seller and a supplier request, when the seller suggests the supplier request
     livewire(SellerCommunitySuggestion::class)
         ->call('openModal', $this->supplierRequest->id)
-        ->set('form.company', 'Company Name')
-        ->assertSet('form.company', 'Company Name')
+        ->set('form.company_name', 'Company Name')
+        ->assertSet('form.company_name', 'Company Name')
         ->set('form.company_id', null)
         ->assertSet('form.phone', $this->user->whatsapp)
         ->assertSet('form.email', $this->user->sales_email)
@@ -72,35 +72,6 @@ it('a seller can suggest a new company in a supplier request', function () {
     ]);
 });
 
-it('a seller can search a stored company', function () {
-    // Given we have a seller, a supplier request and companies
-    $companyWithB = Company::factory()->confirmed()->create([
-        'name' => 'Company B',
-    ]);
-    $companyWithW = Company::factory()->confirmed()->create([
-        'name' => 'Company W',
-    ]);
-    $companyWithZ = Company::factory()->confirmed()->create([
-        'name' => 'Company Z',
-    ]);
-
-    // When the seller suggests the supplier request, then the seller should see the searched companies
-    livewire(SellerCommunitySuggestion::class)
-        ->call('openModal', $this->supplierRequest->id)
-        ->set('form.company', 'B')
-        ->assertSet('form.company', 'B')
-        ->call('search')
-        ->assertSee($companyWithB->name)
-        ->assertDontSee($companyWithW->name)
-        ->assertDontSee($companyWithZ->name)
-        ->set('form.company', 'Company')
-        ->assertSet('form.company', 'Company')
-        ->call('search')
-        ->assertSee($companyWithB->name)
-        ->assertSee($companyWithW->name)
-        ->assertSee($companyWithZ->name);
-});
-
 it('a seller can see the company confirm modal', function () {
     // Given we have a seller, a supplier request and a company
     $company = Company::factory()->confirmed()->create();
@@ -108,13 +79,8 @@ it('a seller can see the company confirm modal', function () {
     // When the seller suggests the supplier request, then the seller should see the company confirm modal
     livewire(SellerCommunitySuggestion::class)
         ->call('openModal', $this->supplierRequest->id)
-        ->set('form.company', $company->name)
-        ->assertSet('form.company', $company->name)
-        ->call('search')
-        ->assertSee($company->name)
-        ->call('openConfirmCompany', $company->id)
-        ->assertSet('showConfirm', true)
-        ->assertSee($company->name)
+        ->dispatch('open-company-confirmation-modal', $company->id)
+        ->assertSet('showConfirmationModal', true)
         ->assertSee($company->description);
 });
 
@@ -125,34 +91,9 @@ it('a seller can confirm a company', function () {
     // When the seller suggests the supplier request, then the seller can confirm a company
     livewire(SellerCommunitySuggestion::class)
         ->call('openModal', $this->supplierRequest->id)
-        ->set('form.company', $company->name)
-        ->assertSet('form.company', $company->name)
-        ->call('search')
-        ->assertSee($company->name)
-        ->call('openConfirmCompany', $company->id)
-        ->assertSet('showConfirm', true)
-        ->assertSee($company->name)
-        ->assertSee($company->description)
-        ->call('confirm')
-        ->assertSet('showConfirm', false)
-        ->assertSet('form.company_id', $company->id);
-});
-
-it('a seller can cancel confirm modal', function () {
-    // Given we have a seller, a supplier request and a company
-    $company = Company::factory()->confirmed()->create();
-
-    // When the seller suggests the supplier request
-    livewire(SellerCommunitySuggestion::class)
-        ->call('openModal', $this->supplierRequest->id)
-        ->set('form.company', $company->name)
-        ->assertSet('form.company', $company->name)
-        ->call('search')
-        ->assertSee($company->name)
-        ->call('openConfirmCompany', $company->id)
-        ->assertSet('showConfirm', true)
-        ->assertSee($company->name)
-        ->assertSee($company->description)
-        ->call('hideConfirm')
-        ->assertSet('showConfirm', false);
+        ->dispatch('open-company-confirmation-modal', $company->id)
+        ->call('confirmCompany')
+        ->assertSet('showConfirmationModal', false)
+        ->assertSet('form.company_id', $company->id)
+        ->assertSet('form.company_name', $company->name);
 });

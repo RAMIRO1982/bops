@@ -11,13 +11,64 @@ use Livewire\Component;
 class SellerCommunitySuggestion extends Component
 {
     public $supplierRequest;
+    public $companies = [];
     public $showModal = false;
     public $sentApplication = false;
-    public $showConfirm = false;
-    public $confirmCompany = null;
-    public $companySearch = '';
-    public $foundCompanies = [];
+    public $showConfirmationModal = false;
+    public $confirmedCompany = null;
     public SupplierSuggestionForm $form;
+
+    public function mount(): void
+    {
+        $this->companies = Company::select(['id', 'name'])
+            ->orderBy('name')
+            ->get();
+    }
+
+    #[On('open-supplier-suggestion-modal')]
+    public function openModal($id): void
+    {
+        $this->form->reset();
+        $this->supplierRequest = SupplierRequest::find($id);
+        $this->form->setSupplierRequest($this->supplierRequest);
+        $this->dispatch('select-company', auth()->user()->company_id);
+        $this->sentApplication = false;
+        $this->showModal = true;
+        $this->dispatch('hide-loading');
+    }
+
+    #[On('open-company-confirmation-modal')]
+    public function openCompanyConfirmationModal($id): void
+    {
+        $this->setConfirmedCompany($id);
+
+        if (isset($this->confirmedCompany)) {
+            if (isset($this->confirmedCompany->description)) {
+                $this->showConfirmationModal = true;
+            } else {
+                $this->confirmCompany();
+            }
+        } else {
+            $this->form->company_id = null;
+            $this->form->company_name = $id;
+        }
+    }
+
+    public function confirmCompany(): void
+    {
+        $this->showConfirmationModal = false;
+        $this->form->company_id = $this->confirmedCompany->id;
+        $this->form->company_name = $this->confirmedCompany->name;
+        $this->form->website = $this->confirmedCompany->website;
+        $this->dispatch('select-company', $this->confirmedCompany->id);
+    }
+
+    #[On('remove-confirm-company')]
+    public function removeConfirmCompany(): void
+    {
+        $this->confirmedCompany = null;
+        $this->form->reset(['company_id', 'company_name', 'phone', 'email', 'website', 'description']);
+    }
 
     public function save(): void
     {
@@ -30,53 +81,12 @@ class SellerCommunitySuggestion extends Component
         }
     }
 
-    #[On('show-supplier-suggestion-modal')]
-    public function openModal($id): void
+    private function setConfirmedCompany($id): void
     {
-        $this->supplierRequest = SupplierRequest::find($id);
-        $this->form->setSupplierRequest($this->supplierRequest);
-        $this->showModal = true;
-        $this->dispatch('hide-loading');
-    }
-
-    public function openConfirmCompany($id): void
-    {
-        $this->confirmCompany = Company::find($id);
-        $this->showConfirm = true;
-    }
-
-    public function hideConfirm(): void
-    {
-        $this->hideFoundCompanies();
-        $this->showConfirm = false;
-    }
-
-    public function confirm(): void
-    {
-        $this->hideConfirm();
-        $this->form->company = $this->confirmCompany->name;
-        $this->form->company_id = $this->confirmCompany->id;
-    }
-
-    public function search(): void
-    {
-        $this->form->company_id = null;
-
-        if ($this->form->company == '') {
-            $this->hideFoundCompanies();
-            return;
+        $this->confirmedCompany = Company::find($id);
+        if (!isset($this->confirmedCompany)) {
+            $this->confirmedCompany = Company::where('name', $id)->first();
         }
-
-        $this->foundCompanies = Company::where('confirmed', 1)
-            ->where('name', 'like', "%{$this->form->company}%")
-            ->orderBy('name')
-            ->limit(50)
-            ->get();
-    }
-
-    public function hideFoundCompanies(): void
-    {
-        $this->foundCompanies = [];
     }
 
     public function render()

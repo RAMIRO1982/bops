@@ -95,8 +95,7 @@ class EditSupplierRequest extends Component
     public function changeStateSupplierRequest($id): void
     {
         $supplierRequest = SupplierRequest::find($id);
-        $newState = $supplierRequest->state == 'active' ? 'finished' : 'active';
-        $supplierRequest->update(['state' => $newState]);
+        $supplierRequest->toggleState();
 
         $this->dispatch('hide-loading');
         $this->dispatch('update-supplier-request-table')->to(SupplierRequestTable::class);

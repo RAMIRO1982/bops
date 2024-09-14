@@ -8,13 +8,7 @@ use function Pest\Livewire\livewire;
 
 it('home page has the SupplierHomeTable component on the page', function () {
     // Given a supplier
-    $needs = \App\Models\Need::factory()->create([
-        'type' => 'seller'
-    ]);
-
-    $supplier = \App\Models\User::factory()->create([
-        'need_id' => $needs->id
-    ]);
+    $supplier = \App\Models\User::factory()->seller()->create();
 
     // When suppliers visit the homepage, they should see the SupplierHomeTable component
     \Pest\Laravel\actingAs($supplier)
@@ -24,11 +18,7 @@ it('home page has the SupplierHomeTable component on the page', function () {
 
 it('Users companies should appeared on SupplierHomeTable component', function () {
     // Given a supplier and 3 supplier requests
-    $supplier = \App\Models\User::factory()->create([
-        'need_id' => \App\Models\Need::factory()->create([
-            'type' => 'seller'
-        ])
-    ]);
+    $supplier = \App\Models\User::factory()->seller()->create();
 
     $supplierRequests = \App\Models\SupplierRequest::factory()->count(3)->create([
         'related_suppliers' => true,
@@ -46,11 +36,7 @@ it('Users companies should appeared on SupplierHomeTable component', function ()
 
 it('Supplier requests dates should appeared on SupplierHomeTable component', function () {
     // Given a supplier and 3 supplier requests
-    $supplier = \App\Models\User::factory()->create([
-        'need_id' => \App\Models\Need::factory()->create([
-            'type' => 'seller'
-        ])
-    ]);
+    $supplier = \App\Models\User::factory()->seller()->create();
 
     $supplierRequests = \App\Models\SupplierRequest::factory()->count(3)->create([
         'related_suppliers' => true,
@@ -60,7 +46,7 @@ it('Supplier requests dates should appeared on SupplierHomeTable component', fun
     \Pest\Laravel\actingAs($supplier);
 
     Livewire::test(SupplierHomeTable::class)
-        ->assertSee(__('Date'))
+        ->assertSee(__('State'))
         ->assertSee($supplierRequests[0]->created_at->diffForHumans())
         ->assertSee($supplierRequests[1]->created_at->diffForHumans())
         ->assertSee($supplierRequests[2]->created_at->diffForHumans());
@@ -68,11 +54,7 @@ it('Supplier requests dates should appeared on SupplierHomeTable component', fun
 
 it('Supplier requests product/service should appeared on SupplierHomeTable component', function () {
     // Given a supplier and 3 supplier requests
-    $supplier = \App\Models\User::factory()->create([
-        'need_id' => \App\Models\Need::factory()->create([
-            'type' => 'seller'
-        ])
-    ]);
+    $supplier = \App\Models\User::factory()->seller()->create();
 
     $supplierRequests = \App\Models\SupplierRequest::factory()->count(3)->create([
         'related_suppliers' => true,
@@ -90,11 +72,7 @@ it('Supplier requests product/service should appeared on SupplierHomeTable compo
 
 it('Supplier requests segments should appeared on SupplierHomeTable component', function () {
     // Given a supplier and 3 supplier requests
-    $supplier = \App\Models\User::factory()->create([
-        'need_id' => \App\Models\Need::factory()->create([
-            'type' => 'seller'
-        ])
-    ]);
+    $supplier = \App\Models\User::factory()->seller()->create();
 
     $supplierRequests = \App\Models\SupplierRequest::factory()->count(3)->create([
         'related_suppliers' => true,
@@ -116,11 +94,7 @@ it('Supplier requests segments should appeared on SupplierHomeTable component', 
 
 it('Supplier requests activities should appeared on SupplierHomeTable component', function () {
     // Given a supplier and 3 supplier requests
-    $supplier = \App\Models\User::factory()->create([
-        'need_id' => \App\Models\Need::factory()->create([
-            'type' => 'seller'
-        ])
-    ]);
+    $supplier = \App\Models\User::factory()->seller()->create();
 
     $supplierRequests = \App\Models\SupplierRequest::factory()->count(3)->create([
         'related_suppliers' => true,
@@ -142,11 +116,7 @@ it('Supplier requests activities should appeared on SupplierHomeTable component'
 
 it('Supplier requests type should appeared on SupplierHomeTable component', function () {
     // Given a supplier and 3 supplier requests
-    $supplier = \App\Models\User::factory()->create([
-        'need_id' => \App\Models\Need::factory()->create([
-            'type' => 'seller'
-        ])
-    ]);
+    $supplier = \App\Models\User::factory()->seller()->create();
 
     $supplierRequests = \App\Models\SupplierRequest::factory()->count(3)->create([
         'related_suppliers' => true,

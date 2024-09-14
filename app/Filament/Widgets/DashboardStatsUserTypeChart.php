@@ -2,7 +2,6 @@
 
 namespace App\Filament\Widgets;
 
-use App\Models\Need;
 use App\Models\User;
 use Filament\Widgets\ChartWidget;
 
@@ -13,13 +12,8 @@ class DashboardStatsUserTypeChart extends ChartWidget
 
     protected function getData(): array
     {
-        $sellers = User::whereHas('need', function($query) {
-                $query->where('type', 'seller');
-            })
-            ->count();
-        $buyers = User::whereHas('need', function($query) {
-                $query->where('type', 'buyer');
-            })->count();
+        $sellers = User::where('type', 'seller')->count();
+        $buyers = User::where('type', 'buyer')->count();
 
         return [
             'labels' => [

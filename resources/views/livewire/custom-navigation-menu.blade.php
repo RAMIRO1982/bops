@@ -57,7 +57,7 @@
             </div>
 
             <div class="flex justify-end sm:items-center sm:ml-4 space-x-3" x-data>
-{{--                @if(auth()->check() && auth()->user()->need->type === 'buyer')--}}
+{{--                @if(auth()->check() && auth()->user()->isBuyer())--}}
 {{--                    <!-- Buyer community -->--}}
 {{--                    <x-button class="!py-1 !pl-2.5 !pr-3">--}}
 {{--                        <a class="hidden md:flex md:flex-row items-center" href="{{ route('buyer-communities.index') }}"--}}
@@ -93,7 +93,7 @@
 {{--                        </x-slot:button>--}}
 {{--                        <x-slot:message>{{ __('To request a supplier on the platform you must be registered') }}</x-slot:message>--}}
 {{--                    </x-not-logged-in-modal>--}}
-{{--                @elseif(auth()->user()->need->type === 'buyer')--}}
+{{--                @elseif(auth()->user()->isBuyer())--}}
 {{--                    <x-button class="hidden md:flex md:flex-row !px-3 !py-2.5"--}}
 {{--                              @click="loading = true; $dispatch('show-supplier-request-modal')">--}}
 {{--                        <x-request-supplier-svg/>--}}
@@ -113,7 +113,7 @@
 {{--                        </x-slot:button>--}}
 {{--                        <x-slot:message>{{ __('To access sales opportunities on the platform you must be registered') }}</x-slot:message>--}}
 {{--                    </x-not-logged-in-modal>--}}
-{{--                @elseif(auth()->user()->need->type === 'seller')--}}
+{{--                @elseif(auth()->user()->isSeller())--}}
 {{--                    <x-button class="hidden md:flex !pl-2 pr-2.5 !py-1">--}}
 {{--                        <a--}}
 {{--                            class="hidden md:flex md:flex-row items-center"--}}
@@ -176,7 +176,7 @@
                                         {{ __('Profile') }}
                                     </x-dropdown-link>
 
-{{--                                    @if(auth()->user()->need->type === 'buyer')--}}
+{{--                                    @if(auth()->user()->isBuyer())--}}
 {{--                                        <div class="border-t border-gray-200"></div>--}}
 
 {{--                                        <x-dropdown-link href="{{ url('supplier-requests') }}"--}}
@@ -223,7 +223,7 @@
 {{--                                </x-slot:button>--}}
 {{--                                <x-slot:message>{{ __('To request a supplier on the platform you must be registered') }}</x-slot:message>--}}
 {{--                            </x-not-logged-in-modal>--}}
-{{--                        @elseif(auth()->user()->need->type === 'buyer')--}}
+{{--                        @elseif(auth()->user()->isBuyer())--}}
 {{--                            <button type="button"--}}
 {{--                                    class="inline-flex items-center justify-center rounded bg-transparent hover:bg-gray-100 text-gray-800 px-2 mr-0 pb-2 pt-2.5 text-xs font-medium uppercase leading-normal transition duration-150 ease-in-out focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)]"--}}
 {{--                                    @click="$dispatch('show-supplier-request-modal')"--}}
@@ -271,7 +271,7 @@
                             <div class="space-y-1">
                                 @auth
                                     <!-- Account Management -->
-                                    @if(auth()->user()->need->type === 'seller')
+                                    @if(auth()->user()->isSeller())
                                         <!-- Seller opportunities -->
                                         <x-responsive-nav-link href="{{ route('seller-opportunities.index') }}"
                                                                x-on:click="loading = true"
@@ -287,7 +287,7 @@
                                         </x-responsive-nav-link>
                                     @endif
 
-                                    @if(auth()->user()->need->type === 'buyer')
+                                    @if(auth()->user()->isBuyer())
                                         <!-- User supplier requests -->
                                         <x-responsive-nav-link href="{{ url('supplier-requests') }}"
                                                                x-on:click="loading = true"

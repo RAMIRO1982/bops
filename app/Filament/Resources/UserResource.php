@@ -3,8 +3,6 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\UserResource\Pages;
-use App\Models\Company;
-use App\Models\Need;
 use App\Models\User;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -62,9 +60,14 @@ class UserResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\Select::make('need_id')
+                Forms\Components\Select::make('type')
                     ->label('User type')
                     ->relationship('need', 'type')
+                    ->options([
+                        'buyer' => __('Buyer'),
+                        'seller' => __('Seller'),
+                    ])
+                    ->required()
                     ->live(),
 
                 Forms\Components\TextInput::make('name')
@@ -81,7 +84,7 @@ class UserResource extends Resource
                 Forms\Components\TextInput::make('sales_email')
                     ->email()
                     ->maxLength(255)
-                    ->hidden(fn (Forms\Get $get): bool => !empty($get('need_id')) && Need::find($get('need_id'))->type == 'buyer'),
+                    ->hidden(fn (Forms\Get $get): bool => $get('type') == 'buyer'),
 
                 Forms\Components\Select::make('city')
                     ->relationship('city', 'name'),
@@ -122,7 +125,7 @@ class UserResource extends Resource
                     ->toggleable(isToggledHiddenByDefault: true),
 
                 Tables\Columns\TextColumn::make('full_name')
-                    ->description(fn (User $record) => isset($record->need) ? __(\Str::ucwords($record->need->type)) : '')
+                    ->description(fn (User $record) => __(\Str::ucwords($record->type)))
                     ->sortable(),
 
                 Tables\Columns\TextColumn::make('email')

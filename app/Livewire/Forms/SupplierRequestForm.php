@@ -89,9 +89,7 @@ class SupplierRequestForm extends Form
             if ($this->related_suppliers == 1) {
 
                 $sellers = User::where('id', '!=', \Auth::id())
-                    ->whereHas('need', function ($need) {
-                        $need->where('type', 'seller');
-                    })
+                    ->where('type', 'seller')
                     ->whereHas('company.segments', function ($segment) {
                         $segment->whereIn('segment_id', $this->segments);
                     })
@@ -103,9 +101,7 @@ class SupplierRequestForm extends Form
             if ($this->network_buyers == 1) {
 
                 $buyers = User::where('id', '!=', \Auth::id())
-                    ->whereHas('need', function ($need) {
-                        $need->where('type', 'buyer');
-                    })
+                    ->where('type', 'buyer')
                     ->whereHas('purchasingSegments', function ($segment) {
                         $segment->whereIn('segment_id', $this->segments);
                     })

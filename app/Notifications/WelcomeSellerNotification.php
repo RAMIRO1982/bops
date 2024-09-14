@@ -24,7 +24,7 @@ class WelcomeSellerNotification extends Notification implements ShouldQueue
     public function toMail($notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject(__('Welcome to BOPS! Explore and connect with active sales opportunities'))
+            ->subject(__('🚀 Welcome to BOPS! Explore and connect with active sales opportunities'))
             ->greeting(__('Hello').' '.$notifiable->name.'!')
             ->line(__('We are excited to have you with us.'))
             ->line(__('At BOPS we are building the platform that simplifies the way to connect B2B business opportunities, and now you are part of it.'))

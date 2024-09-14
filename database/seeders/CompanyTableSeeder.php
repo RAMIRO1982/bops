@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Models\Activity;
 use App\Models\Certification;
-use App\Models\Challenge;
 use App\Models\Chat;
 use App\Models\ChatMessage;
 use App\Models\City;
@@ -15,8 +14,6 @@ use App\Models\Employee;
 use App\Models\Feedback;
 use App\Models\Foundation;
 use App\Models\Industry;
-use App\Models\Keyword;
-use App\Models\Need;
 use App\Models\Payment;
 use App\Models\Product;
 use App\Models\RequestSuggestion;
@@ -88,21 +85,16 @@ class CompanyTableSeeder extends Seeder
                 );
             });
 
-
-
-        $buyerNeeds = Need::factory()->buyer()->create();
-        $sellerNeeds = Need::factory()->seller()->create();
-
         $buyers = User::factory(5)
+            ->buyer()
             ->recycle($confirmedCompanies)
             ->recycle($cities)
-            ->recycle($buyerNeeds)
             ->create();
 
         $sellers = User::factory(5)
+            ->seller()
             ->recycle($confirmedCompanies)
             ->recycle($cities)
-            ->recycle($sellerNeeds)
             ->create();
 
         $users = $buyers->merge($sellers);

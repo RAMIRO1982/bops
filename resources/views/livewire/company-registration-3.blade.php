@@ -3,14 +3,14 @@
         <x-slot name="title">
             @if($reminder)
                 <div class="font-bold">
-                    @if(auth()->user()->need->type == 'buyer')
+                    @if(auth()->user()->isBuyer())
                         {{ __('Make your searches more efficient!') }}
                     @else
                         {{ __('Increase your sales opportunities!') }}
                     @endif
                 </div>
                 <div class="text-xs text-[#336699] -mt-1">
-                    @if(auth()->user()->need->type == 'buyer')
+                    @if(auth()->user()->isBuyer())
                         {{ __('A little more information will allow us to provide more relevant data and connections.') }}
                     @else
                         {{ __('A little more information will allow you to stand out and be contacted easily.') }}
@@ -49,7 +49,7 @@
                 </div>
                 <div class="w-full mt-6 md:mt-0 md:w-1/2">
                     <x-label for="coverages" value="{{ __('Coverage') }}"
-                             :required="auth()->user()->need->type == 'seller'"/>
+                             :required="auth()->user()->isSeller()"/>
                     @php
                         $arrayCoverages = $coverages
                             ->map(function ($coverage) {

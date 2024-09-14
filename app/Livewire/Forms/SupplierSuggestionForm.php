@@ -13,23 +13,23 @@ class SupplierSuggestionForm extends Form
     public $supplierRequest;
 
     #[Rule('required')]
-    public $company;
+    public $company_name = '';
 
     #[Rule('required')]
-    public $phone;
+    public $phone = '';
 
     #[Rule(['required', 'email'])]
-    public $email;
+    public $email = '';
 
     public $company_id = null;
-    public $known;
-    public $website;
-    public $description;
+    public $known = '';
+    public $website = '';
+    public $description = '';
 
     public function setSupplierRequest(SupplierRequest $supplierRequest): void
     {
         $this->supplierRequest = $supplierRequest;
-        $this->company = auth()->user()->company->name;
+        $this->company_name = auth()->user()->company->name;
         $this->company_id = auth()->user()->company->id;
         $this->email = auth()->user()->sales_email;
         $this->phone = auth()->user()->whatsapp;
@@ -41,13 +41,9 @@ class SupplierSuggestionForm extends Form
         $this->validate();
 
         if(!isset($this->company_id)) {
-            $company = Company::create([
-                'name' => $this->company,
-                'website' => $this->website,
-                'suggested' => true,
-            ]);
-
-            $this->company_id = $company->id;
+            $this->company_id = $this->createCompany();
+        } else {
+            $this->updateCompanyWebsite();
         }
 
         RequestSuggestion::create([
@@ -60,18 +56,24 @@ class SupplierSuggestionForm extends Form
             'website' => $this->website,
             'description' => $this->description,
         ]);
-
-        $this->clean();
     }
 
-    public function clean(): void
+    private function createCompany(): int
     {
-        $this->company = '';
-        $this->company_id = null;
-        $this->phone = '';
-        $this->email = '';
-        $this->website = '';
-        $this->known = '';
-        $this->description = '';
+        $company = Company::create([
+            'name' => $this->company_name,
+            'website' => $this->website,
+            'suggested' => true,
+        ]);
+
+        return $company->id;
+    }
+
+    private function updateCompanyWebsite(): void
+    {
+        $company = Company::find($this->company_id);
+        if ($company->website === null) {
+            $company->update(['website' => $this->website]);
+        }
     }
 }

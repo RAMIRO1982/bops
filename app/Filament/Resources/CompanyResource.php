@@ -96,7 +96,7 @@ class CompanyResource extends Resource
 
                 Tables\Columns\TextColumn::make('user.full_name')
                     ->label('Admin')
-                    ->description(fn (Company $record) => isset($record->user) ? __(\Str::ucwords($record->user->need->type)) : '')
+                    ->description(fn (Company $record) => isset($record->user) ? __(\Str::ucwords($record->user->type)) : '')
                     ->sortable(),
 
                 Tables\Columns\TextColumn::make('created_at')

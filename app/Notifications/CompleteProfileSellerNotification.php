@@ -25,7 +25,7 @@ class CompleteProfileSellerNotification extends Notification implements ShouldQu
     public function toMail($notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject(__('Increase your visibility on BOPS: Complete your supplier profile'))
+            ->subject(__('📈 Increase your visibility on BOPS: Complete your supplier profile'))
             ->greeting(__('Hello').' '.$notifiable->name.'!')
             ->line(__('We are pleased to inform you that your supplier profile is now active in the BOPS directory, where buyers can find you. To increase your visibility and stand out in searches, we invite you to complete your company information.'))
             ->line(__('Completing your profile is easy:'))

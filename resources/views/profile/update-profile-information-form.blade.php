@@ -171,7 +171,7 @@
         </div>
 
         <div class="col-span-full">
-            @if(auth()->user()->need->type === 'buyer')
+            @if(auth()->user()->isBuyer())
                 <livewire:purchasing-segments>
             @endif
         </div>

@@ -40,13 +40,7 @@ test('When a guest click company rating, the company reviews modal should appear
 
 test('When a buyer click companies rating, the rating button should appeared on company reviews modal if the buyer have not left a review', function () {
     // Given we have a buyer and a company
-    $needs = \App\Models\Need::factory()->create([
-        'type' => 'buyer'
-    ]);
-
-    $buyer = \App\Models\User::factory()->create([
-        'need_id' => $needs->id
-    ]);
+    $buyer = \App\Models\User::factory()->buyer()->create();
 
     $company = \App\Models\Company::factory()->create();
 
@@ -60,13 +54,7 @@ test('When a buyer click companies rating, the rating button should appeared on 
 
 test('When a buyer click companies rating, the rating button should not appeared on company reviews modal when the buyer have left a review', function () {
     // Given we have a buyer and a company
-    $needs = \App\Models\Need::factory()->create([
-        'type' => 'buyer'
-    ]);
-
-    $buyer = \App\Models\User::factory()->create([
-        'need_id' => $needs->id
-    ]);
+    $buyer = \App\Models\User::factory()->buyer()->create();
 
     $company = \App\Models\Company::factory()->create();
 
@@ -106,12 +94,7 @@ test('When a reviews comment is null or empty, the "Comments" div is hidden', fu
 test('sellers cannot rate a company', function () {
     // Given a company and a seller
     $company = \App\Models\Company::factory()->create();
-    $needs = \App\Models\Need::factory()->create([
-        'type' => 'seller'
-    ]);
-    $seller = \App\Models\User::factory()->create([
-        'need_id' => $needs->id
-    ]);
+    $seller = \App\Models\User::factory()->seller()->create();
 
     // When the seller visit the company profile
     \Pest\Laravel\actingAs($seller);

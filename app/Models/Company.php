@@ -113,9 +113,7 @@ class Company extends Model
 
     public function sellers(): HasMany
     {
-        return $this->hasMany(User::class)->whereHas('need', function ($query) {
-            $query->where('type', 'seller');
-        });
+        return $this->hasMany(User::class)->where('type', 'seller');
     }
 
     public function reviews(): HasMany
@@ -206,7 +204,7 @@ class Company extends Model
     {
         return $this->companyRegistrationForms()
             ->where('completed', false)
-            ->whereIn('user_type', ['any', auth()->user()->need->type])
+            ->whereIn('user_type', ['any', auth()->user()->type])
             ->first()?->form;
     }
 

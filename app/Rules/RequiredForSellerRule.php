@@ -9,7 +9,7 @@ class RequiredForSellerRule implements ValidationRule
 {
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
-        if (auth()->user()->need->type === 'seller' && empty($value)) {
+        if (auth()->user()->isSeller() && empty($value)) {
             $fail(__('The field is required.'));
         }
 

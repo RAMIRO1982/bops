@@ -2,9 +2,7 @@
 
 namespace Tests\Feature;
 
-use App\Models\City;
 use App\Models\Company;
-use App\Models\Need;
 use App\Models\Segment;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -66,7 +64,7 @@ class RegistrationTest extends TestCase
             'company_id' => '',
             'industry_id' => $segments[0]->industry_id,
             'segments' => $segments[0]->id.','.$segments[1]->id,
-            'needs' => Need::factory()->create()->id,
+            'user_type' => 'seller',
             'password' => 'password',
             'password_confirmation' => 'password',
             'terms' => Jetstream::hasTermsAndPrivacyPolicyFeature(),
@@ -93,7 +91,7 @@ class RegistrationTest extends TestCase
             'company_name' => $company->name,
             'company_id' => $company->id,
             'segments' => null,
-            'needs' => Need::factory()->create()->id,
+            'user_type' => 'buyer',
             'password' => 'password',
             'password_confirmation' => 'password',
             'terms' => Jetstream::hasTermsAndPrivacyPolicyFeature(),

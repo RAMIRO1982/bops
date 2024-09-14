@@ -31,7 +31,6 @@ class SuggestionsRelationManager extends RelationManager
                     ->relationship('user', 'name')
                     ->getOptionLabelFromRecordUsing(fn (User $user) => $user->name . ' ' . $user->lastname),
 
-
                 Forms\Components\TextInput::make('phone')
                     ->maxLength(255),
 

@@ -3,14 +3,14 @@
         <x-slot name="title">
             @if($reminder)
                 <div class="font-bold">
-                    @if(auth()->user()->need->type == 'buyer')
+                    @if(auth()->user()->isBuyer())
                         {{ __('Make your searches more efficient!') }}
                     @else
                         {{ __('Increase your sales opportunities!') }}
                     @endif
                 </div>
                 <div class="text-xs text-[#336699] -mt-1">
-                    @if(auth()->user()->need->type == 'buyer')
+                    @if(auth()->user()->isBuyer())
                         {{ __('A little more information will allow us to provide more relevant data and connections.') }}
                     @else
                         {{ __('A little more information will allow you to stand out and be contacted easily.') }}
@@ -32,7 +32,7 @@
             <div class="md:flex">
                 <div class="w-full md:w-1/2 md:mr-4">
                     <x-label for="certifications" value="{{ __('Certifications') }}"
-                             :required="auth()->user()->need->type == 'seller'"/>
+                             :required="auth()->user()->isSeller()"/>
                     <x-livewire-combobox-multiple :options="$certifications" :selected="$form5->certifications"
                                                   name="certifications" tags="true"/>
                     <div>
