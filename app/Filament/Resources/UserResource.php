@@ -62,7 +62,6 @@ class UserResource extends Resource
             ->schema([
                 Forms\Components\Select::make('type')
                     ->label('User type')
-                    ->relationship('need', 'type')
                     ->options([
                         'buyer' => __('Buyer'),
                         'seller' => __('Seller'),
