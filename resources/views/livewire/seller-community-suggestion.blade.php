@@ -10,7 +10,7 @@
 
         <x-slot name="content">
             @if($sentApplication === false)
-                <div class="flex">
+                <div class="md:flex">
                     <div class="w-full md:w-1/2 md:mr-4">
                         <x-label for="company" value="{{ __('Company') }}" required="true"/>
                         <x-supplier_suggestion.company-dropdown :$companies />
