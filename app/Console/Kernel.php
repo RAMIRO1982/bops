@@ -65,15 +65,6 @@ class Kernel extends ConsoleKernel
                     $user->notify(new SuggestSellersNotification($user->locale));
                 });
         })->dailyAt('9:00');
-
-        $schedule->call(function () {
-            User::where('email', 'ramirorimoldi@gmail.com')
-                ->get()
-                ->each(function ($user) {
-                    $user->notify(new CompleteProfileSellerNotification($user->locale));
-                    $user->notify(new SuggestSellersNotification($user->locale));
-                });
-        });
     }
 
     /**
