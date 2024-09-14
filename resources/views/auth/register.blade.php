@@ -56,26 +56,26 @@
                             <div class="flex items-center h-5">
                                 <input id="user_type_buyer" aria-describedby="user_type_buyer_text" type="radio" value="buyer"
                                        name="user_type" @checked(old('user_type', 'buyer') === 'buyer')
-                                       class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                                       class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 focus:ring-2">
                             </div>
                             <div class="ms-2 text-sm">
                                 <label for="helper-radio"
-                                       class="font-medium text-gray-900 dark:text-gray-300">{{ __('I am a Buyer') }}</label>
+                                       class="font-medium text-gray-900">{{ __('I am a Buyer') }}</label>
                                 <p id="helper-radio-text"
-                                   class="text-xs font-normal text-gray-500 dark:text-gray-300">{{ __('I am looking for connect with B2B suppliers') }}</p>
+                                   class="text-xs font-normal text-gray-500">{{ __('I am looking for connect with B2B suppliers') }}</p>
                             </div>
                         </div>
                         <div class="flex border border-gray-200 rounded p-3 w-full md:w-1/2">
                             <div class="flex items-center h-5">
                                 <input id="user_type_seller" aria-describedby="user_type_seller_text" type="radio" value="seller"
                                        name="user_type" @checked(old('user_type', 'buyer') === 'seller')
-                                       class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                                       class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 focus:ring-2">
                             </div>
                             <div class="ms-2 text-sm">
                                 <label for="helper-radio"
-                                       class="font-medium text-gray-900 dark:text-gray-300">{{ __('I am a Seller') }}</label>
+                                       class="font-medium text-gray-900">{{ __('I am a Seller') }}</label>
                                 <p id="helper-radio-text"
-                                   class="text-xs font-normal text-gray-500 dark:text-gray-300">{{ __('I am looking for connect with B2B customers') }}</p>
+                                   class="text-xs font-normal text-gray-500">{{ __('I am looking for connect with B2B customers') }}</p>
                             </div>
                         </div>
                     </div>
