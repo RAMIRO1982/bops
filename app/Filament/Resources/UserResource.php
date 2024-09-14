@@ -62,6 +62,7 @@ class UserResource extends Resource
             ->schema([
                 Forms\Components\Select::make('type')
                     ->label('User type')
+                    ->relationship('need', 'type')
                     ->options([
                         'buyer' => __('Buyer'),
                         'seller' => __('Seller'),
@@ -70,37 +71,30 @@ class UserResource extends Resource
                     ->live(),
 
                 Forms\Components\TextInput::make('name')
-                    ->required()
                     ->maxLength(255),
 
                 Forms\Components\TextInput::make('lastname')
-                    ->required()
                     ->maxLength(255),
 
                 Forms\Components\TextInput::make('email')
                     ->email()
-                    ->required()
                     ->maxLength(255)
                     ->unique(ignoreRecord: true),
 
                 Forms\Components\TextInput::make('sales_email')
                     ->email()
-                    ->required()
                     ->maxLength(255)
                     ->hidden(fn (Forms\Get $get): bool => $get('type') == 'buyer'),
 
                 Forms\Components\Select::make('city')
-                    ->relationship('city', 'name')
-                    ->required(),
+                    ->relationship('city', 'name'),
 
-                Forms\Components\TextInput::make('whatsapp')
-                    ->required(),
+                Forms\Components\TextInput::make('whatsapp'),
 
                 Forms\Components\TextInput::make('phone'),
 
                 Forms\Components\Select::make('company_id')
-                    ->relationship('company', 'name')
-                    ->required(),
+                    ->relationship('company', 'name'),
 
                 Forms\Components\Select::make('department_id')
                     ->relationship('department', 'name'),
