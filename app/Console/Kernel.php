@@ -65,17 +65,6 @@ class Kernel extends ConsoleKernel
                     $user->notify(new SuggestSellersNotification($user->locale));
                 });
         })->dailyAt('9:00');
-
-        $schedule->call(function () {
-            $startDate = Carbon::now()->subDays(6)->startOfDay();
-
-            User::where('type', 'buyer')
-                ->where('created_at', '<', $startDate)
-                ->get()
-                ->each(function ($user) {
-                    $user->notify(new SuggestSellersNotification($user->locale));
-                });
-        })->dailyAt('10:15');
     }
 
     /**
