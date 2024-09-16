@@ -29,42 +29,53 @@ class Kernel extends ConsoleKernel
     {
         // $schedule->command('inspire')->hourly();
 
+//        $schedule->call(function () {
+//            $startDate = Carbon::now()->subDays(2)->startOfDay();
+//            $endDate = Carbon::now()->subDays(2)->endOfDay();
+//
+//            User::where('type', 'buyer')
+//                ->whereBetween('created_at', [$startDate, $endDate])
+//                ->whereDoesntHave('supplierRequests')
+//                ->get()
+//                ->each(function ($user) {
+//                    $user->notify(new PostFirstSupplierRequestNotification($user->locale));
+//                });
+//        })->dailyAt('9:00');
+//
+//        $schedule->call(function () {
+//            $startDate = Carbon::now()->subDays(2)->startOfDay();
+//            $endDate = Carbon::now()->subDays(2)->endOfDay();
+//
+//            User::where('type', 'seller')
+//                ->whereBetween('created_at', [$startDate, $endDate])
+//                ->get()
+//                ->each(function ($user) {
+//                    $user->notify(new CompleteProfileSellerNotification($user->locale));
+//                });
+//        })->dailyAt('9:00');
+//
+//        $schedule->call(function () {
+//            $startDate = Carbon::now()->subDays(4)->startOfDay();
+//            $endDate = Carbon::now()->subDays(4)->endOfDay();
+//
+//            User::where('type', 'buyer')
+//                ->whereBetween('created_at', [$startDate, $endDate])
+//                ->get()
+//                ->each(function ($user) {
+//                    $user->notify(new SuggestSellersNotification($user->locale));
+//                });
+//        })->dailyAt('9:00');
+
         $schedule->call(function () {
-            $startDate = Carbon::now()->subDays(2)->startOfDay();
-            $endDate = Carbon::now()->subDays(2)->endOfDay();
+            $startDate = Carbon::now()->subDays(6)->startOfDay();
 
             User::where('type', 'buyer')
-                ->whereBetween('created_at', [$startDate, $endDate])
-                ->whereDoesntHave('supplierRequests')
-                ->get()
-                ->each(function ($user) {
-                    $user->notify(new PostFirstSupplierRequestNotification($user->locale));
-                });
-        })->dailyAt('9:00');
-
-        $schedule->call(function () {
-            $startDate = Carbon::now()->subDays(2)->startOfDay();
-            $endDate = Carbon::now()->subDays(2)->endOfDay();
-
-            User::where('type', 'seller')
-                ->whereBetween('created_at', [$startDate, $endDate])
-                ->get()
-                ->each(function ($user) {
-                    $user->notify(new CompleteProfileSellerNotification($user->locale));
-                });
-        })->dailyAt('9:00');
-
-        $schedule->call(function () {
-            $startDate = Carbon::now()->subDays(4)->startOfDay();
-            $endDate = Carbon::now()->subDays(4)->endOfDay();
-
-            User::where('type', 'buyer')
-                ->whereBetween('created_at', [$startDate, $endDate])
+                ->where('created_at', '<', $startDate)
                 ->get()
                 ->each(function ($user) {
                     $user->notify(new SuggestSellersNotification($user->locale));
                 });
-        })->dailyAt('9:00');
+        })->dailyAt('9:10');
     }
 
     /**
