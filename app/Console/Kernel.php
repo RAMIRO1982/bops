@@ -67,28 +67,17 @@ class Kernel extends ConsoleKernel
                 });
         })->dailyAt('9:00');
 
-//        $schedule->call(function () {
-//            $startDate = Carbon::now()->subDays(4)->startOfDay();
-//            $endDate = Carbon::now()->subDays(4)->endOfDay();
-//
-//            User::where('type', 'seller')
-//                ->whereBetween('created_at', [$startDate, $endDate])
-//                ->get()
-//                ->each(function ($user) {
-//                    $user->notify(new SellerOpportunitiesNotification($user->locale));
-//                });
-//        })->dailyAt('9:00');
-
         $schedule->call(function () {
             $startDate = Carbon::now()->subDays(4)->startOfDay();
+            $endDate = Carbon::now()->subDays(4)->endOfDay();
 
             User::where('type', 'seller')
-                ->where('created_at', '<', $startDate)
+                ->whereBetween('created_at', [$startDate, $endDate])
                 ->get()
                 ->each(function ($user) {
                     $user->notify(new SellerOpportunitiesNotification($user->locale));
                 });
-        })->dailyAt('10:25');
+        })->dailyAt('9:00');
     }
 
     /**
