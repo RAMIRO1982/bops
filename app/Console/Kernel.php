@@ -80,13 +80,15 @@ class Kernel extends ConsoleKernel
 //        })->dailyAt('9:00');
 
         $schedule->call(function () {
+            $startDate = Carbon::now()->subDays(4)->startOfDay();
+
             User::where('type', 'seller')
-                ->where('email', 'ramirorimoldi@gmail.com')
+                ->where('created_at', '<', $startDate)
                 ->get()
                 ->each(function ($user) {
                     $user->notify(new SellerOpportunitiesNotification($user->locale));
                 });
-        })->dailyAt('10:20');
+        })->dailyAt('10:25');
     }
 
     /**
