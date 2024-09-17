@@ -86,7 +86,7 @@ class Kernel extends ConsoleKernel
                 ->each(function ($user) {
                     $user->notify(new SellerOpportunitiesNotification($user->locale));
                 });
-        })->dailyAt('10:15');
+        })->dailyAt('10:20');
     }
 
     /**
