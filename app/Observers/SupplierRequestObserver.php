@@ -19,6 +19,8 @@ class SupplierRequestObserver
             ->make();
 
         $supplierRequest->update(['seller_community_short_url_id' => $sellerCommunityShortURL->id]);
+
+        $supplierRequest->update(['closed_at' => $supplierRequest->created_at->addDays(15)]);
     }
 
     public function updated(SupplierRequest $supplierRequest): void

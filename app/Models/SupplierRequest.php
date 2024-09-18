@@ -29,6 +29,11 @@ class SupplierRequest extends Model
         'buyer_community_short_url_id',
         'seller_community_short_url_id',
         'state',
+        'closed_at',
+    ];
+
+    protected $casts = [
+        'closed_at' => 'datetime',
     ];
 
     CONST REQUEST_TYPE = [
