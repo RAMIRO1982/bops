@@ -21,7 +21,7 @@
                         'border-b border-gray-200 text-[#336699]',
                         'bg-gray-200 shadow-none' => $supplierRequest->state == 'finished',
                         'bg-transparent' => $supplierRequest->state == 'active'
-                        ])"
+                        ])
                         wire:key="{{ $supplierRequest->id }}">
                         <td class="hidden md:table-cell p-1 md:p-3 mr-5 font-medium">
                             <a href="{{ route('company.show', $supplierRequest->user->company) }}"
@@ -43,9 +43,8 @@
                         <td class="pr-6 py-4 text-center">
                             <div class="flex flex-col items-center">
                                 <div class="w-fit">
-                                    <x-supplier-request.state :$supplierRequest/>
+                                    <x-supplier-request.state :$supplierRequest class="!items-center"/>
                                 </div>
-                                <div class="text-xs"><b>{{ __('Published') }}:</b> {{ $supplierRequest->created_at->diffForHumans() }}</div>
                             </div>
                         </td>
                         <td class="hidden md:table-cell px-6 py-4 text-left">

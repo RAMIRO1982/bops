@@ -12,7 +12,11 @@ return new class extends Migration {
         });
 
         \App\Models\SupplierRequest::all()->each(function ($supplierRequest) {
-            $supplierRequest->update(['closed_at' => $supplierRequest->created_at->addDays(15)]);
+            if($supplierRequest->state == 'active') {
+                $supplierRequest->update(['closed_at' => now()->addDays(15)]);
+            } else {
+                $supplierRequest->update(['closed_at' => $supplierRequest->updated_at]);
+            }
         });
     }
 
