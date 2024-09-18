@@ -4,9 +4,8 @@
             <thead
                 class="bg-[#336699] text-white text-xs uppercase">
             <tr>
-                <th scope="col" class="hidden md:table-cell py-3 w-36">#</th>
-                <th scope="col" class="hidden md:table-cell py-3 w-36">{{ __('Date') }}</th>
-                <th scope="col" class="hidden md:table-cell py-3 w-32">{{ __('State') }}</th>
+                <th scope="col" class="hidden md:table-cell py-3 w-36">{{ __('Publication') }}</th>
+                <th scope="col" class="hidden md:table-cell py-3 w-40">{{ __('State') }}</th>
                 <th scope="col" class="hidden md:table-cell py-3 pl-6 text-left">{{ __('Segment') }}</th>
                 <th scope="col" class="hidden md:table-cell py-3 pl-6 text-left">{{ __('Coverage') }}</th>
                 <th scope="col" class="py-3">{{ __('Product/Service') }}</th>
@@ -18,11 +17,10 @@
             @forelse($supplierRequests as $i => $supplierRequest)
                 <tr class="border-b border-gray-200 text-[#336699] hover:bg-gray-50"
                     wire:key="{{ $supplierRequest->id }}">
-                    <td class="hidden md:table-cell py-2 font-medium">{{ $supplierRequest->id }}</td>
                     <td class="hidden md:table-cell py-2">{{ $supplierRequest->created_at->format('d/m/Y') }}</td>
                     <td class="hidden md:table-cell">
                         <div class="mx-auto w-fit">
-                            <x-supplier-request.state :$supplierRequest/>
+                            <x-supplier-request.state :$supplierRequest class="items-center"/>
                         </div>
                     </td>
                     <td class="hidden md:table-cell px-6 py-4 text-left">

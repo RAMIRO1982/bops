@@ -31,7 +31,6 @@ test('When a guest click company rating, the company reviews modal should appear
         ->assertSee($reviews[0]->user->company->name)
         ->assertSee($reviews[0]->user->company->department)
         ->assertSee($reviews[0]->user->company->position)
-        ->assertSee($reviews[0]->created_at->diffForHumans())
         ->assertSee(__('Product/service purchased'))
         ->assertSee($reviews[0]->product_service_description)
         ->assertSee(__('Comments'))

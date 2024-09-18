@@ -44,6 +44,8 @@ class SupplierRequest extends Model
         'bidding_process' => 'Bidding process (RFP)',
     ];
 
+    CONST STATE = ['active', 'finished'];
+
     public function segments(): BelongsToMany
     {
         return $this->belongsToMany(Segment::class);

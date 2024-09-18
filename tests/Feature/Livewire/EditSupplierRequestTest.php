@@ -112,12 +112,14 @@ it('When the form is fully fill and the "Send request" button is clicked, then n
 it('A user can change the state of a Supplier Request',
     function () {
         // Given a user, coverages, and activities, when the user click the "Finish" button, then the state of the supplier request should be changed to inactive
+        $firstState = $this->supplierRequest->state;
+
         livewire(EditSupplierRequest::class, ['coverages' => $this->coverages, 'segments' => $this->segments])
             ->call('changeStateSupplierRequest', $this->supplierRequest->id);
 
         $this->assertDatabaseHas('supplier_requests', [
             'id' => $this->supplierRequest->id,
-            'state' => 'finished'
+            'state' => $firstState == 'active' ? 'finished' : 'active'
         ]);
 
         // Given a user, coverages, and activities, when the user click the "Active" button, then the state of the supplier request should be changed to active
@@ -126,6 +128,6 @@ it('A user can change the state of a Supplier Request',
 
         $this->assertDatabaseHas('supplier_requests', [
             'id' => $this->supplierRequest->id,
-            'state' => 'active'
+            'state' => $firstState
         ]);
     });

@@ -1,7 +1,8 @@
 <?php
 
 test('when a request suggestion is created, also is created a notification', function () {
-    $requestSuggestion = \App\Models\RequestSuggestion::factory()->create();
+    $supplierRequest = \App\Models\SupplierRequest::factory()->active()->create();
+    \App\Models\RequestSuggestion::factory()->recycle($supplierRequest)->create();
 
     $this->assertDatabaseHas('notifications', [
         'type' => 'App\Notifications\SentRequestSuggestion',
