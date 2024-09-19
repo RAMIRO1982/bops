@@ -100,10 +100,4 @@ class SupplierRequest extends Model
     {
         $this->update(['state' => 'finished']);
     }
-
-    public function toggleState(): void
-    {
-        $this->state = $this->state === 'active' ? 'finished' : 'active';
-        $this->save();
-    }
 }

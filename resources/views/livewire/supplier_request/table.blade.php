@@ -9,7 +9,8 @@
                 <th scope="col" class="hidden md:table-cell py-3 pl-6 text-left">{{ __('Segment') }}</th>
                 <th scope="col" class="hidden md:table-cell py-3 pl-6 text-left">{{ __('Coverage') }}</th>
                 <th scope="col" class="py-3">{{ __('Product/Service') }}</th>
-                <th scope="col" class="text-left w-20 md:w-24"><span class="hidden md:block">{{ __('Answers') }}</span></th>
+                <th scope="col" class="text-left w-20 md:w-24"><span class="hidden md:block">{{ __('Answers') }}</span>
+                </th>
                 <th scope="col" class="text-left w-14"></th>
             </tr>
             </thead>
@@ -52,27 +53,32 @@
                         </div>
                     </td>
                     <td>
-                        <x-dropdown align="right" width="24" dropdownClasses="!mt-0.5 !border !shadow-md">
-                            <x-slot name="trigger">
-                                <x-icons.more.horizontal x-data="{ active: false }" x-on:click="active = true" x-on:click.outside="active = false" x-bind:class="active ? 'bg-blue-100' : ''" class="cursor-pointer !size-8 p-1 rounded-lg hover:bg-blue-100"/>
-                            </x-slot>
+                        @if($supplierRequest->state == 'active')
+                            <x-dropdown align="right" width="24" dropdownClasses="!mt-0.5 !border !shadow-md">
+                                <x-slot name="trigger">
+                                    <x-icons.more.horizontal x-data="{ active: false }" x-on:click="active = true"
+                                                             x-on:click.outside="active = false"
+                                                             x-bind:class="active ? 'bg-blue-100' : ''"
+                                                             class="cursor-pointer !size-8 p-1 rounded-lg hover:bg-blue-100"/>
+                                </x-slot>
 
-                            <x-slot name="content">
-                                <div class="w-24">
-                                    <div
-                                        class="block w-full px-4 py-2 text-left text-sm leading-5 text-[#336699] hover:bg-blue-100 focus:outline-none focus:bg-blue-100 transition duration-150 ease-in-out cursor-pointer"
-                                        x-on:click="loading = true; $dispatch('show-edit-supplier-request-modal', {id: {{ $supplierRequest->id }}})">
-                                        {{ __('Edit') }}
+                                <x-slot name="content">
+                                    <div class="w-24">
+                                        <div
+                                            class="block w-full px-4 py-2 text-left text-sm leading-5 text-[#336699] hover:bg-blue-100 focus:outline-none focus:bg-blue-100 transition duration-150 ease-in-out cursor-pointer"
+                                            x-on:click="loading = true; $dispatch('show-edit-supplier-request-modal', {id: {{ $supplierRequest->id }}})">
+                                            {{ __('Edit') }}
+                                        </div>
+                                        <div
+                                            class="block w-full px-4 py-2 text-left text-sm leading-5 text-[#336699] hover:bg-blue-100 focus:outline-none focus:bg-blue-100 transition duration-150 ease-in-out cursor-pointer"
+                                            x-on:click="loading = true; $dispatch('finish-supplier-request', {id: {{ $supplierRequest->id }}})"
+                                        >
+                                            {{ __('Finish') }}
+                                        </div>
                                     </div>
-                                    <div
-                                        class="block w-full px-4 py-2 text-left text-sm leading-5 text-[#336699] hover:bg-blue-100 focus:outline-none focus:bg-blue-100 transition duration-150 ease-in-out cursor-pointer"
-                                        x-on:click="loading = true; $dispatch('change-state-supplier-request', {id: {{ $supplierRequest->id }}})"
-                                    >
-                                        @if($supplierRequest->state == 'active') {{ __('Finish') }} @else {{ __('Activate') }} @endif
-                                    </div>
-                                </div>
-                            </x-slot>
-                        </x-dropdown>
+                                </x-slot>
+                            </x-dropdown>
+                        @endif
                     </td>
                 </tr>
             @empty
