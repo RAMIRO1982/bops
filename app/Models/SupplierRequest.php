@@ -98,6 +98,9 @@ class SupplierRequest extends Model
 
     public function finalize(): void
     {
-        $this->update(['state' => 'finished']);
+        $this->update([
+            'state' => 'finished',
+            'closed_at' => now()
+        ]);
     }
 }

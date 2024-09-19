@@ -2,6 +2,7 @@
 
 namespace App\Console;
 
+use App\Models\SupplierRequest;
 use App\Models\User;
 use App\Notifications\CompleteProfileSellerNotification;
 use App\Notifications\PostFirstSupplierRequestNotification;
@@ -78,6 +79,17 @@ class Kernel extends ConsoleKernel
                     $user->notify(new SellerOpportunitiesNotification($user->locale));
                 });
         })->dailyAt('9:00');
+
+        $schedule->call(function () {
+            SupplierRequest::where('state', 'active')
+                ->where('closed_at', '<', Carbon::now())
+                ->get()
+                ->each(function ($supplierRequest) {
+                    $supplierRequest->update([
+                        'state' => 'finished'
+                    ]);
+                });
+        })->everyMinute();
     }
 
     /**
