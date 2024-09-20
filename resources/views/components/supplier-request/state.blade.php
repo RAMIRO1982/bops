@@ -20,7 +20,9 @@
             <div class="text-xs text-gray-500 w-max">{{ $supplierRequest->closed_at->diffForHumans(now(), true) }} {{ __('remaining') }}</div>
         </div>
     @else
-        <x-info-pill class="flex flex-row justify-between items-center w-fit">
+        <x-info-pill class="flex flex-row justify-between items-center w-fit"
+                     x-tooltip="{{ __('Published') }}: {{ $supplierRequest->created_at->format('d/m/Y H:m') }}"
+        >
             <x-icons.check class="!size-5 !mr-0.5"/>
             {{ Str::ucfirst(__($supplierRequest->state)) }}
         </x-info-pill>

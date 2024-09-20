@@ -498,5 +498,8 @@
     "remaining": "restan",
     "Ends": "Finaliza",
     "Publication": "Publicación",
-    "Supplier request updated successfully": "Solicitud de proveedor actualizada exitosamente"
+    "Supplier request updated successfully": "Solicitud de proveedor actualizada exitosamente",
+    "Schedule closing of responses": "Programar cierre de respuestas",
+    "If you do not set a specific date, your application will automatically close in 15 days": "Si no estableces una fecha específica, tu solicitud se cerrará automáticamente en 15 días",
+    "New date saved successfully!": "¡Nueva fecha guardada exitosamente!"
 }

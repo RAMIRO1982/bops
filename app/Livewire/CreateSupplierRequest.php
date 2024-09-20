@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Livewire\Forms\SupplierRequestForm;
 use App\Models\Activity;
+use Carbon\Carbon;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -88,6 +89,12 @@ class CreateSupplierRequest extends Component
         $this->form->reset();
         $this->showModal = true;
         $this->dispatch('hide-loading');
+    }
+
+    #[On('update-closed-at')]
+    public function updateCloseAt($closedAt): void
+    {
+        $this->form->supplierRequest->update(['closed_at' => Carbon::createFromFormat('d/m/Y H:i', $closedAt)]);
     }
 
     public function render()
