@@ -157,3 +157,27 @@ it('When the form is fully fill and the "Send request" button is clicked, then n
             ->assertSee(__('You will be receiving recommendations from the community over the course of the next 6 hours.'))
             ->assertSee(__('Close'));
     });
+
+it('the buyer can set up the closed_at datetime', function () {
+    // Given a user, coverages, and activities, when the "Send request" button is clicked, then the closed_at datetime should appeared
+    livewire(CreateSupplierRequest::class, ['coverages' => $this->coverages, 'segments' => $this->segments])
+        ->set('showModal', true)
+        ->set('form.required_product', 'Some product')
+        ->set('form.coverages', [$this->coverages[0]->id])
+        ->set('form.purchase_email', 'purchase@email.com')
+        ->set('form.segments', [$this->segments[0]->id])
+        ->set('form.activities', [$this->activities[0]->id])
+        ->set('form.request_type', 'regular_purchase')
+        ->set('form.description', 'Some description')
+        ->call('save')
+        ->assertSee(__('Schedule closing of responses'))
+        ->dispatch('update-closed-at', closedAt: '')
+        ->assertHasErrors('closedAt')
+        ->dispatch('update-closed-at', closedAt: '01/06/1982 12:00')
+        ->assertSet('closedAt', '01/06/1982 12:00');
+
+    // Then the closed_at datetime should be saved
+    $this->assertDatabaseHas('supplier_requests', [
+        'closed_at' => \Carbon\Carbon::createFromFormat('d/m/Y H:i', '01/06/1982 12:00')
+    ]);
+});

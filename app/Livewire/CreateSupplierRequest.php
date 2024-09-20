@@ -6,6 +6,7 @@ use App\Livewire\Forms\SupplierRequestForm;
 use App\Models\Activity;
 use Carbon\Carbon;
 use Livewire\Attributes\On;
+use Livewire\Attributes\Rule;
 use Livewire\Component;
 
 class CreateSupplierRequest extends Component
@@ -17,6 +18,9 @@ class CreateSupplierRequest extends Component
     public $successMessage = false;
     public $refreshPageOnClose = false;
     public SupplierRequestForm $form;
+
+    #[Rule('required', 'date_format:d/m/Y H:i')]
+    public $closedAt;
 
     public function mount($coverages): void
     {
@@ -78,6 +82,7 @@ class CreateSupplierRequest extends Component
     public function save(): void
     {
         $this->form->save();
+        $this->closedAt = $this->form->supplierRequest->closed_at->format('d/m/Y H:i');
         $this->successMessage = true;
     }
 
@@ -94,6 +99,8 @@ class CreateSupplierRequest extends Component
     #[On('update-closed-at')]
     public function updateCloseAt($closedAt): void
     {
+        $this->closedAt = $closedAt;
+        $this->validate();
         $this->form->supplierRequest->update(['closed_at' => Carbon::createFromFormat('d/m/Y H:i', $closedAt)]);
     }
 

@@ -36,15 +36,23 @@
                             }"
                         >
                             <div class="flex flex-row items-start justify-center">
-                                <input type="text" x-ref="datetimepicker" value="{{ now()->addDays(15)->endOfDay()->format('d/m/Y H:i') }}"
-                                       class="form-input border border-gray-300 rounded-md" x-on:click="updated = false">
-                                <div class="flex flex-row items-center justify-center space-x-0.5 mt-3 ml-1" x-show="updated" x-transition.duration.500ms>
-                                    <x-icons.check class="text-green-600"/>
-                                    <div class="text-xs text-green-600">{{ __('New date saved successfully!') }}</div>
+                                <input type="text" x-ref="datetimepicker" wire:model="closedAt"
+                                       class="form-input border border-gray-300 rounded-md"
+                                       x-on:click="updated = false">
+                                <div class="flex flex-row items-center justify-center space-x-0.5 mt-3 ml-1"
+                                     x-show="updated" x-transition.duration.500ms>
+                                    @if ($errors->has('closedAt'))
+                                        <span class="text-red-500">{{ $errors->first('closedAt') }}</span>
+                                    @else
+                                        <x-icons.check class="text-green-600"/>
+                                        <div
+                                            class="text-xs text-green-600">{{ __('New date saved successfully!') }}</div>
+                                    @endif
                                 </div>
                             </div>
                         </div>
-                        <div class="text-xs text-[#336699]">*{{ __('If you do not set a specific date, your application will automatically close in 15 days') }}</div>
+                        <div class="text-xs text-[#336699]">
+                            *{{ __('If you do not set a specific date, your application will automatically close in 15 days') }}</div>
                     </div>
                 </div>
 

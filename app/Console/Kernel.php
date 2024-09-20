@@ -85,9 +85,7 @@ class Kernel extends ConsoleKernel
                 ->where('closed_at', '<', Carbon::now())
                 ->get()
                 ->each(function ($supplierRequest) {
-                    $supplierRequest->update([
-                        'state' => 'finished'
-                    ]);
+                    $supplierRequest->update(['state' => 'finished']);
                 });
         })->everyMinute();
     }

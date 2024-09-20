@@ -38,4 +38,13 @@ class SupplierRequestFactory extends Factory
             ];
         });
     }
+
+    public function finished(): static
+    {
+        return $this->state(function (array $attributes) {
+            return [
+                'state' => 'finished',
+            ];
+        });
+    }
 }

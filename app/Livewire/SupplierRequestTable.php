@@ -100,7 +100,7 @@ class SupplierRequestTable extends Component
                     });
                 })
                 ->orderByRaw('state, updated_at desc')
-                ->paginate(5)
+                ->paginate(10)
         ]);
     }
 }

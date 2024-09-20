@@ -161,3 +161,40 @@ it('When the clean filters button is clicked, no filter is set', function () {
         ->assertSet('coverages', [])
         ->assertSet('required_products', []);
 });
+
+it('if a supplier request is active, should appeared the state and the remaining time ', function () {
+    // Given a buyer with a supplier request
+    $buyer = \App\Models\User::factory()->buyer()->create();
+    $supplierRequest = \App\Models\SupplierRequest::factory()->recycle($buyer)->active()->create();
+    \Pest\Laravel\actingAs($buyer);
+
+    // Then the state and the remaining time should appear on the supplier request table
+    livewire(\App\Livewire\SupplierRequestTable::class, ['arrayCoverages' => $this->coverages, 'arraySegments' => $this->segments])
+        ->assertSee(__(Str::ucfirst(__($supplierRequest->state))))
+        ->assertSee($supplierRequest->closed_at->diffForHumans(now(), true))
+        ->assertSee(__('remaining'));
+});
+
+it('if a supplier request is finished, should appeared the state and the closed time ', function () {
+    // Given a buyer with a supplier request
+    $buyer = \App\Models\User::factory()->buyer()->create();
+    $supplierRequest = \App\Models\SupplierRequest::factory()->recycle($buyer)->finished()->create();
+    \Pest\Laravel\actingAs($buyer);
+
+    // Then the state and the remaining time should appear on the supplier request table
+    livewire(\App\Livewire\SupplierRequestTable::class, ['arrayCoverages' => $this->coverages, 'arraySegments' => $this->segments])
+        ->assertSee(__(Str::ucfirst(__($supplierRequest->state))))
+        ->assertSee($supplierRequest->closed_at->format('d/m/Y H:i'));
+});
+
+it('a buyer cannot reactivate or edit finished supplier request', function () {
+    // Given a buyer with a finished supplier request
+    $buyer = \App\Models\User::factory()->buyer()->create();
+    \App\Models\SupplierRequest::factory()->recycle($buyer)->finished()->create();
+
+    // Then the buyer should not see the reactivation button
+    \Pest\Laravel\actingAs($buyer);
+
+    livewire(\App\Livewire\SupplierRequestTable::class, ['arrayCoverages' => $this->coverages, 'arraySegments' => $this->segments])
+        ->assertDontSee(__('Closing date'));
+});

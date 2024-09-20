@@ -54,7 +54,7 @@
                     </td>
                     <td>
                         @if($supplierRequest->state == 'active')
-                            <x-dropdown align="right" width="24" dropdownClasses="!mt-0.5 !border !shadow-md">
+                            <x-dropdown align="right" width="38" dropdownClasses="!mt-0.5 !border !shadow-md">
                                 <x-slot name="trigger">
                                     <x-icons.more.horizontal x-data="{ active: false }" x-on:click="active = true"
                                                              x-on:click.outside="active = false"
@@ -63,17 +63,32 @@
                                 </x-slot>
 
                                 <x-slot name="content">
-                                    <div class="w-24">
+                                    <div class="w-40">
                                         <div
-                                            class="block w-full px-4 py-2 text-left text-sm leading-5 text-[#336699] hover:bg-blue-100 focus:outline-none focus:bg-blue-100 transition duration-150 ease-in-out cursor-pointer"
+                                            class="block w-full px-4 py-2 text-left text-sm leading-5 hover:bg-blue-100 focus:outline-none focus:bg-blue-100 transition duration-150 ease-in-out cursor-pointer"
                                             x-on:click="loading = true; $dispatch('show-edit-supplier-request-modal', {id: {{ $supplierRequest->id }}})">
-                                            {{ __('Edit') }}
+                                            <div class="flex flex-row items-center justify-start space-x-1">
+                                                <x-icons.edit class="!size-5"/>
+                                                <div>{{ __('Edit') }}</div>
+                                            </div>
                                         </div>
                                         <div
-                                            class="block w-full px-4 py-2 text-left text-sm leading-5 text-[#336699] hover:bg-blue-100 focus:outline-none focus:bg-blue-100 transition duration-150 ease-in-out cursor-pointer"
+                                            class="block w-full px-4 py-2 text-left text-sm leading-5 hover:bg-blue-100 focus:outline-none focus:bg-blue-100 transition duration-150 ease-in-out cursor-pointer"
+                                            x-on:click="loading = true; $dispatch('show-supplier-request-close-at-modal', {id: {{ $supplierRequest->id }}})"
+                                        >
+                                            <div class="flex flex-row items-center justify-start space-x-1">
+                                                <x-icons.calendar class="!size-5"/>
+                                                <div>{{ __('Closing date') }}</div>
+                                            </div>
+                                        </div>
+                                        <div
+                                            class="block w-full px-4 py-2 text-left text-sm leading-5 hover:bg-blue-100 focus:outline-none focus:bg-blue-100 transition duration-150 ease-in-out cursor-pointer"
                                             x-on:click="loading = true; $dispatch('finish-supplier-request', {id: {{ $supplierRequest->id }}})"
                                         >
-                                            {{ __('Finish') }}
+                                            <div class="flex flex-row items-center justify-start space-x-1">
+                                                <x-icons.flag class="!size-5"/>
+                                                <div>{{ __('Finish') }}</div>
+                                            </div>
                                         </div>
                                     </div>
                                 </x-slot>
@@ -87,10 +102,11 @@
                 </tr>
             @endforelse
             <livewire:edit-supplier-request :coverages="$arrayCoverages" :segments="$arraySegments"/>
+            <livewire:edit-supplier-request-close-date/>
             <livewire:supplier-request-suggestions/>
             </tbody>
         </table>
-        <div class="px-6 py-8 bg-blue-50 h-20">
+        <div class="px-6 py-8 bg-blue-50 h-28">
             {{ $supplierRequests->links() }}
         </div>
     </div>

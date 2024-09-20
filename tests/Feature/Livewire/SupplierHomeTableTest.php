@@ -131,3 +131,19 @@ it('Supplier requests type should appeared on SupplierHomeTable component', func
         ->assertSee(__(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequests[1]->request_type]))
         ->assertSee(__(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequests[2]->request_type]));
 });
+
+it('sellers cannot apply to finished supplier requests', function () {
+    // Given a seller and a supplier request
+    $supplierRequest = \App\Models\SupplierRequest::factory()->finished()->create([
+        'related_suppliers' => true,
+    ]);
+
+    $user = \App\Models\User::factory()->seller()->create();
+
+    \Pest\Laravel\actingAs($user);
+
+    // Then the buyer cannot enter recommendations
+    livewire(\App\Livewire\SupplierHomeTable::class)
+        ->assertDontSee(__('Request details'));
+
+});

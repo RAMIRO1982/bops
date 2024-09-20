@@ -115,3 +115,15 @@ it('When the clean filters button is clicked, no filter is set', function () {
         ->assertSet('segments', [])
         ->assertSet('coverages', []);
 });
+
+it('buyers cannot enter recommendations if the supplier request is finished', function () {
+    // Given a buyer and a supplier request
+    $supplierRequest = \App\Models\SupplierRequest::factory()->finished()->create([
+        'network_buyers' => true,
+    ]);
+
+    // Then the buyer cannot enter recommendations
+    livewire(\App\Livewire\BuyerCommunityTable::class)
+        ->assertDontSee(__('Enter recommendation'));
+
+});
