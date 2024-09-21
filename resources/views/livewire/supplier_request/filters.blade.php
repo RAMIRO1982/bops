@@ -1,14 +1,6 @@
 <div>
     <div class="flex items-center">
         <span wire:ignore>
-            <x-company-filter placeholder="{{ __('Request Number') }}" filter="request_numbers" autocomplete="true">
-                @foreach($this->supplierRequests as $supplierRequest)
-                    <option value="{{ $supplierRequest->id }}">{{ $supplierRequest->id }}</option>
-                @endforeach
-            </x-company-filter>
-        </span>
-
-        <span wire:ignore>
             <div class="w-60 mr-4">
                 <x-date-range-picker/>
             </div>

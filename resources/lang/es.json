@@ -494,5 +494,16 @@
     "Click \"Apply\".": "Haz clic en \"Aplicar\".",
     "Enter your contact phone number, email, website and additional comments.": "Ingresa tu teléfono, email, website y comentarios adicionales.",
     "Publish your application. \uD83D\uDE80": "Publica tu aplicación. \uD83D\uDE80",
-    "Go to BOPS": "Ir a BOPS"
+    "Go to BOPS": "Ir a BOPS",
+    "remaining": "restan",
+    "Ends": "Finaliza",
+    "Publication": "Publicación",
+    "Supplier request updated successfully": "Solicitud de proveedor actualizada exitosamente",
+    "Schedule closing of responses": "Programar cierre de respuestas",
+    "If you do not set a specific date, your application will automatically close in 15 days": "Si no estableces una fecha específica, tu solicitud se cerrará automáticamente en 15 días",
+    "New date saved successfully!": "¡Nueva fecha guardada exitosamente!",
+    "Closing date": "Fecha de cierre",
+    "Finalize request": "Finalizar solicitud",
+    "Supplier Request - Edit Closing Date": "Solicitud de Proveedor - Editar Fecha de Cierre",
+    "Update Closing Date": "Actualizar Fecha de Cierre"
 }

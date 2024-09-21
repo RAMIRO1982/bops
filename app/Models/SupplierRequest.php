@@ -29,6 +29,11 @@ class SupplierRequest extends Model
         'buyer_community_short_url_id',
         'seller_community_short_url_id',
         'state',
+        'closed_at',
+    ];
+
+    protected $casts = [
+        'closed_at' => 'datetime',
     ];
 
     CONST REQUEST_TYPE = [
@@ -38,6 +43,8 @@ class SupplierRequest extends Model
         'market_quotation' => 'Price quote (RFQ)',
         'bidding_process' => 'Bidding process (RFP)',
     ];
+
+    CONST STATE = ['active', 'finished'];
 
     public function segments(): BelongsToMany
     {
@@ -91,12 +98,9 @@ class SupplierRequest extends Model
 
     public function finalize(): void
     {
-        $this->update(['state' => 'finished']);
-    }
-
-    public function toggleState(): void
-    {
-        $this->state = $this->state === 'active' ? 'finished' : 'active';
-        $this->save();
+        $this->update([
+            'state' => 'finished',
+            'closed_at' => now()
+        ]);
     }
 }

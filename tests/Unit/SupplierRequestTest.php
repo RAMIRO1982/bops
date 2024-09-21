@@ -22,3 +22,11 @@ test('a supplier request can be deleted', function () {
     $this->assertDatabaseMissing('coverage_supplier_request', ['supplier_request_id' => $requestSuggestion->id]);
     $this->assertDatabaseMissing('activity_supplier_request', ['supplier_request_id' => $requestSuggestion->id]);
 });
+
+test('when a supplier request is created, closed_at is created_at plus 15 days', function () {
+    // Given a supplier request
+    $supplierRequest = \App\Models\SupplierRequest::factory()->create();
+
+    // Then the closed_at should be created_at plus 15 days
+    $this->assertEquals($supplierRequest->created_at->addDays(15), $supplierRequest->closed_at);
+});

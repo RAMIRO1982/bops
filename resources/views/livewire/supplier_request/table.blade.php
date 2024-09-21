@@ -4,13 +4,13 @@
             <thead
                 class="bg-[#336699] text-white text-xs uppercase">
             <tr>
-                <th scope="col" class="hidden md:table-cell py-3 w-36">#</th>
-                <th scope="col" class="hidden md:table-cell py-3 w-36">{{ __('Date') }}</th>
-                <th scope="col" class="hidden md:table-cell py-3 w-32">{{ __('State') }}</th>
+                <th scope="col" class="hidden md:table-cell py-3 w-36">{{ __('Publication') }}</th>
+                <th scope="col" class="hidden md:table-cell py-3 w-40">{{ __('State') }}</th>
                 <th scope="col" class="hidden md:table-cell py-3 pl-6 text-left">{{ __('Segment') }}</th>
                 <th scope="col" class="hidden md:table-cell py-3 pl-6 text-left">{{ __('Coverage') }}</th>
                 <th scope="col" class="py-3">{{ __('Product/Service') }}</th>
-                <th scope="col" class="text-left w-20 md:w-24"><span class="hidden md:block">{{ __('Answers') }}</span></th>
+                <th scope="col" class="text-left w-20 md:w-24"><span class="hidden md:block">{{ __('Answers') }}</span>
+                </th>
                 <th scope="col" class="text-left w-14"></th>
             </tr>
             </thead>
@@ -18,11 +18,10 @@
             @forelse($supplierRequests as $i => $supplierRequest)
                 <tr class="border-b border-gray-200 text-[#336699] hover:bg-gray-50"
                     wire:key="{{ $supplierRequest->id }}">
-                    <td class="hidden md:table-cell py-2 font-medium">{{ $supplierRequest->id }}</td>
                     <td class="hidden md:table-cell py-2">{{ $supplierRequest->created_at->format('d/m/Y') }}</td>
                     <td class="hidden md:table-cell">
                         <div class="mx-auto w-fit">
-                            <x-supplier-request.state :$supplierRequest/>
+                            <x-supplier-request.state :$supplierRequest class="items-center"/>
                         </div>
                     </td>
                     <td class="hidden md:table-cell px-6 py-4 text-left">
@@ -54,27 +53,47 @@
                         </div>
                     </td>
                     <td>
-                        <x-dropdown align="right" width="24" dropdownClasses="!mt-0.5 !border !shadow-md">
-                            <x-slot name="trigger">
-                                <x-icons.more.horizontal x-data="{ active: false }" x-on:click="active = true" x-on:click.outside="active = false" x-bind:class="active ? 'bg-blue-100' : ''" class="cursor-pointer !size-8 p-1 rounded-lg hover:bg-blue-100"/>
-                            </x-slot>
+                        @if($supplierRequest->state == 'active')
+                            <x-dropdown align="right" width="38" dropdownClasses="!mt-0.5 !border !shadow-md">
+                                <x-slot name="trigger">
+                                    <x-icons.more.horizontal x-data="{ active: false }" x-on:click="active = true"
+                                                             x-on:click.outside="active = false"
+                                                             x-bind:class="active ? 'bg-blue-100' : ''"
+                                                             class="cursor-pointer !size-8 p-1 rounded-lg hover:bg-blue-100"/>
+                                </x-slot>
 
-                            <x-slot name="content">
-                                <div class="w-24">
-                                    <div
-                                        class="block w-full px-4 py-2 text-left text-sm leading-5 text-[#336699] hover:bg-blue-100 focus:outline-none focus:bg-blue-100 transition duration-150 ease-in-out cursor-pointer"
-                                        x-on:click="loading = true; $dispatch('show-edit-supplier-request-modal', {id: {{ $supplierRequest->id }}})">
-                                        {{ __('Edit') }}
+                                <x-slot name="content">
+                                    <div class="w-40">
+                                        <div
+                                            class="block w-full px-4 py-2 text-left text-sm leading-5 hover:bg-blue-100 focus:outline-none focus:bg-blue-100 transition duration-150 ease-in-out cursor-pointer"
+                                            x-on:click="loading = true; $dispatch('show-edit-supplier-request-modal', {id: {{ $supplierRequest->id }}})">
+                                            <div class="flex flex-row items-center justify-start space-x-1">
+                                                <x-icons.edit class="!size-5"/>
+                                                <div>{{ __('Edit') }}</div>
+                                            </div>
+                                        </div>
+                                        <div
+                                            class="block w-full px-4 py-2 text-left text-sm leading-5 hover:bg-blue-100 focus:outline-none focus:bg-blue-100 transition duration-150 ease-in-out cursor-pointer"
+                                            x-on:click="loading = true; $dispatch('show-supplier-request-close-at-modal', {id: {{ $supplierRequest->id }}})"
+                                        >
+                                            <div class="flex flex-row items-center justify-start space-x-1">
+                                                <x-icons.calendar class="!size-5"/>
+                                                <div>{{ __('Closing date') }}</div>
+                                            </div>
+                                        </div>
+                                        <div
+                                            class="block w-full px-4 py-2 text-left text-sm leading-5 hover:bg-blue-100 focus:outline-none focus:bg-blue-100 transition duration-150 ease-in-out cursor-pointer"
+                                            x-on:click="loading = true; $dispatch('finish-supplier-request', {id: {{ $supplierRequest->id }}})"
+                                        >
+                                            <div class="flex flex-row items-center justify-start space-x-1">
+                                                <x-icons.flag class="!size-5"/>
+                                                <div>{{ __('Finish') }}</div>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div
-                                        class="block w-full px-4 py-2 text-left text-sm leading-5 text-[#336699] hover:bg-blue-100 focus:outline-none focus:bg-blue-100 transition duration-150 ease-in-out cursor-pointer"
-                                        x-on:click="loading = true; $dispatch('change-state-supplier-request', {id: {{ $supplierRequest->id }}})"
-                                    >
-                                        @if($supplierRequest->state == 'active') {{ __('Finish') }} @else {{ __('Activate') }} @endif
-                                    </div>
-                                </div>
-                            </x-slot>
-                        </x-dropdown>
+                                </x-slot>
+                            </x-dropdown>
+                        @endif
                     </td>
                 </tr>
             @empty
@@ -83,10 +102,11 @@
                 </tr>
             @endforelse
             <livewire:edit-supplier-request :coverages="$arrayCoverages" :segments="$arraySegments"/>
+            <livewire:edit-supplier-request-close-date/>
             <livewire:supplier-request-suggestions/>
             </tbody>
         </table>
-        <div class="px-6 py-8 bg-blue-50 h-20">
+        <div class="px-6 py-8 bg-blue-50 h-28">
             {{ $supplierRequests->links() }}
         </div>
     </div>
