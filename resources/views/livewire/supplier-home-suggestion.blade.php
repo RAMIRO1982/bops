@@ -29,7 +29,7 @@
                             @error('form.company_name') <span class="text-red-500">{{ $message }}</span> @enderror
                         </div>
                     </div>
-                    <div class="w-full md:w-1/2">
+                    <div class="w-full mt-6 md:w-1/2 md:mt-0">
                         <x-label for="phone" value="{{ __('Phone').'/Whatsapp' }}" required="true"/>
                         <x-input id="phone" name="phone" wire:model.blur="form.phone" autocomplete="off"
                                  class="block mt-1 w-full"/>
