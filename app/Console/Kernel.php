@@ -82,7 +82,7 @@ class Kernel extends ConsoleKernel
 
         $schedule->call(function () {
             SupplierRequest::where('state', 'active')
-                ->where('closed_at', '<', Carbon::now())
+                ->where('closed_at', '<', now())
                 ->get()
                 ->each(function ($supplierRequest) {
                     $supplierRequest->update(['state' => 'finished']);
