@@ -11,8 +11,51 @@
             @if($successMessage)
                 <div class="flex flex-col items-center justify-center">
                     <div class="text-2xl text-[#336699]">{{ __('Your request has been successfully published!') }}</div>
-                    <div class="text-base text-[#336699] text-center mt-3">{{ __('You will be receiving recommendations from the community over the course of the next 6 hours.') }}</div>
+                    <div
+                        class="text-base text-[#336699] text-center mt-3">{{ __('You will be receiving recommendations from the community over the course of the next 6 hours.') }}</div>
                 </div>
+                <div class="mt-12">
+                    <div class="w-full">
+                        <x-label autofocus value="{{ __('Schedule closing of responses') }}"/>
+                        <div class="flex flex-row items-center justify-start space-x-0.5"
+                             x-data="{
+                                updated: false,
+                                init() {
+                                    const alpineComponent = this;
+                                    $(this.$refs.datetimepicker).datetimepicker({
+                                        format: 'd/m/Y H:i',
+                                        minDate: '{{ now()->endOfDay()->format('Y-m-d') }}', formatDate:'Y-m-d',
+                                        maxDate: '{{ now()->addDays(15)->endOfDay()->format('Y-m-d') }}', formatDate:'Y-m-d',
+                                        onChangeDateTime:function(dp,$input){
+                                            $dispatch('update-closed-at', {closedAt: $input.val()});
+                                            alpineComponent.updated = true;
+                                            setTimeout(() => alpineComponent.updated = false, 2000);
+                                        }
+                                    })
+                                }
+                            }"
+                        >
+                            <div class="flex flex-row items-start justify-center">
+                                <input type="text" x-ref="datetimepicker" wire:model="closedAt"
+                                       class="form-input border border-gray-300 rounded-md"
+                                       x-on:click="updated = false">
+                                <div class="flex flex-row items-center justify-center space-x-0.5 mt-3 ml-1"
+                                     x-show="updated" x-transition.duration.500ms>
+                                    @if ($errors->has('closedAt'))
+                                        <span class="text-red-500">{{ $errors->first('closedAt') }}</span>
+                                    @else
+                                        <x-icons.check class="text-green-600"/>
+                                        <div
+                                            class="text-xs text-green-600">{{ __('New date saved successfully!') }}</div>
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-xs text-[#336699]">
+                            *{{ __('If you do not set a specific date, your application will automatically close in 15 days') }}</div>
+                    </div>
+                </div>
+
             @else
                 @include('livewire.supplier_request.form')
             @endif
@@ -20,7 +63,8 @@
 
         <x-slot name="footer">
             @if($successMessage)
-                <x-secondary-button x-on:click="{{ $refreshPageOnClose ? 'window.location.reload();' : '' }} show = false">
+                <x-secondary-button
+                    x-on:click="{{ $refreshPageOnClose ? 'window.location.reload();' : '' }} show = false; $dispatch('update-supplier-request-table')">
                     {{ __('Close') }}
                 </x-secondary-button>
             @else
@@ -46,4 +90,10 @@
             @endif
         </x-slot>
     </x-dialog-modal>
+    @push('js')
+        <link rel="stylesheet"
+              href="https://cdnjs.cloudflare.com/ajax/libs/jquery-datetimepicker/2.5.20/jquery.datetimepicker.min.css">
+        <script
+            src="https://cdnjs.cloudflare.com/ajax/libs/jquery-datetimepicker/2.5.20/jquery.datetimepicker.full.min.js"></script>
+    @endpush
 </div>

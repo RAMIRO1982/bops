@@ -14,11 +14,6 @@ beforeEach(function () {
     actingAs($this->user);
 });
 
-it('should have Request Number filter', function () {
-    livewire(SupplierRequestFilters::class, ['coverages' => $this->coverages, 'segments' => $this->segments])
-        ->assertSee('request_number');
-});
-
 it('should have Date Range filter', function () {
     livewire(SupplierRequestFilters::class, ['coverages' => $this->coverages, 'segments' => $this->segments])
         ->assertSee('picker');

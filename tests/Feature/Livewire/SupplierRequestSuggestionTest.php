@@ -61,8 +61,7 @@ test('see supplier request suggestions', function () {
         ->assertSee($this->suggestion->website)
         ->assertSee($this->suggestion->description)
         ->assertSee($this->suggestion->user->name)
-        ->assertSee($this->suggestion->user->company->name)
-        ->assertSee($this->suggestion->created_at->diffForHumans());
+        ->assertSee($this->suggestion->user->company->name);
 });
 
 it('buyers can ask for help if they do not found suppliers', function () {

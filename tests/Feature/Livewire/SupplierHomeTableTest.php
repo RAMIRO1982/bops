@@ -47,9 +47,9 @@ it('Supplier requests dates should appeared on SupplierHomeTable component', fun
 
     Livewire::test(SupplierHomeTable::class)
         ->assertSee(__('State'))
-        ->assertSee($supplierRequests[0]->created_at->diffForHumans())
-        ->assertSee($supplierRequests[1]->created_at->diffForHumans())
-        ->assertSee($supplierRequests[2]->created_at->diffForHumans());
+        ->assertSee($supplierRequests[0]->state == 'active' ? $supplierRequests[0]->closed_at->diffForHumans() : $supplierRequests[0]->closed_at->format('d/m/Y H:i'))
+        ->assertSee($supplierRequests[1]->state == 'active' ? $supplierRequests[1]->closed_at->diffForHumans() : $supplierRequests[1]->closed_at->format('d/m/Y H:i'))
+        ->assertSee($supplierRequests[2]->state == 'active' ? $supplierRequests[2]->closed_at->diffForHumans() : $supplierRequests[2]->closed_at->format('d/m/Y H:i'));
 });
 
 it('Supplier requests product/service should appeared on SupplierHomeTable component', function () {
@@ -130,4 +130,20 @@ it('Supplier requests type should appeared on SupplierHomeTable component', func
         ->assertSee(__(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequests[0]->request_type]))
         ->assertSee(__(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequests[1]->request_type]))
         ->assertSee(__(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequests[2]->request_type]));
+});
+
+it('sellers cannot apply to finished supplier requests', function () {
+    // Given a seller and a supplier request
+    $supplierRequest = \App\Models\SupplierRequest::factory()->finished()->create([
+        'related_suppliers' => true,
+    ]);
+
+    $user = \App\Models\User::factory()->seller()->create();
+
+    \Pest\Laravel\actingAs($user);
+
+    // Then the buyer cannot enter recommendations
+    livewire(\App\Livewire\SupplierHomeTable::class)
+        ->assertDontSee(__('Request details'));
+
 });

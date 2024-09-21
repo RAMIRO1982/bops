@@ -14,14 +14,13 @@
             @endif
         </div>
         <p class="text-xs text-gray-500">
-            <span>{{ $post->user->company->name }}&nbsp;|&nbsp;</span>
+            <span>{{ $post->user->company->name }}</span>
             @if(isset($post->user->department))
-                <span class="hidden md:inline-block">{{ $post->user->department->name }}&nbsp;|&nbsp;</span>
+                <span class="hidden md:inline-block">&nbsp;|&nbsp;&nbsp;{{ $post->user->department->name }}</span>
             @endif
             @if(isset($post->user->position))
-                <span class="inline-block">{{ $post->user->position->name }}&nbsp;|&nbsp;</span>
+                <span class="inline-block">&nbsp;|&nbsp;&nbsp;{{ $post->user->position->name }}</span>
             @endif
-            <span class="inline-block">{{ $post->created_at->diffForHumans() }}</span>
         </p>
     </div>
 </div>

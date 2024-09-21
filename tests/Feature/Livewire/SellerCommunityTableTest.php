@@ -126,3 +126,19 @@ it('When the clean filters button is clicked, no filter is set', function () {
         ->assertSet('segments', [])
         ->assertSet('coverages', []);
 });
+
+it('sellers cannot apply to finished supplier requests', function () {
+    // Given a seller and a supplier request
+    $supplierRequest = \App\Models\SupplierRequest::factory()->finished()->create([
+        'related_suppliers' => true,
+    ]);
+
+    $user = \App\Models\User::factory()->seller()->create();
+
+    \Pest\Laravel\actingAs($user);
+
+    // Then the buyer cannot enter recommendations
+    livewire(\App\Livewire\SellerCommunityTable::class)
+        ->assertDontSee(__('Apply as a supplier'));
+
+});

@@ -3,14 +3,8 @@
 test('given a request suggestion, a link to the suggestion should be shown', function () {
     // Given we have a buyer that made a supplier request and a suggestion to that request
     $user = \App\Models\User::factory()->buyer()->create();
-
-    $supplierRequest = \App\Models\SupplierRequest::factory()->create([
-        'user_id' => $user->id
-    ]);
-
-    $suggestion = \App\Models\RequestSuggestion::factory()->create([
-        'supplier_request_id' => $supplierRequest->id
-    ]);
+    $supplierRequest = \App\Models\SupplierRequest::factory()->recycle($user)->active()->create();
+    $suggestion = \App\Models\RequestSuggestion::factory()->recycle($supplierRequest)->create();
 
     // Then the suggestion link should be shown in the notifications modal
     \Pest\Laravel\actingAs($user);

@@ -10,7 +10,7 @@
         options: [
         @if(isset($options))
             @foreach($options as $option)
-                { value: {{ $option['id'] }}, label: '{{ htmlspecialchars($option['name']) }}' },
+                { value: {{ $option['id'] }}, label: '{!! htmlspecialchars($option['name']) !!}' },
             @endforeach
         @endif
         ],

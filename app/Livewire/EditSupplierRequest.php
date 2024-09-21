@@ -91,11 +91,14 @@ class EditSupplierRequest extends Component
         $this->dispatch('hide-loading');
     }
 
-    #[On('change-state-supplier-request')]
-    public function changeStateSupplierRequest($id): void
+    #[On('finish-supplier-request')]
+    public function finishSupplierRequest($id): void
     {
-        $supplierRequest = SupplierRequest::find($id);
-        $supplierRequest->toggleState();
+        SupplierRequest::where('id', $id)
+            ->update([
+                'state' => 'finished',
+                'closed_at' => now(),
+            ]);
 
         $this->dispatch('hide-loading');
         $this->dispatch('update-supplier-request-table')->to(SupplierRequestTable::class);
