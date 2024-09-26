@@ -24,6 +24,7 @@ class TestEvent implements ShouldBroadcast
 
     public function broadcastOn(): array
     {
+        Log::info('Attempting to broadcast TestEvent on channel: test-channel');
         return [
             new PresenceChannel('test-channel')
         ];
