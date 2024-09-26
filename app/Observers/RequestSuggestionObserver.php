@@ -10,11 +10,12 @@ class RequestSuggestionObserver
 {
     public function created(RequestSuggestion $requestSuggestion): void
     {
-        $notification = Notification::locale($requestSuggestion->supplierRequest->user->locale);
         if($requestSuggestion->supplierRequest->state === 'active') {
+            $notification = Notification::locale($requestSuggestion->supplierRequest->user->locale);
             $notification->send($requestSuggestion->supplierRequest->user, new SentRequestSuggestion($requestSuggestion));
-            $requestSuggestion->supplierRequest->touch();
         }
+
+        $requestSuggestion->supplierRequest->touch();
     }
 
     public function updated(RequestSuggestion $requestSuggestion): void

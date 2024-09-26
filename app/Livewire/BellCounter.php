@@ -9,6 +9,14 @@ class BellCounter extends Component
 {
     public $unreadNotifications = 0;
 
+    public function getListeners(): array
+    {
+        return [
+            "echo:user." . auth()->user()->id . ",.SentRequestSuggestion" => 'refresh',
+        ];
+    }
+
+
     #[On('show-notifications')]
     public function showNotifications(): void
     {
