@@ -12,7 +12,7 @@ class BellCounter extends Component
     public function getListeners(): array
     {
         return [
-            "echo:user." . auth()->user()->id . ",.SentRequestSuggestion" => 'refresh',
+            "echo-private:echo:App.Models.User." . auth()->user()->id . ",App\Notifications\SentRequestSuggestion" => '$refresh',
         ];
     }
 
