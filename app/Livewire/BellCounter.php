@@ -12,8 +12,13 @@ class BellCounter extends Component
     public function getListeners(): array
     {
         return [
-            "echo-private:App.Models.User." . auth()->user()->id . ",Illuminate\\Notifications\\Events\\BroadcastNotificationCreated" => '$refresh',
+            "echo-private:App.Models.User." . auth()->user()->id . ",Illuminate\\Notifications\\Events\\BroadcastNotificationCreated" => 'updateUnreadNotificationsCount',
         ];
+    }
+
+    public function updateUnreadNotificationsCount(): void
+    {
+        $this->unreadNotifications = \Auth::user()->notifications()->whereNull('read_at')->count();
     }
 
     #[On('show-notifications')]
@@ -29,7 +34,7 @@ class BellCounter extends Component
     public function render()
     {
         if (\Auth::check()) {
-            $this->unreadNotifications = \Auth::user()->notifications()->whereNull('read_at')->count();
+            $this->updateUnreadNotificationsCount();
         }
 
         return view('livewire.bell-counter');
