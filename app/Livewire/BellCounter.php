@@ -16,7 +16,7 @@ class BellCounter extends Component
         ];
     }
 
-    public function updateUnreadNotificationsCount($eventData)
+    public function updateUnreadNotificationsCount($eventData = null): void
     {
         $this->unreadNotifications = \Auth::user()->notifications()->whereNull('read_at')->count();
     }
