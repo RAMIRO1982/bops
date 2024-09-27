@@ -12,13 +12,13 @@
                     <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Coverage') }}</th>
                     <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Activity') }}</th>
                     <th scope="col" class="hidden md:table-cell p-3">{{ __('Request Type') }}</th>
-                    <th scope="col" class="w-16 md:w-20"><span class="hidden md:block">{{ __('Apply') }}</span></th>
+                    <th scope="col" class="w-24"><span class="hidden md:block">{{ __('Apply') }}</span></th>
                 </tr>
                 </thead>
-                <tbody>
+                <tbody class="divide-y">
                 @forelse($supplierRequests as $i => $supplierRequest)
                     <tr @class([
-                        'border-b border-gray-200 text-[#336699]',
+                        'text-[#336699]',
                         'bg-gray-200 shadow-none' => $supplierRequest->state == 'finished',
                         'bg-transparent' => $supplierRequest->state == 'active'
                         ])
@@ -82,9 +82,9 @@
                                         <x-icons.paper-airplane class="!size-[22px]"/>
                                     </x-button>
                                 @else
-                                    <div class="flex flex-row items-center justify-center text-gray-500">
+                                    <div class="flex flex-row items-center justify-center text-gray-600 bg-gray-200 rounded-xl w-fit mx-auto p-1.5">
                                         <x-icons.check class="!size-5" />
-                                        <div class="text-xs">{{ __('Applied') }}</div>
+                                        <div class="text-xs font-bold">{{ __('Applied') }}</div>
                                     </div>
                                 @endcan
                             @endif

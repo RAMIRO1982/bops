@@ -14,9 +14,9 @@
                 <th scope="col" class="text-left w-14"></th>
             </tr>
             </thead>
-            <tbody>
+            <tbody class="divide-y">
             @forelse($supplierRequests as $i => $supplierRequest)
-                <tr class="border-b border-gray-200 text-[#336699] hover:bg-gray-50"
+                <tr class="text-[#336699] hover:bg-gray-50"
                     wire:key="{{ $supplierRequest->id }}">
                     <td class="hidden md:table-cell py-2">{{ $supplierRequest->created_at->format('d/m/Y') }}</td>
                     <td class="hidden md:table-cell">
