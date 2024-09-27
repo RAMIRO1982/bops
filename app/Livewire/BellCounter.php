@@ -12,13 +12,18 @@ class BellCounter extends Component
     public function getListeners(): array
     {
         return [
-            "echo-private:App.Models.User.1,Illuminate\\Notifications\\Events\\BroadcastNotificationCreated" => '$refresh',
+            "echo-private:App.Models.User.1,Illuminate\\Notifications\\Events\\BroadcastNotificationCreated" => 'show2',
         ];
     }
 
     public function updateUnreadNotificationsCount(): void
     {
         $this->unreadNotifications = \Auth::user()->notifications()->whereNull('read_at')->count();
+    }
+
+    public function show2()
+    {
+        $this->dispatch('show-notifications')->to(ShowNotifications::class);
     }
 
     #[On('show-notifications')]
