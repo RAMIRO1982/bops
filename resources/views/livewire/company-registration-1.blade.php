@@ -40,24 +40,20 @@
                     </div>
                 @endif
                 @if(auth()->user()->isBuyer())
-                    <div class="flex">
-                        <div class="w-full">
-                            <x-label for="purchasing_segments" value="{{ __('Interest Categories') }}" required="true"/>
-                            <x-livewire-combobox-multiple :options="$purchasingSegments" name="purchasing-segments" :selected="$form1->purchasing_segments" />
-                            <div>
-                                @error('form1.purchasing_segments') <span class="text-red-500">{{ $message }}</span> @enderror
-                            </div>
+                    <div class="w-full">
+                        <x-label for="purchasing_segments" value="{{ __('Interest Categories') }}" required="true"/>
+                        <x-livewire-combobox-multiple :options="$purchasingSegments" name="purchasing-segments" :selected="$form1->purchasing_segments" />
+                        <div>
+                            @error('form1.purchasing_segments') <span class="text-red-500">{{ $message }}</span> @enderror
                         </div>
                     </div>
                 @else
-                    <div class="flex">
-                        <div class="w-full md:w-1/2">
-                            <x-label for="sales_email" value="{{ __('Sales Email') }}" required="true" help="{{ __('You must enter your corporate email') }}"/>
-                            <x-input type="email" id="sales_email" name="sales_email" wire:model="form1.sales_email"
-                                     class="block mt-1 w-full" />
-                            <div>
-                                @error('form1.sales_email') <span class="text-red-500">{{ $message }}</span> @enderror
-                            </div>
+                    <div class="w-full md:w-1/2">
+                        <x-label for="sales_email" value="{{ __('Sales Email') }}" required="true" help="{{ __('You must enter your corporate email') }}"/>
+                        <x-input type="email" id="sales_email" name="sales_email" wire:model="form1.sales_email"
+                                 class="block mt-1 w-full" />
+                        <div>
+                            @error('form1.sales_email') <span class="text-red-500">{{ $message }}</span> @enderror
                         </div>
                     </div>
                 @endif
