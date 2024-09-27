@@ -26,6 +26,7 @@ it('the seller can see the buyer email in the supplier request details after pre
         ->set('form.email', 'johndoe@gmail.com')
         ->assertSet('form.email', 'johndoe@gmail.com')
         ->call('save')
+        ->assertDispatched('update-supplier-request-table')
         ->assertSet('sentApplication', true)
         ->assertSee($this->supplierRequest->purchase_email);
 });

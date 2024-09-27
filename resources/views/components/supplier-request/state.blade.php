@@ -36,7 +36,7 @@
                 <div class="mr-1" x-text="countdownDays"></div>
                 <div class="mr-1" x-text="countdownHours"></div>
                 <div class="mr-1" x-text="countdownMinutes"></div>
-                <div class="max-w-[21px]" x-text="countdownSeconds"></div>
+                <div x-text="countdownSeconds"></div>
             </div>
         </div>
     @else

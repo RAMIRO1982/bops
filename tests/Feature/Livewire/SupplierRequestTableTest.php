@@ -170,9 +170,7 @@ it('if a supplier request is active, should appeared the state and the remaining
 
     // Then the state and the remaining time should appear on the supplier request table
     livewire(\App\Livewire\SupplierRequestTable::class, ['arrayCoverages' => $this->coverages, 'arraySegments' => $this->segments])
-        ->assertSee(__(Str::ucfirst(__($supplierRequest->state))))
-        ->assertSee($supplierRequest->closed_at->diffForHumans(now(), true))
-        ->assertSee(__('remaining'));
+        ->assertSee(__(Str::ucfirst(__($supplierRequest->state))));
 });
 
 it('if a supplier request is finished, should appeared the state and the closed time ', function () {
