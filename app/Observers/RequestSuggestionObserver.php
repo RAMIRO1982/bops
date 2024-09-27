@@ -2,6 +2,7 @@
 
 namespace App\Observers;
 
+use App\Events\SupplierRequestSuggestedEvent;
 use App\Models\RequestSuggestion;
 use App\Notifications\SentRequestSuggestion;
 use Illuminate\Support\Facades\Notification;
@@ -13,7 +14,8 @@ class RequestSuggestionObserver
         if($requestSuggestion->supplierRequest->state === 'active') {
             $notification = Notification::locale($requestSuggestion->supplierRequest->user->locale);
             $notification->send($requestSuggestion->supplierRequest->user, new SentRequestSuggestion($requestSuggestion));
-            event(new \App\Events\TestEvent());
+
+            event(new SupplierRequestSuggestedEvent($requestSuggestion->supplierRequest->user_id));
         }
 
         $requestSuggestion->supplierRequest->touch();

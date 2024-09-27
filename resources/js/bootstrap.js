@@ -30,10 +30,3 @@ window.Echo = new Echo({
     forceTLS: (import.meta.env.VITE_REVERB_SCHEME ?? 'https') === 'https',
     enabledTransports: ['ws', 'wss'],
 });
-
-// Escuchar eventos de broadcast
-window.Echo.channel('test-channel') // Asegúrate de que este sea el canal correcto
-    .listen('.TestEvent', (e) => {
-        console.log('Received event:', e);
-        // Aquí puedes agregar lógica para manejar el evento, como actualizar tu vista.
-    });
