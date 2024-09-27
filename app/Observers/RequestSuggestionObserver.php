@@ -13,6 +13,7 @@ class RequestSuggestionObserver
         if($requestSuggestion->supplierRequest->state === 'active') {
             $notification = Notification::locale($requestSuggestion->supplierRequest->user->locale);
             $notification->send($requestSuggestion->supplierRequest->user, new SentRequestSuggestion($requestSuggestion));
+            event(new \App\Events\TestEvent());
         }
 
         $requestSuggestion->supplierRequest->touch();
