@@ -23,7 +23,7 @@ class BellCounter extends Component
 
     public function show2()
     {
-        $this->unreadNotifications = 2;
+        $this->dispatch('show-notifications')->to(ShowNotifications::class);
     }
 
     #[On('show-notifications')]
