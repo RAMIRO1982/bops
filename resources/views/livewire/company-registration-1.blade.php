@@ -26,114 +26,116 @@
             @endif
         </x-slot:title>
         <x-slot name="content">
-            @if($reminder)
-                <div class="text-lg font-bold text-[#336699] mb-5 flex flex-row items-center">
-                    <x-icons.arrow.down width="5"/>
-                    <div>
-                        @if(auth()->user()->isBuyer())
-                            {{ __('Buyer Information') }}
-                        @else
-                            {{ __('Seller Information') }}
-                        @endif
-                    </div>
-                </div>
-            @endif
-            @if(auth()->user()->isBuyer())
-                <div class="flex">
-                    <div class="w-full">
-                        <x-label for="purchasing_segments" value="{{ __('Interest Categories') }}" required="true"/>
-                        <x-livewire-combobox-multiple :options="$purchasingSegments" name="purchasing-segments" :selected="$form1->purchasing_segments" />
+            <div class="space-y-6">
+                @if($reminder)
+                    <div class="text-lg font-bold text-[#336699] flex flex-row items-center">
+                        <x-icons.arrow.down width="5"/>
                         <div>
-                            @error('form1.purchasing_segments') <span class="text-red-500">{{ $message }}</span> @enderror
+                            @if(auth()->user()->isBuyer())
+                                {{ __('Buyer Information') }}
+                            @else
+                                {{ __('Seller Information') }}
+                            @endif
                         </div>
                     </div>
-                </div>
-            @else
-                <div class="flex">
-                    <div class="w-full md:w-1/2">
-                        <x-label for="sales_email" value="{{ __('Sales Email') }}" required="true" help="{{ __('You must enter your corporate email') }}"/>
-                        <x-input type="email" id="sales_email" name="sales_email" wire:model="form1.sales_email"
-                                 class="block mt-1 w-full" />
-                        <div>
-                            @error('form1.sales_email') <span class="text-red-500">{{ $message }}</span> @enderror
+                @endif
+                @if(auth()->user()->isBuyer())
+                    <div class="flex">
+                        <div class="w-full">
+                            <x-label for="purchasing_segments" value="{{ __('Interest Categories') }}" required="true"/>
+                            <x-livewire-combobox-multiple :options="$purchasingSegments" name="purchasing-segments" :selected="$form1->purchasing_segments" />
+                            <div>
+                                @error('form1.purchasing_segments') <span class="text-red-500">{{ $message }}</span> @enderror
+                            </div>
                         </div>
                     </div>
-                </div>
-            @endif
+                @else
+                    <div class="flex">
+                        <div class="w-full md:w-1/2">
+                            <x-label for="sales_email" value="{{ __('Sales Email') }}" required="true" help="{{ __('You must enter your corporate email') }}"/>
+                            <x-input type="email" id="sales_email" name="sales_email" wire:model="form1.sales_email"
+                                     class="block mt-1 w-full" />
+                            <div>
+                                @error('form1.sales_email') <span class="text-red-500">{{ $message }}</span> @enderror
+                            </div>
+                        </div>
+                    </div>
+                @endif
 
-            @if(auth()->user()->isBuyer())
-                <div class="flex mt-6">
-                    <div class="w-1/2 mr-4">
-                        <x-label for="position_id" value="{{ __('Position') }}"/>
-                        <x-combo id="position_id" wire:model="form1.position_id"
-                                 class="block mt-1 w-full">
-                            <option value="">{{ __('- Please choose an option -') }}</option>
-                            @foreach($positions as $position)
-                                <option
-                                    value="{{ $position->id }}" {{ $position->id == $form1->position_id  ? 'selected' : '' }}>{{ $position->name }}
-                                </option>
-                            @endforeach
-                        </x-combo>
-                    </div>
-                    <div class="w-1/2">
-                        <x-label for="department_id" value="{{ __('Department') }}"/>
-                        <x-combo id="department_id" wire:model="form1.department_id"
-                                  class="block mt-1 w-full">
-                            <option value="">{{ __('- Please choose an option -') }}</option>
-                            @foreach($departments as $department)
-                                <option
-                                    value="{{ $department->id }}" {{ $department->id == $form1->department_id  ? 'selected' : '' }}>{{ $department->name }}
-                                </option>
-                            @endforeach
-                        </x-combo>
-                    </div>
-                </div>
-            @else
-                <div class="flex mt-4">
-                    <div class="w-1/2 mr-4">
-                        <x-label for="whatsapp" value="{{ __('Whatsapp') }}" required="true"/>
-                        <x-input id="whatsapp" name="whatsapp" wire:model="form1.whatsapp" class="block mt-1 w-full"
-                        />
-                        <div>
-                            @error('form1.whatsapp') <span class="text-red-500">{{ $message }}</span> @enderror
+                @if(auth()->user()->isBuyer())
+                    <div class="flex">
+                        <div class="w-1/2 mr-4">
+                            <x-label for="position_id" value="{{ __('Position') }}"/>
+                            <x-combo id="position_id" wire:model="form1.position_id"
+                                     class="block mt-1 w-full">
+                                <option value="">{{ __('- Please choose an option -') }}</option>
+                                @foreach($positions as $position)
+                                    <option
+                                        value="{{ $position->id }}" {{ $position->id == $form1->position_id  ? 'selected' : '' }}>{{ $position->name }}
+                                    </option>
+                                @endforeach
+                            </x-combo>
+                        </div>
+                        <div class="w-1/2">
+                            <x-label for="department_id" value="{{ __('Department') }}"/>
+                            <x-combo id="department_id" wire:model="form1.department_id"
+                                      class="block mt-1 w-full">
+                                <option value="">{{ __('- Please choose an option -') }}</option>
+                                @foreach($departments as $department)
+                                    <option
+                                        value="{{ $department->id }}" {{ $department->id == $form1->department_id  ? 'selected' : '' }}>{{ $department->name }}
+                                    </option>
+                                @endforeach
+                            </x-combo>
                         </div>
                     </div>
-                    <div class="w-1/2">
-                        <x-label for="phone" value="{{ __('Phone') }}"/>
-                        <x-input id="phone" name="phone" wire:model="form1.phone" class="block mt-1 w-full"
-                        />
-                        <div>
-                            @error('form1.phone') <span class="text-red-500">{{ $message }}</span> @enderror
+                @else
+                    <div class="flex">
+                        <div class="w-1/2 mr-4">
+                            <x-label for="whatsapp" value="{{ __('Whatsapp') }}" required="true"/>
+                            <x-input id="whatsapp" name="whatsapp" wire:model="form1.whatsapp" class="block mt-1 w-full"
+                            />
+                            <div>
+                                @error('form1.whatsapp') <span class="text-red-500">{{ $message }}</span> @enderror
+                            </div>
+                        </div>
+                        <div class="w-1/2">
+                            <x-label for="phone" value="{{ __('Phone') }}"/>
+                            <x-input id="phone" name="phone" wire:model="form1.phone" class="block mt-1 w-full"
+                            />
+                            <div>
+                                @error('form1.phone') <span class="text-red-500">{{ $message }}</span> @enderror
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="flex mt-4">
-                    <div class="w-1/2 mr-4">
-                        <x-label for="position_id" value="{{ __('Position') }}"/>
-                        <x-combo id="position_id" wire:model="form1.position_id"
-                                 class="block mt-1 w-full">
-                            <option value="">{{ __('- Please choose an option -') }}</option>
-                            @foreach($positions as $position)
-                                <option
-                                    value="{{ $position->id }}" {{ $position->id == $form1->position_id  ? 'selected' : '' }}>{{ $position->name }}
-                                </option>
-                            @endforeach
-                        </x-combo>
+                    <div class="flex">
+                        <div class="w-1/2 mr-4">
+                            <x-label for="position_id" value="{{ __('Position') }}"/>
+                            <x-combo id="position_id" wire:model="form1.position_id"
+                                     class="block mt-1 w-full">
+                                <option value="">{{ __('- Please choose an option -') }}</option>
+                                @foreach($positions as $position)
+                                    <option
+                                        value="{{ $position->id }}" {{ $position->id == $form1->position_id  ? 'selected' : '' }}>{{ $position->name }}
+                                    </option>
+                                @endforeach
+                            </x-combo>
+                        </div>
+                        <div class="w-1/2">
+                            <x-label for="department_id" value="{{ __('Department') }}"/>
+                            <x-combo id="department_id" wire:model="form1.department_id"
+                                      class="block mt-1 w-full">
+                                <option value="">{{ __('- Please choose an option -') }}</option>
+                                @foreach($departments as $department)
+                                    <option
+                                        value="{{ $department->id }}" {{ $department->id == $form1->department_id  ? 'selected' : '' }}>{{ $department->name }}
+                                    </option>
+                                @endforeach
+                            </x-combo>
+                        </div>
                     </div>
-                    <div class="w-1/2">
-                        <x-label for="department_id" value="{{ __('Department') }}"/>
-                        <x-combo id="department_id" wire:model="form1.department_id"
-                                  class="block mt-1 w-full">
-                            <option value="">{{ __('- Please choose an option -') }}</option>
-                            @foreach($departments as $department)
-                                <option
-                                    value="{{ $department->id }}" {{ $department->id == $form1->department_id  ? 'selected' : '' }}>{{ $department->name }}
-                                </option>
-                            @endforeach
-                        </x-combo>
-                    </div>
-                </div>
-            @endif
+                @endif
+            </div>
         </x-slot>
 
         <x-slot name="footer">

@@ -1,8 +1,3 @@
-@props([
-    /** @var \App\Models\SupplierRequest */
-    'supplierRequest'
-])
-
 <div {{ $attributes->merge(['class' => 'flex flex-col justify-center items-end space-y-0.5']) }}>
     @if($supplierRequest->state == 'active')
         <x-success-pill {{ $attributes->class(['flex flex-row justify-between items-center w-fit py-1']) }}
