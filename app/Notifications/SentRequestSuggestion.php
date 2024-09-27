@@ -10,9 +10,9 @@ use Illuminate\Notifications\Notification;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\HtmlString;
 
-class SentRequestSuggestion extends Notification //implements ShouldQueue
+class SentRequestSuggestion extends Notification implements ShouldQueue
 {
-//    use Queueable;
+    use Queueable;
 
     public RequestSuggestion $requestSuggestion;
 
