@@ -12,13 +12,12 @@ class BellCounter extends Component
     public function getListeners(): array
     {
         return [
-            "echo:test-channel,TestEvent" => 'updateUnreadNotificationsCount',
+            "echo-private:App.Models.User." . \Auth::user()->id .",SupplierRequestSuggestedEvent" => 'updateUnreadNotificationsCount',
         ];
     }
 
     public function updateUnreadNotificationsCount(): void
     {
-        \Log::info('TestEvent listener triggered');
         $this->unreadNotifications = \Auth::user()->notifications()->whereNull('read_at')->count();
     }
 
