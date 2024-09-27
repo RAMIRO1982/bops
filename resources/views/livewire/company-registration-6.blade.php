@@ -25,14 +25,14 @@
         @endif
 
         <x-slot name="content">
-            @if(!$completed)
-                @if($reminder)
-                    <div class="text-lg font-bold text-[#336699] mb-5 flex flex-row items-center">
-                        <x-icons.arrow.down width="5"/>
-                        <div>{{ __('Company Logo') }}</div>
-                    </div>
-                @endif
-                <div class="flex">
+            <div class="space-y-6">
+                @if(!$completed)
+                    @if($reminder)
+                        <div class="text-lg font-bold text-[#336699] flex flex-row items-center">
+                            <x-icons.arrow.down width="5"/>
+                            <div>{{ __('Company Logo') }}</div>
+                        </div>
+                    @endif
                     <div class="w-1/2">
                         @if ($logo)
                             @error('logo') @else <img src="{{ $logo->temporaryUrl() }}" alt="logo" class="h-24 mb-4"/> @enderror
@@ -49,20 +49,20 @@
                             @error('logo') <span class="text-red-500">{{ $message }}</span> @enderror
                         </div>
                     </div>
-                </div>
-                <div class="flex flex-row items-center mt-5"><b class="text-red-500">*{{ __('Accepted formats:') }}</b>&nbsp;&nbsp;jpg, jpeg, png, gif</div>
-            @else
-                <div class="flex flex-col justify-center items-center">
-                    <div class="text-3xl font-bold text-[#336699] mb-2 text-center">
-                        {{ __('Your profile has been completed!') }}
+                    <div class="flex flex-row items-center"><b class="text-red-500">*{{ __('Accepted formats:') }}</b>&nbsp;&nbsp;jpg, jpeg, png, gif</div>
+                @else
+                    <div class="flex flex-col justify-center items-center">
+                        <div class="text-3xl font-bold text-[#336699] mb-2 text-center">
+                            {{ __('Your profile has been completed!') }}
+                        </div>
+                        <div class="text-xl font-extrabold text-[#336699] mb-5 text-center">{{ __('Thanks for your support.') }}</div>
+                        <div class="text-[#336699] text-base">
+                            <p class="text-[#336699] mb-5 text-center">{{ __('If you want to update your information or your company\'s, you can do so by clicking your username at the top right corner and selecting "Profile".') }}</p>
+                        </div>
+                        <x-button class="w-fit !text-sm" x-on:click="document.location='{{ route('profile.show') }}'">{{ __('Go to profile') }}</x-button>
                     </div>
-                    <div class="text-xl font-extrabold text-[#336699] mb-5 text-center">{{ __('Thanks for your support.') }}</div>
-                    <div class="text-[#336699] text-base">
-                        <p class="text-[#336699] mb-5 text-center">{{ __('If you want to update your information or your company\'s, you can do so by clicking your username at the top right corner and selecting "Profile".') }}</p>
-                    </div>
-                    <x-button class="w-fit !text-sm" x-on:click="document.location='{{ route('profile.show') }}'">{{ __('Go to profile') }}</x-button>
-                </div>
-            @endif
+                @endif
+            </div>
         </x-slot>
 
         @if(!$completed)

@@ -32,8 +32,9 @@ window.Echo = new Echo({
 });
 
 // Escuchar eventos de broadcast
-window.Echo.channel('test-channel') // Asegúrate de que este sea el canal correcto
-    .listen('TestEvent', (e) => {
-        console.log('Received event:', e);
-        // Aquí puedes agregar lógica para manejar el evento, como actualizar tu vista.
+window.Echo.private('App.Models.User.1')
+    .listen('.Illuminate\\Notifications\\Events\\BroadcastNotificationCreated', (e) => {
+        console.log('Received a notification:', e);
+        // Aquí puedes manejar la lógica que necesites con los datos de la notificación
     });
+

@@ -23,14 +23,14 @@
         </x-slot>
 
         <x-slot name="content">
-            @if($reminder)
-                <div class="text-lg font-bold text-[#336699] mb-5 flex flex-row items-center">
-                    <x-icons.arrow.down width="5"/>
-                    <div>{{ __('Location and Coverage') }}</div>
-                </div>
-            @endif
+            <div class="space-y-6">
+                @if($reminder)
+                    <div class="text-lg font-bold text-[#336699] flex flex-row items-center">
+                        <x-icons.arrow.down width="5"/>
+                        <div>{{ __('Location and Coverage') }}</div>
+                    </div>
+                @endif
 
-            <div class="flex">
                 <div class="w-full">
                     <x-label for="address" value="{{ __('Company main address') }}"/>
                     <x-input id="address" name="address" wire:model="form3.address" class="block mt-1 w-full"/>
@@ -38,30 +38,31 @@
                         @error('form3.address') <span class="text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
-            </div>
-            <div class="md:flex mt-6 mb-3">
-                <div class="w-full md:w-1/2 md:mr-4">
-                    <x-label for="locations" value="{{ __('Location') }}" required="true"/>
-                    <x-livewire-combobox-multiple :options="$locations" :selected="$form3->locations" name="locations"/>
-                    <div>
-                        @error('form3.locations') <span class="text-red-500">{{ $message }}</span> @enderror
+
+                <div class="md:flex">
+                    <div class="w-full md:w-1/2 md:mr-4">
+                        <x-label for="locations" value="{{ __('Location') }}" required="true"/>
+                        <x-livewire-combobox-multiple :options="$locations" :selected="$form3->locations" name="locations"/>
+                        <div>
+                            @error('form3.locations') <span class="text-red-500">{{ $message }}</span> @enderror
+                        </div>
                     </div>
-                </div>
-                <div class="w-full mt-6 md:mt-0 md:w-1/2">
-                    <x-label for="coverages" value="{{ __('Coverage') }}"
-                             :required="auth()->user()->isSeller()"/>
-                    @php
-                        $arrayCoverages = $coverages
-                            ->map(function ($coverage) {
-                                return [
-                                    'id' => $coverage->id,
-                                    'name' => $coverage->getCustomName(),
-                                ];
-                            });
-                    @endphp
-                    <x-livewire-combobox-multiple :options="$arrayCoverages" :selected="$form3->coverages" name="coverages"/>
-                    <div>
-                        @error('form3.coverages') <span class="text-red-500">{{ $message }}</span> @enderror
+                    <div class="w-full mt-6 md:mt-0 md:w-1/2">
+                        <x-label for="coverages" value="{{ __('Coverage') }}"
+                                 :required="auth()->user()->isSeller()"/>
+                        @php
+                            $arrayCoverages = $coverages
+                                ->map(function ($coverage) {
+                                    return [
+                                        'id' => $coverage->id,
+                                        'name' => $coverage->getCustomName(),
+                                    ];
+                                });
+                        @endphp
+                        <x-livewire-combobox-multiple :options="$arrayCoverages" :selected="$form3->coverages" name="coverages"/>
+                        <div>
+                            @error('form3.coverages') <span class="text-red-500">{{ $message }}</span> @enderror
+                        </div>
                     </div>
                 </div>
             </div>

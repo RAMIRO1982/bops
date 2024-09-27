@@ -25,6 +25,13 @@ class SupplierHomeTable extends Component
 
     public $perPage = 10;
 
+    public function getListeners(): array
+    {
+        return [
+            'update-supplier-request-table' => '$refresh',
+        ];
+    }
+
     #[On('add-filter')]
     public function addFilter($id, $filter): void
     {

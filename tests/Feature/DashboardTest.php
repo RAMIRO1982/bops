@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\CompanyRegistrationForm;
+use App\Models\RequestSuggestion;
 use App\Models\SupplierRequest;
 use App\Models\User;
 use Carbon\Carbon;
@@ -87,5 +88,22 @@ test('if the user has completed all the registration forms, then the reminder sh
         ->assertDontSee(__('Supply of products and services to suppliers'))
         ->assertDontSee(__('Documentation and administrative information'))
         ->assertDontSee(__('Company Logo'));
+});
+
+test('a seller only can apply to a supplier request once', function () {
+    // Given we have a logged seller user and a supplier request
+    $seller = User::factory()->seller()->create();
+    $supplierRequest = SupplierRequest::factory()->active()->create();
+
+    // When the seller apply to the supplier request
+    RequestSuggestion::factory()
+        ->recycle($seller)
+        ->recycle($supplierRequest)
+        ->create();
+
+    // Then the user should not be able to apply again
+    actingAs($seller)
+        ->get(route('dashboard'))
+        ->assertSee(__('Applied'));
 });
 

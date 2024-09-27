@@ -73,6 +73,7 @@ class SupplierHomeSuggestion extends Component
     public function save(): void
     {
         $this->form->save();
+        $this->dispatch('update-supplier-request-table')->component(SupplierHomeTable::class);
 
         if (empty($this->supplierRequest->purchase_email)) {
             $this->showModal = false;

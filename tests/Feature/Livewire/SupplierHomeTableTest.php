@@ -47,9 +47,9 @@ it('Supplier requests dates should appeared on SupplierHomeTable component', fun
 
     Livewire::test(SupplierHomeTable::class)
         ->assertSee(__('State'))
-        ->assertSee($supplierRequests[0]->state == 'active' ? $supplierRequests[0]->closed_at->diffForHumans() : $supplierRequests[0]->closed_at->format('d/m/Y H:i'))
-        ->assertSee($supplierRequests[1]->state == 'active' ? $supplierRequests[1]->closed_at->diffForHumans() : $supplierRequests[1]->closed_at->format('d/m/Y H:i'))
-        ->assertSee($supplierRequests[2]->state == 'active' ? $supplierRequests[2]->closed_at->diffForHumans() : $supplierRequests[2]->closed_at->format('d/m/Y H:i'));
+        ->assertSee($supplierRequests[0]->state == 'active' ? Str::ucfirst(__('active')) : $supplierRequests[0]->closed_at->format('d/m/Y H:i'))
+        ->assertSee($supplierRequests[1]->state == 'active' ? Str::ucfirst(__('active')) : $supplierRequests[1]->closed_at->format('d/m/Y H:i'))
+        ->assertSee($supplierRequests[2]->state == 'active' ? Str::ucfirst(__('active')) : $supplierRequests[2]->closed_at->format('d/m/Y H:i'));
 });
 
 it('Supplier requests product/service should appeared on SupplierHomeTable component', function () {

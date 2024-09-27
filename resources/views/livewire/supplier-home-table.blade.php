@@ -75,11 +75,18 @@
                         </td>
                         <td class="mx-auto">
                             @if($supplierRequest->state == 'active')
-                                <x-button x-tooltip="{{ __('Request details') }}"
-                                          x-on:click="loading = true; $dispatch('open-supplier-suggestion-modal', { id: {{ $supplierRequest->id }} })"
-                                          class="bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800 !px-2 !py-1">
-                                    <x-icons.paper-airplane class="!size-[22px]"/>
-                                </x-button>
+                                @can('apply', $supplierRequest)
+                                    <x-button x-tooltip="{{ __('Request details') }}"
+                                              x-on:click="loading = true; $dispatch('open-supplier-suggestion-modal', { id: {{ $supplierRequest->id }} })"
+                                              class="bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800 !px-2 !py-1">
+                                        <x-icons.paper-airplane class="!size-[22px]"/>
+                                    </x-button>
+                                @else
+                                    <div class="flex flex-row items-center justify-center text-gray-500">
+                                        <x-icons.check class="!size-5" />
+                                        <div class="text-xs">{{ __('Applied') }}</div>
+                                    </div>
+                                @endcan
                             @endif
                         </td>
                     </tr>
