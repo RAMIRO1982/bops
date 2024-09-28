@@ -63,7 +63,7 @@
                     </div>
                 </div>
 
-                <div class="md:flex">
+                <div class="md:flex md:flex-row">
                     <div class="w-full md:w-1/2 md:mr-4">
                         <x-label for="activity" value="{{ __('Activity') }}" required="true"/>
                         <x-livewire-combobox-multiple :options="$activities" :selected="$form2->activities"
@@ -72,7 +72,7 @@
                             @error('form2.activities') <span class="text-red-500">{{ $message }}</span> @enderror
                         </div>
                     </div>
-                    <div class="w-1/2 mt-8 md:mt-0">
+                    <div class="w-1/2 mt-6 md:mt-0">
                         <x-label for="type_clients" value="{{ __('Type of Clients') }}" required="true"/>
                         <x-combo id="type_clients" name="type_clients" wire:model="form2.type_clients"
                                  class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1"
@@ -88,7 +88,7 @@
                     </div>
                 </div>
 
-                <div class="flex">
+                <div class="flex flex-row">
                     <div class="w-1/2 mr-4">
                         <x-label for="foundation_year" value="{{ __('Foundation Year') }}"/>
                         <x-input id="foundation_year" name="foundation_year" wire:model="form2.foundation_year"
