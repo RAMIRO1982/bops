@@ -30,7 +30,6 @@
                                 @if($supplierRequest->user->company->logo)
                                     <img src="{{ Storage::disk('s3')->url($supplierRequest->user->company->logo)  }}"
                                          alt="{{ $supplierRequest->user->company->name }}"
-                                         x-tooltip="{{ $supplierRequest->user->company->name }}"
                                          class="max-h-40 max-w-40"/>
                                 @else
                                     <span class="flex text-base text-wrap justify-center">
