@@ -5,7 +5,7 @@
                 <thead
                     class="text-xs bg-[#336699] text-white uppercase">
                 <tr>
-                    <th scope="col" class="hidden md:table-cell px-6 py-3 w-52 md:w-60">{{ __('Company') }}</th>
+                    <th scope="col" class="hidden md:table-cell px-6 py-3 w-60">{{ __('Company') }}</th>
                     <th scope="col" class="pr-6 py-3">{{ __('Product/Service') }}</th>
                     <th scope="col" class="pr-6 py-3">{{ __('State') }}</th>
                     <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Segment') }}</th>
