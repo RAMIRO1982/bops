@@ -54,7 +54,7 @@
                     </div>
                 </div>
 
-                <div class="w-full">
+                <div class="w-full h-20">
                     <x-label for="Segments" value="{{ __('Segments') }}" required="true"/>
                     <x-livewire-combobox-multiple :options="$segments" :selected="$form2->segments"
                                                   name="segments"/>
