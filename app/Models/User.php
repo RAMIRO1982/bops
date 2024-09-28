@@ -215,4 +215,14 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
             }
         );
     }
-}
+
+    protected function defaultProfilePhotoUrl(): string
+    {
+        $name = mb_substr($this->name, 0, 1);
+
+        if(isset($this->lastname)) {
+            $name .= ' ' . mb_substr($this->lastname, 0, 1);
+        }
+
+        return 'https://ui-avatars.com/api/?name='.urlencode($name).'&color=7F9CF5&background=EBF4FF';
+    }}
