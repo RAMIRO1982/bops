@@ -8,9 +8,9 @@
         </x-slot>
         <x-slot name="content">
             <table class="w-full text-sm text-left text-[#336699] mb-5">
-                <tbody>
+                <tbody class="divide-y">
                 @forelse($notifications as $notification)
-                    <tr x-data class="flex items-center bg-white border-b text-center hover:bg-blue-50 cursor-pointer">
+                    <tr x-data class="flex items-center bg-white text-center hover:bg-blue-50 cursor-pointer">
                         @if($notification->type == \App\Notifications\SentSupplierRequest::class)
                             @if(auth()->user()->isBuyer())
                                 @php $link = route('buyer-communities.index').'?request_numbers[0]='.$notification->data['supplier_request_id'] @endphp

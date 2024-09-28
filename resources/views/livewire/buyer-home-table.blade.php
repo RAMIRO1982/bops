@@ -14,9 +14,9 @@
                     <th scope="col" class="w-full md:w-fit"></th>
                 </tr>
                 </thead>
-                <tbody>
+                <tbody class="divide-y">
                 @forelse($suppliers as $i => $supplier)
-                    <tr class="border-b border-gray-200 text-[#336699] hover:bg-gray-50" wire:key="{{ $supplier->id }}">
+                    <tr class="text-[#336699] hover:bg-gray-50" wire:key="{{ $supplier->id }}">
                         <td class="p-1 md:p-3 mr-5 font-medium">
                             <div class="flex flex-col justify-center items-center">
                                 <a href="{{ route('company.show', $supplier) }}" x-on:click="loading = true"

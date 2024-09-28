@@ -12,21 +12,20 @@
                     <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Coverage') }}</th>
                     <th scope="col" class="hidden md:table-cell px-6 py-3 text-left">{{ __('Activity') }}</th>
                     <th scope="col" class="hidden md:table-cell p-3">{{ __('Request Type') }}</th>
-                    <th scope="col" class="w-16 md:w-20"><span class="hidden md:block">{{ __('Apply') }}</span></th>
+                    <th scope="col" class="w-24"><span class="hidden md:block">{{ __('Apply') }}</span></th>
                 </tr>
                 </thead>
-                <tbody>
+                <tbody class="divide-y">
                 @forelse($supplierRequests as $i => $supplierRequest)
                     <tr @class([
-                        'border-b border-gray-200 text-[#336699]',
+                        'text-[#336699]',
                         'bg-gray-200 shadow-none' => $supplierRequest->state == 'finished',
                         'bg-transparent' => $supplierRequest->state == 'active'
                         ])
                         wire:key="{{ $supplierRequest->id }}">
                         <td class="hidden md:table-cell p-1 md:p-3 mr-5 font-medium">
-                            <a href="{{ route('company.show', $supplierRequest->user->company) }}"
-                               x-on:click="loading = true"
-                               class="flex w-fit items-center mx-auto px-4 py-2 font-medium rounded-lg bg-transparent hover:bg-blue-100">
+                            <div @if(isset($supplierRequest->user->company->description)) x-tooltip="{{ $supplierRequest->user->company->description }}" @endif
+                               class="flex w-fit items-center mx-auto px-4 py-2 font-medium rounded-lg bg-transparent hover:bg-blue-100 cursor-default">
                                 @if($supplierRequest->user->company->logo)
                                     <img src="{{ Storage::disk('s3')->url($supplierRequest->user->company->logo)  }}"
                                          alt="{{ $supplierRequest->user->company->name }}"
@@ -36,7 +35,7 @@
                                         {{ $supplierRequest->user->company->name }}
                                     </span>
                                 @endif
-                            </a>
+                            </div>
                         </td>
                         <td class="pr-6 py-4 overflow-auto">{{ $supplierRequest->required_product }}</td>
                         <td class="pr-6 py-4 text-center">
@@ -74,11 +73,18 @@
                         </td>
                         <td class="mx-auto">
                             @if($supplierRequest->state == 'active')
-                                <x-button x-tooltip="{{ __('Request details') }}"
-                                          x-on:click="loading = true; $dispatch('open-supplier-suggestion-modal', { id: {{ $supplierRequest->id }} })"
-                                          class="bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800 !px-2 !py-1">
-                                    <x-icons.paper-airplane class="!size-[22px]"/>
-                                </x-button>
+                                @can('apply', $supplierRequest)
+                                    <x-button x-tooltip="{{ __('Request details') }}"
+                                              x-on:click="loading = true; $dispatch('open-supplier-suggestion-modal', { id: {{ $supplierRequest->id }} })"
+                                              class="bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800 !px-2 !py-1">
+                                        <x-icons.paper-airplane class="!size-[22px]"/>
+                                    </x-button>
+                                @else
+                                    <div class="flex flex-row items-center justify-center text-gray-600 bg-gray-200 rounded-xl w-fit mx-auto p-1.5">
+                                        <x-icons.check class="!size-5" />
+                                        <div class="text-xs font-bold">{{ __('Applied') }}</div>
+                                    </div>
+                                @endcan
                             @endif
                         </td>
                     </tr>
