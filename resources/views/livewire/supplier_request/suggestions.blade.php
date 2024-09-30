@@ -4,7 +4,7 @@
             <div class="flex justify-end -mt-3 mb-2">
                 <div class="cursor-pointer p-1 rounded-lg hover:bg-blue-100 w-fit" x-data
                    x-on:click="show = false; {{ !is_null(request('request_suggestion_id')) ? "document.location.href = '" . route('supplier-requests.index') . "'" : '' }}">
-                    <x-icons.x width="6" />
+                    <x-icons.x class="size-8" />
                 </div>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-2">

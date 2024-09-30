@@ -9,6 +9,6 @@ test('given a request suggestion, a link to the suggestion should be shown', fun
     // Then the suggestion link should be shown in the notifications modal
     \Pest\Laravel\actingAs($user);
     \Pest\Livewire\livewire(\App\Livewire\ShowNotifications::class)
-        ->assertSee(route('supplier-requests.index').'?request_numbers[0]='.$supplierRequest->id.'&request_suggestion_id='.$suggestion->id);
+        ->assertSee(route('supplier-requests.index').'?request_suggestion_id='.$suggestion->id);
 
 });
