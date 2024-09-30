@@ -8,15 +8,22 @@ class ChatCounter extends Component
 {
     public $unreadMessages = 0;
 
-    public function showMessages(): void
+    public function getListeners(): array
     {
-        $this->redirect(route('chat.index'));
+        return [
+            "echo-private:App.Models.User." . \Auth::user()->id .",ChatMessageEvent" => 'updateUnreadChatMessagesCount',
+        ];
+    }
+
+    public function updateUnreadChatMessagesCount(): void
+    {
+        $this->unreadMessages = \Auth::user()->unreadMessages()->count();
     }
 
     public function render()
     {
         if (\Auth::check()) {
-            $this->unreadMessages = \Auth::user()->unreadMessages()->count();
+            $this->updateUnreadChatMessagesCount();
         }
 
         return view('livewire.chat-counter');
