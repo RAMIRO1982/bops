@@ -128,7 +128,7 @@
 
                 <div class="flex sm:items-center">
                     @auth
-                        <button class="hidden md:inline-block relative w-9 mr-2"
+                        <button class="inline-block relative w-9 mr-2"
                            x-tooltip="{{ __('Messages') }}"
                            x-on:click="loading = true; document.location.href = '{{ route('chat.index') }}'">
                             <livewire:chat-counter lazy />
