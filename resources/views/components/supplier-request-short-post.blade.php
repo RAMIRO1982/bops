@@ -1,7 +1,7 @@
 <div {{ $attributes->merge(['class' => 'bg-white p-4 rounded-md shadow-lg text-[#336699]']) }}>
     <div class="flex justify-between items-start w-full">
         @if(!isset($user) || $user)
-            <x-user-post-signature :post="$supplierRequest" :email="false" class="-ml-1" />
+            <x-user-post-signature :user="$supplierRequest->user" :email="false" class="-ml-1" />
         @endif
         <x-supplier-request.state :$supplierRequest/>
     </div>
