@@ -20,6 +20,11 @@ class ShowNotifications extends Component
     {
         $this->showModal = true;
         $this->dispatch('hide-loading');
+
+        if (\Auth::check()) {
+            \Auth::user()->unreadNotifications()->update(['read_at' => now()]);
+        }
+
         event(new SupplierRequestSuggestedEvent(auth()->user()->id));
     }
 
