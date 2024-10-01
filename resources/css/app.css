@@ -62,9 +62,8 @@ input[data-te-select-input-filter-ref], input[data-te-select-input-filter-ref]:h
     height: calc(100vh - 85px - 81px);
 }
 
-.chat-list {
-    height: calc(100vh - 203px);
-    overflow-y: auto;
+.chat-full {
+    height: calc(100vh - 100px);
 }
 
 .chat-messages {
