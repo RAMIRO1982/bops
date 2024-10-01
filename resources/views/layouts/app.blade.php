@@ -34,10 +34,15 @@
 <x-alpine-notifications/>
 
 <!-- Feedback -->
-<div class="flex md:hidden lg:flex fixed bottom-0.5 right-0.5 md:right-5 max-w-xs flex-col sm:justify-start cursor-pointer group" >
+<div
+    @class([
+    'md:flex fixed bottom-0.5 right-0.5 md:right-5 max-w-xs flex-col sm:justify-start cursor-pointer group',
+    'hidden' => request()->routeIs('chat.index') || request()->routeIs('chat.open'),
+    'flex' => !(request()->routeIs('chat.index') || request()->routeIs('chat.open'))
+    ])>
     <div class="border border-gray-500 group-hover:border-[#336699] rounded-full p-3 transition-colors duration-300">
         <svg @click="loading = true; $dispatch('show-feedback-modal')"
-             class="w-9 h-9 md:w-14 md:h-14 fill-gray-500 group-hover:fill-[#336699] transition-colors duration-300"
+             class="w-5 h-5 md:w-14 md:h-14 fill-gray-500 group-hover:fill-[#336699] transition-colors duration-300"
              viewBox="0 0 611.999 611.999" xml:space="preserve">
             <g>
                 <g>
