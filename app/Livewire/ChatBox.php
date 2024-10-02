@@ -14,33 +14,44 @@ class ChatBox extends Component
     use withPagination;
 
     public $newMessage = '';
-    public $chatId = null;
+    public $chat = null;
     public $chatMessageId = null;
     public $perPage = 10;
     public $autoScroll = true;
 
-    public function mount($chatId = null, $chatMessageId = null): void
+    public function getListeners(): array
     {
-        $this->chatId = $chatId;
-        $this->chatMessageId = $chatMessageId;
+        return [
+            "echo-private:App.Models.User." . \Auth::user()->id .",ChatMessageEvent" => '$refresh',
+        ];
+    }
+
+    public function setChatMessages(): \Illuminate\Contracts\Pagination\CursorPaginator
+    {
+        return ChatMessage::with('user')
+            ->where('chat_id', $this->chat->id)
+            ->when($this->chatMessageId, function ($query) {
+                $query->where('id', '>=', $this->chatMessageId);
+                $this->perPage = $this->chat->messages()->where('id', '>=', $this->chatMessageId)->count();
+            })
+            ->orderBy('created_at', 'desc')
+            ->cursorPaginate($this->perPage);
     }
 
     #[On('chat-selected')]
     public function loadChat($chatId): void
     {
-        $this->chatId = $chatId;
-        $this->chatMessageId = null;
-        $this->perPage = 10;
-        $this->autoScroll = true;
+        $this->reset('perPage', 'autoScroll', 'chatMessageId');
+        $this->chat = Chat::with(['messages', 'users' => ['position', 'department', 'company']])->find($chatId);
         $this->dispatch('chat-scroll-to-bottom');
     }
 
     #[On('show-chat-message')]
     public function showChatMessage($messageId): void
     {
+        $this->reset('perPage');
         $this->chatMessageId = $messageId;
-        $this->chatId = ChatMessage::find($messageId)->chat_id;
-        $this->perPage = 10;
+        $this->chat = ChatMessage::find($messageId)->chat;
         $this->autoScroll = false;
         $this->dispatch('chat-scroll-to-top');
     }
@@ -49,33 +60,22 @@ class ChatBox extends Component
     {
         ChatMessage::create([
             'user_id' => auth()->id(),
-            'chat_id' => $this->chatId,
+            'chat_id' => $this->chat->id,
             'message' => $this->newMessage,
         ]);
 
-        $this->newMessage = '';
-        $this->chatMessageId = null;
-        $this->autoScroll = true;
+        $this->reset('newMessage', 'chatMessageId', 'autoScroll');
         $this->dispatch('chat-scroll-to-bottom');
     }
 
     public function render()
     {
-        if (isset($this->chatId)) {
-            $chat = Chat::with(['messages', 'users' => ['position', 'department', 'company']])->find($this->chatId);
-            $messages = ChatMessage::with('user')
-                ->where('chat_id', $this->chatId)
-                ->when($this->chatMessageId, function ($query) use ($chat) {
-                    $query->where('id', '>=', $this->chatMessageId);
-                    $this->perPage = $chat->messages()->where('id', '>=', $this->chatMessageId)->count();
-                })
-                ->orderBy('created_at', 'desc')
-                ->cursorPaginate($this->perPage);
+        if (isset($this->chat)) {
+            $messages = $this->setChatMessages();
         }
 
         return view('livewire.chat_box', [
-            'chat' => $chat ?? null,
-            'messages' => $messages ?? new Collection(),
+            'messages' => $messages ?? new Collection()
         ]);
     }
 
