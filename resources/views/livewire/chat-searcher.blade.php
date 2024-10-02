@@ -15,7 +15,7 @@
                     <ul class="divide-y divide-gray-300">
                         @foreach($messages as $message)
                             <li class="flex items-center cursor-default justify-between gap-2 w-full px-3 py-2 text-sm text-[#336699] hover:bg-blue-50"
-                                wire:click.prevent="setMessage({{ $message->id }})">
+                                wire:click.prevent="setMessage({{ $message->id }})" x-on:click="showChatList = false">
                                 <a href="#"
                                    class="flex flex-col transition easy-in-out duration-100 px-3 py-1 text-sm w-full">
                                     <div class="flex justify-between mb-1">
