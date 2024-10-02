@@ -44,7 +44,7 @@
                                     @if ($errors->has('closedAt'))
                                         <span class="text-red-500">{{ $errors->first('closedAt') }}</span>
                                     @else
-                                        <x-icons.check class="text-green-600"/>
+                                        <x-icons.check-circle class="text-green-600"/>
                                         <div
                                             class="text-xs text-green-600">{{ __('New date saved successfully!') }}</div>
                                     @endif

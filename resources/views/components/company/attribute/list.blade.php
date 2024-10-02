@@ -3,7 +3,7 @@
     <ul class="max-w-md space-y-1 list-inside uppercase">
         @foreach($elements as $element)
             <li class="flex items-center space-x-1">
-                <x-icons.check class="text-[#336699]"/>
+                <x-icons.check-circle class="text-[#336699]"/>
                 <dd class="font-semibold text-sm text-[#336699]">{{ $element['name'] }}</dd>
             </li>
         @endforeach

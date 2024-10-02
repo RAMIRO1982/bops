@@ -13,7 +13,7 @@
                                     {{ __('Apply as a supplier') }}</x-button>
                             @else
                                 <div class="flex flex-row items-center justify-center text-gray-600 space-x-0.5 bg-gray-200 rounded-xl w-fit p-1.5">
-                                    <x-icons.check class="!size-6" />
+                                    <x-icons.check-circle class="!size-6" />
                                     <div class="text-base font-bold">{{ __('Applied') }}</div>
                                 </div>
                             @endcan

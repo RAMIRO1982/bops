@@ -81,7 +81,7 @@
                                     </x-button>
                                 @else
                                     <div class="flex flex-row items-center justify-center text-gray-600 bg-gray-200 rounded-xl w-fit mx-auto p-1.5">
-                                        <x-icons.check class="!size-5" />
+                                        <x-icons.check-circle class="!size-5" />
                                         <div class="text-xs font-bold">{{ __('Applied') }}</div>
                                     </div>
                                 @endcan
