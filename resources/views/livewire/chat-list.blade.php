@@ -3,8 +3,11 @@
         @foreach ($chats as $chat)
             @php
                 $lastMessage = $chat->messages->last();
-                $hasNewMessages = $lastMessage->user_id != auth()->id() && $chat->messages->where('read_at', null)->count() > 0;
                 $recipient = $chat->getRecipient();
+                $newMessagesCount = 0;
+                if($lastMessage->user_id != auth()->id()) {
+                    $newMessagesCount = $chat->messages->where('read_at', null)->where('user_id', $recipient->id)->count();
+                }
             @endphp
 
             <div class="flex justify-start hover:bg-blue-50 cursor-pointer w-full px-4 py-3"
@@ -22,7 +25,7 @@
                                     <p class="text-xs text-gray-500">{{ $recipient->company->name }}</p>
                                 </div>
                             </div>
-                            <p @class(['text-xs font-sans text-[#336699] font-light w-24 text-right', '!font-extrabold !text-green-500' => $hasNewMessages])>
+                            <p @class(['text-xs font-sans text-[#336699] font-light w-24 text-right', '!font-extrabold !text-green-500' => $newMessagesCount > 0])>
                                 {{ $lastMessage->created_at->diffForHumans() }}
                             </p>
                         </div>
@@ -36,14 +39,14 @@
                                         <x-icons.check class="!size-5 !stroke-2 text-gray-500"/>
                                     @endif
                                 </div>
-                            @elseif($chat->messages->where('read_at', null)->count() > 0)
+                            @elseif($newMessagesCount > 0)
                                 <div class="w-6">
                                     <div class="h-4 w-4 rounded-full ring-2 ring-green-500 bg-green-500">
-                                        <div class="text-center w-4 text-white text-xs font-bold">{{ $chat->messages->where('read_at', null)->count() }}</div>
+                                        <div class="text-center w-4 text-white text-xs font-bold">{{ $newMessagesCount }}</div>
                                     </div>
                                 </div>
                             @endif
-                            <div @class(['mr-3 text-[#336699] text-sm', 'font-extrabold' => $hasNewMessages])>
+                            <div @class(['mr-3 text-[#336699] text-sm', 'font-extrabold' => $newMessagesCount > 0])>
                                 {{ Str::limit($lastMessage->message, 150, '...') }}
                             </div>
                         </div>
