@@ -26,7 +26,8 @@
         "league/flysystem-read-only": "^3.0",
         "livewire/flux": "^1.0",
         "livewire/flux-pro": "^1.0",
-        "livewire/livewire": "^3.0"
+        "livewire/livewire": "^3.0",
+        "livewire/volt": "^1.6"
     },
     "require-dev": {
         "barryvdh/laravel-debugbar": "^3.9",
