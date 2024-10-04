@@ -20,20 +20,22 @@
 
             @auth
                 @if(auth()->user()->isBuyer())
-                    <flux:navbar>
-                        <flux:navbar.item icon="magnifying-glass-circle" href="{{ route('dashboard') }}"
-                                          class="hidden md:flex" x-on:click="loading = true">
-                            {{ __('Searches') }}
-                        </flux:navbar.item>
-                        <flux:navbar.item icon="folder" href="{{ route('supplier-requests.index') }}" class="hidden md:flex"
-                                          x-on:click="loading = true">
-                            {{ __('Requests') }}
-                        </flux:navbar.item>
-                        <flux:navbar.item icon="hand-thumb-up" href="{{ route('buyer-communities.index') }}" class="hidden md:flex"
-                                          x-on:click="loading = true">
-                            {{ __('Recommendations') }}
-                        </flux:navbar.item>
-                    </flux:navbar>
+                    <div class="hidden md:flex justify-center items-center">
+                        <flux:navbar>
+                            <flux:navbar.item icon="magnifying-glass-circle" href="{{ route('dashboard') }}"
+                                              x-on:click="loading = true">
+                                {{ __('Searches') }}
+                            </flux:navbar.item>
+                            <flux:navbar.item icon="folder" href="{{ route('supplier-requests.index') }}"
+                                              x-on:click="loading = true">
+                                {{ __('Requests') }}
+                            </flux:navbar.item>
+                            <flux:navbar.item icon="hand-thumb-up" href="{{ route('buyer-communities.index') }}"
+                                              x-on:click="loading = true">
+                                {{ __('Recommendations') }}
+                            </flux:navbar.item>
+                        </flux:navbar>
+                    </div>
                 @endif
             @endauth
 
