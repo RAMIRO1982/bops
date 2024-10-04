@@ -23,8 +23,7 @@
 <x-banner/>
 
 <div class="min-h-fit">
-{{--    @livewire('navigation-menu')--}}
-    <livewire:custom-navigation-menu />
+    @livewire('navigation-menu')
 
     <!-- Page Content -->
     <main>
