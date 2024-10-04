@@ -21,8 +21,8 @@
             @auth
                 @if(auth()->user()->isBuyer())
                     <flux:navbar>
-                        <flux:navbar.item icon="magnifying-glass-circle" size="8" href="{{ route('dashboard') }}" class="hidden md:flex"
-                                          x-on:click="loading = true">
+                        <flux:navbar.item icon="magnifying-glass-circle" href="{{ route('dashboard') }}"
+                                          class="hidden md:flex" x-on:click="loading = true">
                             {{ __('Searches') }}
                         </flux:navbar.item>
                         <flux:navbar.item icon="folder" href="{{ route('supplier-requests.index') }}" class="hidden md:flex"
