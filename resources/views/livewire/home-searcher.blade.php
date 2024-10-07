@@ -7,13 +7,11 @@
                class="mb-2 text-sm font-medium text-gray-900 sr-only">Search</label>
         <div class="relative group">
             <div class="absolute inset-y-0 left-0 flex items-center pl-5 pointer-events-none">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" class="stroke-gray-600 group-hover:stroke-[#336699] transition-colors duration-300 w-6">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
-                </svg>
+                <flux:icon.magnifying-glass/>
             </div>
             <input type="search" id="default-search" wire:model="inputSearch" wire:keydown.debounce="search"
                    @search="$wire.search" x-model="inputSearch"
-                   class="block w-full h-14 p-2.5 pl-16 text-lg text-gray-900 border border-gray-300 rounded-full shadow-md focus: strong focus:shadow-none focus:border-[#336699] group-hover:border-[#336699] transition-colors duration-300 placeholder:text-base"
+                   class="block w-full h-14 p-2.5 pl-16 text-base text-gray-900 border border-gray-300 rounded-full shadow-md focus: strong focus:shadow-none focus:border-[#336699] group-hover:border-[#336699] transition-colors duration-300 placeholder:text-sm"
                    placeholder="{{ __('Search companies by keyword') }}...">
             <div
                 class="relative rounded-md focus-within:ring-indigo-500 focus:ring-indigo-500 shadow-sm">

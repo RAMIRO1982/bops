@@ -1,7 +1,7 @@
 <div>
     <div class="flex items-center">
         <span wire:ignore>
-            <div class="w-60 mr-4">
+            <div class="w-fit mr-4">
                 <x-date-range-picker/>
             </div>
         </span>

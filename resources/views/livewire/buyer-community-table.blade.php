@@ -6,9 +6,10 @@
             >
                 @if($supplierRequest->state != 'finished')
                     <x-slot name="footer">
-                        <x-button class="bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800 w-min md:w-fit"
-                                x-on:click="loading = true; $dispatch('open-supplier-suggestion-modal', {id: {{ $supplierRequest->id }}})">
-                            {{ __('Enter recommendation') }}</x-button>
+                        <flux:button variant="ghost" icon="hand-thumb-up" icon-variant="outline" size="sm"
+                                     class="!bg-[#f8d525] hover:!bg-yellow-500"
+                                     x-on:click="loading = true; $dispatch('open-supplier-suggestion-modal', {id: {{ $supplierRequest->id }}})"
+                        >{{ __('Enter recommendation') }}</flux:button>
                         <x-share-buttons :message="__('Check out this supplier request in BOPS')"
                             :shortUrl="$supplierRequest->buyerCommunityShortUrl->default_short_url"/>
                     </x-slot>

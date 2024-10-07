@@ -5,7 +5,7 @@
         @endif
         <x-supplier-request.state :$supplierRequest/>
     </div>
-    <p class="text-left text-xs md:text-base font-semibold my-2">
+    <p class="text-left text-xs md:text-sm my-2">
         {{ $supplierRequest->required_product }}
         @if($supplierRequest->coverages->count() > 0)
             {{ __('in').' '.implode(', ', $supplierRequest->coverages->map(fn ($coverage) => $coverage->getCustomName())->toArray()) }}

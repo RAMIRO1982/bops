@@ -9,7 +9,7 @@
                 </x-company-filter>
             </span>
 
-                <span wire:ignore>
+            <span wire:ignore>
                 <x-segment-filter :options="$segments"/>
             </span>
 
@@ -44,17 +44,17 @@
                 </x-company-filter>
             </span>
             <div class="flex space-x-1 items-center">
-                <div @click="otherFilters=!otherFilters" class="cursor-pointer p-1 rounded-lg hover:bg-blue-100">
-                    <x-icons.vertical-adjustments class="size-8 stroke-gray-600 hover:stroke-black"
-                                                  x-bind:class="{'hidden' : otherFilters === true}"
-                                                  x-tooltip="{{ __('Other Filters') }}" />
-                    <x-icons.minus-circle class="size-8 stroke-gray-600 hover:stroke-black"
+                <div @click="otherFilters=!otherFilters">
+                    <flux:button variant="ghost" icon="adjustments-vertical" icon-variant="outline"
+                                 x-bind:class="{'hidden' : otherFilters === true}" x-tooltip="{{ __('Other Filters') }}"
+                    />
+                    <flux:button variant="ghost" icon="minus-circle" icon-variant="outline"
                                           x-bind:class="{'hidden' : otherFilters === false}"/>
                 </div>
-                <div @click="$dispatch('clear-filters'); search=''; $dispatch('clearFilters')" x-tooltip="{{ __('Remove selected filters') }}"
-                     class="cursor-pointer p-1 rounded-lg hover:bg-blue-100">
-                    <x-icons.garbage class="size-7 stroke-gray-600 hover:stroke-black"/>
-                </div>
+                <flux:button variant="ghost" icon="trash" icon-variant="outline"
+                             @click="$dispatch('clear-filters'); search=''; $dispatch('clearFilters')"
+                             x-tooltip="{{ __('Remove selected filters') }}">
+                </flux:button>
             </div>
         </div>
     </div>
