@@ -15,7 +15,7 @@
                         </p>
                         <div class="mt-6 flex flex-col sm:flex-row gap-3">
                             <flux:button variant="ghost" icon="magnifying-glass" icon-variant="outline"
-                                         class="!bg-[#336699] !text-lg !text-white hover:!bg-cyan-600 capitalize"
+                                         class="!bg-[#336699] !text-lg !text-white hover:!bg-cyan-600 capitalize transition ease-in-out duration-150"
                                          x-on:click="findSuppliers = true; getClients = false;
                                             $nextTick(() => {
                                                 setTimeout(() => { $refs.findSuppliers.scrollIntoView({ behavior: 'smooth' }) }, 100)
@@ -23,7 +23,7 @@
                                 {{ __('Find suppliers') }}
                             </flux:button>
                             <flux:button variant="ghost" icon="user-group" icon-variant="outline"
-                                         class="!text-[#336699] !text-lg border-2 !border-[#336699] hover:!bg-blue-100 capitalize"
+                                         class="!text-[#336699] !text-lg border-2 !border-[#336699] hover:!bg-blue-100 capitalize transition ease-in-out duration-150"
                                          x-on:click="getClients=true; findSuppliers=false;
                                             $nextTick(() => {
                                                 setTimeout(() => { $refs.getClients.scrollIntoView({ behavior: 'smooth' }) }, 100)
@@ -81,7 +81,7 @@
                     </div>
                 </div>
                 <div class="flex justify-center mt-12">
-                    <flux:button variant="ghost" class="!text-xl !bg-[#f8d525] hover:!bg-yellow-500 active:!bg-yellow-500 !text-gray-800"
+                    <flux:button variant="ghost" class="!text-xl !bg-[#f8d525] hover:!bg-yellow-500 active:!bg-yellow-500 !text-gray-800 transition ease-in-out duration-150"
                               href="{{ route('register') }}">{{ __('Start now') }}</flux:button>
                 </div>
             </div>
@@ -122,7 +122,7 @@
                     </div>
                 </div>
                 <div class="flex justify-center mt-12">
-                    <flux:button variant="ghost" class="!text-xl !bg-[#f8d525] hover:!bg-yellow-500 active:!bg-yellow-500 !text-gray-800"
+                    <flux:button variant="ghost" class="!text-xl !bg-[#f8d525] hover:!bg-yellow-500 active:!bg-yellow-500 !text-gray-800 transition ease-in-out duration-150"
                                  href="{{ route('register') }}">{{ __('Start now') }}</flux:button>
                 </div>
             </div>

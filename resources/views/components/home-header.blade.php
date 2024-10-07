@@ -63,8 +63,7 @@
     <div>
         <div class="hidden lg:flex items-center gap-4">
             <flux:button href="{{ route('login') }}" variant="ghost" class="!text-[#336699] !text-base">{{ __('Log in') }}</flux:button>
-            <flux:button href="{{ route('register') }}" variant="ghost"
-               class="!bg-[#336699] !text-white hover:!bg-cyan-600 !text-base">{{ __('Sign up') }}</flux:button>
+            <x-button type="button" href="{{ route('register') }}">{{ __('Sign up') }}</x-button>
         </div>
     </div>
 </header>
