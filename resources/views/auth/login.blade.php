@@ -28,8 +28,7 @@
                                      class="!text-[#336699]">{{ __('Forgot your password?') }}</flux:button>
                     @endif
 
-                    <flux:button variant="ghost" type="submit"
-                                 class="!bg-[#336699] !text-white hover:!bg-cyan-600 active:!bg-cyan-600">{{ __('Log in') }}</flux:button>
+                    <x-button type="submit">{{ __('Log in') }}</x-button>
                 </div>
             </div>
         </form>
