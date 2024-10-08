@@ -16,7 +16,7 @@
         "filament/notifications": "^3.1",
         "filament/widgets": "^3.2",
         "flowframe/laravel-trend": "*",
-        "guzzlehttp/guzzle": "^7.2",
+        "guzzlehttp/guzzle": "^7.9",
         "laravel/framework": "^10.10",
         "laravel/jetstream": "^4.0",
         "laravel/reverb": "^1.3",
