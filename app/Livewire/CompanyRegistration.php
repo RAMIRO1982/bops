@@ -36,10 +36,10 @@ class CompanyRegistration extends Component
         $this->company_id = $id;
 
         if ($id == '') {
-            $this->dispatch('show-component')->to(IndustrySegmentsRegistration::class);
+            $this->dispatch('show-component')->to(SegmentDropdown::class);
             return;
         }
-        $this->dispatch('hide-component')->to(IndustrySegmentsRegistration::class);
+        $this->dispatch('hide-component')->to(SegmentDropdown::class);
     }
 
     /**
