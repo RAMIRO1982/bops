@@ -1,133 +1,91 @@
 <div>
-    <x-dialog-modal wire:model.live="showModal">
+    <x-dialog-modal wire:model.live="showModal" max-width="3xl">
         <x-slot:title>
             @if($reminder)
-                <div class="font-bold">
-                    @if(auth()->user()->isBuyer())
-                        {{ __('Make your searches more efficient!') }}
-                    @else
-                        {{ __('Increase your sales opportunities!') }}
-                    @endif
-                </div>
-                <div class="text-xs text-[#336699] -mt-1">
-                    @if(auth()->user()->isBuyer())
-                        {{ __('A little more information will allow us to provide more relevant data and connections.') }}
-                    @else
-                        {{ __('A little more information will allow you to stand out and be contacted easily.') }}
-                    @endif
-                    {{ __('It will only take you a few minutes.') }}
-                </div>
+                <x-registration.reminder/>
             @else
-                @if(auth()->user()->isBuyer())
-                    {{ __('Buyer Information') }}
-                @else
-                    {{ __('Seller Information') }}
-                @endif
+                <x-registration.form1-heading/>
             @endif
         </x-slot:title>
         <x-slot name="content">
             <div class="space-y-6">
                 @if($reminder)
                     <div class="text-lg font-bold text-[#336699] flex flex-row items-center">
-                        <x-icons.arrow.down width="5"/>
-                        <div>
-                            @if(auth()->user()->isBuyer())
-                                {{ __('Buyer Information') }}
-                            @else
-                                {{ __('Seller Information') }}
-                            @endif
-                        </div>
+                        <flux:icon.chevron-down class="!text-[#336699]"/>
+                        <x-registration.form1-heading/>
                     </div>
                 @endif
                 @if(auth()->user()->isBuyer())
-                    <div class="w-full">
-                        <x-label for="purchasing_segments" value="{{ __('Interest Categories') }}" required="true"/>
+                    <flux:field class="w-full md:w-1/2">
+                        <flux:label :badge="__('Required')">{{ __('Interest Categories') }}</flux:label>
+
                         <x-livewire-combobox-multiple :options="$purchasingSegments" name="purchasing-segments" :selected="$form1->purchasing_segments" />
-                        <div>
-                            @error('form1.purchasing_segments') <span class="text-red-500">{{ $message }}</span> @enderror
+
+                        <flux:error name="form1.purchasing_segments" />
+                    </flux:field>
+                    <div class="md:flex md:flex-row md:space-x-4 space-y-6 md:space-y-0">
+                        <div class="w-full md:w-1/2">
+                            <flux:select wire:model="form1.position_id" :label="__('Position')">
+                                <flux:option value="">{{ __('- Please choose an option -') }}</flux:option>
+                                @foreach($positions as $position)
+                                    @if($position->id == $form1->position_id)
+                                        <flux:option value="{{ $position->id }}" selected>{{ $position->name }}</flux:option>
+                                    @else
+                                        <flux:option value="{{ $position->id }}">{{ $position->name }}</flux:option>
+                                    @endif
+                                @endforeach
+                            </flux:select>
+                        </div>
+                        <div class="w-full md:w-1/2">
+                            <flux:select wire:model="form1.department_id" :label="__('Department')">
+                                <flux:option value="">{{ __('- Please choose an option -') }}</flux:option>
+                                @foreach($departments as $department)
+                                    @if($department->id == $form1->department_id)
+                                        <flux:option value="{{ $department->id }}" selected>{{ $department->name }}</flux:option>
+                                    @else
+                                        <flux:option value="{{ $department->id }}">{{ $department->name }}</flux:option>
+                                    @endif
+                                @endforeach
+                            </flux:select>
                         </div>
                     </div>
                 @else
                     <div class="w-full md:w-1/2">
-                        <x-label for="sales_email" value="{{ __('Sales Email') }}" required="true" help="{{ __('You must enter your corporate email') }}"/>
-                        <x-input type="email" id="sales_email" name="sales_email" wire:model="form1.sales_email"
-                                 class="block mt-1 w-full" />
-                        <div>
-                            @error('form1.sales_email') <span class="text-red-500">{{ $message }}</span> @enderror
+                        <flux:input wire:model="form1.sales_email" :label="__('Sales Email')" :badge="__('Required')"
+                                    :descriptionTrailing="__('You must enter your corporate email')" />
+                    </div>
+                    <div class="flex flex-row space-x-4">
+                        <div class="w-1/2">
+                            <flux:input wire:model="form1.whatsapp" :label="__('Whatsapp')" :badge="__('Required')" />
+                        </div>
+                        <div class="w-1/2">
+                            <flux:input wire:model="form1.phone" :label="__('Phone')" />
                         </div>
                     </div>
-                @endif
-
-                @if(auth()->user()->isBuyer())
-                    <div class="flex">
-                        <div class="w-1/2 mr-4">
-                            <x-label for="position_id" value="{{ __('Position') }}"/>
-                            <x-combo id="position_id" wire:model="form1.position_id"
-                                     class="block mt-1 w-full">
-                                <option value="">{{ __('- Please choose an option -') }}</option>
+                    <div class="md:flex md:flex-row md:space-x-4 space-y-6 md:space-y-0">
+                        <div class="w-full md:w-1/2">
+                            <flux:select wire:model="form1.position_id" :label="__('Position')">
+                                <flux:option value="">{{ __('- Please choose an option -') }}</flux:option>
                                 @foreach($positions as $position)
-                                    <option
-                                        value="{{ $position->id }}" {{ $position->id == $form1->position_id  ? 'selected' : '' }}>{{ $position->name }}
-                                    </option>
+                                    @if($position->id == $form1->position_id)
+                                        <flux:option value="{{ $position->id }}" selected>{{ $position->name }}</flux:option>
+                                    @else
+                                        <flux:option value="{{ $position->id }}">{{ $position->name }}</flux:option>
+                                    @endif
                                 @endforeach
-                            </x-combo>
+                            </flux:select>
                         </div>
-                        <div class="w-1/2">
-                            <x-label for="department_id" value="{{ __('Department') }}"/>
-                            <x-combo id="department_id" wire:model="form1.department_id"
-                                      class="block mt-1 w-full">
-                                <option value="">{{ __('- Please choose an option -') }}</option>
+                        <div class="w-full md:w-1/2">
+                            <flux:select wire:model="form1.department_id" :label="__('Department')">
+                                <flux:option value="">{{ __('- Please choose an option -') }}</flux:option>
                                 @foreach($departments as $department)
-                                    <option
-                                        value="{{ $department->id }}" {{ $department->id == $form1->department_id  ? 'selected' : '' }}>{{ $department->name }}
-                                    </option>
+                                    @if($department->id == $form1->department_id)
+                                        <flux:option value="{{ $department->id }}" selected>{{ $department->name }}</flux:option>
+                                    @else
+                                        <flux:option value="{{ $department->id }}">{{ $department->name }}</flux:option>
+                                    @endif
                                 @endforeach
-                            </x-combo>
-                        </div>
-                    </div>
-                @else
-                    <div class="flex">
-                        <div class="w-1/2 mr-4">
-                            <x-label for="whatsapp" value="{{ __('Whatsapp') }}" required="true"/>
-                            <x-input id="whatsapp" name="whatsapp" wire:model="form1.whatsapp" class="block mt-1 w-full"
-                            />
-                            <div>
-                                @error('form1.whatsapp') <span class="text-red-500">{{ $message }}</span> @enderror
-                            </div>
-                        </div>
-                        <div class="w-1/2">
-                            <x-label for="phone" value="{{ __('Phone') }}"/>
-                            <x-input id="phone" name="phone" wire:model="form1.phone" class="block mt-1 w-full"
-                            />
-                            <div>
-                                @error('form1.phone') <span class="text-red-500">{{ $message }}</span> @enderror
-                            </div>
-                        </div>
-                    </div>
-                    <div class="flex">
-                        <div class="w-1/2 mr-4">
-                            <x-label for="position_id" value="{{ __('Position') }}"/>
-                            <x-combo id="position_id" wire:model="form1.position_id"
-                                     class="block mt-1 w-full">
-                                <option value="">{{ __('- Please choose an option -') }}</option>
-                                @foreach($positions as $position)
-                                    <option
-                                        value="{{ $position->id }}" {{ $position->id == $form1->position_id  ? 'selected' : '' }}>{{ $position->name }}
-                                    </option>
-                                @endforeach
-                            </x-combo>
-                        </div>
-                        <div class="w-1/2">
-                            <x-label for="department_id" value="{{ __('Department') }}"/>
-                            <x-combo id="department_id" wire:model="form1.department_id"
-                                      class="block mt-1 w-full">
-                                <option value="">{{ __('- Please choose an option -') }}</option>
-                                @foreach($departments as $department)
-                                    <option
-                                        value="{{ $department->id }}" {{ $department->id == $form1->department_id  ? 'selected' : '' }}>{{ $department->name }}
-                                    </option>
-                                @endforeach
-                            </x-combo>
+                            </flux:select>
                         </div>
                     </div>
                 @endif
@@ -135,7 +93,7 @@
         </x-slot>
 
         <x-slot name="footer">
-            <x-company-registation-footer/>
+            <x-registration.footer/>
         </x-slot>
     </x-dialog-modal>
 </div>

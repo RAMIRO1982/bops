@@ -1,3 +1,3 @@
-<button {{ $attributes->merge(['type' => 'button', 'class' => 'inline-flex items-center px-4 py-2 bg-white text-[#336699] border border-[#336699] rounded-md font-semibold text-xs uppercase tracking-widest shadow-sm hover:bg-blue-100 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-25 transition ease-in-out duration-150']) }}>
+<flux:button :$type variant="outline" {{ $attributes->merge(['class' => '!bg-white !text-[#336699] !border-[#336699] hover:!bg-blue-100 active:!bg-blue-100 transition ease-in-out duration-150']) }}>
     {{ $slot }}
-</button>
+</flux:button>
