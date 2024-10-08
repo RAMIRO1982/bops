@@ -10,7 +10,7 @@
         <x-slot name="content">
             <div class="space-y-6">
                 @if($reminder)
-                    <div class="text-lg font-bold text-[#336699] flex flex-row items-center">
+                    <div class="flex flex-row items-center">
                         <flux:icon.chevron-down class="!text-[#336699]"/>
                         <x-registration.form1-heading/>
                     </div>
