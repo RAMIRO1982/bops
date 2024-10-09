@@ -1,36 +1,26 @@
 <div>
-    <x-dialog-modal wire:model.live="showModal">
-        @if(!$completed)
-            <x-slot name="title">
+    <x-dialog-modal wire:model.live="showModal" max-width="3xl">
+        <x-slot name="title">
+            @if($completed)
+                <flux:heading size="xl" class="!text-[#336699]">
+                    {{ __('Your profile has been completed!') }}
+                </flux:heading>
+            @else
                 @if($reminder)
-                    <div class="font-bold">
-                        @if(auth()->user()->isBuyer())
-                            {{ __('Make your searches more efficient!') }}
-                        @else
-                            {{ __('Increase your sales opportunities!') }}
-                        @endif
-                    </div>
-                    <div class="text-xs text-[#336699] -mt-1">
-                        @if(auth()->user()->isBuyer())
-                            {{ __('A little more information will allow us to provide more relevant data and connections.') }}
-                        @else
-                            {{ __('A little more information will allow you to stand out and be contacted easily.') }}
-                        @endif
-                        {{ __('It will only take you a few minutes.') }}
-                    </div>
+                    <x-registration.reminder/>
                 @else
-                    {{ __('Company Logo') }}
+                    <x-registration.form6-heading/>
                 @endif
-            </x-slot>
-        @endif
+            @endif
+        </x-slot>
 
         <x-slot name="content">
             <div class="space-y-6">
                 @if(!$completed)
                     @if($reminder)
-                        <div class="text-lg font-bold text-[#336699] flex flex-row items-center">
-                            <x-icons.arrow.down width="5"/>
-                            <div>{{ __('Company Logo') }}</div>
+                        <div class="flex flex-row items-center">
+                            <flux:icon.chevron-down class="!text-[#336699]"/>
+                            <x-registration.form6-heading/>
                         </div>
                     @endif
                     <div class="w-1/2">
@@ -52,32 +42,32 @@
                     <div class="flex flex-row items-center"><b class="text-red-500">*{{ __('Accepted formats:') }}</b>&nbsp;&nbsp;jpg, jpeg, png, gif</div>
                 @else
                     <div class="flex flex-col justify-center items-center">
-                        <div class="text-3xl font-bold text-[#336699] mb-2 text-center">
-                            {{ __('Your profile has been completed!') }}
-                        </div>
-                        <div class="text-xl font-extrabold text-[#336699] mb-5 text-center">{{ __('Thanks for your support.') }}</div>
-                        <div class="text-[#336699] text-base">
-                            <p class="text-[#336699] mb-5 text-center">{{ __('If you want to update your information or your company\'s, you can do so by clicking your username at the top right corner and selecting "Profile".') }}</p>
-                        </div>
-                        <x-button class="w-fit !text-sm" x-on:click="document.location='{{ route('profile.show') }}'">{{ __('Go to profile') }}</x-button>
+                        <flux:heading size="lg" class="!text-[#336699]">{{ __('Thanks for your support.') }}</flux:heading>
+                        <flux:subheading class="!text-[#336699] !text-center">{{ __('If you want to update your information or your company\'s, you can do so by clicking your username at the top right corner and selecting "Profile".') }}</flux:subheading>
                     </div>
                 @endif
             </div>
         </x-slot>
 
-        @if(!$completed)
-            <x-slot name="footer">
-                <x-secondary-button x-on:click="show = false; $dispatch('remind-me-later')" wire:loading.attr="disabled">
+        <x-slot name="footer">
+            @if(!$completed)
+                <x-secondary-button type="button" x-on:click="show = false; $dispatch('remind-me-later')" wire:loading.attr="disabled">
                     {{ __('Remind me later') }}
                 </x-secondary-button>
 
-                <x-button class="ml-4" wire:click="save" wire:loading.attr="disabled">
+                <x-button type="button" class="ml-4" wire:click="save" wire:loading.attr="disabled">
                     {{ __('Finish') }}
                     <div wire:loading wire:target="save" class="ml-1">
                         <x-icons.spinner class="!w-4"/>
                     </div>
                 </x-button>
-            </x-slot>
-        @endif
+            @else
+                <x-secondary-button type="button" x-on:click="show = false" wire:loading.attr="disabled">
+                    {{ __('Close') }}
+                </x-secondary-button>
+
+                <x-button type="button" class="ml-4" href="{{ route('profile.show') }}">{{ __('Go to profile') }}</x-button>
+            @endif
+        </x-slot>
     </x-dialog-modal>
 </div>
