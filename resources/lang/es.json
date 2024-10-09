@@ -56,7 +56,7 @@
     "Company main address": "Dirección principal de la empresa",
     "Documentation and administrative information": "Documentación e información administrativa",
     "Certifications": "Certificaciones",
-    "Last year sales (USD)": "Ventas del último año (USD)",
+    "Last year sales": "Ventas del último año",
     "Number of employees": "Número de empleados",
     "Payment terms": "Forma de pago",
     "Company type": "Tipo de empresa",
@@ -511,5 +511,10 @@
     "You have chosen to end the request for this supplier search. From now on, you will not receive any further notifications or emails related to this specific request.": "Has elegido finalizar la solicitud de esta búsqueda de proveedor. De ahora en adelante, no recibirás más notificaciones o correos electrónicos relacionados con esta solicitud específica.",
     "If this action was an error or you wish to return to your requests, you can manage your supplier searches in": "Si esta acción fue un error o deseas regresar a tus solicitudes, puedes gestionar tus búsquedas de proveedores en",
     "Thank you for using BOPS!" : "Gracias por usar BOPS!",
-    "Required": "Obligatorio"
+    "Required": "Obligatorio",
+    "urgent_purchase": "Compra urgente",
+    "regular_purchase": "Compra regular",
+    "supplier_prospecting": "Exploración de proveedores",
+    "market_quotation": "Cotización de mercado",
+    "bidding_process": "Proceso de licitación"
 }
