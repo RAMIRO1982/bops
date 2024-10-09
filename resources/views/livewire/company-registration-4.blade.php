@@ -1,5 +1,5 @@
 <div>
-    <x-dialog-modal wire:model.live="showModal">
+    <x-dialog-modal wire:model.live="showModal" max-width="3xl">
         <x-slot name="title">
             @if($reminder)
                 <x-registration.reminder/>
