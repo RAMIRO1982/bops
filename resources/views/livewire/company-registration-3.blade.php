@@ -1,75 +1,63 @@
 <div>
-    <x-dialog-modal wire:model.live="showModal">
+    <x-dialog-modal wire:model.live="showModal" max-width="3xl">
         <x-slot name="title">
             @if($reminder)
-                <div class="font-bold">
-                    @if(auth()->user()->isBuyer())
-                        {{ __('Make your searches more efficient!') }}
-                    @else
-                        {{ __('Increase your sales opportunities!') }}
-                    @endif
-                </div>
-                <div class="text-xs text-[#336699] -mt-1">
-                    @if(auth()->user()->isBuyer())
-                        {{ __('A little more information will allow us to provide more relevant data and connections.') }}
-                    @else
-                        {{ __('A little more information will allow you to stand out and be contacted easily.') }}
-                    @endif
-                    {{ __('It will only take you a few minutes.') }}
-                </div>
+                <x-registration.reminder/>
             @else
-                {{ __('Location and Coverage') }}
+                <x-registration.form3-heading/>
             @endif
         </x-slot>
 
         <x-slot name="content">
             <div class="space-y-6">
                 @if($reminder)
-                    <div class="text-lg font-bold text-[#336699] flex flex-row items-center">
-                        <x-icons.arrow.down width="5"/>
-                        <div>{{ __('Location and Coverage') }}</div>
+                    <div class="flex flex-row items-center">
+                        <flux:icon.chevron-down class="!text-[#336699]"/>
+                        <x-registration.form3-heading/>
                     </div>
                 @endif
 
                 <div class="w-full">
-                    <x-label for="address" value="{{ __('Company main address') }}"/>
-                    <x-input id="address" name="address" wire:model="form3.address" class="block mt-1 w-full"/>
-                    <div>
-                        @error('form3.address') <span class="text-red-500">{{ $message }}</span> @enderror
-                    </div>
+                    <flux:input wire:model="form3.address" :label="__('Company main address')"/>
                 </div>
 
-                <div class="md:flex">
-                    <div class="w-full md:w-1/2 md:mr-4">
-                        <x-label for="locations" value="{{ __('Location') }}" required="true"/>
-                        <x-livewire-combobox-multiple :options="$locations" :selected="$form3->locations" name="locations"/>
-                        <div>
-                            @error('form3.locations') <span class="text-red-500">{{ $message }}</span> @enderror
-                        </div>
+                <div class="md:flex md:space-x-4 space-y-6 md:space-y-0">
+                    <div class="w-full md:w-1/2">
+                        <flux:field>
+                            <flux:label :badge="__('Required')">{{ __('Location') }}</flux:label>
+
+                            <x-livewire-combobox-multiple :options="$locations" :selected="$form3->locations"
+                                                          name="locations"/>
+
+                            <flux:error name="form3.locations"/>
+                        </flux:field>
                     </div>
-                    <div class="w-full mt-6 md:mt-0 md:w-1/2">
-                        <x-label for="coverages" value="{{ __('Coverage') }}"
-                                 :required="auth()->user()->isSeller()"/>
-                        @php
-                            $arrayCoverages = $coverages
-                                ->map(function ($coverage) {
-                                    return [
-                                        'id' => $coverage->id,
-                                        'name' => $coverage->getCustomName(),
-                                    ];
-                                });
-                        @endphp
-                        <x-livewire-combobox-multiple :options="$arrayCoverages" :selected="$form3->coverages" name="coverages"/>
-                        <div>
-                            @error('form3.coverages') <span class="text-red-500">{{ $message }}</span> @enderror
-                        </div>
+                    <div class="w-full md:w-1/2">
+                        <flux:field>
+                            <flux:label :badge="auth()->user()->isSeller() ? __('Required') : ''">{{ __('Coverage') }}</flux:label>
+
+                            @php
+                                $arrayCoverages = $coverages
+                                    ->map(function ($coverage) {
+                                        return [
+                                            'id' => $coverage->id,
+                                            'name' => $coverage->getCustomName(),
+                                        ];
+                                    });
+                            @endphp
+
+                            <x-livewire-combobox-multiple :options="$arrayCoverages" :selected="$form3->coverages"
+                                                          name="coverages"/>
+
+                            <flux:error name="form3.coverages"/>
+                        </flux:field>
                     </div>
                 </div>
             </div>
         </x-slot>
 
         <x-slot name="footer">
-            <x-company-registation-footer/>
+            <x-registration.footer/>
         </x-slot>
     </x-dialog-modal>
 </div>
