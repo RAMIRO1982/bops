@@ -16,7 +16,7 @@
                     </div>
                 @endif
                 @if(auth()->user()->isBuyer())
-                    <flux:field class="w-full md:w-1/2">
+                    <flux:field class="w-full">
                         <flux:label :badge="__('Required')">{{ __('Interest Categories') }}</flux:label>
 
                         <x-livewire-combobox-multiple :options="$purchasingSegments" name="purchasing-segments" :selected="$form1->purchasing_segments" />
