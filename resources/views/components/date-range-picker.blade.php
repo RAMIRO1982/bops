@@ -35,6 +35,6 @@
             <flux:icon.calendar-date-range class="text-gray-500 !size-5" />
         </div>
 
-        <input type="text" x-ref="picker" class="w-full rounded-md border pl-10 pr-2 text-xs text-gray-500 font-medium border-gray-300 rounded-md shadow-sm h-9">
+        <input type="text" x-ref="picker" class="w-full rounded-md border pl-10 pr-2 text-xs text-gray-400 font-medium border-gray-300 rounded-md shadow-sm h-10">
     </div>
 </div>
