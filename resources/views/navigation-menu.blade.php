@@ -20,7 +20,7 @@
 
             <div class="flex justify-center items-center">
                 @if(auth()->check() && auth()->user()->isBuyer())
-                    <flux:navbar>
+                    <flux:navbar class="hidden md:flex">
                         <flux:navbar.item icon="magnifying-glass-circle" href="{{ route('dashboard') }}"
                                           x-on:click="loading = true">
                             {{ __('Searches') }}
