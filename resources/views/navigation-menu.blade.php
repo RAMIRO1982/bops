@@ -18,29 +18,26 @@
                 </a>
             </div>
 
-            @auth
-                @if(auth()->user()->isBuyer())
-                    <div class="hidden md:flex justify-center items-center">
-                        <flux:navbar>
-                            <flux:navbar.item icon="magnifying-glass-circle" href="{{ route('dashboard') }}"
-                                              x-on:click="loading = true">
-                                {{ __('Searches') }}
-                            </flux:navbar.item>
-                            <flux:navbar.item icon="folder" href="{{ route('supplier-requests.index') }}"
-                                              x-on:click="loading = true">
-                                {{ __('Requests') }}
-                            </flux:navbar.item>
-                            <flux:navbar.item icon="hand-thumb-up" href="{{ route('buyer-communities.index') }}"
-                                              x-on:click="loading = true">
-                                {{ __('Recommendations') }}
-                            </flux:navbar.item>
-                        </flux:navbar>
-                    </div>
+            <div class="flex justify-center items-center">
+                @if(auth()->check() && auth()->user()->isBuyer())
+                    <flux:navbar>
+                        <flux:navbar.item icon="magnifying-glass-circle" href="{{ route('dashboard') }}"
+                                          x-on:click="loading = true">
+                            {{ __('Searches') }}
+                        </flux:navbar.item>
+                        <flux:navbar.item icon="folder" href="{{ route('supplier-requests.index') }}"
+                                          x-on:click="loading = true">
+                            {{ __('Requests') }}
+                        </flux:navbar.item>
+                        <flux:navbar.item icon="hand-thumb-up" href="{{ route('buyer-communities.index') }}"
+                                          x-on:click="loading = true">
+                            {{ __('Recommendations') }}
+                        </flux:navbar.item>
+                    </flux:navbar>
                 @endif
-            @endauth
+            </div>
 
             <div class="flex justify-end sm:items-center sm:ml-4 space-x-3" x-data>
-
                 <div class="flex sm:items-center">
                     @auth
                         <flux:button href="{{ route('chat.index') }}" icon="chat-bubble-bottom-center-text"
