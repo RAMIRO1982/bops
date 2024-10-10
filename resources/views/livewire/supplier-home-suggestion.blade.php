@@ -76,18 +76,18 @@
 
         <x-slot name="footer">
             @if($sentApplication === false)
-                <x-secondary-button x-on:click="$dispatch('clear-selected-company'); $dispatch('remove-confirm-company'); show = false">
+                <x-secondary-button type="button" x-on:click="$dispatch('clear-selected-company'); $dispatch('remove-confirm-company'); show = false">
                     {{ __('Cancel') }}
                 </x-secondary-button>
 
-                <x-button class="ml-4" wire:click="save" wire:loading.attr="disabled">
+                <x-button type="button" class="ml-4" wire:click="save" wire:loading.attr="disabled">
                     {{ __('Send Suggestion') }}
                     <div wire:loading wire:target="save" class="ml-1">
                         <x-icons.spinner class="!w-4"/>
                     </div>
                 </x-button>
             @else
-                <x-button x-on:click="$dispatch('clear-selected-company'); $dispatch('remove-confirm-company'); show = false">
+                <x-button type="button" x-on:click="$dispatch('clear-selected-company'); $dispatch('remove-confirm-company'); show = false">
                     {{ __('Close') }}
                 </x-button>
             @endif

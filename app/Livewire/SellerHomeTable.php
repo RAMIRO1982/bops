@@ -8,7 +8,7 @@ use Livewire\Component;
 use Livewire\WithoutUrlPagination;
 use Livewire\WithPagination;
 
-class SupplierHomeTable extends Component
+class SellerHomeTable extends Component
 {
     use WithPagination;
     use WithoutUrlPagination;
@@ -89,7 +89,7 @@ class SupplierHomeTable extends Component
 
     public function render()
     {
-        return view('livewire.supplier-home-table', [
+        return view('livewire.seller-home-table', [
             'supplierRequests' => \App\Models\SupplierRequest::with(
                 [
                     'user' => ['company', 'department', 'position'],
