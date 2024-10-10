@@ -98,6 +98,10 @@
         overflow-y: auto;
     }
 
+    #combobox-multiple .select2.select2-container.select2-container--default {
+        width: 100% !important;
+    }
+
     .select2-results__option--selectable {
         font-size: 14px !important;
     }
