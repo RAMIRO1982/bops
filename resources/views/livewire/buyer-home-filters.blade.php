@@ -1,55 +1,86 @@
 <div>
     <div class="hidden md:flex md:items-center md:mb-2">
-        <div class="flex flex-row">
-            <span wire:ignore>
-                <x-company-filter placeholder="{{ __('Industry') }}" filter="industries" class="Industry" autocomplete="true">
+        <div class="flex flex-row space-x-4">
+            <div class="min-w-40">
+                <flux:autocomplete wire:model.live="industryFilter"  :placeholder="__('Industry')">
                     @foreach($industries as $industry)
-                        <option value="{{ $industry->id }}">{{ $industry->name }}</option>
+                        <flux:autocomplete.item
+                            x-on:click="$dispatch('add-filter', {id: {{ $industry->id }}, filter: 'industries', class: 'Industry'})"
+                        >
+                            {{ $industry->name }}
+                        </flux:autocomplete.item>
                     @endforeach
-                </x-company-filter>
-            </span>
+                </flux:autocomplete>
+            </div>
 
-            <span wire:ignore>
-                <x-segment-filter :options="$segments"/>
-            </span>
+            <div class="min-w-40">
+                <flux:autocomplete wire:model.live="segmentFilter" :placeholder="__('Segments')">
+                    @foreach($segments as $segment)
+                        <flux:autocomplete.item
+                            x-on:click="$dispatch('add-filter', {id: {{ $segment->id }}, filter: 'segments', class: 'Segment'})"
+                        >
+                            {{ $segment->name }}
+                        </flux:autocomplete.item>
+                    @endforeach
+                </flux:autocomplete>
+            </div>
 
-                <span wire:ignore>
-                <x-company-filter placeholder="{{ __('Location') }}" filter="locations" class="City" autocomplete="true">
+            <div class="min-w-40">
+                <flux:autocomplete wire:model.live="locationFilter" :placeholder="__('Location')">
                     @foreach($locations as $city)
-                        <option value="{{ $city->id }}">{{ $city->name }}</option>
+                        <flux:autocomplete.item
+                            x-on:click="$dispatch('add-filter', {id: {{ $city->id }}, filter: 'locations', class: 'City'})"
+                        >
+                            {{ $city->name }}
+                        </flux:autocomplete.item>
                     @endforeach
-                </x-company-filter>
-            </span>
+                </flux:autocomplete>
+            </div>
 
-                <span wire:ignore class="hidden lg:block">
-                <x-company-filter placeholder="{{ __('Coverage') }}" filter="coverages" class="Coverage" autocomplete="true">
+            <div class="min-w-40">
+                <flux:autocomplete wire:model.live="coverageFilter" :placeholder="__('Coverage')">
                     @foreach($coverages as $coverage)
-                        <option value="{{ $coverage->id }}">{{ $coverage->getCustomName() }}</option>
+                        <flux:autocomplete.item
+                            x-on:click="$dispatch('add-filter', {id: {{ $coverage->id }}, filter: 'coverages', class: 'Coverage'})"
+                        >
+                            {{ $coverage->getCustomName() }}
+                        </flux:autocomplete.item>
                     @endforeach
-                </x-company-filter>
-            </span>
+                </flux:autocomplete>
+            </div>
 
-            <span wire:ignore class="hidden lg:block">
-                <x-company-filter placeholder="{{ __('Activity') }}" filter="activities" class="Activity" autocomplete="true">
+            <div class="min-w-40">
+                <flux:autocomplete wire:model.live="activityFilter" :placeholder="__('Activity')">
                     @foreach($activities as $activity)
-                        <option value="{{ $activity->id }}">{{ $activity->description }}</option>
+                        <flux:autocomplete.item
+                            x-on:click="$dispatch('add-filter', {id: {{ $activity->id }}, filter: 'activities', class: 'Activity'})"
+                        >
+                            {{ $activity->description }}
+                        </flux:autocomplete.item>
                     @endforeach
-                </x-company-filter>
-            </span>
+                </flux:autocomplete>
+            </div>
 
-            <span wire:ignore>
-                <x-company-filter placeholder="{{ __('Company Type') }}" filter="company_types">
-                    <option value="1">{{ __('Public') }}</option>
-                    <option value="0">{{ __('Private') }}</option>
-                </x-company-filter>
-            </span>
-            <div class="flex space-x-1 items-center">
+            <div class="min-w-40">
+                <flux:autocomplete wire:model.live="companyTypeFilter" :placeholder="__('Company Type')">
+                        <flux:autocomplete.item
+                            x-on:click="$dispatch('add-filter', {id: 1, filter: 'company_types', class: ''})">
+                            {{ __('Public') }}
+                        </flux:autocomplete.item>
+                        <flux:autocomplete.item
+                            x-on:click="$dispatch('add-filter', {id: 0, filter: 'company_types', class: ''})">
+                            {{ __('Private') }}
+                        </flux:autocomplete.item>
+                </flux:autocomplete>
+            </div>
+
+            <div class="flex items-center">
                 <div @click="otherFilters=!otherFilters">
                     <flux:button variant="ghost" icon="adjustments-vertical" icon-variant="outline"
                                  x-bind:class="{'hidden' : otherFilters === true}" x-tooltip="{{ __('Other Filters') }}"
                     />
                     <flux:button variant="ghost" icon="minus-circle" icon-variant="outline"
-                                          x-bind:class="{'hidden' : otherFilters === false}"/>
+                                 x-bind:class="{'hidden' : otherFilters === false}"/>
                 </div>
                 <flux:button variant="ghost" icon="trash" icon-variant="outline"
                              @click="$dispatch('clear-filters'); search=''; $dispatch('clearFilters')"
@@ -58,52 +89,79 @@
             </div>
         </div>
     </div>
-    <div x-cloak x-show="otherFilters" class="my-2 flex" x-transition.duration.500ms>
-        <span wire:ignore>
-        <x-company-filter placeholder="{{ __('Multinational') }}" filter="multinationals">
-            <option value="1">{{ __('Yes') }}</option>
-            <option value="0">No</option>
-        </x-company-filter>
-        </span>
+    <div x-cloak x-show="otherFilters" class="my-2 flex flex-row space-x-4" x-transition.duration.250ms>
 
-        <span wire:ignore>
-        <x-company-filter placeholder="{{ __('Employees') }}" filter="employees" class="Employee" autocomplete="true">
-            @foreach($employees as $employee)
-                <option value="{{ $employee->id }}">{{ $employee->description }}</option>
-            @endforeach
-        </x-company-filter>
-        </span>
+        <div class="min-w-40 max-w-[173px]">
+            <flux:autocomplete wire:model.live="multinationalFilter" :placeholder="__('Multinational')">
+                <flux:autocomplete.item
+                    x-on:click="$dispatch('add-filter', {id: 1, filter: 'multinationals', class: ''})">
+                    {{ __('Yes') }}
+                </flux:autocomplete.item>
+                <flux:autocomplete.item
+                    x-on:click="$dispatch('add-filter', {id: 0, filter: 'multinationals', class: ''})">
+                    {{ __('No') }}
+                </flux:autocomplete.item>
+            </flux:autocomplete>
+        </div>
 
-        <span wire:ignore>
-        <x-company-filter placeholder="{{ __('Sales (USD)') }}" filter="sales" class="Sale" autocomplete="true">
-            @foreach($sales as $sale)
-                <option value="{{ $sale->id }}">{{ $sale->description }}</option>
-            @endforeach
-        </x-company-filter>
-        </span>
-
-        <span wire:ignore>
-        <x-company-filter placeholder="{{ __('Certification') }}" filter="certifications" class="Certification" autocomplete="true">
-            @foreach($certifications as $certification)
-                <option value="{{ $certification->id }}">{{ $certification->name }}</option>
-            @endforeach
-        </x-company-filter>
-        </span>
-
-        <span wire:ignore>
-        <x-company-filter placeholder="{{ __('Payment Terms') }}" filter="payments" class="Payment" autocomplete="true">
-            @foreach($payments as $payment)
-                <option value="{{ $payment->id }}">{{ $payment->detail }}</option>
-            @endforeach
-        </x-company-filter>
-        </span>
-
-        <span wire:ignore>
-            <x-company-filter placeholder="{{ __('Foundation') }}" filter="foundations" class="Foundation" autocomplete="true">
-                @foreach($foundations as $foundation)
-                    <option value="{{ $foundation->id }}">{{ $foundation->description }}</option>
+        <div class="min-w-40 max-w-[173px]">
+            <flux:autocomplete wire:model.live="employeeFilter" :placeholder="__('Employees')">
+                @foreach($employees as $employee)
+                    <flux:autocomplete.item
+                        x-on:click="$dispatch('add-filter', {id: {{ $employee->id }}, filter: 'employees', class: 'Employee'})"
+                    >
+                        {{ $employee->description }}
+                    </flux:autocomplete.item>
                 @endforeach
-            </x-company-filter>
-        </span>
+            </flux:autocomplete>
+        </div>
+
+        <div class="min-w-40 max-w-[173px]">
+            <flux:autocomplete wire:model.live="saleFilter" :placeholder="__('Sales (USD)')">
+                @foreach($sales as $sale)
+                    <flux:autocomplete.item
+                        x-on:click="$dispatch('add-filter', {id: {{ $sale->id }}, filter: 'sales', class: 'Sale'})"
+                    >
+                        {{ $sale->description }}
+                    </flux:autocomplete.item>
+                @endforeach
+            </flux:autocomplete>
+        </div>
+
+        <div class="min-w-40 max-w-[173px]">
+            <flux:autocomplete wire:model.live="certificationFilter" :placeholder="__('Certification')">
+                @foreach($certifications as $certification)
+                    <flux:autocomplete.item
+                        x-on:click="$dispatch('add-filter', {id: {{ $certification->id }}, filter: 'certifications', class: 'Certification'})"
+                    >
+                        {{ $certification->name }}
+                    </flux:autocomplete.item>
+                @endforeach
+            </flux:autocomplete>
+        </div>
+
+        <div class="min-w-40 max-w-[173px]">
+            <flux:autocomplete wire:model.live="paymentFilter" :placeholder="__('Payment Terms')">
+                @foreach($payments as $payment)
+                    <flux:autocomplete.item
+                        x-on:click="$dispatch('add-filter', {id: {{ $payment->id }}, filter: 'payments', class: 'Payment'})"
+                    >
+                        {{ $payment->detail }}
+                    </flux:autocomplete.item>
+                @endforeach
+            </flux:autocomplete>
+        </div>
+
+        <div class="min-w-40 max-w-[173px]">
+            <flux:autocomplete wire:model.live="foundationFilter" :placeholder="__('Foundation')">
+                @foreach($foundations as $foundation)
+                    <flux:autocomplete.item
+                        x-on:click="$dispatch('add-filter', {id: {{ $foundation->id }}, filter: 'foundations', class: 'Foundation'})"
+                    >
+                        {{ $foundation->description }}
+                    </flux:autocomplete.item>
+                @endforeach
+            </flux:autocomplete>
+        </div>
     </div>
 </div>

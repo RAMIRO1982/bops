@@ -33,10 +33,7 @@ class SellerHomeFilters extends Component
     {
         $this->industries = Industry::orderBy('name')->get();
         $this->activities = Activity::orderBy('order')->get();
-        $this->locations = City::with('country')
-            ->orderBy('priority', 'DESC')
-            ->orderBy('name')
-            ->get();
+        $this->locations = City::orderBy('priority', 'DESC')->orderBy('name')->get();
     }
 
     public function updated($property): void
