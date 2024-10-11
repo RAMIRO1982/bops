@@ -2,7 +2,7 @@
     <x-dialog-modal wire:model.live="showModal" maxWidth="4xl">
         <x-slot name="title">
             <div class="flex items-center justify-between">
-                <flux:heading size="lg" class="!text-[#336699]">{{ __('Supplier request') }}</flux:heading>
+                <flux:heading size="xl" class="!text-[#336699]">{{ __('Supplier request') }}</flux:heading>
                 <flux:icon.user-plus class="!text-[#336699]" />
             </div>
         </x-slot>
