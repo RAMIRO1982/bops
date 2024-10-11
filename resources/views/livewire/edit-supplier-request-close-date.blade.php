@@ -11,7 +11,7 @@
             <div class="mt-8">
                 <div class="w-fit">
                     @if($showModal)
-                    <flux:field autofocus>
+                    <flux:field>
                         <flux:label>{{ __('Schedule closing of responses') }}</flux:label>
 
                         <div x-data="{
