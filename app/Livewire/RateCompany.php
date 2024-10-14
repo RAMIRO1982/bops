@@ -11,12 +11,21 @@ class RateCompany extends Component
 {
     public RateCompanyForm $form;
     public $showModal = false;
-    public $product_service_rating = 0;
     public $suggestedCompany = false;
+
+    public $elementsToRate = [
+        'product_service_rating' => 'Product/service compliance with requirements',
+        'punctuality' => 'On-time delivery',
+        'communication' => 'Clear communication',
+        'value_for_money' => 'Value for money',
+        'customer_support' => 'Customer support'
+    ];
 
     #[On('rate-company')]
     public function rateCompany($companyId): void
     {
+        $this->suggestedCompany = false;
+        $this->form->reset();
         $this->form->company = Company::find($companyId);
         $this->showModal = true;
     }
@@ -24,8 +33,9 @@ class RateCompany extends Component
     #[On('rate-suggested-company')]
     public function rateSuggestedCompany($companyId): void
     {
-        $this->form->company = Company::find($companyId);
         $this->suggestedCompany = true;
+        $this->form->reset();
+        $this->form->company = Company::find($companyId);
         $this->showModal = true;
     }
 
@@ -35,8 +45,6 @@ class RateCompany extends Component
         $this->dispatch('notify',content:  __('Company rated successfully'), type: 'success');
         $this->dispatch('refresh-rating', $this->form->company->id);
         $this->suggestedCompany = false;
-        $this->form->reset();
-        $this->showModal = false;
     }
 
     public function render()

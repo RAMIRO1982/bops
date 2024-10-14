@@ -373,7 +373,8 @@
     "Terms of Service": "Términos del Servicio",
     "Privacy Policy": "Política de Privacidad",
     "Thanks for your recommendation!": "¡Gracias por tu recomendación!",
-    "Your experience matters: Rate": "Tu experiencia importa: Califica",
+    "Your experience matters:": "Tu experiencia importa",
+    "Rate": "Califica",
     "and help the buying community make informed decisions!": "y ayuda a la comunidad de compras a tomar decisiones informadas!",
     "message to supplier": "mensaje al proveedor",
     "Lastname": "Apellido",
@@ -516,5 +517,6 @@
     "regular_purchase": "Compra regular",
     "supplier_prospecting": "Exploración de proveedores",
     "market_quotation": "Cotización de mercado",
-    "bidding_process": "Proceso de licitación"
+    "bidding_process": "Proceso de licitación",
+    "Rate the company": "Califica la empresa"
 }
