@@ -45,6 +45,7 @@ class RateCompany extends Component
         $this->dispatch('notify',content:  __('Company rated successfully'), type: 'success');
         $this->dispatch('refresh-rating', $this->form->company->id);
         $this->suggestedCompany = false;
+        $this->showModal = false;
     }
 
     public function render()

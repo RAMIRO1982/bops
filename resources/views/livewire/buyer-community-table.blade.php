@@ -1,12 +1,10 @@
 <div>
     <div class="space-y-4">
         @forelse($supplierRequests as $supplierRequest)
-            <x-supplier-request-short-post :$supplierRequest
-                                           @class(['!bg-gray-200 !shadow-none' => $supplierRequest->state == 'finished'])
-            >
+            <x-supplier-request-short-post :$supplierRequest>
                 @if($supplierRequest->state != 'finished')
                     <x-slot name="footer">
-                        <flux:button variant="ghost" icon="hand-thumb-up" icon-variant="outline" size="sm"
+                        <flux:button variant="ghost" icon="hand-thumb-up" size="sm"
                                      class="!bg-[#f8d525] hover:!bg-yellow-500"
                                      x-on:click="loading = true; $dispatch('open-supplier-suggestion-modal', {id: {{ $supplierRequest->id }}})"
                         >{{ __('Enter recommendation') }}</flux:button>

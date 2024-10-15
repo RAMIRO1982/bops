@@ -3,10 +3,10 @@
         <flux:badge color="emerald" variant="pill" size="sm"
                     x-tooltip="{{ __('Ends') }}: {{ $supplierRequest->closed_at->format('d/m/Y H:m') }}"
         >
-            <div class="relative flex items-center w-3.5 h-3.5 !mr-1.5">
+            <div class="relative flex items-center w-3 h-3 !mr-1.5">
                 <span
                     class="absolute inline-flex w-full h-full rounded-full opacity-75 bg-green-600 animate-ping"></span>
-                <span class="relative inline-flex w-3.5 h-3.5 rounded-full bg-green-600"></span>
+                <span class="relative inline-flex w-3 h-3 rounded-full bg-green-600"></span>
             </div>
             {{ Str::ucfirst(__($supplierRequest->state)) }}
         </flux:badge>
