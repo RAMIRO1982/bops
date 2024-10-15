@@ -13,7 +13,7 @@
                                 <livewire:company-rating :$company :static="true" widget="big"/></div>
                             @if(auth()->check() && auth()->user()->isBuyer() && !auth()->user()->leftReview($company->id))
                                 <div class="hidden md:flex justify-center items-center mt-4">
-                                    <x-button type="button" x-data
+                                    <x-button type="submit" size="sm" x-data
                                               x-on:click="$dispatch('close-company-reviews-modal'); $dispatch('rate-company', {companyId: {{ $company->id }}})"
                                               class="!px-1.5">{{ __('Enter supplier rating') }}</x-button>
                                 </div>
