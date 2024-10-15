@@ -9,7 +9,7 @@
                     <flux:column class="hidden md:table-cell !text-white">{{ __('Segment') }}</flux:column>
                     <flux:column class="hidden md:table-cell !text-white">{{ __('Coverage') }}</flux:column>
                     <flux:column class="hidden md:table-cell !text-white">{{ __('Activity') }}</flux:column>
-                    <flux:column class="!w-24"></flux:column>
+                    <flux:column class="!w-28"></flux:column>
                 </flux:columns>
                 <flux:rows>
                 @forelse($supplierRequests as $i => $supplierRequest)
@@ -58,12 +58,8 @@
                                                  class="!bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800">
                                         {{ __('Apply') }}
                                     </flux:button>
-
                                 @else
-                                    <div class="flex flex-row items-center justify-center text-gray-600 bg-gray-200 rounded-xl w-fit mx-auto p-1.5">
-                                        <x-icons.check-circle class="!size-5" />
-                                        <div class="text-xs font-bold">{{ __('Applied') }}</div>
-                                    </div>
+                                    <flux:badge icon-trailing="check-circle" size="sm">{{ __('Applied') }}</flux:badge>
                                 @endcan
                             @endif
                         </flux:cell>
@@ -75,7 +71,7 @@
                         </flux:cell>
                     </flux:row>
                 @endforelse
-                <livewire:supplier-home-suggestion  />
+                <livewire:seller-home-suggestion  />
                 </flux:rows>
             </flux:table>
             @if($supplierRequests->hasMorePages())

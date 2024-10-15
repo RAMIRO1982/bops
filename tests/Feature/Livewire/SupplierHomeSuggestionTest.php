@@ -1,6 +1,6 @@
 <?php
 
-use App\Livewire\SupplierHomeSuggestion;
+use App\Livewire\SellerHomeSuggestion;
 use App\Models\Company;
 use App\Models\SupplierRequest;
 use App\Models\User;
@@ -17,7 +17,7 @@ beforeEach(function () {
 
 it('the seller can see the buyer email in the supplier request details after press send button', function () {
     // Given we have a supplier request and a seller, the seller can see the buyer email in the supplier request details
-    livewire(SupplierHomeSuggestion::class)
+    livewire(SellerHomeSuggestion::class)
         ->call('openModal', $this->supplierRequest->id)
         ->set('form.company_name', 'Company')
         ->assertSet('form.company_name', 'Company')
@@ -36,7 +36,7 @@ it('the seller cannot see the buyer email in the supplier request details after 
     $this->supplierRequest->update(['purchase_email' => null]);
 
     // The seller can see the buyer email in the supplier request details
-    livewire(SupplierHomeSuggestion::class)
+    livewire(SellerHomeSuggestion::class)
         ->call('openModal', $this->supplierRequest->id)
         ->set('form.company_name', 'Company')
         ->assertSet('form.company_name', 'Company')
@@ -51,7 +51,7 @@ it('the seller cannot see the buyer email in the supplier request details after 
 
 it('a seller can suggest a its own company in a supplier request', function () {
     // Given we have a seller and a supplier request, when the seller suggests the supplier request
-    livewire(SupplierHomeSuggestion::class)
+    livewire(SellerHomeSuggestion::class)
         ->call('openModal', $this->supplierRequest->id)
         ->assertSet('form.company_name', $this->user->company->name)
         ->assertSet('form.company_id', $this->user->company->id)
@@ -76,7 +76,7 @@ it('a seller can suggest a its own company in a supplier request', function () {
 
 it('a seller can suggest a new company in a supplier request', function () {
     // Given we have a seller and a supplier request, when the seller suggests the supplier request
-    livewire(SupplierHomeSuggestion::class)
+    livewire(SellerHomeSuggestion::class)
         ->call('openModal', $this->supplierRequest->id)
         ->set('form.company_name', 'Company Name')
         ->assertSet('form.company_name', 'Company Name')
@@ -113,7 +113,7 @@ it('a seller can see the company confirm modal', function () {
     $company = Company::factory()->confirmed()->create();
 
     // When the seller suggests the supplier request, then the seller should see the company confirm modal
-    livewire(SupplierHomeSuggestion::class)
+    livewire(SellerHomeSuggestion::class)
         ->call('openModal', $this->supplierRequest->id)
         ->dispatch('open-company-confirmation-modal', $company->id)
         ->assertSet('showConfirmationModal', true)
@@ -125,7 +125,7 @@ it('a seller can confirm a company', function () {
     $company = Company::factory()->confirmed()->create();
 
     // When the seller suggests the supplier request, then the seller can confirm a company
-    livewire(SupplierHomeSuggestion::class)
+    livewire(SellerHomeSuggestion::class)
         ->call('openModal', $this->supplierRequest->id)
         ->dispatch('open-company-confirmation-modal', $company->id)
         ->call('confirmCompany')
