@@ -1,30 +1,36 @@
 <div class="hidden md:flex md:flex-col space-y-6 w-fit">
     <flux:heading size="lg">{{ __('Search for supplier request by:') }}</flux:heading>
-    <ul class="hidden md:flex md:flex-col space-y-3 w-56">
+    <div class="hidden md:flex md:flex-col space-y-3 w-52">
         <div>
-            <span wire:ignore>
-                <x-company-filter placeholder="{{ __('Segment') }}" filter="segments" class="Segment" autocomplete="true">
-                    @foreach($segments as $segment)
-                        <option value="{{ $segment->id }}">{{ $segment->name }}</option>
-                    @endforeach
-                </x-company-filter>
-            </span>
+            <flux:autocomplete wire:model.live="segmentFilter"  :placeholder="__('Segment')">
+                @foreach($segments as $segment)
+                    <flux:autocomplete.item
+                        x-on:click="$dispatch('add-filter', {id: {{ $segment->id }}, filter: 'segments', class: 'Segment'})"
+                    >
+                        {{ $segment->name }}
+                    </flux:autocomplete.item>
+                @endforeach
+            </flux:autocomplete>
         </div>
+
         <div>
-            <span wire:ignore>
-                <x-company-filter placeholder="{{ __('Coverage') }}" filter="coverages" class="Coverage" autocomplete="true">
-                    @foreach($coverages as $coverage)
-                        <option value="{{ $coverage->id }}">{{ $coverage->getCustomName() }}</option>
-                    @endforeach
-                </x-company-filter>
-            </span>
+            <flux:autocomplete wire:model.live="coverageFilter" :placeholder="__('Coverage')">
+                @foreach($coverages as $coverage)
+                    <flux:autocomplete.item
+                        x-on:click="$dispatch('add-filter', {id: {{ $coverage->id }}, filter: 'coverages', class: 'Coverage'})"
+                    >
+                        {{ $coverage->getCustomName() }}
+                    </flux:autocomplete.item>
+                @endforeach
+            </flux:autocomplete>
         </div>
+
         <div>
             <span wire:ignore>
                 <x-date-range-picker/>
             </span>
         </div>
-    </ul>
+    </div>
     <flux:button variant="filled" icon="trash" icon-variant="outline" size="sm" @click="$dispatch('clear-filters'); $dispatch('all')">
         {{ __('Remove filter') }}
     </flux:button>
