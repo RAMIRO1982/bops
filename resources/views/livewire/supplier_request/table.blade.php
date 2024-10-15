@@ -1,114 +1,98 @@
 <div>
     <div class="relative overflow-x-auto shadow-xl rounded-lg">
-        <table class="w-full text-sm text-center text-gray-500 table-fixed">
-            <thead
-                class="bg-[#336699] text-white text-xs uppercase">
-            <tr>
-                <th scope="col" class="hidden md:table-cell py-3 w-36">{{ __('Publication') }}</th>
-                <th scope="col" class="hidden md:table-cell py-3 w-40">{{ __('State') }}</th>
-                <th scope="col" class="hidden md:table-cell py-3 pl-6 text-left">{{ __('Segment') }}</th>
-                <th scope="col" class="hidden md:table-cell py-3 pl-6 text-left">{{ __('Coverage') }}</th>
-                <th scope="col" class="py-3">{{ __('Product/Service') }}</th>
-                <th scope="col" class="text-left w-20 md:w-24"><span class="hidden md:block">{{ __('Answers') }}</span>
-                </th>
-                <th scope="col" class="text-left w-14"></th>
-            </tr>
-            </thead>
-            <tbody class="divide-y">
-            @forelse($supplierRequests as $i => $supplierRequest)
-                <tr class="text-[#336699] hover:bg-gray-50"
-                    wire:key="{{ $supplierRequest->id }}">
-                    <td class="hidden md:table-cell py-2">{{ $supplierRequest->created_at->format('d/m/Y') }}</td>
-                    <td class="hidden md:table-cell">
+        <flux:table class="w-full" :paginate="$supplierRequests">
+            <flux:columns class="bg-[#336699]">
+                <flux:column class="hidden md:table-cell w-32">
+                    <div class="flex justify-center w-full !text-white">{{ __('Publication') }}</div>
+                </flux:column>
+                <flux:column class="hidden md:table-cell w-44">
+                    <div class="flex justify-center w-full !text-white">{{ __('State') }}</div>
+                </flux:column>
+                <flux:column class="hidden md:table-cell !text-white">{{ __('Segment') }}</flux:column>
+                <flux:column class="hidden md:table-cell !text-white">{{ __('Coverage') }}</flux:column>
+                <flux:column class="!text-white">{{ __('Product/Service') }}</flux:column>
+                <flux:column class="w-20 md:w-24 !text-white">
+                    <div class="hidden md:block">{{ __('Answers') }}</div></flux:column>
+                <flux:column class="w-16"></flux:column>
+            </flux:columns>
+            <flux:rows>
+            @foreach($supplierRequests as $i => $supplierRequest)
+                <flux:row class="hover:bg-gray-50" :key="$supplierRequest->id">
+                    <flux:cell class="hidden md:table-cell">
+                        <div class="flex justify-center text-xs">{{ $supplierRequest->created_at->format('d/m/Y') }}</div>
+                    </flux:cell>
+                    <flux:cell class="hidden md:table-cell">
                         <div class="mx-auto w-fit">
                             <x-supplier-request.state :$supplierRequest class="items-center"/>
                         </div>
-                    </td>
-                    <td class="hidden md:table-cell px-6 py-4 text-left">
-                        <ul class="list-disc text-left">
+                    </flux:cell>
+                    <flux:cell class="hidden md:table-cell">
+                        <div class="flex flex-col justify-center items-start space-y-1.5">
                             @foreach($supplierRequest->segments as $segment)
-                                <li>{{ $segment->name }}</li>
+                                <flux:badge size="sm" color="blue" class="!text-wrap">{{ $segment->name }}</flux:badge>
                             @endforeach
-                        </ul>
-                    </td>
-                    <td class="hidden md:table-cell px-6 py-4 text-left">
-                        <ul class="list-disc text-left">
-                            @foreach($supplierRequest->coverages as $coverage)
-                                <li>{{ $coverage->getCustomName() }}</li>
-                            @endforeach
-                        </ul>
-                    </td>
-                    <td class="px-6 py-4 ml-6 overflow-auto">{{ $supplierRequest->required_product }}</td>
-                    <td class="px-6 py-4">
-                        <div class="relative cursor-pointer w-fit p-1 rounded-lg hover:bg-blue-200"
-                             x-tooltip="{{ $supplierRequest->suggestions_count }} {{ __('Messages') }}"
-                             x-on:click="loading = true; $dispatch('show-supplier-suggestions-modal', {id: {{ $supplierRequest->id }} })">
-                            <div
-                                class="absolute -top-1 -left-1 h-4 w-4 rounded-full ring-2 ring-yellow-500 bg-[#f8d525]">
-                                <div class="font-bold text-center ml-[1px] w-4 text-gray-700 text-xs">
-                                    {{ $supplierRequest->suggestions_count > 99 ? '99' : $supplierRequest->suggestions_count }}
-                                </div>
-                            </div>
-                            <x-icons.mail width="6"/>
                         </div>
-                    </td>
-                    <td>
-                        @if($supplierRequest->state == 'active')
-                            <x-dropdown align="right" width="38" dropdownClasses="!mt-0.5 !border !shadow-md">
-                                <x-slot name="trigger">
-                                    <x-icons.more.horizontal x-data="{ active: false }" x-on:click="active = true"
-                                                             x-on:click.outside="active = false"
-                                                             x-bind:class="active ? 'bg-blue-100' : ''"
-                                                             class="cursor-pointer !size-8 p-1 rounded-lg hover:bg-blue-100"/>
-                                </x-slot>
-
-                                <x-slot name="content">
-                                    <div class="w-40">
-                                        <div
-                                            class="block w-full px-4 py-2 text-left text-sm leading-5 hover:bg-blue-100 focus:outline-none focus:bg-blue-100 transition duration-150 ease-in-out cursor-pointer"
-                                            x-on:click="loading = true; $dispatch('show-edit-supplier-request-modal', {id: {{ $supplierRequest->id }}})">
-                                            <div class="flex flex-row items-center justify-start space-x-1">
-                                                <x-icons.edit class="!size-5"/>
-                                                <div>{{ __('Edit') }}</div>
-                                            </div>
-                                        </div>
-                                        <div
-                                            class="block w-full px-4 py-2 text-left text-sm leading-5 hover:bg-blue-100 focus:outline-none focus:bg-blue-100 transition duration-150 ease-in-out cursor-pointer"
-                                            x-on:click="loading = true; $dispatch('show-supplier-request-close-at-modal', {id: {{ $supplierRequest->id }}})"
-                                        >
-                                            <div class="flex flex-row items-center justify-start space-x-1">
-                                                <x-icons.calendar class="!size-5"/>
-                                                <div>{{ __('Closing date') }}</div>
-                                            </div>
-                                        </div>
-                                        <div
-                                            class="block w-full px-4 py-2 text-left text-sm leading-5 hover:bg-blue-100 focus:outline-none focus:bg-blue-100 transition duration-150 ease-in-out cursor-pointer"
-                                            x-on:click="loading = true; $dispatch('finish-supplier-request', {id: {{ $supplierRequest->id }}})"
-                                        >
-                                            <div class="flex flex-row items-center justify-start space-x-1">
-                                                <x-icons.flag class="!size-5"/>
-                                                <div>{{ __('Finish') }}</div>
-                                            </div>
-                                        </div>
+                    </flux:cell>
+                    <flux:cell class="hidden md:table-cell">
+                        <div class="flex flex-col justify-center items-start space-y-1.5">
+                            @foreach($supplierRequest->coverages as $coverage)
+                                <flux:badge size="sm" icon="map-pin" color="blue" class="!text-wrap">{{ $coverage->getCustomName() }}</flux:badge>
+                            @endforeach
+                        </div>
+                    </flux:cell>
+                    <flux:cell class="!text-wrap">{{ $supplierRequest->required_product }}</flux:cell>
+                    <flux:cell>
+                        <div class="flex justify-center">
+                            <flux:button variant="ghost" icon="envelope" iconVariant="outline"
+                                         x-tooltip="{{ $supplierRequest->suggestions_count }} {{ __('Messages') }}"
+                                         x-on:click="loading = true; $dispatch('show-supplier-suggestions-modal', {id: {{ $supplierRequest->id }} })">
+                                <div
+                                    class="absolute top-0 right-1.5 h-4 w-4 rounded-full ring-2 ring-yellow-500 bg-[#f8d525]">
+                                    <div class="font-bold text-center w-4 text-gray-700 text-xs">
+                                        {{ $supplierRequest->suggestions_count > 99 ? '99' : $supplierRequest->suggestions_count }}
                                     </div>
-                                </x-slot>
-                            </x-dropdown>
+                                </div>
+                            </flux:button>
+                        </div>
+                    </flux:cell>
+                    <flux:cell>
+                        @if($supplierRequest->state == 'active')
+                            <flux:dropdown>
+                                <flux:button variant="ghost" icon="ellipsis-horizontal"></flux:button>
+
+                                <flux:menu>
+                                    <flux:menu.item icon="pencil-square"
+                                                    x-on:click="loading = true; $dispatch('show-edit-supplier-request-modal', {id: {{ $supplierRequest->id }}})"
+                                    >
+                                        {{ __('Edit') }}
+                                    </flux:menu.item>
+
+                                    <flux:menu.separator />
+
+                                    <flux:menu.item icon="calendar-days"
+                                                    x-on:click="loading = true; $dispatch('show-supplier-request-close-at-modal', {id: {{ $supplierRequest->id }}})"
+                                    >
+                                        {{ __('Closing date') }}
+                                    </flux:menu.item>
+
+                                    <flux:menu.separator />
+
+                                    <flux:menu.item icon="flag"
+                                                    x-on:click="loading = true; $dispatch('finish-supplier-request', {id: {{ $supplierRequest->id }}})"
+                                    >
+                                        {{ __('Finish') }}
+                                    </flux:menu.item>
+                                </flux:menu>
+                            </flux:dropdown>
                         @endif
-                    </td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="6" class="px-6 py-4 text-center font-bold uppercase">{{ __('No results found.') }}</td>
-                </tr>
-            @endforelse
+                    </flux:cell>
+                </flux:row>
+            @endforeach
             <livewire:edit-supplier-request :coverages="$arrayCoverages" :segments="$arraySegments"/>
             <livewire:edit-supplier-request-close-date/>
             <livewire:supplier-request-suggestions/>
-            </tbody>
-        </table>
-        <div class="px-6 py-8 bg-blue-50 h-28">
-            {{ $supplierRequests->links() }}
-        </div>
+            </flux:rows>
+        </flux:table>
     </div>
     <div wire:loading>
         <x-loading-page/>
