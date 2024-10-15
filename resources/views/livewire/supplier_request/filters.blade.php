@@ -1,5 +1,5 @@
 <div>
-    <div class="flex items-center space-x-6">
+    <div class="hidden md:flex items-center space-x-6">
         <span wire:ignore>
             <div class="w-fit">
                 <x-date-range-picker/>
