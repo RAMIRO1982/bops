@@ -51,7 +51,7 @@
     </flux:subheading>
 
     @if(isset($footer))
-        <div class="flex items-center justify-between mt-5">
+        <div class="flex items-center justify-between !mt-6">
             {{  $footer }}
         </div>
     @endif
