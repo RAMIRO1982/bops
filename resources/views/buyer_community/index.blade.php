@@ -2,7 +2,7 @@
     <div
         class="relative xs:flex sm:flex xs:overflow-x-scroll md:flex md:overflow-x-auto md:justify-start sm:justify-center min-h-screen bg-dots-darker bg-center selection:text-white">
         <div class="max-w-7xl mx-auto w-full">
-            <div class="flex justify-between items-center mb-8 border-b px-5 pt-3 shadow-md">
+            <div class="flex justify-between items-center px-5 pt-5">
                 <div class="mr-1 md:mr-0">
                     <flux:heading class="!text-lg md:!text-xl !text-[#336699]">{{ __('Buyers are asking for supplier recommendations') }}</flux:heading>
                     <div class="hidden md:flex flex-row items-center space-x-2" x-data="{ all: true, my_interest: false, my_industry: false }">
@@ -26,21 +26,17 @@
                     </div>
                 </div>
                 <div class="flex flex-row justify-end items-center space-x-2">
-                    <flux:button variant="ghost" icon="user-plus" iconVariant="outline"
+                    <x-button type="button" icon="user-plus" iconVariant="outline"
                                  x-tooltip="{{ __('Request a supplier') }}"
-                                 class="!bg-blue-50 hover:!bg-blue-100 !text-[#336699]"
                                  x-on:click="loading = true; $dispatch('show-supplier-request-modal')">
                         {{ __('Request') }}
-                    </flux:button>
-                    <flux:button href="{{ route('supplier-requests.index') }}" variant="ghost" icon="folder"
-                                 iconVariant="outline" x-tooltip="{{ __('Go to my requests') }}"
-                                 class="!bg-blue-50 hover:!bg-blue-100 !text-[#336699]"
-                                 x-on:click="loading = true;">
-                        {{ __('My requests') }}
-                    </flux:button>
+                    </x-button>
                 </div>
             </div>
-            <div class="mx-auto mt-4 px-0 md:px-4 flex w-full">
+
+            <flux:separator class="!mt-0"/>
+
+            <div class="mx-auto px-0 md:px-4 flex w-full !mt-10">
                 <!-- Filter Section -->
                 <div class="w-0 md:w-1/4">
                     <livewire:community-filters lazy :$coverages :$segments />

@@ -8,7 +8,7 @@
                         <div class="h-10 bg-slate-300 rounded col-span-1 w-52"></div>
                         <div class="h-10 bg-slate-300 rounded col-span-1 w-52"></div>
                         <div class="h-10 bg-slate-300 rounded col-span-1 w-52"></div>
-                        <div class="h-8 bg-slate-300 rounded col-span-1 w-64"></div>
+                        <div class="h-8 bg-slate-300 rounded col-span-1 w-32"></div>
                     </div>
                 </div>
             </div>

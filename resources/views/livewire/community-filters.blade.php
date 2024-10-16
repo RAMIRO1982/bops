@@ -31,7 +31,8 @@
             </span>
         </div>
     </div>
-    <flux:button variant="filled" icon="trash" icon-variant="outline" size="sm" @click="$dispatch('clear-filters'); $dispatch('all')">
+    <flux:button variant="filled" icon="trash" size="sm" class="w-fit"
+                 @click="$dispatch('clear-filters'); $dispatch('all')">
         {{ __('Remove filter') }}
     </flux:button>
 </div>
