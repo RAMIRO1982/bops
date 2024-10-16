@@ -22,7 +22,7 @@
                                 <div class="flex flex-col justify-center items-center">
                                     <flux:button variant="ghost" href="{{ route('company.show', $supplier) }}"
                                                  x-on:click="loading = true"
-                                                 class="flex flex-row items-center justify-center py-2.5 h-fit space-x-0"
+                                                 class="flex flex-row items-center justify-center py-2 h-fit space-x-0"
                                     >
                                         @if($supplier->logo)
                                             <flux:avatar class="flex !items-center"

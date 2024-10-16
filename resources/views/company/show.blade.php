@@ -11,7 +11,7 @@
                                     <flux:avatar src="{{ Storage::disk('s3')->url($company->logo)  }}"/>
                                 @endif
 
-                                <flux:heading size="xl" class="!text-[#336699]">{{ $company->name }}</flux:heading>
+                                <flux:heading size="xl" class="!text-[#336699] leading-6">{{ $company->name }}</flux:heading>
                             </div>
 
                             <flux:subheading class="!text-[#336699]">{{ $company->description }}</flux:subheading>
