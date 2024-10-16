@@ -1,16 +1,5 @@
 import './bootstrap';
 
-import {
-    Select,
-    Modal,
-    Ripple,
-    initTE
-} from "tw-elements";
-
-initTE({Select, Modal, Ripple});
-
-window.Select = Select;
-
 window.hoverStars = function (e) {
     paintStar(e.target, '#38BDF8');
 }

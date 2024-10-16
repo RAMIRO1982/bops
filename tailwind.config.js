@@ -12,8 +12,7 @@ export default {
         './storage/framework/views/*.php',
         "./resources/**/*.blade.php",
         "./resources/**/*.js",
-        "./resources/**/*.vue",
-        "./node_modules/tw-elements/dist/js/**/*.js"
+        "./resources/**/*.vue"
     ],
 
     theme: {
@@ -23,6 +22,4 @@ export default {
             }
         },
     },
-
-    plugins: [forms, typography, require("tw-elements/dist/plugin.cjs")],
 };
