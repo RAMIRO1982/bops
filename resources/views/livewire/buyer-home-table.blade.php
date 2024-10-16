@@ -39,7 +39,7 @@
                                     @endif
                                 </div>
                             </flux:cell>
-                            <flux:cell class="hidden md:table-cell text-wrap">
+                            <flux:cell class="hidden md:table-cell">
                                     {!! Str::limit($supplier->description, 400) !!}
                                     @if(strlen($supplier->description) > 400)
                                         <flux:button variant="filled" icon="ellipsis-horizontal" size="xs"
@@ -49,7 +49,7 @@
                                         </flux:button>
                                     @endif
                             </flux:cell>
-                            <flux:cell class="hidden md:table-cell text-center">
+                            <flux:cell class="hidden md:table-cell text-center text-wrap">
                                 @if($supplier->segments->count())
                                     {{ $supplier->segments->first()->industry->name }}
                                 @endif
