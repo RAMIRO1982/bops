@@ -39,7 +39,7 @@
                                     @endif
                                 </div>
                             </flux:cell>
-                            <flux:cell class="hidden md:table-cell">
+                            <flux:cell class="hidden md:table-cell text-wrap">
                                     {!! Str::limit($supplier->description, 400) !!}
                                     @if(strlen($supplier->description) > 400)
                                         <flux:button variant="filled" icon="ellipsis-horizontal" size="xs"
