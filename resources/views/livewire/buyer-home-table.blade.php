@@ -22,13 +22,15 @@
                                 <div class="flex flex-col justify-center items-center">
                                     <flux:button variant="ghost" href="{{ route('company.show', $supplier) }}"
                                                  x-on:click="loading = true"
-                                                 class="flex items-center justify-center"
+                                                 class="flex flex-row items-center justify-center py-2.5 h-fit space-x-0"
                                     >
                                         @if($supplier->logo)
-                                            <flux:avatar size="xs" class="flex !items-center"
+                                            <flux:avatar class="flex !items-center"
                                                          src="{{ Storage::disk('s3')->url($supplier->logo)  }}"/>
                                         @endif
-                                        <div class="text-center text-wrap">{{ $supplier->name }}</div>
+                                        <div @class(['text-pretty', 'text-left' => isset($supplier->logo), 'text-center' => !isset($supplier->logo)])>
+                                            {{ $supplier->name }}
+                                        </div>
                                     </flux:button>
                                     @if(auth()->check() && auth()->user()->company_id !== $supplier->id)
                                         <flux:button variant="ghost" size="xs"
