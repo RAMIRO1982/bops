@@ -21,10 +21,11 @@
                                     </span>
 
                                     @if(auth()->check() && auth()->user()->isBuyer() && !auth()->user()->leftReview($company->id))
-                                        <x-button type="button" x-data="" x-on:click="$dispatch('rate-company', {companyId: {{ $company->id }} })"
-                                                  @refresh-rating.window="location.reload()"
-                                                  class="bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800 ml-4 !py-0 !px-2 h-8"
-                                        >{{ __('Enter a rating!') }}</x-button>
+                                        <flux:button type="button" variant="ghost" size="xs"
+                                                     x-on:click="$dispatch('rate-company', {companyId: {{ $company->id }} })"
+                                                     @refresh-rating.window="location.reload()"
+                                                     class="!bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800 ml-4"
+                                        >{{ __('Enter a rating!') }}</flux:button>
                                         <livewire:rate-company lazy />
                                     @endauth
                                 </div>
@@ -33,94 +34,107 @@
                             </div>
                         </div>
                         <div class="lg:order-first lg:row-span-2">
-                            <h1 class="text-3xl font-bold tracking-tight text-[#336699] sm:text-4xl">{{ $company->name }}</h1>
-                            <div
-                                class="mt-6 space-y-7 text-base text-[#336699]">{{ $company->description }}</div>
+                            <flux:heading size="xl" class="!text-[#336699]">{{ $company->name }}</flux:heading>
+                            <flux:subheading>{{ $company->description }}</flux:subheading>
 
-                            <dl class="mt-4 max-w-lg divide-y divide-gray-200">
+                            <dl class="mt-5 max-w-lg divide-y divide-gray-200 space-y-3">
                                 @if($company->segments->count() > 0)
-                                    <div class="flex flex-col py-1.5 border-t border-gray-200">
-                                        <div class="mb-1 text-[#336699] md:text-md ">{{ __('Industry') }}: <span
-                                                class="text-sm font-semibold text-[#336699] uppercase">{{ $company->segments()->first()->industry->name }}</span>
-                                        </div>
+                                    <div>
+                                        <flux:heading class="flex flex-row space-x-1">
+                                            <div>{{ __('Industry') }}:</div>
+                                            <flux:subheading>
+                                                {{ $company->segments()->first()->industry->name }}
+                                            </flux:subheading>
+                                        </flux:heading>
                                     </div>
+
                                     <x-company.attribute.list attributeName="Segments" :elements="$company->segments->map(fn($segment) => ['name' => $segment->name])"/>
                                 @endif
+
                                 @if($company->activities->count() > 0)
                                     <x-company.attribute.list attributeName="Activities" :elements="$company->activities->map(fn($activity) => ['name' => $activity->description])"/>
                                 @endif
+
                                 @if($company->locations->count() > 0)
                                     <x-company.attribute.list attributeName="Locations" :elements="$company->locations->map(fn($location) => ['name' => $location->name])"/>
                                 @endif
+
                                 @if($company->coverages->count() > 0)
                                     <x-company.attribute.list attributeName="Coverage" :elements="$company->coverages->map(fn($coverage) => ['name' => $coverage->getCustomName()])"/>
                                 @endif
+
                                 @if($company->products->count() > 0)
                                     <x-company.attribute.list attributeName="Products and Services" :elements="$company->products->map(fn($product) => ['name' => $product->description])"/>
                                 @endif
+
                                 @if($company->clients->count() > 0)
                                     <x-company.attribute.list attributeName="Clients" :elements="$company->clients->map(fn($client) => ['name' => $client->name])"/>
                                 @endif
+
                                 @if($company->certifications->count() > 0)
                                     <x-company.attribute.list attributeName="Certifications" :elements="$company->certifications->map(fn($certification) => ['name' => $certification->name])"/>
                                 @endif
+
                                 @if((!auth()->check() || auth()->user()->isBuyer()) && $company->sellerPaymentTerms()->count() > 0)
                                     <x-company.attribute.list attributeName="Payment term accepted" :elements="$company->sellerPaymentTerms->map(fn($payment) => ['name' => $payment->detail])"/>
                                 @endif
+
                                 @if(auth()->check() && auth()->user()->isSeller() && $company->buyerPaymentTerms()->count() > 0)
                                     <x-company.attribute.list attributeName="Payment term to suppliers" :elements="$company->buyerPaymentTerms->map(fn($payment) => ['name' => $payment->detail])"/>
                                 @endif
+
                                 @if(!empty($company->differential))
-                                    <div class="flex flex-col pt-1.5 pb-2">
-                                        <dt class="mb-1 text-[#336699] md:text-md ">{{ __('Differential between the company and its competitors') }}:</dt>
-                                        <dd class="text-sm font-semibold text-[#336699]">{{ $company->differential }}</dd>
+                                    <div class="flex flex-col justify-center pt-3">
+                                        <flux:heading>{{ __('Differential between the company and its competitors') }}:</flux:heading>
+                                        <flux:subheading>{{ $company->differential }}</flux:subheading>
                                     </div>
                                 @endif
+
                                 @if(!empty($company->type_clients))
-                                    <div class="flex flex-col pt-1.5 pb-2">
-                                        <div class="mb-1 text-[#336699] md:text-md ">{{ __('Type of Clients') }}: <span
-                                                class="font-semibold text-[#336699] text-sm">{{ $company->type_clients }}</span>
-                                        </div>
+                                    <div class="flex flex-row pt-3 space-x-1">
+                                        <flux:heading>{{ __('Type of Clients') }}:</flux:heading>
+                                        <flux:subheading>{{ $company->type_clients }}</flux:subheading>
                                     </div>
                                 @endif
+
                                 @if(!empty($company->foundation_year))
-                                    <div class="flex flex-col pt-1.5 pb-2">
-                                        <div class="mb-1 text-[#336699] md:text-md ">{{ __('Foundation') }}: <span
-                                                class="font-semibold text-[#336699] text-sm">{{ $company->foundation_year }}</span>
-                                        </div>
+                                    <div class="flex flex-row pt-3 space-x-1">
+                                        <flux:heading>{{ __('Foundation') }}:</flux:heading>
+                                        <flux:subheading>{{ $company->foundation_year }}</flux:subheading>
                                     </div>
                                 @endif
+
                                 @if(!empty($company->tax_id))
-                                    <div class="flex flex-col pt-1.5 pb-2">
-                                        <div class="mb-1 text-[#336699] md:text-md ">{{ __('Tax ID') }}: <span
-                                                class="font-semibold text-[#336699] text-sm">{{ $company->tax_id }}</span>
-                                        </div>
+                                    <div class="flex flex-row pt-3 space-x-1">
+                                        <flux:heading>{{ __('Tax ID') }}:</flux:heading>
+                                        <flux:subheading>{{ $company->tax_id }}</flux:subheading>
                                     </div>
                                 @endif
+
                                 @if(!empty($company->address))
-                                    <div class="flex flex-col pt-1.5 pb-2">
-                                        <dt class="mb-1 text-[#336699] md:text-md ">{{ __('Company main address') }}: <span
-                                                class="font-semibold text-[#336699] text-sm">{{ $company->address }}</span>
+                                    <div class="flex flex-col justify-center pt-3">
+                                        <flux:heading>{{ __('Company main address') }}:</flux:heading>
+                                        <flux:subheading>{{ $company->address }}</flux:subheading>
                                     </div>
                                 @endif
+
                                 @if(!empty($company->sales))
-                                    <div class="flex flex-col pt-1.5 pb-2">
-                                        <div class="mb-1 text-[#336699] md:text-md ">{{ __('Last year sales (USD)') }}:&nbsp;<span
-                                                class="font-semibold text-[#336699] text-sm">{{ $company->sales }}</span>
-                                        </div>
+                                    <div class="flex flex-row pt-3 space-x-1">
+                                        <flux:heading>{{ __('Last year sales (USD)') }}:</flux:heading>
+                                        <flux:subheading>{{ $company->sales }}</flux:subheading>
                                     </div>
                                 @endif
+
                                 @if(!empty($company->employees))
-                                    <div class="flex flex-col pt-1.5 pb-2">
-                                        <div class="mb-1 text-[#336699] md:text-md ">{{ __('Employees') }}: <span
-                                                class="font-semibold text-[#336699] text-sm">{{ $company->employees }}</span>
-                                        </div>
+                                    <div class="flex flex-row pt-3 space-x-1">
+                                        <flux:heading>{{ __('Employees') }}:</flux:heading>
+                                        <flux:subheading>{{ $company->employees }}</flux:subheading>
                                     </div>
                                 @endif
-                                <div class="flex flex-col pt-1.5 pb-2">
-                                    <div class="mb-1 text-[#336699] md:text-md ">{{ __('Company Type') }}: <span
-                                            class="font-semibold text-[#336699] text-sm">{{ $company->public ? __('Public') : __('Private') }}</span>
-                                    </div>
+
+                                <div class="flex flex-row pt-3 space-x-1">
+                                    <flux:heading>{{ __('Company Type') }}:</flux:heading>
+                                    <flux:subheading>{{ $company->public ? __('Public') : __('Private') }}</flux:subheading>
                                 </div>
                             </dl>
                         </div>
@@ -218,9 +232,11 @@
                             </ul>
                             @if(auth()->check() && auth()->user()->isBuyer()
                                 && $company->id != auth()->user()->company_id)
-                                <x-button class="mt-4 space-x-1 !px-3 contact-button" @click="loading = true; $dispatch('show-contact-company', {id: {{ $company->id }}})">
-                                    <x-icons.chat class="size-5 text-white"/>
-                                    <div>{{ __('Contact') }}</div>
+                                <x-button type="button" icon="chat-bubble-bottom-center-text" class="mt-4 contact-button"
+                                          @click="loading = true; $dispatch('show-contact-company', {id: {{ $company->id }}})"
+                                          size="sm"
+                                >
+                                    {{ __('Contact') }}
                                 </x-button>
 
                                 @if(isset($coverages))
