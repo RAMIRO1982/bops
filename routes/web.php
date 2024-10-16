@@ -69,6 +69,6 @@ Route::get('finalize-request/{id}', function ($id) {
     $supplierRequest = App\Models\SupplierRequest::whereRaw('MD5(CONCAT(id, "bops")) = ?', [$id])->firstOrFail();
     $supplierRequest->finalize();
 
-    return 'Your request has been finalized';
+    return view('finalize-request');
 })->name('finalize-request');
 

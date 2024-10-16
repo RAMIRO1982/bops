@@ -1,86 +1,63 @@
 <div>
-    <x-dialog-modal wire:model.live="showModal">
+    <x-dialog-modal wire:model.live="showModal" max-width="3xl">
         <x-slot name="title">
             @if($reminder)
-                <div class="font-bold">
-                    @if(auth()->user()->isBuyer())
-                        {{ __('Make your searches more efficient!') }}
-                    @else
-                        {{ __('Increase your sales opportunities!') }}
-                    @endif
-                </div>
-                <div class="text-xs text-[#336699] -mt-1">
-                    @if(auth()->user()->isBuyer())
-                        {{ __('A little more information will allow us to provide more relevant data and connections.') }}
-                    @else
-                        {{ __('A little more information will allow you to stand out and be contacted easily.') }}
-                    @endif
-                    {{ __('It will only take you a few minutes.') }}
-                </div>
+                <x-registration.reminder/>
             @else
-                {{ __('Supply of products and services to suppliers') }}
+                <x-registration.form4-heading/>
             @endif
         </x-slot>
 
         <x-slot name="content">
             <div class="space-y-6">
                 @if($reminder)
-                    <div class="text-lg font-bold text-[#336699] flex flex-row items-center">
-                        <x-icons.arrow.down width="5"/>
-                        <div>{{ __('Supply of products and services to suppliers') }}</div>
+                    <div class="flex flex-row items-center">
+                        <flux:icon.chevron-down class="!text-[#336699]"/>
+                        <x-registration.form4-heading/>
                     </div>
                 @endif
 
                 <div class="w-full">
-                    <x-label for="catalog" value="{{ __('Catalog URL') }}"/>
-                    <x-input id="catalog" name="catalog" wire:model="form4.catalog"
-                             class="block mt-1 w-full"
-                             />
-                    <div>
-                        @error('form4.catalog') <span class="text-red-500">{{ $message }}</span> @enderror
-                    </div>
+                    <flux:input wire:model="form4.catalog" :label="__('Catalog URL')"/>
                 </div>
 
-                <div class="hidden">
-                    <div class="w-full md:w-1/2 md:mr-4">
-                        <x-label for="products" value="{{ __('Products and Services') }}" />
-                        <x-livewire-combobox-multiple :options="$products" :selected="$form4->products" name="products" />
-                        <div>
-                            @error('form4.products') <span class="text-red-500">{{ $message }}</span> @enderror
-                        </div>
-                    </div>
-                    <div class="w-full md:w-1/2 mt-6 md:mt-0">
-                        <x-label for="clients" value="{{ __('Clients') }}" />
-                        <x-livewire-combobox-multiple :options="$clients" :selected="$form4->clients" name="clients" />
-                        <div>
-                            @error('form4.clients') <span class="text-red-500">{{ $message }}</span> @enderror
-                        </div>
-                    </div>
-                </div>
+                <div class="hidden md:space-x-4 space-y-6 md:space-y-0">
+                    <div class="w-full md:w-1/2">
+                        <flux:field>
+                            <flux:label>{{ __('Products and Services') }}</flux:label>
 
-                <div class="w-full">
-                    <x-label for="differential"
-                             value="{{ __('Differential between the company and its competitors') }}"/>
-                    <x-textarea id="differential" name="differential" wire:model="form4.differential"
-                                class="block mt-1 w-full" rows="4"/>
-                    <div>
-                        @error('form4.differential') <span class="text-red-500">{{ $message }}</span> @enderror
+                            <x-livewire-combobox-multiple :options="$products" :selected="$form4->products"
+                                                          name="products" />
+
+                            <flux:error name="form4.products"/>
+                        </flux:field>
+                    </div>
+
+                    <div class="w-full md:w-1/2">
+                        <flux:field>
+                            <flux:label>{{ __('Clients') }}</flux:label>
+
+                            <x-livewire-combobox-multiple :options="$clients" :selected="$form4->clients"
+                                                          name="clients" />
+
+                            <flux:error name="form4.clients"/>
+                        </flux:field>
                     </div>
                 </div>
 
                 <div class="w-full">
-                    <x-label for="video_link" value="{{ __('Video URL') }}"/>
-                    <x-input id="video_link" name="video_link" wire:model="form4.video_link"
-                             class="block mt-1 w-full" />
-                    <div>
-                        @error('form4.video_link') <span class="text-red-500">{{ $message }}</span> @enderror
-                    </div>
+                    <flux:textarea wire:model="form4.differential"
+                                   :label="__('Differential between the company and its competitors')"/>
+                </div>
+
+                <div class="w-full">
+                    <flux:input wire:model="form4.video_link" :label="__('Video URL')"/>
                 </div>
             </div>
         </x-slot>
 
         <x-slot name="footer">
-            <x-company-registation-footer/>
+            <x-registration.footer/>
         </x-slot>
     </x-dialog-modal>
 </div>

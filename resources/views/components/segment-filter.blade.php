@@ -68,14 +68,17 @@
             margin-top: 0 !important;
         }
         .segment-filter .select2-container--default .select2-selection--single {
-            height: 36px !important;
+            height: 33px !important;
             border: 1px solid #D4D4D4 !important;
         }
         .segment-filter .select2-selection__placeholder {
             color: #6B7280 !important;
         }
         .segment-filter .select2-selection__rendered {
-            line-height: 36px !important;
+            line-height: 31px !important;
+        }
+        .segment-filter .select2-selection__placeholder {
+            font-size: 14px !important;
         }
     </style>
 </div>

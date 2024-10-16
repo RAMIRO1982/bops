@@ -6,13 +6,26 @@ use Livewire\Component;
 
 class SupplierRequestFilters extends Component
 {
+
+    public $requestFilter = '';
     public $supplierRequests = [];
+
+    public $segmentFilter = '';
     public $segments;
+
+    public $coverageFilter = '';
     public $coverages;
 
     public function mount(): void
     {
         $this->supplierRequests = auth()->user()->supplierRequests;
+    }
+
+    public function updated($property): void
+    {
+        if (in_array($property, ['segmentFilter', 'coverageFilter', 'requestFilter'])) {
+            $this->$property = '';
+        }
     }
 
     public function placeholder(): string

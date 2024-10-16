@@ -14,24 +14,22 @@
                             {{ __('What would you like to do with BOPS?') }}
                         </p>
                         <div class="mt-6 flex flex-col sm:flex-row gap-3">
-                            <button type="button"
-                                    x-on:click="findSuppliers = true; getClients = false;
-                                    $nextTick(() => {
-                                        setTimeout(() => { $refs.findSuppliers.scrollIntoView({ behavior: 'smooth' }) }, 100)
-                                    })"
-                                    class="rounded text-center transition focus-visible:ring-2 ring-offset-2 ring-gray-200 px-5 py-2.5 bg-[#336699] text-white hover:bg-cyan-600  border-2 border-transparent flex gap-1 items-center justify-center">
-                                <x-icons.search/>
+                            <flux:button variant="ghost" icon="magnifying-glass" icon-variant="outline"
+                                         class="!bg-[#336699] !text-lg !text-white hover:!bg-cyan-600 capitalize transition ease-in-out duration-150"
+                                         x-on:click="findSuppliers = true; getClients = false;
+                                            $nextTick(() => {
+                                                setTimeout(() => { $refs.findSuppliers.scrollIntoView({ behavior: 'smooth' }) }, 100)
+                                            })">
                                 {{ __('Find suppliers') }}
-                            </button>
-                            <button type="button"
-                                    x-on:click="getClients=true; findSuppliers=false;
-                                        $nextTick(() => {
-                                            setTimeout(() => { $refs.getClients.scrollIntoView({ behavior: 'smooth' }) }, 100)
-                                        })"
-                                    class="rounded text-center transition focus-visible:ring-2 ring-offset-2 ring-gray-200 px-5 py-2.5 bg-white border-2 border-[#336699] hover:bg-blue-100 text-[#336699] flex gap-1 items-center justify-center">
-                                <x-icons.users/>
+                            </flux:button>
+                            <flux:button variant="ghost" icon="user-group" icon-variant="outline"
+                                         class="!text-[#336699] !text-lg border-2 !border-[#336699] hover:!bg-blue-100 capitalize transition ease-in-out duration-150"
+                                         x-on:click="getClients=true; findSuppliers=false;
+                                            $nextTick(() => {
+                                                setTimeout(() => { $refs.getClients.scrollIntoView({ behavior: 'smooth' }) }, 100)
+                                            })">
                                 {{ __('Get clients') }}
-                            </button>
+                            </flux:button>
                         </div>
                     </div>
                 </div>
@@ -47,7 +45,7 @@
                 <div class="grid sm:grid-cols-2 md:grid-cols-2 mt-8 gap-x-12 gap-y-6">
                     <div class="flex gap-4 items-start">
                         <div class="mt-1 bg-[#f8d525] rounded-full p-2 w-8 h-8 shrink-0">
-                            <x-icons.search class="text-gray-800 !size-5 -mt-[1px] -ml-[1px]" />
+                            <flux:icon.magnifying-glass class="text-gray-800 !size-5 -mt-[1px] -ml-[1px]" />
                         </div>
                         <div>
                             <h3 class="font-semibold text-lg">{{ __('Search') }}</h3>
@@ -56,7 +54,7 @@
                     </div>
                     <div class="flex gap-4 items-start">
                         <div class="mt-1 bg-[#f8d525] rounded-full pt-1 pl-1 w-8 h-8 shrink-0">
-                            <x-icons.star class="text-gray-800"/>
+                            <flux:icon.star class="text-gray-800"/>
                         </div>
                         <div>
                             <h3 class="font-semibold text-lg">{{ __('Know') }}</h3>
@@ -65,7 +63,7 @@
                     </div>
                     <div class="flex gap-4 items-start">
                         <div class="mt-1 bg-[#f8d525] rounded-full pt-1 pl-1 w-8 h-8 shrink-0">
-                            <x-icons.thumb.up class="text-gray-800 !size-5 mt-0.5 ml-0.5"/>
+                            <flux:icon.hand-thumb-up class="text-gray-800 !size-5 mt-0.5 ml-0.5"/>
                         </div>
                         <div>
                             <h3 class="font-semibold text-lg">{{ __('Giving and receiving recommendations') }}</h3>
@@ -74,7 +72,7 @@
                     </div>
                     <div class="flex gap-4 items-start">
                         <div class="mt-1 bg-[#f8d525] rounded-full pt-1 pl-1 w-8 h-8 shrink-0">
-                            <x-icons.chat class="text-gray-800 !size-5 mt-0.5 ml-0.5"/>
+                            <flux:icon.chat-bubble-bottom-center-text class="text-gray-800 !size-5 mt-0.5 ml-0.5"/>
                         </div>
                         <div>
                             <h3 class="font-semibold text-lg">{{ __('Connect') }}</h3>
@@ -83,8 +81,8 @@
                     </div>
                 </div>
                 <div class="flex justify-center mt-12">
-                    <x-button class="!text-xl bg-[#f8d525] hover:bg-yellow-500 active:!bg-yellow-500 !text-gray-800"
-                              x-on:click="location.href='{{ route('register') }}'">{{ __('Start now') }}</x-button>
+                    <flux:button variant="ghost" class="!text-xl !bg-[#f8d525] hover:!bg-yellow-500 active:!bg-yellow-500 !text-gray-800 transition ease-in-out duration-150"
+                              href="{{ route('register') }}">{{ __('Start now') }}</flux:button>
                 </div>
             </div>
             <div x-cloak x-ref="getClients" x-show="getClients == true" x-transition
@@ -98,7 +96,7 @@
                 <div class="grid sm:grid-cols-2 md:grid-cols-2 mt-8 gap-x-12 gap-y-6">
                     <div class="flex gap-4 items-start">
                         <div class="mt-1 bg-[#f8d525] rounded-full w-8 h-8 shrink-0">
-                            <x-icons.chart.bar class="text-gray-800 !size-5 mt-[6px] ml-[6px]"/>
+                            <flux:icon.chart-bar class="text-gray-800 !size-5 mt-[6px] ml-[6px]"/>
                         </div>
                         <div>
                             <h3 class="font-semibold text-lg">{{ __('Have visibility') }}</h3>
@@ -107,7 +105,7 @@
                     </div>
                     <div class="flex gap-4 items-start">
                         <div class="mt-1 bg-[#f8d525] rounded-full pt-1 pl-1 w-8 h-8 shrink-0">
-                            <x-icons.maletin class="text-gray-800 !size-5 mt-0.5 ml-0.5" />
+                            <flux:icon.briefcase class="text-gray-800 !size-5 mt-0.5 ml-0.5" />
                         </div>
                         <div><h3 class="font-semibold text-lg">{{ __('Find leads') }}</h3>
                             <p class="mt-1 leading-relaxed">{{ __('Accessing and applying for active sales opportunities') }}</p>
@@ -115,7 +113,7 @@
                     </div>
                     <div class="flex gap-4 items-start">
                         <div class="mt-1 bg-[#f8d525] rounded-full pt-1 pl-1 w-8 h-8 shrink-0">
-                            <x-icons.link class="text-gray-800 !size-5 mt-0.5 ml-0.5"/>
+                            <flux:icon.link class="text-gray-800 !size-5 mt-0.5 ml-0.5"/>
                         </div>
                         <div>
                             <h3 class="font-semibold text-lg">{{ __('Connect') }}</h3>
@@ -124,8 +122,8 @@
                     </div>
                 </div>
                 <div class="flex justify-center mt-12">
-                    <x-button class="!text-xl bg-[#f8d525] hover:bg-yellow-500 active:!bg-yellow-500 !text-gray-800"
-                              x-on:click="location.href='{{ route('register') }}'">{{ __('Start now') }}</x-button>
+                    <flux:button variant="ghost" class="!text-xl !bg-[#f8d525] hover:!bg-yellow-500 active:!bg-yellow-500 !text-gray-800 transition ease-in-out duration-150"
+                                 href="{{ route('register') }}">{{ __('Start now') }}</flux:button>
                 </div>
             </div>
         </div>

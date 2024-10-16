@@ -39,7 +39,7 @@
                     </span>
                 </div>
 
-                <x-secondary-button class="mt-2 mr-2" type="button" x-on:click.prevent="$refs.photo.click()">
+                <x-secondary-button type="button" class="mt-2 mr-2" type="button" x-on:click.prevent="$refs.photo.click()">
                     {{ __('Select A New Photo') }}
                 </x-secondary-button>
 
@@ -55,17 +55,13 @@
 
         <!-- Name -->
         <div class="col-span-3">
-            <x-label for="name" value="{{ __('Name') }}" required="true"/>
-            <x-input id="name" type="text" class="mt-1 block w-full" wire:model="state.name" required
-                     autocomplete="name"/>
+            <flux:input :label="__('Name')" :badge="__('Required')" wire:model="state.name" />
             <x-input-error for="name" class="mt-2"/>
         </div>
 
         <!-- Email -->
         <div class="col-span-3">
-            <x-label for="email" value="{{ __('Email') }}" required="true"/>
-            <x-input id="email" type="email" class="mt-1 block w-full" wire:model="state.email" required
-                     autocomplete="username"/>
+            <flux:input :label="__('Email')" :badge="__('Required')" wire:model="state.email" type="email" />
             <x-input-error for="email" class="mt-2"/>
 
             @if (Laravel\Fortify\Features::enabled(Laravel\Fortify\Features::emailVerification()) && ! $this->user->hasVerifiedEmail())
@@ -89,84 +85,67 @@
 
         <!-- Locale -->
         <div class="col-span-3">
-            <x-label for="locale" value="{{ __('Language') }}" required="true"/>
-            <x-combo id="locale" type="text" class="mt-1 block w-full" wire:model="state.locale"
-                     required
-                     autocomplete="city_id">
-                <option value="">{{ __('- Please choose an option -') }}</option>
-                    <option value="es">{{ __('Spanish') }}</option>
-                    <option value="en">{{ __('English') }}</option>
-            </x-combo>
-            <x-input-error for="city_id" class="mt-2"/>
+            <flux:select wire:model="state.locale" :label="__('Language')" :badge="__('Required')">
+                <flux:option value="">{{ __('- Please choose an option -') }}</flux:option>
+                <flux:option value="es">{{ __('Spanish') }}</flux:option>
+                <flux:option value="en">{{ __('English') }}</flux:option>
+            </flux:select>
+            <x-input-error for="locale" class="mt-2"/>
         </div>
 
         <!-- City -->
         <div class="col-span-3">
-            <x-label for="city_id" value="{{ __('City') }}" required="true"/>
-            <x-combo id="city_id" type="text" class="mt-1 block w-full" wire:model="state.city_id"
-                     required
-                     autocomplete="city_id">
-                <option value="">{{ __('- Please choose an option -') }}</option>
+            <flux:select wire:model="state.city_id" :label="__('City')" :badge="__('Required')">
+                <flux:option value="">{{ __('- Please choose an option -') }}</flux:option>
                 @foreach(\App\Models\City::orderBy('name')->get() as $city)
-                    <option value="{{ $city->id }}">{{ $city->name }}</option>
+                    <flux:option value="{{ $city->id }}">{{ $city->name }}</flux:option>
                 @endforeach
-            </x-combo>
+            </flux:select>
             <x-input-error for="city_id" class="mt-2"/>
         </div>
 
         <!-- Whatsapp -->
         <div class="col-span-3">
-            <x-label for="whatsapp" value="{{ __('Whatsapp') }}" required="true"/>
-            <x-input id="whatsapp" type="text" class="mt-1 block w-full" wire:model="state.whatsapp" required
-                     autocomplete="whatsapp"/>
+            <flux:input :label="__('Whatsapp')" :badge="__('Required')" wire:model="state.whatsapp" />
             <x-input-error for="whatsapp" class="mt-2"/>
         </div>
 
         <!-- Phone -->
         <div class="col-span-3">
-            <x-label for="phone" value="{{ __('Phone') }}"/>
-            <x-input id="phone" type="text" class="mt-1 block w-full" wire:model="state.phone"
-                     autocomplete="phone"/>
+            <flux:input :label="__('Phone')" :badge="__('Required')" wire:model="state.phone" />
             <x-input-error for="phone" class="mt-2"/>
         </div>
 
         <!-- Company -->
         <div class="col-span-3">
-            <x-label for="company_id" value="{{ __('Company') }}" required="true" />
-            <x-combo id="company_id" type="text" class="mt-1 block w-full" wire:model="state.company_id"
-                     required
-                     autocomplete="company_id">
-                <option value="">Select a company</option>
+            <flux:select wire:model="state.company_id" :label="__('Company')" :badge="__('Required')">
+                <flux:option value="">{{ __('- Please choose an option -') }}</flux:option>
                 @foreach(\App\Models\Company::orderBy('name')->get() as $company)
-                    <option value="{{ $company->id }}">{{ $company->name }}</option>
+                    <flux:option value="{{ $company->id }}">{{ $company->name }}</flux:option>
                 @endforeach
-            </x-combo>
+            </flux:select>
             <x-input-error for="company_id" class="mt-2"/>
         </div>
 
         <!-- Company Position -->
         <div class="col-span-3">
-            <x-label for="position_id" value="{{ __('Company Position') }}"/>
-            <x-combo id="position_id" type="text" class="mt-1 block w-full" wire:model="state.position_id"
-                     autocomplete="position_id">
-                <option value="">{{ __('- Please choose an option -') }}</option>
+            <flux:select wire:model="state.position_id" :label="__('Company Position')">
+                <flux:option value="">{{ __('- Please choose an option -') }}</flux:option>
                 @foreach(\App\Models\Position::orderBy('name')->get() as $position)
-                    <option value="{{ $position->id }}">{{ $position->name }}</option>
+                    <flux:option value="{{ $position->id }}">{{ $position->name }}</flux:option>
                 @endforeach
-            </x-combo>
+            </flux:select>
             <x-input-error for="position_id" class="mt-2"/>
         </div>
 
         <!-- Company Department -->
         <div class="col-span-3">
-            <x-label for="department_id" value="{{ __('Company Department') }}"/>
-            <x-combo id="department_id" type="text" class="mt-1 block w-full" wire:model="state.department_id"
-                     autocomplete="department_id">
-                <option value="">{{ __('- Please choose an option -') }}</option>
+            <flux:select wire:model="state.department_id" :label="__('Company Department')">
+                <flux:option value="">{{ __('- Please choose an option -') }}</flux:option>
                 @foreach(\App\Models\Department::orderBy('name')->get() as $department)
-                    <option value="{{ $department->id }}">{{ $department->name }}</option>
+                    <flux:option value="{{ $department->id }}">{{ $department->name }}</flux:option>
                 @endforeach
-            </x-combo>
+            </flux:select>
             <x-input-error for="department_id" class="mt-2"/>
         </div>
 
@@ -182,8 +161,8 @@
             {{ __('Profile stored successfully!') }}
         </x-action-message>
 
-        <span x-data="{}" x-init="@this.on('saved', () => { setTimeout(() => { window.location.reload() }, 2000); })">  </span>
-        <x-button wire:loading.attr="disabled" wire:target="photo">
+        <span x-data x-init="@this.on('saved', () => { setTimeout(() => { window.location.reload() }, 2000); })">  </span>
+        <x-button type="submit" wire:loading.attr="disabled" wire:target="photo">
             {{ __('Save') }}
         </x-button>
     </x-slot>

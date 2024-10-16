@@ -17,17 +17,39 @@ use Livewire\Component;
 
 class BuyerHomeFilters extends Component
 {
-    public $industries = [];
-    public $coverages;
-    public $segments;
+    public $industryFilter = '';
     public $selectedIndustries = [];
+    public $industries = [];
+
+    public $segmentFilter = '';
+    public $segments = [];
+
+    public $locationFilter = '';
     public $locations = [];
-    public $foundations = [];
-    public $employees = [];
-    public $certifications = [];
-    public $payments = [];
-    public $sales = [];
+
+    public $coverageFilter = '';
+    public $coverages;
+
+    public $activityFilter = '';
     public $activities = [];
+
+    public $companyTypeFilter = '';
+    public $multinationalFilter = '';
+
+    public $employeeFilter = '';
+    public $employees = [];
+
+    public $saleFilter = '';
+    public $sales = [];
+
+    public $certificationFilter = '';
+    public $certifications = [];
+
+    public $paymentFilter = '';
+    public $payments = [];
+
+    public $foundationFilter = '';
+    public $foundations = [];
 
     public function mount(): void
     {
@@ -39,6 +61,13 @@ class BuyerHomeFilters extends Component
         $this->payments = Payment::orderBy('detail')->get();
         $this->sales = Sale::orderBy('order')->get();
         $this->activities = Activity::orderBy('order')->get();
+    }
+
+    public function updated($property): void
+    {
+        if (in_array($property, ['industryFilter', 'segmentFilter', 'locationFilter', 'coverageFilter', 'activityFilter', 'companyTypeFilter', 'multinationalFilter', 'employeeFilter', 'saleFilter', 'certificationFilter', 'paymentFilter', 'foundationFilter'])) {
+            $this->$property = '';
+        }
     }
 
     public function placeholder(): string
@@ -55,13 +84,11 @@ class BuyerHomeFilters extends Component
             if ($key === false) {
                 $this->selectedIndustries[] = $id;
 
-                $segments = Segment::when($this->selectedIndustries, function ($query) {
+                $this->segments = Segment::when($this->selectedIndustries, function ($query) {
                         $query->whereIn('industry_id', $this->selectedIndustries);
                     })
                     ->orderBy('name')
                     ->get();
-
-                $this->dispatch('segments-updated', $segments->pluck('name', 'id')->toArray());
             }
         }
     }
@@ -75,13 +102,11 @@ class BuyerHomeFilters extends Component
             if ($key !== false) {
                 unset($this->selectedIndustries[$key]);
 
-                $segments = Segment::when($this->selectedIndustries, function ($query) {
+                $this->segments = Segment::when($this->selectedIndustries, function ($query) {
                     $query->whereIn('industry_id', $this->selectedIndustries);
                 })
                     ->orderBy('name')
                     ->get();
-
-                $this->dispatch('segments-updated', $segments->pluck('name', 'id')->toArray());
             }
         }
     }

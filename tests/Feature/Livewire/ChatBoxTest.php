@@ -1,34 +1,39 @@
 <?php
 
+use App\Models\Chat;
+use App\Livewire\ChatBox;
+use App\Models\ChatMessage;
+use App\Models\User;
+use function Pest\Livewire\livewire;
+use function Pest\Laravel\actingAs;
+
 beforeEach(function () {
-    $this->user = \App\Models\User::factory()->create();
-    \Pest\Laravel\actingAs($this->user);
+    $this->user = User::factory()->create();
+    actingAs($this->user);
 });
 
 test('when there is no chat selected, message "Select a chat to start talking." should appear', function () {
     // Given a logged user, when the user access the chat page, but no chat is selected, then the message "Select a chat to start talking." should appear
-
-    \Pest\Livewire\livewire(\App\Livewire\ChatBox::class)
+    livewire(ChatBox::class)
         ->assertSee(__('Select a chat to start talking'));
 });
 
 test('when a user select a chat, an "chat-scroll-to-bottom" event should be dispatch and the messages should appear in the chat box',
     function () {
         // Given a logged user, a recipient and a chat with messages
+        $recipient = User::factory()->create();
 
-        $recipient = \App\Models\User::factory()->create();
-
-        $chat = \App\Models\Chat::factory()->create();
+        $chat = Chat::factory()->create();
         $chat->users()->attach([$this->user->id, $recipient->id]);
 
-        $message1 = \App\Models\ChatMessage::factory()
+        $message1 = ChatMessage::factory()
             ->recycle($this->user)
             ->create([
                 'chat_id' => $chat->id,
                 'message' => 'Hello, how are you?'
             ]);
 
-        $message2 = \App\Models\ChatMessage::factory()
+        $message2 = ChatMessage::factory()
             ->create([
                 'chat_id' => $chat->id,
                 'user_id' => $recipient->id,
@@ -38,7 +43,7 @@ test('when a user select a chat, an "chat-scroll-to-bottom" event should be disp
 
 
         // When the user click on the chat list, chat-scroll-to-bottom event should be dispatch and the messages should appear
-        \Pest\Livewire\livewire(\App\Livewire\ChatBox::class)
+        livewire(ChatBox::class)
             ->dispatch('chat-selected', $chat->id)
             ->assertSee($recipient->name)
             ->assertSee($message1->message)
@@ -49,19 +54,19 @@ test('when a chat is selected by chat/open url, an "chat-scroll-to-bottom" event
     function () {
         // Given a logged user, a recipient and a chat with messages
 
-        $recipient = \App\Models\User::factory()->create();
+        $recipient = User::factory()->create();
 
-        $chat = \App\Models\Chat::factory()->create();
+        $chat = Chat::factory()->create();
         $chat->users()->attach([$this->user->id, $recipient->id]);
 
-        $message1 = \App\Models\ChatMessage::factory()
+        $message1 = ChatMessage::factory()
             ->recycle($this->user)
             ->create([
                 'chat_id' => $chat->id,
                 'message' => 'Hello, how are you?'
             ]);
 
-        $message2 = \App\Models\ChatMessage::factory()->create([
+        $message2 = ChatMessage::factory()->create([
             'chat_id' => $chat->id,
             'user_id' => $recipient->id,
             'message' => 'I am fine, thank you!'
@@ -70,8 +75,7 @@ test('when a chat is selected by chat/open url, an "chat-scroll-to-bottom" event
 
 
         // When the user access the chat page, chat-scroll-to-bottom event should be dispatch and the messages should appear
-        \Pest\Livewire\livewire(\App\Livewire\ChatBox::class)
-            ->set('chatId', $chat->id)
+        livewire(ChatBox::class, ['chat' => $chat])
             ->assertSee($recipient->name)
             ->assertSee($message1->message)
             ->assertSee($message2->message);
@@ -80,12 +84,12 @@ test('when a chat is selected by chat/open url, an "chat-scroll-to-bottom" event
 test('the user should be able to send a message', function () {
     // Given a logged user, a recipient and a chat
 
-    $recipient = \App\Models\User::factory()->create();
+    $recipient = User::factory()->create();
 
-    $chat = \App\Models\Chat::factory()->create();
+    $chat = Chat::factory()->create();
     $chat->users()->attach([$this->user->id, $recipient->id]);
 
-    \App\Models\ChatMessage::factory()
+    ChatMessage::factory()
         ->recycle($this->user)
         ->create([
             'chat_id' => $chat->id,
@@ -95,8 +99,7 @@ test('the user should be able to send a message', function () {
 
 
     // When the user access the chat page, send a message and the message should appear
-    \Pest\Livewire\livewire(\App\Livewire\ChatBox::class)
-        ->set('chatId', $chat->id)
+    livewire(ChatBox::class, ['chat' => $chat])
         ->set('newMessage', 'Hello, how are you?')
         ->call('sendMessage')
         ->assertDispatched('chat-scroll-to-bottom')
@@ -106,84 +109,84 @@ test('the user should be able to send a message', function () {
 test('when arrive the event "show-chat-message", the chat should show the message with no message above ', function () {
     // Given a logged user, a recipient and a chat with messages
 
-    $recipient = \App\Models\User::factory()->create();
+    $recipient = User::factory()->create();
 
-    $chat = \App\Models\Chat::factory()->create();
+    $chat = Chat::factory()->create();
     $chat->users()->attach([$this->user->id, $recipient->id]);
 
-    $message1 = \App\Models\ChatMessage::factory()
+    $message1 = ChatMessage::factory()
         ->recycle($this->user)
         ->create([
             'chat_id' => $chat->id,
             'message' => 'Hello, how are you?'
         ]);
 
-    $message2 = \App\Models\ChatMessage::factory()->create([
+    $message2 = ChatMessage::factory()->create([
         'chat_id' => $chat->id,
         'user_id' => $recipient->id,
         'message' => 'I am fine, thank you!'
     ]);
 
-    $message3 = \App\Models\ChatMessage::factory()
+    $message3 = ChatMessage::factory()
         ->recycle($this->user)
         ->create([
             'chat_id' => $chat->id,
             'message' => 'Ok, see you later!'
         ]);
 
-    $message4 = \App\Models\ChatMessage::factory()->create([
+    $message4 = ChatMessage::factory()->create([
         'chat_id' => $chat->id,
         'user_id' => $recipient->id,
         'message' => 'Bye!'
     ]);
 
-    $message5 = \App\Models\ChatMessage::factory()
+    $message5 = ChatMessage::factory()
         ->recycle($this->user)
         ->create([
             'chat_id' => $chat->id,
             'message' => 'Wait a minute!'
         ]);
 
-    $message6 = \App\Models\ChatMessage::factory()->create([
+    $message6 = ChatMessage::factory()->create([
         'chat_id' => $chat->id,
         'user_id' => $recipient->id,
         'message' => 'What?'
     ]);
 
-    $message7 = \App\Models\ChatMessage::factory()
+    $message7 = ChatMessage::factory()
         ->recycle($this->user)
         ->create([
             'chat_id' => $chat->id,
             'message' => 'I have something to tell you!'
         ]);
 
-    $message8 = \App\Models\ChatMessage::factory()->create([
+    $message8 = ChatMessage::factory()->create([
         'chat_id' => $chat->id,
         'user_id' => $recipient->id,
         'message' => 'Tell me!'
     ]);
 
-    $message9 = \App\Models\ChatMessage::factory()
+    $message9 = ChatMessage::factory()
         ->recycle($this->user)
         ->create([
             'chat_id' => $chat->id,
             'message' => 'I am going to travel'
         ]);
 
-    $message10 = \App\Models\ChatMessage::factory()->create([
+    $message10 = ChatMessage::factory()->create([
         'chat_id' => $chat->id,
         'user_id' => $recipient->id,
         'message' => 'Where?'
     ]);
 
-    $message11 = \App\Models\ChatMessage::factory()
+    $message11 = ChatMessage::factory()
         ->recycle($this->user)
         ->create([
             'chat_id' => $chat->id,
             'message' => 'To the beach'
         ]);
 
-    $message12 = \App\Models\ChatMessage::factory()->create([
+    $message12 = ChatMessage::factory()->create([
         'chat_id' => $chat->id,
         'user_id' => $recipient->id,
         'message' => 'Nice!'
@@ -192,7 +195,7 @@ test('when arrive the event "show-chat-message", the chat should show the messag
 
 
     // When the user access the chat page and select the event show-chat-message with the message 6
-    \Pest\Livewire\livewire(\App\Livewire\ChatBox::class)
+    livewire(ChatBox::class)
         ->dispatch('show-chat-message', $message4->id)
         ->assertDispatched('chat-scroll-to-top')
         // Then the chat messages should appear

@@ -1,38 +1,49 @@
 <div>
-    <div class="flex items-center">
+    <div class="hidden md:flex items-center space-x-6">
         <span wire:ignore>
-            <div class="w-60 mr-4">
+            <div class="w-fit">
                 <x-date-range-picker/>
             </div>
         </span>
 
-        <span wire:ignore>
-            <x-company-filter placeholder="{{ __('Segment') }}" filter="segments" class="Segment" autocomplete="true">
-                @foreach($this->segments as $segment)
-                    <option value="{{ $segment->id }}">{{ $segment->name }}</option>
+        <div class="max-w-48">
+            <flux:autocomplete wire:model.live="segmentFilter" :placeholder="__('Segments')">
+                @foreach($segments as $segment)
+                    <flux:autocomplete.item
+                        x-on:click="$dispatch('add-filter', {id: {{ $segment->id }}, filter: 'segments', class: 'Segment'})"
+                    >
+                        {{ $segment->name }}
+                    </flux:autocomplete.item>
                 @endforeach
-            </x-company-filter>
-        </span>
-
-        <span wire:ignore>
-            <x-company-filter placeholder="{{ __('Coverage') }}" filter="coverages" class="Coverage" autocomplete="true">
-                @foreach($this->coverages as $coverage)
-                    <option value="{{ $coverage->id }}">{{ $coverage->getCustomName() }}</option>
-                @endforeach
-            </x-company-filter>
-        </span>
-
-        <span wire:ignore>
-            <x-company-filter placeholder="{{ __('Product/Service') }}" filter="required_products" autocomplete="true">
-                @foreach($this->supplierRequests as $supplierRequest)
-                    <option value="{{ $supplierRequest->required_product }}">{{ $supplierRequest->required_product }}</option>
-                @endforeach
-            </x-company-filter>
-        </span>
-
-        <div x-on:click="$dispatch('clear-filters')" x-tooltip="{{ __('Remove selected filters') }}"
-             class="cursor-pointer p-1 rounded-lg hover:bg-blue-100">
-            <x-icons.garbage class="size-7 stroke-gray-600 hover:stroke-black"/>
+            </flux:autocomplete>
         </div>
+
+        <div class="max-w-48">
+            <flux:autocomplete wire:model.live="coverageFilter" :placeholder="__('Coverage')">
+                @foreach($coverages as $coverage)
+                    <flux:autocomplete.item
+                        x-on:click="$dispatch('add-filter', {id: {{ $coverage->id }}, filter: 'coverages', class: 'Coverage'})"
+                    >
+                        {{ $coverage->getCustomName() }}
+                    </flux:autocomplete.item>
+                @endforeach
+            </flux:autocomplete>
+        </div>
+
+        <div class="max-w-48">
+            <flux:autocomplete wire:model.live="requestFilter" :placeholder="__('Product/Service')">
+                @foreach($this->supplierRequests as $supplierRequest)
+                    <flux:autocomplete.item
+                        x-on:click="$dispatch('add-filter', {id: '{{ $supplierRequest->required_product }}', filter: 'required_products', class: ''})"
+                    >
+                        {{ $supplierRequest->required_product }}
+                    </flux:autocomplete.item>
+                @endforeach
+            </flux:autocomplete>
+        </div>
+
+        <flux:button variant="ghost" icon="trash" icon-variant="outline" x-on:click="$dispatch('clear-filters')"
+                     x-tooltip="{{ __('Remove selected filters') }}" class="!ml-2">
+        </flux:button>
     </div>
 </div>

@@ -8,6 +8,20 @@ use Livewire\Component;
 
 class ChatList extends Component
 {
+    public $chats = [];
+
+    public function mount(): void
+    {
+        $this->setChats();
+    }
+
+    public function getListeners(): array
+    {
+        return [
+            "echo-private:App.Models.User." . \Auth::user()->id .",ChatMessageEvent" => 'setChats',
+        ];
+    }
+
     #[On('select-chat')]
     public function selectChat($id): void
     {
@@ -15,9 +29,9 @@ class ChatList extends Component
         $this->dispatch('hide-loading');
     }
 
-    public function render()
+    public function setChats(): void
     {
-        $chats = Chat::with([
+        $this->chats = Chat::with([
                 'messages',
                 'users' => function ($users) {
                     $users->with('position', 'company');
@@ -29,7 +43,10 @@ class ChatList extends Component
             ->has('messages')
             ->orderBy('updated_at', 'desc')
             ->get();
+    }
 
-        return view('livewire.chat-list', compact('chats'));
+    public function render()
+    {
+        return view('livewire.chat-list');
     }
 }
