@@ -22,44 +22,13 @@
     stroke-width: 1;
 }
 
-.select2-container--default .select2-results__option--highlighted.select2-results__option--selectable {
-    background-color: #e5e6e8 !important;
-    color: #000000 !important;
+*::selection {
+    background-color: #336699 !important;
+    color: #ffffff !important;
 }
 
 input[data-te-select-input-filter-ref], input[data-te-select-input-filter-ref]:hover {
     border-color: #336699 !important;
-}
-
-.select2-container--default .select2-search--dropdown .select2-search__field {
-    border-color: #336699 !important;
-}
-
-.select2-container--open .select2-dropdown--below {
-    width: max-content !important;
-}
-
-.select2.select2-container.select2-container--default {
-    width: 100% !important;
-}
-
-.select2-container .select2-selection__arrow b {
-    background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiIHZpZXdCb3g9IjAgMCAyNCAyNCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZT0iY3VycmVudENvbG9yIj4NCiAgPHBhdGggc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTkuNSA4LjI1bC03LjUgNy41LTcuNS03LjUiPjwvcGF0aD4NCjwvc3ZnPg==') no-repeat center center !important;
-    background-size: contain !important;
-    display: block !important;
-    width: 1.26em !important;
-    height: 1.26em !important;
-    border: none !important;
-    left: -30% !important;
-    top: 35% !important;
-}
-
-*::selection {
-    background-color: #336699 !important;
-}
-
-.page-with-footer-height {
-    height: calc(100vh - 85px - 81px);
 }
 
 .chat-full {
