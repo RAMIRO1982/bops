@@ -54,7 +54,7 @@ test('see supplier request suggestions', function () {
     livewire(SupplierRequestSuggestions::class)
         ->call('openModal', $this->supplierRequest->id)
         ->assertSee(__('Supplier information'))
-        ->assertSee($this->suggestion->company)
+        ->assertSee($this->suggestion->company->name)
         ->assertSee($this->suggestion->email)
         ->assertSee($this->suggestion->phone)
         ->assertSee(__(RequestSuggestion::KNOWN_TYPES[$this->suggestion->known]))

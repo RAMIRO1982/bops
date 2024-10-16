@@ -93,7 +93,9 @@ test('if the user has completed all the registration forms, then the reminder sh
 test('a seller only can apply to a supplier request once', function () {
     // Given we have a logged seller user and a supplier request
     $seller = User::factory()->seller()->create();
-    $supplierRequest = SupplierRequest::factory()->active()->create();
+    $supplierRequest = SupplierRequest::factory()->active()->create([
+        'related_suppliers' => 1
+    ]);
 
     // When the seller apply to the supplier request
     RequestSuggestion::factory()

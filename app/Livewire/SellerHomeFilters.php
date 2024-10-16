@@ -4,34 +4,48 @@ namespace App\Livewire;
 
 use App\Models\Activity;
 use App\Models\City;
-use App\Models\Coverage;
 use App\Models\Industry;
 use App\Models\Segment;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
-class SupplierHomeFilters extends Component
+class SellerHomeFilters extends Component
 {
-    public $industries = [];
-    public $coverages;
-    public $segments;
+    public $industryFilter = '';
     public $selectedIndustries = [];
+    public $industries = [];
+
+    public $segmentFilter = '';
+    public $segments = [];
+
+    public $locationFilter = '';
     public $locations = [];
+
+    public $coverageFilter = '';
+    public $coverages;
+
+    public $activityFilter = '';
     public $activities = [];
+
+    public $requestTypeFilter = '';
 
     public function mount(): void
     {
         $this->industries = Industry::orderBy('name')->get();
         $this->activities = Activity::orderBy('order')->get();
-        $this->locations = City::with('country')
-            ->orderBy('priority', 'DESC')
-            ->orderBy('name')
-            ->get();
+        $this->locations = City::orderBy('priority', 'DESC')->orderBy('name')->get();
+    }
+
+    public function updated($property): void
+    {
+        if (in_array($property, ['industryFilter', 'segmentFilter', 'locationFilter', 'coverageFilter', 'activityFilter', 'requestTypeFilter'])) {
+            $this->$property = '';
+        }
     }
 
     public function placeholder(): string
     {
-        return view('livewire.placeholders.skeleton_supplier_home_filters');
+        return view('livewire.placeholders.skeleton_seller_home_filters');
     }
 
     #[On('add-filter')]
@@ -43,13 +57,11 @@ class SupplierHomeFilters extends Component
             if ($key === false) {
                 $this->selectedIndustries[] = $id;
 
-                $segments = Segment::when($this->selectedIndustries, function ($query) {
+                $this->segments = Segment::when($this->selectedIndustries, function ($query) {
                     $query->whereIn('industry_id', $this->selectedIndustries);
                 })
                     ->orderBy('name')
                     ->get();
-
-                $this->dispatch('segments-updated', $segments->pluck('name', 'id')->toArray());
             }
         }
     }
@@ -63,19 +75,17 @@ class SupplierHomeFilters extends Component
             if ($key !== false) {
                 unset($this->selectedIndustries[$key]);
 
-                $segments = Segment::when($this->selectedIndustries, function ($query) {
+                $this->segments = Segment::when($this->selectedIndustries, function ($query) {
                         $query->whereIn('industry_id', $this->selectedIndustries);
                     })
                     ->orderBy('name')
                     ->get();
-
-                $this->dispatch('segments-updated', $segments->pluck('name', 'id')->toArray());
             }
         }
     }
 
     public function render()
     {
-        return view('livewire.supplier-home-filters');
+        return view('livewire.seller-home-filters');
     }
 }

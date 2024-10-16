@@ -1,10 +1,8 @@
 <x-guest-layout>
     <x-authentication-card>
         <x-slot name="logo">
-            <x-authentication-card-logo />
+            <x-authentication-card-logo/>
         </x-slot>
-
-        <x-validation-errors class="mb-4" />
 
         @if (session('status'))
             <div class="mb-4 font-medium text-sm text-green-600">
@@ -12,41 +10,25 @@
             </div>
         @endif
 
-        <form method="POST" action="{{ route('login') }}">
+        <form method="POST" action="{{ route('login') }}" class="space-y-5 -mt-5">
             @csrf
 
-            <div>
-                <x-label for="email" value="{{ __('Email') }}" />
-                <x-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            </div>
+            <flux:input wire:model="email" type="email" label="{{ __('Email') }}" :value="old('email')"/>
 
-            <div class="mt-4">
-                <x-label for="password" value="{{ __('Password') }}" />
-                <x-input id="password" class="block mt-1 w-full" type="password" name="password" required autocomplete="current-password" />
-            </div>
+            <flux:input wire:model="password" type="password" label="{{ __('Password') }}" viewable/>
 
-            <div class="block mt-4">
-                <label for="remember_me" class="flex items-center">
-                    <x-checkbox id="remember_me" name="remember" />
-                    <span class="ml-2 text-sm text-[#336699]">{{ __('Remember me') }}</span>
-                </label>
-            </div>
+            <flux:checkbox wire:model="remember" label="{{ __('Remember me') }}"/>
 
-            <div class="flex flex-row justify-between">
-                <x-secondary-button x-data x-on:click="document.location.href='{{ route('register') }}'" class="mt-4">
-                    {{ __('Register') }}
-                </x-secondary-button>
+            <div class="flex flex-row justify-between items-center">
+                <flux:button href="{{ route('register') }}">{{ __('Register') }}</flux:button>
 
-                <div class="flex items-center justify-end mt-4">
+                <div class="flex items-center justify-end space-x-2">
                     @if (Route::has('password.request'))
-                        <a class="hidden md:block underline text-sm text-[#336699] hover:text-cyan-600 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-800" href="{{ route('password.request') }}">
-                            {{ __('Forgot your password?') }}
-                        </a>
+                        <flux:button variant="ghost" href="{{ route('password.request') }}"
+                                     class="!text-[#336699]">{{ __('Forgot your password?') }}</flux:button>
                     @endif
 
-                    <x-button class="ml-4">
-                        {{ __('Log in') }}
-                    </x-button>
+                    <x-button type="submit">{{ __('Log in') }}</x-button>
                 </div>
             </div>
         </form>

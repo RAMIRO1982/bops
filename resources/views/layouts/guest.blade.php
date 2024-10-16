@@ -44,25 +44,22 @@
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.bunny.net/css?family=inter:400,500,600&display=swap" rel="stylesheet" />
 
     <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <!-- Styles -->
     @livewireStyles
+    @fluxStyles
 </head>
-<body x-data="{ showMobileMessage: false }"
-      x-init="() => { showMobileMessage = window.innerWidth < 768; window.addEventListener('resize', () => { showMobileMessage = window.innerWidth < 768; }) }">
+<body>
 <div class="font-sans text-gray-900 antialiased">
-    <div x-cloak x-show="showMobileMessage" class="flex flex-row w-full justify-center items-center space-x-2 bg-yellow-200 text-sm">
-        <x-icons.exclamation class="text-yellow-800 !size-20"/>
-        <div class="text-yellow-800">{{ __('We invite you to visit our Web version to have access to more features and better visualization of the platform.') }}</div>
-    </div>
     {{ $slot }}
 </div>
 
 @livewireScripts
+@fluxScripts
 @stack('js')
 </body>
 </html>

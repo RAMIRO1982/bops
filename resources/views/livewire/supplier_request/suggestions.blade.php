@@ -1,112 +1,158 @@
 <div>
-    <x-dialog-modal wire:model.live="showModal" max-width="4xl">
-        <x-slot name="content">
-            <div class="flex justify-end -mt-3 mb-2">
-                <div class="cursor-pointer p-1 rounded-lg hover:bg-blue-100 w-fit" x-data
-                   x-on:click="show = false; {{ !is_null(request('request_suggestion_id')) ? "document.location.href = '" . route('supplier-requests.index') . "'" : '' }}">
-                    <x-icons.x class="size-8" />
-                </div>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
-                <div class="hidden md:block">
-                    <p class="bg-[#336699] text-white text-lg font-semibold text-center mb-3">{{ __('Request Details') }}</p>
-                    <div class="pr-2 text-left overflow-y-auto h-96 text-[#336699]">
-                        <p class="text-base font-bold text-center mt-1">{{ auth()->user()->full_name }}
-                            - {{ auth()->user()->company->name }}</p>
+    <flux:modal wire:model.self="showModal" class="space-y-6 max-w-6xl max-h-fit">
+        <div class="mt-6 space-y-6">
+            <div class="flex md:flex-row md:space-x-2">
+                <div @class(['hidden md:block ', 'md:w-full' => count($suggestions) == 0, 'md:w-1/2' => count($suggestions) > 0 ])>
+                    <flux:heading size="lg" class="!bg-[#336699] !text-white text-center">{{ __('Request Details') }}</flux:heading>
+                    <div class="text-left">
                         @if(isset($supplierRequest))
                             <ul class="list-disc mt-3 space-y-3 pl-5">
                                 @if(!empty($supplierRequest->required_product))
-                                    <li>{{ __('Product/Service') }}:<span
-                                            class="font-bold ml-1">{{ $supplierRequest->required_product }}</span></li>
+                                    <li>
+                                        <flux:subheading class="space-x-1">{{ __('Product/Service') }}:
+                                            <span class="font-bold">{{ $supplierRequest->required_product }}</span>
+                                        </flux:subheading>
+                                    </li>
                                 @endif
                                 @if($supplierRequest->coverages->count() > 0)
-                                    <li>{{ __('Coverage') }}:<span
-                                            class="font-bold ml-1">{{ implode(', ', $supplierRequest->coverages->map(fn($coverage) => ['name' => $coverage->coverageable->name ])->pluck('name')->toArray()) }}</span>
+                                    <li>
+                                        <flux:subheading class="space-x-1">{{ __('Coverage') }}:
+                                            <span class="font-bold">{{ implode(', ', $supplierRequest->coverages->map(fn($coverage) => ['name' => $coverage->coverageable->name ])->pluck('name')->toArray()) }}</span>
+                                        </flux:subheading>
                                     </li>
                                 @endif
                                 @if(!empty($supplierRequest->purchase_email))
-                                    <li>{{ __('Email') }}:<span
-                                            class="font-bold ml-1">{{ $supplierRequest->purchase_email }}</span></li>
+                                    <li>
+                                        <flux:subheading class="space-x-1">{{ __('Email') }}:
+                                            <span class="font-bold">{{ $supplierRequest->purchase_email }}</span>
+                                        </flux:subheading>
+                                    </li>
                                 @endif
                                 @if($supplierRequest->activities->count() > 0)
-                                    <li>{{ __('Supplier activities') }}:<span
-                                            class="font-bold ml-1">{{ implode(', ', $supplierRequest->activities->map(fn($activity) => ['name' => $activity->description ])->pluck('name')->toArray()) }}</span>
+                                    <li>
+                                        <flux:subheading class="space-x-1">{{ __('Supplier activities') }}:
+                                            <span class="font-bold">{{ implode(', ', $supplierRequest->activities->map(fn($activity) => ['name' => $activity->description ])->pluck('name')->toArray()) }}</span>
+                                        </flux:subheading>
                                     </li>
                                 @endif
                                 @if(!empty($supplierRequest->request_type) && isset(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type]))
-                                    <li>{{ __('Request Type') }}:<span
-                                            class="font-bold ml-1">{{ \App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type] }}</span>
+                                    <li>
+                                        <flux:subheading class="space-x-1">{{ __('Request Type') }}:
+                                            <span class="font-bold">{{ \App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type] }}</span>
+                                        </flux:subheading>
                                     </li>
                                 @endif
                                 @if(!empty($supplierRequest->description))
-                                    <li>{{ __('Description') }}:<span
-                                            class="font-bold ml-1">{{ $supplierRequest->description }}</span></li>
+                                    <li>
+                                        <flux:subheading class="space-x-1">{{ __('Description') }}:
+                                            <span class="font-bold">{{ $supplierRequest->description }}</span>
+                                        </flux:subheading>
+                                    </li>
                                 @endif
                             </ul>
                         @endif
                     </div>
                 </div>
-                <div class="text-left border-l-0 md:border-l pl-0 md:pl-2">
-                    <p class="bg-[#336699] text-white text-lg font-semibold text-center mb-3">{{ __('Supplier information') }}</p>
-                    <div class="overflow-y-auto h-96 overflow-x-clip pb-5">
+
+                @if(count($suggestions) > 0)
+
+                <flux:separator variant="subtle" vertical class="hidden md:block" />
+
+                <div class="block text-left md:w-1/2 h-[500px] overflow-y-auto">
+                    <flux:heading size="lg" class="!bg-[#336699] !text-white text-center">{{ __('Supplier information') }}</flux:heading>
+                    <div class="overflow-x-clip pb-5">
                         @foreach($suggestions as $suggestion)
-                            <ul class="list-disc mb-3 space-y-3 pl-5 text-[#336699]">
+                            <ul class="list-disc mt-3 space-y-3 pl-5">
                                 @if(isset($suggestion->company))
-                                    <li>{{ __('Company') }}:<span
-                                            class="font-bold ml-1">{{ $suggestion->company->name }}</span></li>
+                                    <li>
+                                        <flux:subheading class="space-x-1">{{ __('Company') }}:
+                                            <span class="font-bold">{{ $suggestion->company->name }}</span>
+                                        </flux:subheading>
+                                    </li>
                                 @endif
+
                                 @if(!empty($suggestion->email))
-                                    <li>{{ __('Email') }}:<span class="font-bold ml-1">{{ $suggestion->email }}</span>
+                                    <li>
+                                        <flux:subheading class="space-x-1">{{ __('Email') }}:
+                                            <span class="font-bold">{{ $suggestion->email }}</span>
+                                        </flux:subheading>
                                     </li>
                                 @endif
+
                                 @if(!empty($suggestion->phone))
-                                    <li>{{ __('Phone') }}:<span class="font-bold ml-1">{{ $suggestion->phone }}</span>
+                                    <li>
+                                        <flux:subheading class="space-x-1">{{ __('Phone') }}:
+                                            <span class="font-bold">{{ $suggestion->phone }}</span>
+                                        </flux:subheading>
                                     </li>
                                 @endif
+
                                 @if(!empty($suggestion->known) && isset(\App\Models\RequestSuggestion::KNOWN_TYPES[$suggestion->known]))
-                                    <li>{{ __('How did you know it?') }}:<span
-                                            class="font-bold ml-1">{{ __(\App\Models\RequestSuggestion::KNOWN_TYPES[$suggestion->known]) }}</span>
+                                    <li>
+                                        <flux:subheading class="space-x-1">{{ __('How did you know it?') }}:
+                                            <span class="font-bold">{{ __(\App\Models\RequestSuggestion::KNOWN_TYPES[$suggestion->known]) }}</span>
+                                        </flux:subheading>
                                     </li>
                                 @endif
+
                                 @if(!empty($suggestion->website))
-                                    <li>{{ __('Website') }}:<span
-                                            class="font-bold ml-1">{{ $suggestion->website }}</span></li>
+                                    <li>
+                                        <flux:subheading class="space-x-1">{{ __('Website') }}:
+                                            <span class="font-bold">{{ $suggestion->website }}</span>
+                                        </flux:subheading>
+                                    </li>
                                 @endif
+
                                 @if(!empty($suggestion->description))
-                                    <li>{{ __('Description') }}:<span
-                                            class="font-bold ml-1">{{ $suggestion->description }}</span></li>
+                                    <li>
+                                        <flux:subheading class="space-x-1">{{ __('Description') }}:
+                                            <span class="font-bold">{{ $suggestion->description }}</span>
+                                        </flux:subheading>
+                                    </li>
                                 @endif
                             </ul>
+
+                            <flux:separator class="!my-4" />
+
                             <div>
-                                <p class="text-sm text-gray-600 mt-2">{{ __('Suggested By') }}</p>
-                                <x-user-post-signature :post="$suggestion" :email='false' />
-                                @if(isset($suggestion->user_id) && $suggestion->user->isBuyer() && auth()->check() && auth()->user()->id !== $suggestion->user_id)
-                                    <x-button class="hidden md:inline-flex bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800 mt-1.5 ml-1 normal-case !px-2 !py-1 !tracking-normal space-x-1"
-                                              wire:click="contactRecommender({{ $suggestion->id }})">
-                                        <x-icons.chat class="size-4 text-gray-800"/>
-                                        <div>{{ __('Send message to suggester') }}</div>
-                                    </x-button>
-                                @endif
-                                @if(!$suggestion->contact_supplier)
-                                    <x-secondary-button class="hidden md:inline-flex mt-1.5 ml-1 capitalize !px-2 !py-1 !tracking-normal space-x-1" wire:click="contactSupplier({{ $suggestion->id }})">
-                                        <x-icons.chat class="size-4 text-[#336699]"/>
-                                        <div>{{ __('Contact supplier') }}</div>
-                                    </x-secondary-button>
-                                @endif
+                                <flux:subheading class="!text-xs">{{ __('Suggested By') }}</flux:subheading>
+
+                                <x-user-post-signature :user="$suggestion->user" :email='false' />
+
+                                <div class="flex flex-row space-x-2 items-end">
+                                    @if(isset($suggestion->user_id) && $suggestion->user->isBuyer() && auth()->check() && auth()->user()->id !== $suggestion->user_id)
+                                        <flux:button type="submit" size="xs" variant="ghost"
+                                                     class="hidden md:block !bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800 mt-1.5 ml-1"
+                                                     wire:click="contactRecommender({{ $suggestion->id }})">
+                                            {{ __('Send message to suggester') }}
+                                        </flux:button>
+                                    @endif
+
+                                    @if(!$suggestion->contact_supplier)
+                                        <flux:button type="submit" size="xs"
+                                                     wire:click="contactSupplier({{ $suggestion->id }})"
+                                                     class="hidden md:block mt-1.5 ml-1 !text-[#336699] !border-[#336699]"
+                                        >
+                                            {{ __('Contact supplier') }}
+                                        </flux:button>
+                                    @endif
+                                </div>
                             </div>
                         @endforeach
                     </div>
+
                     @if(count($suggestions) > 0)
-                        <div class="w-auto ml-2 border-t border-gray-200 pt-3">{{ $suggestions->links() }}</div>
+                        <div class="w-auto ml-2 mt-3">{{ $suggestions->links() }}</div>
                     @endif
 
                 </div>
+                @endif
             </div>
-        </x-slot>
-        <x-slot name="footer">
+        </div>
+        <div name="footer">
             @if(isset($supplierRequest) && $supplierRequest->sos === 0)
                 <div wire:click="askForHelp"
-                    class="group block max-w-xl mx-auto rounded-lg pt-2 pr-4 pb-2 pl-4 bg-white ring-1 ring-slate-900/5 shadow-lg space-y-3 hover:bg-sky-500 hover:ring-sky-500 cursor-pointer">
+                    class="group block max-w-xl mx-auto rounded-lg pt-2 pr-4 pb-2 pl-4 bg-white ring-1 ring-slate-900/5 shadow-lg space-y-3 cursor-pointer">
                     <div class="flex items-center space-x-3">
                         <svg id="Layer_1" viewBox="0 0 512 512" xml:space="preserve"
                              class="w-10 stroke-sky-500 group-hover:stroke-white hidden md:flex">
@@ -124,11 +170,10 @@
                                 d="M401.37,170.291h-25.653c-9.136,0-16.568,7.432-16.568,16.568v94.063c0,4.427,3.589,8.017,8.017,8.017  c4.427,0,8.017-3.589,8.017-8.017v-26.188h26.188c23.28,0,42.221-18.941,42.221-42.221S424.65,170.291,401.37,170.291z   M401.37,238.701h-26.188v-51.841c0-0.295,0.239-0.534,0.534-0.534h25.653c14.44,0,26.188,11.748,26.188,26.188  C427.557,226.952,415.809,238.701,401.37,238.701z"/>
                         </svg>
                         <div class="text-center">
-                            <p class="text-slate-500 group-hover:text-white text-xs md:text-sm">{{ __('Still can\'t find the provider you need?') }}</p>
-                            <p class="text-slate-500 group-hover:text-white text-xs md:text-sm">{{ __('Send your request to our advisors to receive extra help') }}</p>
+                            <p class="text-slate-500 text-xs md:text-sm">{{ __('Still can\'t find the provider you need?') }}</p>
+                            <p class="text-slate-500 text-xs md:text-sm">{{ __('Send your request to our advisors to receive extra help') }}</p>
                         </div>
-                        <x-button
-                            class="bg-[#f8d525] hover:!bg-[#f8d525] !text-gray-800 !font-extrabold !px-1">{{ __('Click here') }}</x-button>
+                        <x-button type="button">{{ __('Click here') }}</x-button>
                     </div>
                 </div>
             @else
@@ -154,6 +199,6 @@
                     </div>
                 </div>
             @endif
-        </x-slot>
-    </x-dialog-modal>
+        </div>
+    </flux:modal>
 </div>

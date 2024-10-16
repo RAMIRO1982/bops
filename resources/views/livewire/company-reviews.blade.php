@@ -13,7 +13,7 @@
                                 <livewire:company-rating :$company :static="true" widget="big"/></div>
                             @if(auth()->check() && auth()->user()->isBuyer() && !auth()->user()->leftReview($company->id))
                                 <div class="hidden md:flex justify-center items-center mt-4">
-                                    <x-button type="button" x-data
+                                    <x-button type="submit" size="sm" x-data
                                               x-on:click="$dispatch('close-company-reviews-modal'); $dispatch('rate-company', {companyId: {{ $company->id }}})"
                                               class="!px-1.5">{{ __('Enter supplier rating') }}</x-button>
                                 </div>
@@ -63,7 +63,7 @@
                     <div class="reviews mt-3 max-h-45vh overflow-y-hidden border-t-2 border-[#336699]">
                         @foreach($reviews as $review)
                             <div class="border-t border-gray-200 py-4" wire:key="$review->id">
-                                <x-user-post-signature :post="$review" :email="false" :$company/>
+                                <x-user-post-signature :user="$review->user" :email="false" :$company/>
                                 <div class="mt-2 text-xs text-[#336699]">
                                     <span
                                         class="font-bold">{{ __('Product/service purchased') }}:</span> {{ $review->product_service_description }}

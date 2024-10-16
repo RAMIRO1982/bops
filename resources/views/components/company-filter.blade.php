@@ -18,6 +18,7 @@
             $el.querySelector('[data-te-select-clear-btn-ref]').classList.remove('text-black')
             $el.querySelector('[data-te-select-clear-btn-ref]').classList.add('text-transparent')
             $el.querySelector('[data-te-select-clear-btn-ref]').classList.add('dark:text-transparent')
+            $el.querySelector('[data-te-select-input-ref').classList.add('text-sm')
             $el.querySelector('[data-te-select-input-ref').classList.add('dark:placeholder:text-gray-500')
             $el.querySelector('[data-te-select-input-ref').classList.add('dark:border-gray-300')
 

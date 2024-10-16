@@ -1,5 +1,5 @@
 <div
-    wire:ignore class="mt-1 max-w-sm w-full" id="companies" x-cloak
+    wire:ignore class="w-full" id="companies" x-cloak
     x-data="{
         value: null,
         options: [

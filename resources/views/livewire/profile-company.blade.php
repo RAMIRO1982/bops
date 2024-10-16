@@ -10,225 +10,225 @@
 
         <x-slot name="form">
             <div class="col-span-3">
-                <x-label for="name" value="{{ __('Name') }}" required="true"/>
-                <x-input type="text" class="mt-1 block w-full" wire:model="form.name" required
-                    autocomplete="off" :disabled="auth()->id() !== auth()->user()->company->user_id"
-                    @class(['mt-1', 'block', 'w-full', 'bg-gray-200' => auth()->id() !== auth()->user()->company->user_id])
-                />
-                <x-input-error for="form.name" class="mt-2"/>
+                <flux:input wire:model="form.name" :label="__('Name')" :badge="__('Required')"
+                            :disabled="auth()->id() !== auth()->user()->company->user_id"
+                     />
             </div>
 
             <div class="col-span-3">
-                <x-label for="public" value="{{ __('Type') }}"/>
-                <x-combo id="public" class="mt-1 block w-full" wire:model="form.public" required autocomplete="off"
-                         :disabled="auth()->id() !== auth()->user()->company->user_id" @class(['mt-1', 'block', 'w-full', 'bg-gray-200' => auth()->id() !== auth()->user()->company->user_id])>
-                    <option value="">- Choose an option -</option>
-                    <option value="1">Public</option>
-                    <option value="0">Private</option>
-                </x-combo>
-                <x-input-error for="form.public" class="mt-2"/>
+                <flux:radio.group wire:model="form.public" :label="__('Company Type')"
+                                  :disabled="auth()->id() !== auth()->user()->company->user_id">
+                    <flux:radio value="1" :label="__('Public')" />
+                    <flux:radio value="0" :label="__('Private')" />
+                </flux:radio.group>
             </div>
 
             <div class="col-span-full md:col-span-3">
-                <x-label for="industry" value="{{ __('Industry') }}" />
-                <x-combo id="industry" wire:model="form.industry" wire:change="updateSegments"
-                    class="block mt-1 w-full" autocomplete="off"
-                    :disabled="auth()->id() !== auth()->user()->company->user_id"
-                    @class(['mt-1', 'block', 'w-full', 'bg-gray-200' => auth()->id() !== auth()->user()->company->user_id])
-                >
-                    <option value="">{{ __('- Please choose an option -') }}</option>
+                <flux:select wire:model="form.industry" wire:change="updateSegments" :label="__('Industry')"
+                             :disabled="auth()->id() !== auth()->user()->company->user_id">
+                    <flux:option value="">{{ __('- Please choose an option -') }}</flux:option>
                     @foreach($industries as $industry)
-                        <option
-                            value="{{ $industry->id }}" {{ $industry->id == $form->industry  ? 'selected' : '' }}>{{ $industry->name }}</option>
+                        <flux:option value="{{ $industry->id }}">{{ $industry->name }}</flux:option>
                     @endforeach
-                </x-combo>
-                <x-input-error for="form.industry" class="mt-2"/>
+                </flux:select>
             </div>
 
             <div class="col-span-full md:col-span-3">
-                <x-label for="segments" value="{{ __('Segments') }}" />
-                <x-livewire-combobox-multiple :options="$segments" :selected="$form->segments" name="segments" :disabled="auth()->id() !== auth()->user()->company->user_id" />
-                <x-input-error for="form.segments" class="mt-2"/>
+                <flux:field>
+                    <flux:label>{{ __('Segments') }}</flux:label>
+
+                    <x-livewire-combobox-multiple :options="$segments" :selected="$form->segments" name="segments"
+                                                  :disabled="auth()->id() !== auth()->user()->company->user_id" />
+
+                    <flux:error name="form.segments" />
+                </flux:field>
             </div>
 
             <div class="col-span-full md:col-span-3">
-                <x-label for="activities" value="{{ __('Activities') }}" />
-                <x-livewire-combobox-multiple :options="$activities" :selected="$form->activities" name="activities" :disabled="auth()->id() !== auth()->user()->company->user_id" />
-                <x-input-error for="form.activities" class="mt-2"/>
+                <flux:field>
+                    <flux:label>{{ __('Activities') }}</flux:label>
+
+                    <x-livewire-combobox-multiple :options="$activities" :selected="$form->activities" name="activities"
+                                                  :disabled="auth()->id() !== auth()->user()->company->user_id" />
+
+                    <flux:error name="form.activities" />
+                </flux:field>
             </div>
 
             <div class="col-span-full md:col-span-3">
-                <x-label for="locations" value="{{ __('Locations') }}" />
-                <x-livewire-combobox-multiple :options="$locations" :selected="$form->locations" name="locations" :disabled="auth()->id() !== auth()->user()->company->user_id" />
-                <x-input-error for="form.locations" class="mt-2"/>
+                <flux:field>
+                    <flux:label>{{ __('Locations') }}</flux:label>
+
+                    <x-livewire-combobox-multiple :options="$locations" :selected="$form->locations" name="locations"
+                                                  :disabled="auth()->id() !== auth()->user()->company->user_id" />
+
+                    <flux:error name="form.locations" />
+                </flux:field>
             </div>
 
             <div class="col-span-full md:col-span-3">
-                <x-label for="coverages" value="{{ __('Coverage') }}" />
-                @php
-                    $arrayCoverage = $coverages
-                        ->filter(fn ($coverage) => isset($coverage->coverageable))
-                        ->map(function ($coverage) {
-                            return [
-                                'id' => $coverage->id,
-                                'name' => $coverage->getCustomName(),
-                            ];
-                        })
-                @endphp
-                <x-livewire-combobox-multiple :options="$arrayCoverage" :selected="$form->coverages" :widthXs="187" :widthMd="365" name="coverages" :disabled="auth()->id() !== auth()->user()->company->user_id" />
-                <x-input-error for="form.coverages" class="mt-2"/>
+                <flux:field>
+                    <flux:label>{{ __('Coverage') }}</flux:label>
+
+                    @php
+                        $arrayCoverage = $coverages
+                            ->filter(fn ($coverage) => isset($coverage->coverageable))
+                            ->map(function ($coverage) {
+                                return [
+                                    'id' => $coverage->id,
+                                    'name' => $coverage->getCustomName(),
+                                ];
+                            })
+                    @endphp
+                    <x-livewire-combobox-multiple :options="$arrayCoverage" :selected="$form->coverages"
+                                                  name="coverages"
+                                                  :disabled="auth()->id() !== auth()->user()->company->user_id" />
+
+                    <flux:error name="form.coverages" />
+                </flux:field>
             </div>
 
             <div class="hidden col-span-full md:col-span-3">
-                <x-label for="products" value="{{ __('Products and Services') }}"/>
-                <x-livewire-combobox-multiple :options="$products" :selected="$form->products" :widthXs="187" :widthMd="365" name="products" :disabled="auth()->id() !== auth()->user()->company->user_id" />
-                <x-input-error for="form.products" class="mt-2"/>
+                <flux:field>
+                    <flux:label>{{ __('Products and Services') }}</flux:label>
+
+                    <x-livewire-combobox-multiple :options="$products" :selected="$form->products" name="products"
+                                                  :disabled="auth()->id() !== auth()->user()->company->user_id" />
+
+                    <flux:error name="form.products" />
+                </flux:field>
             </div>
 
             <div class="hidden col-span-full md:col-span-3">
-                <x-label for="clients" value="{{ __('Clients') }}" />
-                <x-livewire-combobox-multiple :options="$clients" :selected="$form->clients" :widthXs="187" :widthMd="365" name="clients" :disabled="auth()->id() !== auth()->user()->company->user_id" />
-                <x-input-error for="form.clients" class="mt-2"/>
+                <flux:field>
+                    <flux:label>{{ __('Clients') }}</flux:label>
+
+                    <x-livewire-combobox-multiple :options="$clients" :selected="$form->clients" name="clients"
+                                                  :disabled="auth()->id() !== auth()->user()->company->user_id" />
+
+                    <flux:error name="form.clients" />
+                </flux:field>
             </div>
 
             <div class="col-span-full md:col-span-3">
-                <x-label for="certifications" value="{{ __('Certifications') }}" />
-                <x-livewire-combobox-multiple :options="$certifications" :selected="$form->certifications" :widthXs="187" :widthMd="365" name="certifications" :disabled="auth()->id() !== auth()->user()->company->user_id" />
-                <x-input-error for="form.certifications" class="mt-2"/>
+                <flux:field>
+                    <flux:label>{{ __('Certifications') }}</flux:label>
+
+                    <x-livewire-combobox-multiple :options="$certifications" :selected="$form->certifications"
+                                                  name="certifications"
+                                                  :disabled="auth()->id() !== auth()->user()->company->user_id" />
+
+                    <flux:error name="form.certifications" />
+                </flux:field>
             </div>
 
             <div class="col-span-full md:col-span-3">
-                <x-label for="seller_payment_terms" value="{{ __('Payment term accepted') }}"/>
-                <x-livewire-combobox-multiple :options="$payments" :selected="$form->sellerPaymentTerms" :widthXs="187" :widthMd="365" name="seller_payment_terms" :disabled="auth()->id() !== auth()->user()->company->user_id" />
-                <x-input-error for="form.sellerPaymentTerms" class="mt-2"/>
+                <flux:field>
+                    <flux:label>{{ __('Payment term accepted') }}</flux:label>
+
+                    <x-livewire-combobox-multiple :options="$payments" :selected="$form->sellerPaymentTerms"
+                                                  name="seller_payment_terms"
+                                                  :disabled="auth()->id() !== auth()->user()->company->user_id" />
+
+                    <flux:error name="form.sellerPaymentTerms" />
+                </flux:field>
             </div>
 
             <div class="col-span-full md:col-span-3">
-                <x-label for="buyer_payment_terms" value="{{ __('Payment Method to Suppliers') }}"/>
-                <x-livewire-combobox-multiple :options="$payments" :selected="$form->buyerPaymentTerms" :widthXs="187" :widthMd="365" name="buyer_payment_terms" :disabled="auth()->id() !== auth()->user()->company->user_id" />
-                <x-input-error for="form.buyerPaymentTerms" class="mt-2"/>
+                <flux:field>
+                    <flux:label>{{ __('Payment Method to Suppliers') }}</flux:label>
+
+                    <x-livewire-combobox-multiple :options="$payments" :selected="$form->buyerPaymentTerms"
+                                                  name="buyer_payment_terms"
+                                                  :disabled="auth()->id() !== auth()->user()->company->user_id" />
+
+                    <flux:error name="form.buyerPaymentTerms" />
+                </flux:field>
             </div>
 
-            <div class="col-span-full md:col-span-4">
-                <x-label for="website" value="{{ __('Website') }}"/>
-                <x-input id="website" type="text" class="mt-1 block w-full" wire:model="form.website" autocomplete="off"
-                    :disabled="auth()->id() !== auth()->user()->company->user_id"
-                    @class(['mt-1', 'block', 'w-full', 'bg-gray-200' => auth()->id() !== auth()->user()->company->user_id])
-                />
-                <x-input-error for="form.website" class="mt-2"/>
+            <div class="col-span-full md:col-span-3">
+                <flux:input wire:model="form.website" :label="__('Website')"
+                            :disabled="auth()->id() !== auth()->user()->company->user_id" />
             </div>
 
-            <div class="col-span-full md:col-span-1 md:mt-8">
-                <x-label for="multinational" value="{{ __('Multinational') }}:" class="w-fit block float-left mr-2"/>
-                <x-checkbox id="multinational" wire:model="form.multinational" class="block float-left mt-0.5"
-                    :disabled="auth()->id() !== auth()->user()->company->user_id"
-                    :checked="$form->multinational === 1" :value="$form->multinational === 1"
-                    @class(['block', 'float-left', 'mt-0.5', 'bg-gray-200' => auth()->id() !== auth()->user()->company->user_id])
-                />
-            </div>
-
-            <div class="col-span-3">
-                <x-label for="foundation_year" value="{{ __('Foundation') }}"/>
-                <x-input id="foundation_year" type="number" max="{{ date('Y') }}" class="mt-1 block w-full"
-                    wire:model="form.foundation_year" autocomplete="off"
-                    :disabled="auth()->id() !== auth()->user()->company->user_id"
-                    @class(['mt-1', 'block', 'w-full', 'bg-gray-200' => auth()->id() !== auth()->user()->company->user_id])
-                />
-                <x-input-error for="form.foundation_year" class="mt-2"/>
+            <div class="col-span-3 mt-12">
+                <flux:checkbox wire:model="form.multinational" label="Multinational"
+                               :disabled="auth()->id() !== auth()->user()->company->user_id" />
             </div>
 
             <div class="col-span-3">
-                <x-label for="type_clients" value="{{ __('Clients Type') }}"/>
-                <x-combo id="type_clients" class="mt-1 block w-full" wire:model="form.type_clients" required
-                    :disabled="auth()->id() !== auth()->user()->company->user_id"
-                    @class(['mt-1', 'block', 'w-full', 'bg-gray-200' => auth()->id() !== auth()->user()->company->user_id])
-                >
-                    <option value="">- Choose an option -</option>
-                    <option value="B2B">B2B</option>
-                    <option value="B2C">B2C</option>
-                    <option value="B2B+B2C">B2B+B2C</option>
-                </x-combo>
-                <x-input-error for="form.type_clients" class="mt-2"/>
+                <flux:input type="number" max="{{ date('Y') }}" wire:model="form.foundation_year"
+                            :label="__('Foundation')"
+                            :disabled="auth()->id() !== auth()->user()->company->user_id" />
             </div>
 
             <div class="col-span-3">
-                <x-label for="sales" value="{{ __('Last year sales (USD)') }}"/>
-                <x-input id="sales" type="number" min="0" class="mt-1 block w-full" wire:model="form.sales"
-                    :disabled="auth()->id() !== auth()->user()->company->user_id"
-                    @class(['mt-1', 'block', 'w-full', 'bg-gray-200' => auth()->id() !== auth()->user()->company->user_id])
-                />
-                <x-input-error for="form.sales" class="mt-2"/>
+                <flux:select wire:model="form.type_clients" :label="__('Clients Type')" :badge="__('Required')"
+                             :disabled="auth()->id() !== auth()->user()->company->user_id">
+                    <flux:option value="">- Choose an option -</flux:option>
+                    @foreach(['B2B', 'B2C', 'B2B+B2C'] as $type)
+                        <flux:option value="{{ $type }}">{{ $type }}</flux:option>
+                    @endforeach
+                </flux:select>
             </div>
 
             <div class="col-span-3">
-                <x-label for="employees" value="{{ __('Employees') }}"/>
-                <x-input id="employees" type="number" min="0" class="mt-1 block w-full" wire:model="form.employees"
-                    :disabled="auth()->id() !== auth()->user()->company->user_id"
-                    @class(['mt-1', 'block', 'w-full', 'bg-gray-200' => auth()->id() !== auth()->user()->company->user_id])
-                />
-                <x-input-error for="form.employees" class="mt-2"/>
+                <flux:input type="number" min="0" wire:model="form.sales"
+                            :disabled="auth()->id() !== auth()->user()->company->user_id"
+                            :label="__('Last year sales')"/>
             </div>
 
             <div class="col-span-3">
-                <x-label for="tax_id" value="{{ __('Tax ID') }}"/>
-                <x-input id="tax_id" type="text" class="mt-1 block w-full" wire:model="form.tax_id"
-                    :disabled="auth()->id() !== auth()->user()->company->user_id"
-                    @class(['mt-1', 'block', 'w-full', 'bg-gray-200' => auth()->id() !== auth()->user()->company->user_id])
-                />
-                <x-input-error for="form.tax_id" class="mt-2"/>
+                <flux:input type="number" min="0" wire:model="form.employees"
+                            :disabled="auth()->id() !== auth()->user()->company->user_id"
+                            :label="__('Number of employees')"/>
+            </div>
+
+            <div class="col-span-3">
+                <flux:input wire:model="form.tax_id" :disabled="auth()->id() !== auth()->user()->company->user_id"
+                            :label="__('Tax ID')"/>
             </div>
 
             <div class="col-span-full">
-                <x-label for="address" value="{{ __('Company main address') }}"/>
-                <x-input id="address" type="text" class="mt-1 block w-full" wire:model="form.address"
-                    :disabled="auth()->id() !== auth()->user()->company->user_id"
-                    @class(['mt-1', 'block', 'w-full', 'bg-gray-200' => auth()->id() !== auth()->user()->company->user_id])
-                />
-                <x-input-error for="form.address" class="mt-2"/>
+                <flux:input wire:model="form.address" :disabled="auth()->id() !== auth()->user()->company->user_id"
+                            :label="__('Company main address')"/>
             </div>
 
             <div class="col-span-6">
-                <x-label for="video_link" value="{{ __('Video Link') }}"/>
-                <x-input id="video_link" type="text" class="mt-1 block w-full" wire:model="form.video_link"
-                    :disabled="auth()->id() !== auth()->user()->company->user_id"
-                    @class(['mt-1', 'block', 'w-full', 'bg-gray-200' => auth()->id() !== auth()->user()->company->user_id])
-                />
-                <x-input-error for="form.video_link" class="mt-2"/>
+                <flux:input wire:model="form.video_link" :disabled="auth()->id() !== auth()->user()->company->user_id"
+                            :label="__('Video Link')"/>
             </div>
 
             <div class="col-span-6">
-                <x-label for="differential" value="{{ __('Differential between the company and its competitors') }}"/>
-                <x-textarea id="differential" class="mt-1 block w-full" wire:model="form.differential" rows="5"
-                    :disabled="auth()->id() !== auth()->user()->company->user_id"
-                    @class(['mt-1', 'block', 'w-full', 'bg-gray-200' => auth()->id() !== auth()->user()->company->user_id])
-                />
-                <x-input-error for="form.differential" class="mt-2"/>
+                <flux:textarea wire:model="form.differential"
+                               :disabled="auth()->id() !== auth()->user()->company->user_id"
+                               :label="__('Differential between the company and its competitors')"/>
             </div>
 
             <div class="col-span-6">
-                <x-label for="description" value="{{ __('Description') }}"/>
-                <x-textarea id="description" class="mt-1 block w-full" wire:model="form.description" rows="5"
-                    :disabled="auth()->id() !== auth()->user()->company->user_id"
-                    @class(['mt-1', 'block', 'w-full', 'bg-gray-200' => auth()->id() !== auth()->user()->company->user_id])
-                />
-                <x-input-error for="form.description" class="mt-2"/>
+                <flux:textarea wire:model="form.description"
+                               :disabled="auth()->id() !== auth()->user()->company->user_id"
+                               :label="__('Description')"/>
             </div>
             <div class="col-span-6">
-                <x-label for="logo" value="{{ __('Logo') }}"/>
-                @if ($this->form->logo)
-                    @error('form.logo') @else <img src="{{ $this->form->logo->temporaryUrl() }}" alt="logo" class="h-24 mb-4"/> @enderror
-                @elseif(auth()->user()->company->logo)
-                    <img src="{{ Storage::disk('s3')->url(auth()->user()->company->logo)  }}" alt="logo" class="h-24 mb-4"/>
-                @endif
+                <flux:field>
+                    <flux:label>{{ __('Logo') }}</flux:label>
+                    @if ($this->form->logo)
+                        @error('form.logo') @else <img src="{{ $this->form->logo->temporaryUrl() }}" alt="logo" class="h-24 mb-4"/> @enderror
+                    @elseif(auth()->user()->company->logo)
+                        <img src="{{ Storage::disk('s3')->url(auth()->user()->company->logo)  }}" alt="logo" class="h-24 mb-4"/>
+                    @endif
 
-                <input type="file" wire:model="form.logo" @disabled(auth()->id() !== auth()->user()->company->user_id) />
-                <div wire:loading wire:target="form.logo">
-                    <x-icons.spinner class="!w-6" />
-                </div>
-                <div>
-                    @error('form.logo') <span class="text-red-500">{{ $message }}</span> @enderror
-                </div>
-                <div class="flex flex-row items-center mt-5"><b class="text-red-500">*{{ __('Accepted formats:') }}</b>&nbsp;&nbsp;jpg, jpeg, png, gif</div>
+                    <flux:input type="file" wire:model="form.logo" :disabled="auth()->id() !== auth()->user()->company->user_id" />
+
+                    <div wire:loading wire:target="form.logo">
+                        <x-icons.spinner class="!w-6" />
+                    </div>
+
+                    <flux:error name="form.logo" />
+
+                    <flux:description>*{{ __('Accepted formats:') }}&nbsp;jpg, jpeg, png, gif</flux:description>
+                </flux:field>
             </div>
             <style>
                 .select2-container--default.select2-container--disabled .select2-selection--multiple .select2-selection__choice {
@@ -243,10 +243,7 @@
                 {{ __('Company stored successfully!') }}
             </x-action-message>
 
-            <x-button wire:loading.attr="disabled">
-                <div wire:loading class="mr-2">
-                    <x-icons.spinner class="!w-4"/>
-                </div>
+            <x-button type="submit" wire:loading.attr="disabled">
                 {{ __('Save') }}
             </x-button>
         </x-slot>

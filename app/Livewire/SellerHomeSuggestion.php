@@ -8,7 +8,7 @@ use App\Models\SupplierRequest;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
-class SupplierHomeSuggestion extends Component
+class SellerHomeSuggestion extends Component
 {
     public $supplierRequest;
     public $companies = [];
@@ -73,7 +73,7 @@ class SupplierHomeSuggestion extends Component
     public function save(): void
     {
         $this->form->save();
-        $this->dispatch('update-supplier-request-table')->component(SupplierHomeTable::class);
+        $this->dispatch('update-supplier-request-table')->component(SellerHomeTable::class);
 
         if (empty($this->supplierRequest->purchase_email)) {
             $this->showModal = false;
@@ -85,7 +85,7 @@ class SupplierHomeSuggestion extends Component
 
     public function render()
     {
-        return view('livewire.supplier-home-suggestion');
+        return view('livewire.seller-home-suggestion');
     }
 
     private function setConfirmedCompany($id): void
