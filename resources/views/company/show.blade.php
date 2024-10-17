@@ -4,18 +4,8 @@
         <div class="max-w-7xl mx-auto p-6 pt-0 lg:p-8 lg:pt-4">
             <div class="relative px-4 sm:px-8 lg:px-12">
                 <div class="mx-auto max-w-2xl md:max-w-4xl">
-                    <div class="flex flex-col space-y-10">
-                        <div>
-                            <div class="flex flex-row items-center space-x-2">
-                                @if($company->logo)
-                                    <div class="flex !items-center size-24 rounded">
-                                        <img src="{{ Storage::disk('s3')->url($company->logo) }}" alt="" />
-                                    </div>
-                                @endif
-
-                                <flux:heading size="xl" class="!text-[#336699] leading-5">{{ $company->name }}</flux:heading>
-                            </div>
-
+                        <div class="mb-10">
+                            <flux:heading size="xl" class="!text-[#336699]">{{ $company->name }}</flux:heading>
                             <flux:subheading class="!text-[#336699]">{{ $company->description }}</flux:subheading>
                         </div>
 
@@ -25,6 +15,12 @@
                             </div>
 
                             <div class="flex flex-col w-full md:w-1/2 space-y-4">
+                                @if($company->logo)
+                                    <div class="w-32 rounded ml-3 mb-3">
+                                        <img src="{{ Storage::disk('s3')->url($company->logo) }}" alt="" />
+                                    </div>
+                                @endif
+
                                 <div class="flex flex-row">
                                     <div x-data class="ml-4"
                                          x-on:click="loading = true; $dispatch('show-reviews', { companyId: {{ $company->id }} })">
