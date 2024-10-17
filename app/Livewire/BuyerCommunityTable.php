@@ -20,7 +20,7 @@ class BuyerCommunityTable extends Component
     public $segments = [];
     public $coverages = [];
     public $companies = [];
-    public $perPage = 10;
+    public $perPage = 8;
 
     #[On('add-filter')]
     public function addFilter($id, $filter): void
@@ -144,6 +144,6 @@ class BuyerCommunityTable extends Component
 
     public function loadMore(): void
     {
-        $this->perPage += 10;
+        $this->perPage += 8;
     }
 }

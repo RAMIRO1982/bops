@@ -23,7 +23,7 @@
         <livewire:rate-company lazy />
 
         @if($supplierRequests->hasMorePages())
-            <div x-data="" x-intersect="$wire.loadMore()"></div>
+            <div x-data x-intersect="$wire.loadMore()"></div>
         @endif
     </div>
     <div wire:loading>
