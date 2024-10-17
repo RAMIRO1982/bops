@@ -52,12 +52,12 @@
             </div>
         </div>
         <div class="flex flex-row items-center justify-center space-x-2 w-full p-4 bg-gray-100 dark:bg-white/10">
-            <x-input wire:model="newMessage" wire:keydown.enter="sendMessage" class="w-full"
-                     placeholder="{{ __('Type a message') }}..."></x-input>
-            <x-icons.paper-airplane class="text-[#336699] !size-8 cursor-pointer" wire:click="sendMessage" />
+            <flux:input wire:model="newMessage" wire:keydown.enter="sendMessage"
+                        placeholder="{{ __('Type a message') }}..."/>
+            <flux:button variant="primary" icon="paper-airplane" icon-variant="outline" class="text-[#336699]" wire:click="sendMessage"/>
         </div>
     @else
-        <div class=" hidden md:flex justify-center items-center h-full">
+        <div class="hidden md:flex justify-center items-center h-full">
             <flux:heading size="lg" class="bg-white dark:bg-white/10 rounded-lg px-5 py-3">
                 {{ __('Select a chat to start talking') }}...
             </flux:heading>

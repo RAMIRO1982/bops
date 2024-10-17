@@ -58,6 +58,10 @@ class ChatBox extends Component
 
     public function sendMessage(): void
     {
+        if(empty($this->newMessage)) {
+            return;
+        }
+
         ChatMessage::create([
             'user_id' => auth()->id(),
             'chat_id' => $this->chat->id,
