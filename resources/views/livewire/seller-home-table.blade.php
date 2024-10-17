@@ -14,13 +14,10 @@
                 <flux:rows>
                 @forelse($supplierRequests as $i => $supplierRequest)
                     <flux:row wire:key="{{ $supplierRequest->id }}">
-                        <flux:cell class="hidden md:table-cell">
-                            <div class="flex flex-row !items-center !justify-center !space-x-3">
-                                @if($supplierRequest->user->company->logo)
-                                    <flux:avatar size="xs" class="flex !items-center" src="{{ Storage::disk('s3')->url($supplierRequest->user->company->logo) }}" />
-                                @endif
-                                <div class="text-center text-wrap">{{ $supplierRequest->user->company->name }}</div>
-                            </div>
+                        <flux:cell class="hidden md:table-cell text-center">
+                            <flux:heading class="text-pretty">
+                                {{ $supplierRequest->user->company->name }}
+                            </flux:heading>
                         </flux:cell>
                         <flux:cell class="text-wrap">{{ $supplierRequest->required_product }}</flux:cell>
                         <flux:cell class="pr-6 py-4 text-center">

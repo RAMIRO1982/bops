@@ -29,9 +29,9 @@
                                                 <img src="{{ Storage::disk('s3')->url($supplier->logo) }}" alt="" />
                                             </div>
                                         @else
-                                            <div class="text-pretty text-center">
+                                            <flux:heading class="text-pretty">
                                                 {{ $supplier->name }}
-                                            </div>
+                                            </flux:heading>
                                         @endif
                                     </flux:button>
                                     @if(auth()->check() && auth()->user()->company_id !== $supplier->id)
