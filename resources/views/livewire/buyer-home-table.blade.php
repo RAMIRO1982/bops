@@ -29,7 +29,7 @@
                                                 <img src="{{ Storage::disk('s3')->url($supplier->logo) }}" alt="" />
                                             </div>
                                         @else
-                                            <flux:heading class="text-pretty">
+                                            <flux:heading class="text-pretty text-center">
                                                 {{ $supplier->name }}
                                             </flux:heading>
                                         @endif

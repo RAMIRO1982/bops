@@ -15,7 +15,7 @@
                 @forelse($supplierRequests as $i => $supplierRequest)
                     <flux:row wire:key="{{ $supplierRequest->id }}">
                         <flux:cell class="hidden md:table-cell text-center">
-                            <flux:heading class="text-pretty">
+                            <flux:heading class="text-pretty text-center">
                                 {{ $supplierRequest->user->company->name }}
                             </flux:heading>
                         </flux:cell>
