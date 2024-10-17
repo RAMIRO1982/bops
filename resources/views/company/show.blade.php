@@ -6,9 +6,11 @@
                 <div class="mx-auto max-w-2xl md:max-w-4xl">
                     <div class="flex flex-col space-y-10">
                         <div>
-                            <div class="flex flex-row items-start space-x-2">
+                            <div class="flex flex-row items-center space-x-2">
                                 @if($company->logo)
-                                    <flux:avatar src="{{ Storage::disk('s3')->url($company->logo)  }}"/>
+                                    <div class="flex !items-center size-24 rounded">
+                                        <img src="{{ Storage::disk('s3')->url($company->logo) }}" alt="" />
+                                    </div>
                                 @endif
 
                                 <flux:heading size="xl" class="!text-[#336699] leading-5">{{ $company->name }}</flux:heading>
@@ -27,10 +29,11 @@
                                     <div x-data class="ml-4"
                                          x-on:click="loading = true; $dispatch('show-reviews', { companyId: {{ $company->id }} })">
                                         <livewire:company-rating :$company :showUserRating="true" :static="false" lazy />
-                                        <livewire:company-reviews lazy />
                                     </div>
 
-{{--                                    @if(auth()->check() && auth()->user()->isBuyer() && !auth()->user()->leftReview($company->id))--}}
+                                    <livewire:company-reviews lazy />
+
+                                    @if(auth()->check() && auth()->user()->isBuyer() && !auth()->user()->leftReview($company->id))
                                         <flux:button type="button" variant="ghost" size="xs"
                                                      x-on:click="$dispatch('rate-company', {companyId: {{ $company->id }} })"
                                                      @refresh-rating.window="location.reload()"
@@ -39,7 +42,7 @@
                                             {{ __('Enter a rating!') }}
                                         </flux:button>
                                         <livewire:rate-company lazy />
-{{--                                    @endauth--}}
+                                    @endauth
                                 </div>
 
                                 @if(!empty($company->website))
