@@ -6,7 +6,7 @@
                 <x-icons.search class="text-gray-500 !size-5" />
             </div>
             <input type="search" id="default-search" wire:model="inputSearch" wire:keydown.debounce="search" @search="$wire.search"
-                   class="block w-full p-2 md:p-2.5 pl-8 md:pl-10 text-sm text-gray-900 border border-gray-300 rounded-full bg-gray-50 focus:ring-cyan-600 focus:border-cyan-600 group-hover:border-cyan-600 transition-colors duration-300"
+                   class="block w-full p-2 md:p-2.5 pl-8 md:pl-10 text-sm text-gray-900 border border-gray-300 rounded-full bg-gray-50 dark:bg-white/10 focus:ring-cyan-600 focus:border-cyan-600 group-hover:border-cyan-600 transition-colors duration-300"
                    placeholder="{{ __('Search') }}...">
             <div
                 class="relative rounded-md focus-within:ring-indigo-500 focus:ring-indigo-500 shadow-sm">

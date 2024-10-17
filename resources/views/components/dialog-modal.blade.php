@@ -14,7 +14,7 @@
     </div>
 
     @if(isset($footer))
-        <div class="flex flex-row justify-end px-6 py-4 bg-blue-50 text-right">
+        <div class="flex flex-row justify-end px-6 py-4 bg-blue-50 dark:bg-black text-right">
             {{ $footer }}
         </div>
     @endif

@@ -35,7 +35,7 @@
                                     @if(auth()->check() && auth()->user()->company_id !== $supplier->id)
                                         <flux:button variant="ghost" size="xs"
                                                      icon="chat-bubble-bottom-center-text"
-                                                     class="!hidden md:!flex !bg-[#f8d525] hover:!bg-yellow-500 contact-company-button"
+                                                     class="!hidden md:!flex !bg-[#f8d525] dark:text-black hover:!bg-yellow-500 contact-company-button"
                                                      @click="loading = true; $dispatch('show-contact-company', {id: {{ $supplier->id }} })"
                                         >{{ __('Contact') }}</flux:button>
                                     @endif

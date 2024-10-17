@@ -53,7 +53,7 @@
     @livewireStyles
     @fluxStyles
 </head>
-<body>
+<body class="dark:bg-black">
 <div class="font-sans text-gray-900 antialiased">
     {{ $slot }}
 </div>

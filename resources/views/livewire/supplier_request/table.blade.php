@@ -17,7 +17,7 @@
             </flux:columns>
             <flux:rows>
             @foreach($supplierRequests as $i => $supplierRequest)
-                <flux:row class="hover:bg-gray-50" :key="$supplierRequest->id">
+                <flux:row :key="$supplierRequest->id">
                     <flux:cell class="hidden md:table-cell">
                         <div class="flex justify-center text-xs">{{ $supplierRequest->created_at->format('d/m/Y') }}</div>
                     </flux:cell>

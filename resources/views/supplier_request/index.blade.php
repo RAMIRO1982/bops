@@ -12,7 +12,7 @@
                     </x-button>
                     <x-button type="button" href="{{ route('buyer-communities.index') }}" icon="hand-thumb-up"
                                  iconVariant="outline" x-tooltip="{{ __('Recommend a supplier') }}"
-                                 x-on:click="loading = true" class="hidden md:block">
+                                 x-on:click="loading = true" class="hidden md:flex">
                         {{ __('Recommend') }}
                     </x-button>
                 </div>

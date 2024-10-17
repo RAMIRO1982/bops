@@ -19,7 +19,7 @@
     @livewireStyles
     @fluxStyles
 </head>
-<body class="font-sans antialiased" x-data="{ search: '', otherFilters: false, loading: false }">
+<body class="dark:bg-black font-sans antialiased" x-data="{ search: '', otherFilters: false, loading: false }">
 <x-banner/>
 
 <div class="min-h-fit">

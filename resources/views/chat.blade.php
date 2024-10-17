@@ -15,7 +15,7 @@
 
                 <livewire:chat-list />
             </div>
-            <div class="right bg-[#F0EBE4] w-full md:w-3/5 md:block" :class="showChatList ? 'hidden' : 'block'">
+            <div class="right bg-[#F0EBE4] dark:bg-gray-900 w-full md:w-3/5 md:block" :class="showChatList ? 'hidden' : 'block'">
                 <livewire:chat-box :chat="$chat ?? null" />
             </div>
         </div>

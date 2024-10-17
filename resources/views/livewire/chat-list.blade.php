@@ -1,5 +1,5 @@
 <div>
-    <div class="flex flex-col items-start justify-start chat-list overflow-y-auto bg-white divide-y border-b">
+    <div class="flex flex-col items-start justify-start chat-list overflow-y-auto bg-white dark:bg-black divide-y border-b">
         @foreach ($chats as $chat)
             @php
                 $lastMessage = $chat->messages->last();
@@ -19,7 +19,7 @@
                                 <img src="{{ $recipient->profile_photo_url }}"
                                      alt="{{ $recipient->full_name }}" class="hidden md:block rounded-full mr-2 w-10 h-10 border border-[#7F9CF5]">
                                 <div>
-                                    <h2 class="font-bold text-sm md:text-base text-gray-800">
+                                    <h2 class="font-bold text-sm md:text-base text-gray-800 dark:text-gray-400">
                                         {{ $recipient->full_name }}
                                     </h2>
                                     <p class="text-xs text-gray-500">{{ $recipient->company->name }}</p>

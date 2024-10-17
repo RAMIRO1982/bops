@@ -1,7 +1,7 @@
 <div class="flex flex-col h-full divide-y">
     @if(isset($this->chat))
         @php $recipient = $this->chat->getRecipient() @endphp
-        <div class="bg-gray-100 px-4 py-3">
+        <div class="bg-gray-100 dark:bg-white/10 px-4 py-3">
             <div class="flex flex-row items-center justify-start space-x-2">
                 <x-icons.arrow-left class="block md:hidden !stroke-2 !size-5 cursor-pointer"
                                     x-on:click="showChatList = true" />
@@ -51,16 +51,16 @@
                 @endforeach
             </div>
         </div>
-        <div class="flex flex-row items-center justify-center space-x-2 w-full p-4 bg-gray-100">
+        <div class="flex flex-row items-center justify-center space-x-2 w-full p-4 bg-gray-100 dark:bg-white/10">
             <x-input wire:model="newMessage" wire:keydown.enter="sendMessage" class="w-full"
                      placeholder="{{ __('Type a message') }}..."></x-input>
             <x-icons.paper-airplane class="text-[#336699] !size-8 cursor-pointer" wire:click="sendMessage" />
         </div>
     @else
         <div class=" hidden md:flex justify-center items-center h-full">
-            <div class="text-2xl bg-white text-[#336699] rounded-lg px-5 py-3">
+            <flux:heading size="lg" class="bg-white dark:bg-white/10 rounded-lg px-5 py-3">
                 {{ __('Select a chat to start talking') }}...
-            </div>
+            </flux:heading>
         </div>
     @endif
 </div>
