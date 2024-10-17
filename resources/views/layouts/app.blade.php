@@ -40,7 +40,7 @@
     'flex' => !(request()->routeIs('chat.index') || request()->routeIs('chat.open'))
     ])>
     <div class="border border-gray-500 group-hover:border-[#336699] rounded-full p-3 transition-colors duration-300">
-        <x-icons.callcenter class="!size-5 md:!size-14 fill-gray-500 group-hover:fill-[#336699] transition-colors duration-300"
+        <x-icons.callcenter class="!size-10 md:!size-14 fill-gray-500 group-hover:fill-[#336699] transition-colors duration-300"
                             @click="loading = true; $dispatch('show-feedback-modal')"/>
     </div>
 </div>
