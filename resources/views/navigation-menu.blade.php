@@ -43,12 +43,12 @@
                         <flux:button href="{{ route('chat.index') }}" icon="chat-bubble-bottom-center-text"
                                      variant="ghost" iconVariant="outline" x-on:click="loading = true"
                                      @class(['!text-[#336699] !size-12 mt-3.5 md:mt-0', '!bg-gray-100' => request()->routeIs('chat.index') || request()->routeIs('chat.open')])
-                                     x-tooltip="{{ __('Messages') }}">
+                         >
                             <livewire:chat-counter lazy />
                         </flux:button>
 
                         <flux:button icon="bell" variant="ghost" iconVariant="outline"
-                                     class="!text-[#336699] !size-12 mt-3.5 md:mt-0" x-tooltip="{{ __('Notifications') }}"
+                                     class="!text-[#336699] !size-12 mt-3.5 md:mt-0"
                                      x-on:click="loading = true; $dispatch('show-notifications')">
                             <livewire:bell-counter lazy />
                         </flux:button>
