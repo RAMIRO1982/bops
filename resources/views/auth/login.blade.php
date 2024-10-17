@@ -20,7 +20,7 @@
             <flux:checkbox wire:model="remember" label="{{ __('Remember me') }}"/>
 
             <div class="flex flex-row justify-end md:justify-between items-center">
-                <flux:button href="{{ route('register') }}" class="hidden md:block">{{ __('Register') }}</flux:button>
+                <flux:button href="{{ route('register') }}" class="hidden md:flex">{{ __('Register') }}</flux:button>
 
                 <div class="flex items-center justify-end space-x-2">
                     @if (Route::has('password.request'))
