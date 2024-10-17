@@ -50,6 +50,7 @@ class CompanyRegistrationReminder extends Component
     {
         $this->showReminder = false;
         $this->activeForm = $this->getActiveRegistrationForm();
+        $this->dispatch('hide-loading');
     }
 
     #[On('remind-me-later')]
