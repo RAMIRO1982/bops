@@ -17,7 +17,7 @@
                         <div class="flex flex-row justify-between items-start w-full">
                             <div class="flex items-center text-left">
                                 <img src="{{ $recipient->profile_photo_url }}"
-                                     alt="{{ $recipient->full_name }}" class="hidden md:block rounded-full mr-2 w-10 h-10 border border-[#7F9CF5]">
+                                     alt="{{ $recipient->full_name }}" class="hidden md:block rounded-full mr-2 size-8 border border-[#7F9CF5]">
                                 <div>
                                     <h2 class="font-bold text-sm md:text-base text-gray-800 dark:text-gray-400">
                                         {{ $recipient->full_name }}
@@ -30,7 +30,7 @@
                             </p>
                         </div>
 
-                        <div class="flex flex-row justify-start w-full items-center space-x-1">
+                        <div class="flex flex-row justify-start w-fit items-center space-x-1 ml-8">
                             @if($lastMessage->user_id == auth()->id())
                                 <div class="w-6">
                                     @if(isset($lastMessage->read_at))
@@ -46,9 +46,9 @@
                                     </div>
                                 </div>
                             @endif
-                            <div @class(['mr-3 text-[#336699] text-sm', 'font-extrabold' => $newMessagesCount > 0])>
+                            <flux:subheading @class(['mr-3', 'font-extrabold' => $newMessagesCount > 0])>
                                 {{ Str::limit($lastMessage->message, 150, '...') }}
-                            </div>
+                            </flux:subheading>
                         </div>
                     </div>
                 </div>

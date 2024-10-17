@@ -54,7 +54,7 @@
         <div class="flex flex-row items-center justify-center space-x-2 w-full p-4 bg-gray-100 dark:bg-white/10">
             <flux:input wire:model="newMessage" wire:keydown.enter="sendMessage"
                         placeholder="{{ __('Type a message') }}..."/>
-            <flux:button variant="primary" icon="paper-airplane" icon-variant="outline" class="text-[#336699]" wire:click="sendMessage"/>
+            <x-button type="submit" icon="paper-airplane" icon-variant="outline" wire:click="sendMessage"/>
         </div>
     @else
         <div class="hidden md:flex justify-center items-center h-full">
