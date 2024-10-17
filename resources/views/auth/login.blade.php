@@ -19,13 +19,14 @@
 
             <flux:checkbox wire:model="remember" label="{{ __('Remember me') }}"/>
 
-            <div class="flex flex-row justify-between items-center">
-                <flux:button href="{{ route('register') }}">{{ __('Register') }}</flux:button>
+            <div class="flex flex-row justify-end md:justify-between items-center">
+                <flux:button href="{{ route('register') }}" class="hidden md:block">{{ __('Register') }}</flux:button>
 
                 <div class="flex items-center justify-end space-x-2">
                     @if (Route::has('password.request'))
-                        <flux:button variant="ghost" href="{{ route('password.request') }}"
-                                     class="!text-[#336699]">{{ __('Forgot your password?') }}</flux:button>
+                        <flux:button variant="ghost" href="{{ route('password.request') }}">
+                            {{ __('Forgot your password?') }}
+                        </flux:button>
                     @endif
 
                     <x-button type="submit">{{ __('Log in') }}</x-button>
