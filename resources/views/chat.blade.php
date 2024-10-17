@@ -6,7 +6,7 @@
             <div class="left w-full md:w-2/5 divide-y-2 md:block" :class="showChatList ? 'block' : 'hidden'">
                 <div class="flex flex-col mx-4 my-3 space-y-2">
                     <div class="flex flex-row items-center justify-start space-x-2">
-                        <img class="w-11 rounded-full border border-[#7F9CF5]" src="{{ auth()->user()->profile_photo_url }}"
+                        <img class="w-8 rounded-full border border-[#7F9CF5]" src="{{ auth()->user()->profile_photo_url }}"
                              alt="{{ auth()->user()->full_name }}">
                         <div class="font-bold capitalize text-[#336699]">{{ __('Received messages') }}</div>
                     </div>
