@@ -15,7 +15,7 @@
 
             <div class="space-y-6">
                 @if($sentApplication === false)
-                    <x-supplier-request-post :$supplierRequest class="-mt-2 mb-4 border pt-2 bg-transparent !shadow-md"/>
+                    <x-seller-request-post :$supplierRequest class="-mt-2 mb-4 border pt-2 bg-transparent !shadow-md"/>
 
                     <div class="md:flex md:space-x-4 space-y-6 md:space-y-0">
                         <div class="w-full md:w-1/2">
