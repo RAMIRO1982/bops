@@ -25,12 +25,14 @@
                                                  class="flex flex-row items-center justify-center py-2 h-fit space-x-0"
                                     >
                                         @if($supplier->logo)
-                                            <flux:avatar class="flex !items-center"
-                                                         src="{{ Storage::disk('s3')->url($supplier->logo)  }}"/>
+                                            <div class="flex !items-center size-28 rounded">
+                                                <img src="{{ Storage::disk('s3')->url($supplier->logo) }}" alt="" />
+                                            </div>
+                                        @else
+                                            <div class="text-pretty text-center">
+                                                {{ $supplier->name }}
+                                            </div>
                                         @endif
-                                        <div @class(['text-pretty', 'text-left' => isset($supplier->logo), 'text-center' => !isset($supplier->logo)])>
-                                            {{ $supplier->name }}
-                                        </div>
                                     </flux:button>
                                     @if(auth()->check() && auth()->user()->company_id !== $supplier->id)
                                         <flux:button variant="ghost" size="xs"
@@ -42,8 +44,8 @@
                                 </div>
                             </flux:cell>
                             <flux:cell class="hidden md:table-cell text-wrap">
-                                    {!! Str::limit($supplier->description, 400) !!}
-                                    @if(strlen($supplier->description) > 400)
+                                    {!! Str::limit($supplier->description, 200) !!}
+                                    @if(strlen($supplier->description) > 200)
                                         <flux:button variant="filled" icon="ellipsis-horizontal" size="xs"
                                                      href="{{ route('company.show', $supplier) }}"
                                                      x-on:click="loading = true"
