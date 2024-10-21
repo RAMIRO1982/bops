@@ -1,18 +1,26 @@
 <div class="mb-4">
     <div class="flex">
-        <div class="relative overflow-x-auto shadow-xl rounded-lg">
-            <flux:table class="w-full">
+        <div class="relative overflow-x-auto shadow-xl rounded-lg px-4 pb-2">
+            <flux:table class="w-full" :paginate="$suppliers">
                 <flux:columns class="!bg-[#336699]">
                     <flux:column class="!text-white">
                         <div class="flex justify-center w-full">{{ __('Company') }}</div>
                     </flux:column>
-                    <flux:column class="hidden md:table-cell !text-white">{{ __('Description') }}</flux:column>
+                    <flux:column class="hidden md:table-cell !text-white">
+                        <div class="flex justify-center w-full">{{ __('Description') }}</div>
+                    </flux:column>
                     <flux:column class="hidden md:table-cell !text-white">
                         <div class="flex justify-center w-full">{{ __('Industry') }}</div>
                     </flux:column>
-                    <flux:column class="hidden md:table-cell text-left !text-white">{{ __('Segment') }}</flux:column>
-                    <flux:column class="hidden md:table-cell text-left !text-white">{{ __('Location') }}</flux:column>
-                    <flux:column class="hidden md:table-cell text-left !text-white">{{ __('Coverage') }}</flux:column>
+                    <flux:column class="hidden md:table-cell text-left !text-white">
+                        <div class="flex justify-center w-full">{{ __('Segment') }}</div>
+                    </flux:column>
+                    <flux:column class="hidden md:table-cell !text-white">
+                        <div class="flex justify-center w-full">{{ __('Location') }}</div>
+                    </flux:column>
+                    <flux:column class="hidden md:table-cell !text-white">
+                        <div class="flex justify-center w-full">{{ __('Coverage') }}</div>
+                    </flux:column>
                     <flux:column class="w-fit"></flux:column>
                 </flux:columns>
                 <flux:rows>
@@ -59,7 +67,7 @@
                                 @endif
                             </flux:cell>
                             <flux:cell class="hidden md:table-cell">
-                                <div class="flex flex-col justify-center items-start space-y-1.5">
+                                <div class="flex flex-col justify-center items-center space-y-1.5">
                                     @foreach($supplier->segments as $i => $segment)
                                         @php if ($i > 5) break; @endphp
                                         <flux:badge size="sm" color="blue" class="!text-wrap">{{ $segment->name }}</flux:badge>
@@ -74,7 +82,7 @@
                                 @endif
                             </flux:cell>
                             <flux:cell class="hidden md:table-cell">
-                                <div class="flex flex-col justify-center items-start space-y-1.5">
+                                <div class="flex flex-col justify-center items-center space-y-1.5">
                                     @foreach($supplier->locations as $i => $city)
                                         @php if ($i > 5) break; @endphp
                                         <flux:badge size="sm" icon="map-pin" color="blue" class="!text-wrap">{{ $city->getNameWithCountry() }}</flux:badge>
@@ -89,7 +97,7 @@
                                 @endif
                             </flux:cell>
                             <flux:cell class="hidden md:table-cell">
-                                <div class="flex flex-col justify-center items-start space-y-1.5">
+                                <div class="flex flex-col justify-center items-center space-y-1.5">
                                     @foreach($supplier->coverages as $i => $coverage)
                                         @php if ($i > 5) break; @endphp
                                         <flux:badge size="sm" icon="map-pin" color="blue" class="!text-wrap">{{ $coverage->getCustomName() }}</flux:badge>
@@ -143,9 +151,6 @@
                 <livewire:rate-company lazy />
                 </tbody>
             </flux:table>
-            @if($suppliers->hasMorePages())
-                <div x-data x-intersect="$wire.loadMore()"></div>
-            @endif
         </div>
         <div wire:loading>
             <x-loading-page/>
