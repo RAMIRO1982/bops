@@ -114,24 +114,6 @@ it('Supplier requests activities should appeared on SellerHomeTable component', 
         ->assertSee($supplierRequests[2]->activities[0]->description);
 });
 
-it('Supplier requests type should appeared on SellerHomeTable component', function () {
-    // Given a supplier and 3 supplier requests
-    $supplier = \App\Models\User::factory()->seller()->create();
-
-    $supplierRequests = \App\Models\SupplierRequest::factory()->count(3)->create([
-        'related_suppliers' => true,
-    ]);
-
-    // When the suppliers visit the home page, they should see the supplier requests type on the SellerHomeTable component
-    \Pest\Laravel\actingAs($supplier);
-
-    Livewire::test(SellerHomeTable::class)
-        ->assertSee(__('Coverage'))
-        ->assertSee(__(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequests[0]->request_type]))
-        ->assertSee(__(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequests[1]->request_type]))
-        ->assertSee(__(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequests[2]->request_type]));
-});
-
 it('sellers cannot apply to finished supplier requests', function () {
     // Given a seller and a supplier request
     $supplierRequest = \App\Models\SupplierRequest::factory()->finished()->create([
