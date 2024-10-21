@@ -5,79 +5,81 @@
         </div>
         <div class="max-w-screen-xl mx-auto px-5">
             <main class="pt-16 pb-8 md:pt-12 md:pb-24">
-                <div class="flex flex-col justify-center items-center gap-y-4">
-                    <h1 class="text-4xl lg:text-5xl xl:text-6xl font-bold lg:tracking-tight xl:tracking-tighter text-center text-[#336699]">
-                        {{ __('The platform designed to simplify the way businesses do business') }}
-                    </h1>
+                <div class="flex flex-col justify-center items-center space-y-12">
+                    <div class="space-y-8">
+                        <flux:heading class="!text-5xl text-center !text-[#336699] max-w-6xl mx-auto">
+                            {{ __('Find reliable suppliers and optimize your purchasing management') }}
+                        </flux:heading>
+                        <flux:subheading size="xl">{{ __('Post, connect and make better purchasing decisions. With BOPS, get recommendations and referrals from suppliers from a community that shares knowledge and experience.') }}</flux:subheading>
+                    </div>
+
                     <div class="flex flex-col justify-center items-center">
-                        <p class="text-lg mt-4 text-[#336699] max-w-xl">
+                        <flux:heading size="xl" class="!text-[#336699]">
                             {{ __('What would you like to do with BOPS?') }}
-                        </p>
+                        </flux:heading>
                         <div class="mt-6 flex flex-col sm:flex-row gap-3">
                             <flux:button variant="ghost" icon="magnifying-glass" icon-variant="outline"
-                                         class="!bg-[#336699] !text-lg !text-white hover:!bg-cyan-600 capitalize transition ease-in-out duration-150"
+                                         class="!bg-[#336699] !text-lg !text-white hover:!bg-cyan-600 w-96 h-fit text-pretty"
                                          x-on:click="findSuppliers = true; getClients = false;
                                             $nextTick(() => {
                                                 setTimeout(() => { $refs.findSuppliers.scrollIntoView({ behavior: 'smooth' }) }, 100)
                                             })">
-                                {{ __('Find suppliers') }}
+                                {{ __('Finding suppliers and improving purchasing management') }}
                             </flux:button>
                             <flux:button variant="ghost" icon="user-group" icon-variant="outline"
-                                         class="!text-[#336699] !text-lg border-2 !border-[#336699] hover:!bg-blue-100 capitalize transition ease-in-out duration-150"
+                                         class="!text-[#336699] !text-lg border-2 !border-[#336699] hover:!bg-blue-100  w-96 h-fit text-pretty"
                                          x-on:click="getClients=true; findSuppliers=false;
                                             $nextTick(() => {
                                                 setTimeout(() => { $refs.getClients.scrollIntoView({ behavior: 'smooth' }) }, 100)
                                             })">
-                                {{ __('Get clients') }}
+                                {{ __('Get clients and increase the visibility of your company') }}
                             </flux:button>
                         </div>
                     </div>
                 </div>
             </main>
             <div x-cloak x-ref="findSuppliers" x-show="findSuppliers == true" x-transition
-                 class="mb-10 p-10 bg-gray-100 text-[#336699] rounded-2xl">
+                 class="mb-10 p-10 bg-gray-100 rounded-2xl">
                 <div>
-                    <h2 class="text-4xl lg:text-5xl font-bold lg:tracking-tight">{{ __('Find suppliers') }}</h2>
-                    <p class="text-lg mt-4">
-                        {{ __('Find the allies you need to take your business to the next level. Here you can:') }}
-                    </p>
+                    <flux:heading size="xl" class="!text-[#336699]">
+                        {{ __('Connect with trusted suppliers and make better purchasing decisions') }}
+                    </flux:heading>
+                    <flux:subheading size="xl">
+                        {{ __('Register as a buyer on BOPS and get access to:') }}
+                    </flux:subheading>
                 </div>
                 <div class="grid sm:grid-cols-2 md:grid-cols-2 mt-8 gap-x-12 gap-y-6">
                     <div class="flex gap-4 items-start">
                         <div class="mt-1 bg-[#f8d525] rounded-full p-2 w-8 h-8 shrink-0">
-                            <flux:icon.magnifying-glass class="text-gray-800 !size-5 -mt-[1px] -ml-[1px]" />
+                            <flux:icon.hand-thumb-up class="!size-5 -mt-[1px] -ml-[1px]" />
                         </div>
-                        <div>
-                            <h3 class="font-semibold text-lg">{{ __('Search') }}</h3>
-                            <p class="mt-1 leading-relaxed">{{ __('Through our growing database and search filters') }}</p>
-                        </div>
+                        <flux:heading size="lg">
+                            {{ __('Request and share supplier recommendations with other buyers') }}
+                        </flux:heading>
                     </div>
                     <div class="flex gap-4 items-start">
                         <div class="mt-1 bg-[#f8d525] rounded-full pt-1 pl-1 w-8 h-8 shrink-0">
-                            <flux:icon.star class="text-gray-800"/>
+                            <flux:icon.chat-bubble-bottom-center-text class="!size-5 mt-0.5 ml-0.5"/>
                         </div>
-                        <div>
-                            <h3 class="font-semibold text-lg">{{ __('Know') }}</h3>
-                            <p class="mt-1 leading-relaxed">{{ __('View detailed profiles and ratings received from suppliers') }}</p>
-                        </div>
+                        <flux:heading size="lg">
+                            {{ __('Start direct conversations with buyers and sellers of your interest') }}
+                        </flux:heading>
                     </div>
                     <div class="flex gap-4 items-start">
                         <div class="mt-1 bg-[#f8d525] rounded-full pt-1 pl-1 w-8 h-8 shrink-0">
-                            <flux:icon.hand-thumb-up class="text-gray-800 !size-5 mt-0.5 ml-0.5"/>
+                            <flux:icon.star class="!size-5 mt-0.5 ml-0.5"/>
                         </div>
-                        <div>
-                            <h3 class="font-semibold text-lg">{{ __('Giving and receiving recommendations') }}</h3>
-                            <p class="mt-1 leading-relaxed">{{ __('Post your purchase request to receive suggestions from suppliers or comment on other people\'s requests') }}</p>
-                        </div>
+                        <flux:heading size="lg">
+                            {{ __('View complete supplier profiles, including experience and ratings') }}
+                        </flux:heading>
                     </div>
                     <div class="flex gap-4 items-start">
                         <div class="mt-1 bg-[#f8d525] rounded-full pt-1 pl-1 w-8 h-8 shrink-0">
-                            <flux:icon.chat-bubble-bottom-center-text class="text-gray-800 !size-5 mt-0.5 ml-0.5"/>
+                            <flux:icon.magnifying-glass class="!size-5 mt-0.5 ml-0.5"/>
                         </div>
-                        <div>
-                            <h3 class="font-semibold text-lg">{{ __('Connect') }}</h3>
-                            <p class="mt-1 leading-relaxed">{{ __('Communicate directly with suppliers and with profiles similar to yours to share good practices') }}</p>
-                        </div>
+                        <flux:heading size="lg">
+                            {{ __('Browse a supplier directory with advanced search filters') }}
+                        </flux:heading>
                     </div>
                 </div>
                 <div class="flex justify-center mt-12">
@@ -86,39 +88,47 @@
                 </div>
             </div>
             <div x-cloak x-ref="getClients" x-show="getClients == true" x-transition
-                 class="mb-10 p-10 bg-gray-100 text-[#336699] rounded-2xl">
+                 class="mb-10 p-10 bg-gray-100 rounded-2xl">
                 <div>
-                    <h2 class="text-4xl lg:text-5xl font-bold lg:tracking-tight">{{ __('Get clients') }}</h2>
-                    <p class="text-lg mt-4 text-[#336699]">
-                        {{ __('Attract and connect with the best customers for your brand. Here you can:') }}
-                    </p>
+                    <flux:heading size="xl" class="!text-[#336699]">
+                        {{ __('Increase your visibility and connect with buyers interested in what you offer') }}
+                    </flux:heading>
+                    <flux:subheading size="xl">
+                        {{ __('Register as a seller on BOPS and get access to:') }}
+                    </flux:subheading>
                 </div>
                 <div class="grid sm:grid-cols-2 md:grid-cols-2 mt-8 gap-x-12 gap-y-6">
                     <div class="flex gap-4 items-start">
                         <div class="mt-1 bg-[#f8d525] rounded-full w-8 h-8 shrink-0">
-                            <flux:icon.chart-bar class="text-gray-800 !size-5 mt-[6px] ml-[6px]"/>
+                            <flux:icon.check-badge class="!size-5 mt-1.5 ml-1.5"/>
                         </div>
-                        <div>
-                            <h3 class="font-semibold text-lg">{{ __('Have visibility') }}</h3>
-                            <p class="mt-1 leading-relaxed">{{ __('Being in the growing BOPS database and appearing in buyers\' searches') }}</p>
-                        </div>
+                        <flux:heading size="lg">
+                            {{ __('Create a detailed profile to stand out to the buying community') }}
+                        </flux:heading>
                     </div>
                     <div class="flex gap-4 items-start">
                         <div class="mt-1 bg-[#f8d525] rounded-full pt-1 pl-1 w-8 h-8 shrink-0">
-                            <flux:icon.briefcase class="text-gray-800 !size-5 mt-0.5 ml-0.5" />
+                            <flux:icon.bell class="!size-5 mt-0.5 ml-0.5" />
                         </div>
-                        <div><h3 class="font-semibold text-lg">{{ __('Find leads') }}</h3>
-                            <p class="mt-1 leading-relaxed">{{ __('Accessing and applying for active sales opportunities') }}</p>
-                        </div>
+                        <flux:heading size="lg">
+                            {{ __('Receive notifications of opportunities that match your offer') }}
+                        </flux:heading>
                     </div>
                     <div class="flex gap-4 items-start">
                         <div class="mt-1 bg-[#f8d525] rounded-full pt-1 pl-1 w-8 h-8 shrink-0">
-                            <flux:icon.link class="text-gray-800 !size-5 mt-0.5 ml-0.5"/>
+                            <flux:icon.magnifying-glass-plus class="!size-5 mt-0.5 ml-0.5"/>
                         </div>
-                        <div>
-                            <h3 class="font-semibold text-lg">{{ __('Connect') }}</h3>
-                            <p class="mt-1 leading-relaxed">{{ __('Receiving direct requests for quotations from clients') }}</p>
+                        <flux:heading size="lg">
+                            {{ __('Browse and apply to vendor requests filtered by your criteria') }}
+                        </flux:heading>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <div class="mt-1 bg-[#f8d525] rounded-full pt-1 pl-1 w-8 h-8 shrink-0">
+                            <flux:icon.chat-bubble-bottom-center class="!size-5 mt-0.5 ml-0.5"/>
                         </div>
+                        <flux:heading size="lg">
+                            {{ __('Interact directly with buyers interested in your products or services') }}
+                        </flux:heading>
                     </div>
                 </div>
                 <div class="flex justify-center mt-12">
