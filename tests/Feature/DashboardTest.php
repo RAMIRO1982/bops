@@ -11,7 +11,9 @@ test('When sellers are logged, they should see buttons to see request details an
 
         // Given we have a logged seller user and a supplier request
         $user = User::factory()->seller()->create();
-        SupplierRequest::factory()->create();
+        SupplierRequest::factory()->active()->create([
+            'related_suppliers' => 1
+        ]);
 
         // When the user visit the homepage, then the user should see the request details and apply buttons
         actingAs($user)
@@ -22,7 +24,7 @@ test('When sellers are logged, they should see buttons to see request details an
 test('users can see the messages icon', function () {
 
     $this->get(route('dashboard'))
-        ->assertDontSee(__('Messages'));
+        ->assertDontSee(route('chat.index'));
 
     // Given we have a logged user
     $user = User::factory()->create();
@@ -30,7 +32,7 @@ test('users can see the messages icon', function () {
     // When the user visit the homepage
     actingAs($user)
         ->get(route('dashboard'))
-        ->assertSee(__('Messages'));
+        ->assertSee(route('chat.index'));
 });
 
 it('when the user has an incomplete registration form and the user registration_reminder is more than 24 hours then the active registration form should be shown',
