@@ -138,7 +138,7 @@
             </div>
         </div>
     </div>
-    <footer class="my-20">
+    <footer class="my-18">
         <p class="text-center text-sm text-slate-500">Copyright © 2024 BOPS. All rights reserved.</p>
     </footer>
 </x-guest-layout>
