@@ -8,11 +8,11 @@
         </div>
 
         <div class="space-y-6">
-            @if(!$suggestedCompany)
+            @if($suggestedCompany)
                 <div>
                     <flux:heading size="lg" class="!text-[#336699]">{{ __('Your experience matters:') }}</flux:heading>
                     <flux:subheading class="!text-[#336699]">
-                        {{ __('Rate') }} <span class="font-bold"></span> {{ __('and help the buying community make informed decisions!') }}
+                        {{ __('Rate') }} <span class="font-bold">{{ $this->form->company->name }}</span> {{ __('and help the buying community make informed decisions!') }}
                     </flux:subheading>
                 </div>
             @endif

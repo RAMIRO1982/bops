@@ -77,7 +77,7 @@ test('if a buyer suggested a supplier whose was also his supplier, then he can l
     livewire(RateCompany::class)
         ->dispatch('rate-suggested-company', $this->company->id)
         ->assertSee(__('Thanks for your recommendation!'))
-        ->assertSee(__('Your experience matters: Rate'))
+        ->assertSee(__('Your experience matters:'))
         ->assertSee($this->company->name)
         ->assertSee(__('and help the buying community make informed decisions!'));
 });
