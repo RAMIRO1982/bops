@@ -23,8 +23,6 @@ class SellerHomeTable extends Component
     public array $date_ranges = [];
     public array $request_types = [];
 
-    public $perPage = 10;
-
     public function getListeners(): array
     {
         return [
@@ -147,12 +145,7 @@ class SellerHomeTable extends Component
                 ->when($this->request_types, fn($query) => $query->whereIn('request_type', $this->request_types))
                 ->where('related_suppliers', 1)
                 ->orderBy('created_at', 'desc')
-                ->cursorPaginate($this->perPage)
+                ->paginate(8)
         ]);
-    }
-
-    public function loadMore(): void
-    {
-        $this->perPage += 10;
     }
 }
