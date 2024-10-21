@@ -4,7 +4,7 @@
             <x-home-header/>
         </div>
         <div class="max-w-screen-xl mx-auto px-5">
-            <main class="pt-16 pb-8 md:pt-12 md:pb-24">
+            <main class="pt-10 md:pt-16 pb-8 md:pt-12 md:pb-24">
                 <div class="flex flex-col justify-center items-center space-y-12">
                     <div class="space-y-8">
                         <flux:heading class="!text-3xl md:!text-5xl text-center !text-[#336699] md:max-w-6xl mx-auto">
