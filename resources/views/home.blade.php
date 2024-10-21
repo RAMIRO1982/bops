@@ -7,14 +7,14 @@
             <main class="pt-16 pb-8 md:pt-12 md:pb-24">
                 <div class="flex flex-col justify-center items-center space-y-12">
                     <div class="space-y-8">
-                        <flux:heading class="!text-5xl text-center !text-[#336699] max-w-6xl mx-auto">
+                        <flux:heading class="!text-3xl md:!text-5xl text-center !text-[#336699] md:max-w-6xl mx-auto">
                             {{ __('Find reliable suppliers and optimize your purchasing management') }}
                         </flux:heading>
                         <flux:subheading size="xl">{{ __('Post, connect and make better purchasing decisions. With BOPS, get recommendations and referrals from suppliers from a community that shares knowledge and experience.') }}</flux:subheading>
                     </div>
 
                     <div class="flex flex-col justify-center items-center">
-                        <flux:heading size="xl" class="!text-[#336699]">
+                        <flux:heading size="xl" class="!text-[#336699] text-center">
                             {{ __('What would you like to do with BOPS?') }}
                         </flux:heading>
                         <div class="mt-6 flex flex-col sm:flex-row gap-3">
