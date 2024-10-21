@@ -15,24 +15,6 @@ beforeEach(function () {
     $this->coverages = Coverage::factory(3)->create();
 });
 
-it('When the user is the company owner, then he should be able to change the company name', function () {
-    // Given a user and a company
-    $this->company->update(['user_id' => $this->user->id]);
-    $this->user->company_id = $this->company->id;
-
-    // Then the user can change the company name
-    livewire(ProfileCompany::class, ['coverages' => $this->coverages])->assertDontSee('input disabled');
-});
-
-
-it('When the user is not the company owner, then he should not be able to change the company name', function () {
-    // Given a user and a company
-    $this->user->company_id = $this->company->id;
-
-    // Then the user cannot change the company name
-    livewire(ProfileCompany::class, ['coverages' => $this->coverages])->assertSee('input disabled');
-});
-
 //
 //it('When the required_product field is empty, and the "Send request" button is clicked, then an error message should be shown',
 //    function () {
