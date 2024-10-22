@@ -31,7 +31,7 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->colors([
-                'primary' => Color::Amber,
+                'primary' => '#336699'
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
@@ -64,6 +64,8 @@ class AdminPanelProvider extends PanelProvider
                 NavigationGroup::make(__('Users & Stuff'))->icon('heroicon-c-users')->collapsed(),
             ])
             ->sidebarCollapsibleOnDesktop()
-            ->revealablePasswords(true);
+            ->revealablePasswords(true)
+            ->brandLogo(fn () => view('filament.logo'))
+            ->brandLogoHeight('2rem');
     }
 }

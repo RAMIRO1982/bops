@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Filament\Models\Contracts\FilamentUser;
+use Filament\Models\Contracts\HasAvatar;
 use Filament\Panel;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -17,7 +18,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Jetstream\HasProfilePhoto;
 use Laravel\Sanctum\HasApiTokens;
 
-class User extends Authenticatable implements FilamentUser, MustVerifyEmail
+class User extends Authenticatable implements FilamentUser, MustVerifyEmail, HasAvatar
 {
     use HasApiTokens;
     use HasFactory;
@@ -225,4 +226,16 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
         }
 
         return 'https://ui-avatars.com/api/?name='.urlencode($name).'&color=7F9CF5&background=EBF4FF';
-    }}
+    }
+
+    public function getFilamentAvatarUrl(): ?string
+    {
+        $name = mb_substr($this->name, 0, 1);
+
+        if(isset($this->lastname)) {
+            $name .= ' ' . mb_substr($this->lastname, 0, 1);
+        }
+
+        return 'https://ui-avatars.com/api/?name='.urlencode($name).'&color=FFFFFF&background=336699';
+    }
+}
