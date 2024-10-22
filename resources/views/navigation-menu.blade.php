@@ -44,13 +44,13 @@
                                      variant="ghost" iconVariant="outline" x-on:click="loading = true"
                                      @class(['!text-[#336699] !size-12 mt-3.5 md:mt-0', '!bg-gray-100' => request()->routeIs('chat.index') || request()->routeIs('chat.open')])
                          >
-                            <livewire:chat-counter lazy />
+                            <livewire:chatcounter lazy />
                         </flux:button>
 
                         <flux:button icon="bell" variant="ghost" iconVariant="outline"
                                      class="!text-[#336699] !size-12 mt-3.5 md:mt-0"
                                      x-on:click="loading = true; $dispatch('show-notifications')">
-                            <livewire:bellcounter />
+                            <livewire:bellcounter lazy />
 
                         </flux:button>
 

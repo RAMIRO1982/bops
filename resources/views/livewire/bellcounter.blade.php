@@ -1,6 +1,6 @@
 <?php
 
-use function Livewire\Volt\{state, on, computed};
+use function Livewire\Volt\{on, computed};
 
 $unreadNotifications = computed(function () {
     return auth()->user()->notifications()->whereNull('read_at')->count();
