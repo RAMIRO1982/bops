@@ -50,7 +50,8 @@
                         <flux:button icon="bell" variant="ghost" iconVariant="outline"
                                      class="!text-[#336699] !size-12 mt-3.5 md:mt-0"
                                      x-on:click="loading = true; $dispatch('show-notifications')">
-                            <livewire:bell-counter lazy />
+                            <livewire:bellcounter />
+
                         </flux:button>
 
                         <livewire:show-notifications lazy />
