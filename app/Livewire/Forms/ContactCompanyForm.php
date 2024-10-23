@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Forms;
 
+use App\Enums\SupplierRequestType;
 use App\Models\Chat;
 use App\Models\ChatMessage;
 use App\Models\Company;
@@ -66,8 +67,8 @@ class ContactCompanyForm extends Form
         $message .= __('is requiring'). ' ' . $this->required_product . ', ';
         $message .= __('in'). ' '. implode(', ', $this->getCoveragesNames()) . ', ';
 
-        if(!empty($this->request_type) && isset(SupplierRequest::REQUEST_TYPE[$this->request_type])) {
-            $message .= __('is a request for').' '.strtolower(__(\App\Models\SupplierRequest::REQUEST_TYPE[$this->request_type])). ', ';
+        if(!empty($this->request_type)) {
+            $message .= __('is a request for').' '.strtolower(__(SupplierRequestType::getLabelByValue($this->request_type))). ', ';
         }
 
         $message .= __('please contact me by replying to this message'). ' ';

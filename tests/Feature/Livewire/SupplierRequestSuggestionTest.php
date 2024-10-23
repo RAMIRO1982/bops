@@ -41,7 +41,7 @@ test('see supplier request details', function () {
         ->assertSee($this->supplierRequest->coverages->first()->coverageable->name)
         ->assertSee($this->supplierRequest->purchase_email)
         ->assertSee($this->supplierRequest->activities()->first()->description)
-        ->assertSee(SupplierRequest::REQUEST_TYPE[$this->supplierRequest->request_type])
+        ->assertSee($this->supplierRequest->request_type->label())
         ->assertSee($this->supplierRequest->description);
 });
 
@@ -116,7 +116,7 @@ test('a buyer can contact the suggested supplier pressing the button "Contact su
     $message = $this->buyer->full_name.' | '.$this->buyer->position->name.' | '.$this->buyer->department->name.' | '.$this->buyer->company->name.', ';
     $message .= __('is requiring') . ' ' . $this->supplierRequest->required_product . ', ';
     $message .= __('in'). ' '. $this->supplierRequest->coverages[0]->coverageable->name . ', ';
-    $message .= __('is a request for').' '.strtolower(__(SupplierRequest::REQUEST_TYPE[$this->supplierRequest->request_type])).', ';
+    $message .= __('is a request for').' '.strtolower(__($this->supplierRequest->request_type->label())).', ';
     $message .= __('please contact me by replying to this message'). ' ';
     $message .= __('or by email at'). ' ' . $this->supplierRequest->purchase_email;
     $message .= ', ' . __('message to supplier') . ' ' . $this->suggestion->company->name;

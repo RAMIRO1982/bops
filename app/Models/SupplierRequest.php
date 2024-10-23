@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\SupplierRequestType;
 use AshAllenDesign\ShortURL\Models\ShortURL;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -34,14 +35,7 @@ class SupplierRequest extends Model
 
     protected $casts = [
         'closed_at' => 'datetime',
-    ];
-
-    CONST REQUEST_TYPE = [
-        'urgent_purchase' => 'Urgent purchase',
-        'regular_purchase' => 'Regular purchase',
-        'supplier_prospecting' => 'Supplier prospecting',
-        'market_quotation' => 'Price quote (RFQ)',
-        'bidding_process' => 'Bidding process (RFP)',
+        'request_type' => SupplierRequestType::class
     ];
 
     CONST STATE = ['active', 'finished'];

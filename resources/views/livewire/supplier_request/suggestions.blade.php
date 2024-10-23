@@ -35,10 +35,10 @@
                                         </flux:subheading>
                                     </li>
                                 @endif
-                                @if(!empty($supplierRequest->request_type) && isset(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type]))
+                                @if(!empty($supplierRequest->request_type))
                                     <li>
                                         <flux:subheading class="space-x-1">{{ __('Request Type') }}:
-                                            <span class="font-bold">{{ \App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type] }}</span>
+                                            <span class="font-bold">{{ __($supplierRequest->request_type->label()) }}</span>
                                         </flux:subheading>
                                     </li>
                                 @endif

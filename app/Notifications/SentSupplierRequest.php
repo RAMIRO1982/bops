@@ -44,8 +44,8 @@ class SentSupplierRequest extends Notification implements ShouldQueue
             ->line(__('A buyer has published a supplier request and you may be interested in it.'))
             ->with(new HtmlString("<b>".__('Required products or services').":</b> ".$this->supplierRequest->required_product));
 
-        if(!empty($this->supplierRequest->request_type) && isset(\App\Models\SupplierRequest::REQUEST_TYPE[$this->supplierRequest->request_type])) {
-            $mailMessage->with(new HtmlString("<b>".__('Request Type').":</b> ".__(SupplierRequest::REQUEST_TYPE[$this->supplierRequest->request_type])));
+        if(!empty($this->supplierRequest->request_type)) {
+            $mailMessage->with(new HtmlString("<b>".__('Request Type').":</b> ".__($this->supplierRequest->request_type->label())));
         }
 
         return $mailMessage

@@ -35,8 +35,8 @@
                     <div class="w-full md:w-1/2">
                         <flux:select wire:model="form.request_type" :label="__('Purchasing type')" >
                             <flux:option>{{ __('- Please choose an option -') }}</flux:option>
-                            @foreach(\App\Models\SupplierRequest::REQUEST_TYPE as $value => $requestType)
-                                <flux:option value="{{ $value }}">{{ __($requestType) }}</flux:option>
+                            @foreach(\App\Enums\SupplierRequestType::cases() as $supplierRequestType)
+                                <flux:option value="{{ $supplierRequestType->value }}">{{ __($supplierRequestType->label()) }}</flux:option>
                             @endforeach
                         </flux:select>
                     </div>

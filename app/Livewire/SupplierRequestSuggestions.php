@@ -97,8 +97,8 @@ class SupplierRequestSuggestions extends Component
 
         $message .= __('in'). ' '. implode(', ', $this->supplierRequest->coverages->map(fn ($coverage) => $coverage->getCustomName())->toArray()) . ', ';
 
-        if(!empty($this->supplierRequest->request_type) && isset(SupplierRequest::REQUEST_TYPE[$this->supplierRequest->request_type])) {
-            $message .= __('is a request for').' '.strtolower(__(\App\Models\SupplierRequest::REQUEST_TYPE[$this->supplierRequest->request_type])). ', ';
+        if(!empty($this->supplierRequest->request_type)) {
+            $message .= __('is a request for').' '.strtolower(__($this->supplierRequest->request_type->label())). ', ';
         }
 
         $message .= __('please contact me by replying to this message'). ' ';

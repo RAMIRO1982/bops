@@ -86,11 +86,11 @@
 
         <div class="min-w-40 max-w-[166px]">
             <flux:autocomplete wire:model.live="requestTypeFilter" :placeholder="__('Request Type')">
-                @foreach(\App\Models\SupplierRequest::REQUEST_TYPE as $key => $value)
+                @foreach(\App\Enums\SupplierRequestType::cases() as $supplierRequestType)
                     <flux:autocomplete.item x-data
-                        x-on:click="$dispatch('add-filter', {id: '{{ $key }}', filter: 'request_types', class: ''})"
+                        x-on:click="$dispatch('add-filter', {id: '{{ $supplierRequestType->value }}', filter: 'request_types', class: ''})"
                     >
-                        {{ __($value) }}
+                        {{ __($supplierRequestType->label()) }}
                     </flux:autocomplete.item>
                 @endforeach
             </flux:autocomplete>

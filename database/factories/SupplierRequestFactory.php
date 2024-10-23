@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enums\SupplierRequestType;
 use App\Models\SupplierRequest;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -20,7 +21,7 @@ class SupplierRequestFactory extends Factory
             'closed_at' => $this->faker->dateTimeBetween('now', '+3 month'),
             'required_product' => $this->faker->words(3, true),
             'purchase_email' => $this->faker->safeEmail(),
-            'request_type' => $this->faker->randomElement(array_keys(SupplierRequest::REQUEST_TYPE)),
+            'request_type' => $this->faker->randomElement(SupplierRequestType::cases())->value,
             'network_buyers' => $this->faker->boolean(),
             'related_suppliers' => $this->faker->boolean(),
             'sos' => $this->faker->boolean(),

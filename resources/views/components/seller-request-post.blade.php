@@ -31,16 +31,16 @@
         </div>
     @endif
 
-    @if(!empty($supplierRequest->request_type) && isset(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type]))
+    @if(!empty($supplierRequest->request_type))
         <div class="flex flex-wrap items-center justify-left">
             <flux:subheading class="mb-1 mr-1 !text-[#336699]">{{ __('for') }}</flux:subheading>
             @if($supplierRequest->request_type == 'urgent_purchase')
                 <flux:badge variant="pill" size="sm" color="red">
-                    {{ __(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type]) }}
+                    {{ __($supplierRequest->request_type->label()) }}
                 </flux:badge>
             @else
                 <flux:badge variant="pill" size="sm" color="lime">
-                    {{ __(\App\Models\SupplierRequest::REQUEST_TYPE[$supplierRequest->request_type]) }}
+                    {{ __($supplierRequest->request_type->label()) }}
                 </flux:badge>
             @endif
         </div>
