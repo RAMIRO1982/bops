@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources;
 
+use App\Enums\SupplierRequestType;
 use App\Filament\Resources\SupplierRequestResource\Pages;
 use App\Models\Coverage;
 use App\Models\SupplierRequest;
@@ -62,13 +63,11 @@ class SupplierRequestResource extends Resource
                     ->relationship('activities', 'description'),
 
                 Forms\Components\Select::make('request_type')
-                    ->options([
-                        'urgent_purchase' => 'Urgent purchase',
-                        'regular_purchase' => 'Regular purchase',
-                        'supplier_prospecting' => 'Supplier prospecting',
-                        'market_quotation' => 'Market price quotation',
-                        'bidding_process' => 'Bidding process',
-                    ]),
+                    ->options(
+                        collect(SupplierRequestType::cases())
+                            ->mapWithKeys(fn(SupplierRequestType $type) => [$type->value => __($type->label())])
+                            ->toArray()
+                    ),
 
                 Forms\Components\Textarea::make('description')
                     ->required()

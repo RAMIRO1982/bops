@@ -35,8 +35,8 @@
             <div class="w-full md:w-1/2">
                 <flux:select :label="__('How did you know it?')" wire:model="form.known">
                     <option value="">{{ __('- Please choose an option -') }}</option>
-                    @foreach(\App\Models\RequestSuggestion::KNOWN_TYPES as $value => $knowType))
-                        <option value="{{ $value }}">{{ __($knowType) }}</option>
+                    @foreach(\App\Enums\RequestSuggestionType::cases() as $requestSuggestionType))
+                        <option value="{{ $requestSuggestionType->value }}">{{ __($requestSuggestionType->label()) }}</option>
                     @endforeach
                 </flux:select>
             </div>

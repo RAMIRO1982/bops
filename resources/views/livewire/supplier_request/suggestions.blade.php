@@ -87,10 +87,10 @@
                                     </li>
                                 @endif
 
-                                @if(!empty($suggestion->known) && isset(\App\Models\RequestSuggestion::KNOWN_TYPES[$suggestion->known]))
+                                @if(!empty($suggestion->known))
                                     <li>
                                         <flux:subheading class="space-x-1">{{ __('How did you know it?') }}:
-                                            <span class="font-bold">{{ __(\App\Models\RequestSuggestion::KNOWN_TYPES[$suggestion->known]) }}</span>
+                                            <span class="font-bold">{{ __($suggestion->known->label()) }}</span>
                                         </flux:subheading>
                                     </li>
                                 @endif

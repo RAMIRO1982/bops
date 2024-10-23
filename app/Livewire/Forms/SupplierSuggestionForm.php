@@ -22,7 +22,7 @@ class SupplierSuggestionForm extends Form
     public $email = '';
 
     public $company_id = null;
-    public $known = '';
+    public $known = null;
     public $website = '';
     public $description = '';
 

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\SupplierRequestResource\RelationManagers;
 
+use App\Enums\RequestSuggestionType;
 use App\Models\Company;
 use App\Models\RequestSuggestion;
 use App\Models\User;
@@ -42,7 +43,11 @@ class SuggestionsRelationManager extends RelationManager
                     ->maxLength(255),
 
                 Forms\Components\Select::make('known')
-                    ->options(RequestSuggestion::KNOWN_TYPES),
+                    ->options(
+                        collect(RequestSuggestionType::cases())
+                            ->mapWithKeys(fn(RequestSuggestionType $type) => [$type->value => __($type->label())])
+                            ->toArray()
+                    ),
 
                 Forms\Components\Textarea::make('description')->columnSpanFull(),
 

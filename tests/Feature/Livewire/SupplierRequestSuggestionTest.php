@@ -41,7 +41,7 @@ test('see supplier request details', function () {
         ->assertSee($this->supplierRequest->coverages->first()->coverageable->name)
         ->assertSee($this->supplierRequest->purchase_email)
         ->assertSee($this->supplierRequest->activities()->first()->description)
-        ->assertSee($this->supplierRequest->request_type->label())
+        ->assertSee(__($this->supplierRequest->request_type->label()))
         ->assertSee($this->supplierRequest->description);
 });
 
@@ -57,7 +57,7 @@ test('see supplier request suggestions', function () {
         ->assertSee($this->suggestion->company->name)
         ->assertSee($this->suggestion->email)
         ->assertSee($this->suggestion->phone)
-        ->assertSee(__(RequestSuggestion::KNOWN_TYPES[$this->suggestion->known]))
+        ->assertSee(__($this->suggestion->known->label()))
         ->assertSee($this->suggestion->website)
         ->assertSee($this->suggestion->description)
         ->assertSee($this->suggestion->user->name)

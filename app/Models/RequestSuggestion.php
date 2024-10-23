@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\RequestSuggestionType;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -22,10 +23,8 @@ class RequestSuggestion extends Model
         'contact_supplier',
     ];
 
-    CONST KNOWN_TYPES = [
-        'supplier' => 'I have had it as a supplier',
-        'colleagues' => 'Colleagues recommended it to me',
-        'ads' => 'Advertising, social networks or business fairs',
+    protected $casts = [
+        'known' => RequestSuggestionType::class
     ];
 
     public function user(): BelongsTo
