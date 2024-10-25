@@ -10,7 +10,7 @@
     <x-icons.whatsapp width="6"/>
     </flux:button>
     <a
-        class="p-1 rounded hover:bg-gray-100"
+        class="p-1 rounded hover:bg-gray-100 text-[#336699]"
         href="mailto:?subject={{ $message }}&body={{ $shortUrl }}" target="_blank"
         x-tooltip="{{ __('Share by email') }}">
         <x-icons.mail width="6"/>

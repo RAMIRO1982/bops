@@ -2,22 +2,25 @@
 
 namespace Tests\Unit;
 
+use App\Models\BuyerPublication;
 use App\Models\Chat;
+use App\Models\SupplierRequest;
 use App\Models\RequestSuggestion;
+use App\Models\Review;
 use App\Models\Segment;
 use App\Models\User;
 
-it('When a user can be deleted', function () {
+it('A user can be deleted', function () {
 
     // Given a user with a purchasing segment, rating, supplier request, company and request suggestion
     $user = User::factory()->create();
     $user->purchasingSegments()->attach(Segment::factory()->create()->id);
 
-    \App\Models\Review::factory()->create([
+    Review::factory()->create([
         'user_id' => $user->id
     ]);
 
-    \App\Models\SupplierRequest::factory()->create([
+    SupplierRequest::factory()->create([
         'user_id' => $user->id
     ]);
 
@@ -31,6 +34,8 @@ it('When a user can be deleted', function () {
 
     $chat = Chat::factory()->create();
     $user->chats()->attach($chat->id);
+
+    BuyerPublication::factory()->recycle($user)->create();
 
     // When the user is deleted
     $user->delete();
@@ -59,6 +64,10 @@ it('When a user can be deleted', function () {
     $this->assertDatabaseMissing('chats', [
         'id' => $chat->id,
     ]);
+
+    $this->assertDatabaseMissing('buyer_publications', [
+        'user_id' => $user->id,
+    ]);
 });
 
 it('leftReview method returns if the user left a review to a company', function () {
@@ -66,7 +75,7 @@ it('leftReview method returns if the user left a review to a company', function 
     $user = User::factory()->create();
     $company = \App\Models\Company::factory()->create();
 
-    \App\Models\Review::factory()->create([
+    Review::factory()->create([
         'user_id' => $user->id,
         'company_id' => $company->id
     ]);

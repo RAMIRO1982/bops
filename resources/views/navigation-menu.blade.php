@@ -29,9 +29,9 @@
                                           x-on:click="loading = true">
                             {{ __('Requests') }}
                         </flux:navbar.item>
-                        <flux:navbar.item icon="hand-thumb-up" href="{{ route('buyer-communities.index') }}"
+                        <flux:navbar.item icon="user-group" href="{{ route('buyer-communities.index') }}"
                                           x-on:click="loading = true">
-                            {{ __('Recommendations') }}
+                            {{ __('Community') }}
                         </flux:navbar.item>
                     </flux:navbar>
                 @endif

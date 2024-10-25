@@ -10,6 +10,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\MorphOne;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Facades\DB;
 
 class SupplierRequest extends Model
@@ -96,5 +98,15 @@ class SupplierRequest extends Model
             'state' => 'finished',
             'closed_at' => now()
         ]);
+    }
+
+    public function buyerPost(): MorphOne
+    {
+        return $this->morphOne(BuyerPost::class, 'postable')
+            ->with([
+                'segments', 'coverages.coverageable', 'activities', 'buyerCommunityShortUrl',
+                'user' => ['position', 'department', 'company'],
+            ])
+            ->where('network_buyers', 1);
     }
 }

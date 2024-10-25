@@ -2,9 +2,18 @@
     <div
         class="relative xs:flex sm:flex xs:overflow-x-scroll md:flex md:overflow-x-auto md:justify-start sm:justify-center min-h-screen bg-dots-darker bg-center selection:text-white">
         <div class="max-w-7xl mx-auto w-full">
+            <div class="mx-3 md:mx-0 md:border rounded-lg py-4">
+                <div class="flex flex-row max-w-3xl items-center mx-auto ">
+                    <img src="{{ auth()->user()->getFilamentAvatarUrl() }}"
+                         alt="{{ auth()->user()->full_name }}" class="rounded-full size-11 border border-[#7F9CF5] bg-[#336699] mr-1">
+                    <flux:modal.trigger name="show-create-publication-modal">
+                        <flux:subheading size="lg" class="border rounded-full py-3 pl-5 w-full text-slate-500 bg-gray-50">{{ __('What do you want to ask or share?') }}</flux:subheading>
+                    </flux:modal.trigger>
+                </div>
+            </div>
             <div class="flex justify-between items-center px-5 pt-5">
                 <div class="mr-1 md:mr-0">
-                    <flux:heading class="!text-lg md:!text-xl !text-[#336699]">{{ __('Buyers are asking for supplier recommendations') }}</flux:heading>
+                    <flux:heading class="!text-lg md:!text-xl !text-[#336699]">{{ __('Posts from the buyer community') }}</flux:heading>
                     <div class="hidden md:flex flex-row items-center space-x-2" x-data="{ all: true, my_interest: false, my_industry: false }">
                         <flux:subheading class="!text-[#336699] capitalize">{{ __('View requests') }}:</flux:subheading>
                         <flux:navbar>
@@ -50,5 +59,6 @@
             </div>
         </div>
         <livewire:create-supplier-request :$coverages :$segments />
+        <livewire:create-buyer-publication/>
     </div>
 </x-app-layout>

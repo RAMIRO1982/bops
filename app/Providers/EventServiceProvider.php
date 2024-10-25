@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\Activity;
+use App\Models\BuyerPublication;
 use App\Models\ChatMessage;
 use App\Models\City;
 use App\Models\Client;
@@ -23,6 +24,7 @@ use App\Models\Segment;
 use App\Models\SupplierRequest;
 use App\Models\User;
 use App\Observers\ActivityObserver;
+use App\Observers\BuyerPublicationObserver;
 use App\Observers\ChatMessageObserver;
 use App\Observers\CityObserver;
 use App\Observers\ClientObserver;
@@ -67,6 +69,7 @@ class EventServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Activity::observe(ActivityObserver::class);
+        BuyerPublication::observe(BuyerPublicationObserver::class);
         ChatMessage::observe(ChatMessageObserver::class);
         City::observe(CityObserver::class);
         Client::observe(ClientObserver::class);

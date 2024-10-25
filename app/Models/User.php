@@ -225,7 +225,7 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, Has
             $name .= ' ' . mb_substr($this->lastname, 0, 1);
         }
 
-        return 'https://ui-avatars.com/api/?name='.urlencode($name).'&color=7F9CF5&background=EBF4FF';
+        return 'https://ui-avatars.com/api/?name='.urlencode($name).'&color=FFFFFF&background=336699';
     }
 
     public function getFilamentAvatarUrl(): ?string
@@ -237,5 +237,10 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, Has
         }
 
         return 'https://ui-avatars.com/api/?name='.urlencode($name).'&color=FFFFFF&background=336699';
+    }
+
+    public function publications(): HasMany
+    {
+        return $this->hasMany(BuyerPublication::class);
     }
 }

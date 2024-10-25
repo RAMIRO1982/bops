@@ -6,7 +6,7 @@
         <x-supplier-request.state :$supplierRequest/>
     </div>
 
-    <flux:heading class="text-left !text-[#336699]">
+    <flux:heading class="text-left">
         {{ $supplierRequest->required_product }}
         @if($supplierRequest->coverages->count() > 0)
             {{ __('in').' '.implode(', ', $supplierRequest->coverages->map(fn ($coverage) => $coverage->getCustomName())->toArray()) }}
@@ -15,7 +15,7 @@
 
     @if($supplierRequest->activities->count() > 0)
         <div class="flex flex-wrap items-center justify-left">
-            <flux:subheading class="mb-1 mr-1 !text-[#336699]">{{ __('Seeking') }}</flux:subheading>
+            <flux:subheading class="mb-1 mr-1">{{ __('Seeking') }}</flux:subheading>
             @foreach($supplierRequest->activities as $activity)
                 <flux:badge variant="pill" size="sm" color="lime">{{ $activity->description }}</flux:badge>
             @endforeach
@@ -24,7 +24,7 @@
 
     @if($supplierRequest->segments->count() > 0)
         <div class="flex flex-wrap items-center justify-left">
-            <flux:subheading class="mb-1 mr-1 !text-[#336699]">{{ __('in the categories of') }}</flux:subheading>
+            <flux:subheading class="mb-1 mr-1">{{ __('in the categories of') }}</flux:subheading>
             @foreach($supplierRequest->segments as $segment)
                 <flux:badge variant="pill" size="sm" color="lime">{{ $segment->name }}</flux:badge>
             @endforeach
@@ -33,7 +33,7 @@
 
     @if(!empty($supplierRequest->request_type))
         <div class="flex flex-wrap items-center justify-left">
-            <flux:subheading class="mb-1 mr-1 !text-[#336699]">{{ __('for') }}</flux:subheading>
+            <flux:subheading class="mb-1 mr-1">{{ __('for') }}</flux:subheading>
             @if($supplierRequest->request_type == 'urgent_purchase')
                 <flux:badge variant="pill" size="sm" color="red">
                     {{ __($supplierRequest->request_type->label()) }}
@@ -46,9 +46,11 @@
         </div>
     @endif
 
-    <flux:subheading class="text-left !text-[#336699]">
-        <span class="font-semibold mr-1">{{ __('Search details') }}:</span>{{ $supplierRequest->description }}
-    </flux:subheading>
+    <div>
+        <flux:subheading class="text-left">
+            {{ __('Search details') }}: {{ $supplierRequest->description }}
+        </flux:subheading>
+    </div>
 
     @if(isset($footer))
         <div class="flex items-center justify-between !mt-6">

@@ -111,3 +111,13 @@ test('a seller only can apply to a supplier request once', function () {
         ->assertSee(__('Applied'));
 });
 
+test('if the logged user is a buyer, then the user should see the community section', function () {
+    // Given we have a logged buyer user
+    $user = User::factory()->buyer()->create();
+
+    // When the user visit the homepage
+    actingAs($user)
+        ->get(route('dashboard'))
+        ->assertSee(__('Community'));
+});
+

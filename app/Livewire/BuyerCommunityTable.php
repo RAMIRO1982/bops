@@ -2,9 +2,12 @@
 
 namespace App\Livewire;
 
+use App\Models\BuyerPost;
+use App\Models\BuyerPublication;
 use App\Models\Company;
 use App\Models\Coverage;
 use App\Models\SupplierRequest;
+use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -13,6 +16,10 @@ use Livewire\WithPagination;
 class BuyerCommunityTable extends Component
 {
     use withPagination;
+
+    protected $listeners = [
+        'post-buyer-post' => '$refresh'
+    ];
 
     #[Url]
     public $request_numbers = [];
@@ -95,12 +102,10 @@ class BuyerCommunityTable extends Component
 
     public function render()
     {
-        $supplierRequests = SupplierRequest::with([
-            'segments', 'coverages.coverageable', 'activities', 'buyerCommunityShortUrl',
-            'user' => ['position', 'department', 'company'],
-        ])
+        $buyerPosts = BuyerPost::with('postable')
         ->when($this->request_numbers, function ($query) {
-            $query->whereIn('id', $this->request_numbers);
+            $query->whereIn('postable_id', $this->request_numbers)
+                ->where('postable_type', SupplierRequest::class);
         })
         ->when($this->date_ranges, function ($query) {
             $query->where(function ($query) {
@@ -119,26 +124,31 @@ class BuyerCommunityTable extends Component
             });
         })
         ->when($this->segments, function ($query) {
-            $query->whereHas('segments', function ($query) {
-                $query->whereIn('segments.id', $this->segments);
+            $query->whereHasMorph('postable', [SupplierRequest::class], function ($query) {
+                $query->whereHas('segments', function ($query) {
+                    $query->whereIn('segments.id', $this->segments);
+                });
             });
         })
         ->when($this->coverages, function ($query) {
-            $query->whereHas('coverages', function ($query) {
-                $query->whereIn('coverages.id', Coverage::getCoveragesWithRelatedCoverages($this->coverages));
+            $query->whereHasMorph('postable', [SupplierRequest::class], function ($query) {
+                $query->whereHas('coverages', function ($query) {
+                    $query->whereIn('coverages.id', Coverage::getCoveragesWithRelatedCoverages($this->coverages));
+                });
             });
         })
         ->when($this->companies, function ($query) {
-            $query->whereHas('user', function ($query) {
-                $query->whereIn('company_id', $this->companies);
+            $query->whereHasMorph('postable', [SupplierRequest::class, BuyerPublication::class], function ($query) {
+                $query->whereHas('user', function ($query) {
+                    $query->whereIn('company_id', $this->companies);
+                });
             });
         })
-        ->where('network_buyers', 1)
         ->orderBy('created_at', 'desc')
         ->cursorPaginate($this->perPage);
 
         return view('livewire.buyer-community-table', [
-            'supplierRequests' => $supplierRequests,
+            'buyerPosts' => $buyerPosts,
         ]);
     }
 

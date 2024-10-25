@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use App\Models\Coverage;
+use App\Models\SupplierRequest;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -49,7 +50,7 @@ class SellerCommunityTable extends Component
 
     public function render()
     {
-        $supplierRequests = \App\Models\SupplierRequest::with(
+        $supplierRequests = SupplierRequest::with(
             [
                 'segments', 'coverages', 'activities', 'coverages.coverageable', 'sellerCommunityShortUrl',
                 'user' => ['company', 'department', 'position']

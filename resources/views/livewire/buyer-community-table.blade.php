@@ -1,18 +1,33 @@
 <div>
     <div class="space-y-4">
-        @forelse($supplierRequests as $supplierRequest)
-            <x-supplier-request-short-post :$supplierRequest>
-                @if($supplierRequest->state != 'finished')
+        @forelse($buyerPosts as $buyerPost)
+            @if($buyerPost->postable_type == \App\Models\BuyerPublication::class)
+                <x-buyer-publication :publication="$buyerPost->postable">
                     <x-slot name="footer">
-                        <flux:button variant="ghost" icon="hand-thumb-up" size="sm"
-                                     class="!bg-[#f8d525] hover:!bg-yellow-500"
-                                     x-on:click="loading = true; $dispatch('open-supplier-suggestion-modal', {id: {{ $supplierRequest->id }}})"
-                        >{{ __('Enter recommendation') }}</flux:button>
-                        <x-share-buttons :message="__('Check out this supplier request in BOPS')"
-                            :shortUrl="$supplierRequest->buyerCommunityShortUrl->default_short_url"/>
+                        <div class="flex flex-row w-72 space-x-1">
+                            <flux:input placeholder="{{ __('Enter comment') }}.."/>
+                            <flux:button variant="ghost" type="submit" icon="paper-airplane" icon-variant="outline"
+                                         x-on:click="$dispatch('notify', { content: '{{ __('Comments will be up and running soon') }}..', type: 'info' })"
+                                         class="!text-[#336699] transition-colors duration-200 hover:!bg-[#336699] hover:!text-white">
+
+                            </flux:button>
+                        </div>
                     </x-slot>
-                @endif
-            </x-supplier-request-short-post>
+                </x-buyer-publication>
+            @elseif($buyerPost->postable_type == \App\Models\SupplierRequest::class)
+                <x-supplier-request-short-post :supplierRequest="$buyerPost->postable">
+                    @if($buyerPost->state != 'finished')
+                        <x-slot name="footer">
+                            <flux:button variant="ghost" icon="hand-thumb-up" size="sm"
+                                         class="!bg-[#f8d525] hover:!bg-yellow-500"
+                                         x-on:click="loading = true; $dispatch('open-supplier-suggestion-modal', {id: {{ $buyerPost->postable_id }}})"
+                            >{{ __('Enter recommendation') }}</flux:button>
+                            <x-share-buttons :message="__('Check out this supplier request in BOPS')"
+                                :shortUrl="$buyerPost->postable->buyerCommunityShortUrl->default_short_url"/>
+                        </x-slot>
+                    @endif
+                </x-supplier-request-short-post>
+            @endif
         @empty
             <div class="bg-white p-4 rounded-md shadow text-center">
                 <p class="text-[#336699] font-bold uppercase">{{ __('No results found.') }}</p>
@@ -22,7 +37,7 @@
         <livewire:buyer-community-suggestion/>
         <livewire:rate-company lazy />
 
-        @if($supplierRequests->hasMorePages())
+        @if($buyerPosts->hasMorePages())
             <div x-data x-intersect="$wire.loadMore()"></div>
         @endif
     </div>
