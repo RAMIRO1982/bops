@@ -8,7 +8,7 @@
 
     <div class="flex flex-row items-center space-x-2 mt-3">
         <flux:badge size="sm" variant="pill">{{ __('Supplier request') }}</flux:badge>
-        <flux:heading>
+        <flux:heading class="!font-light">
             {{ $supplierRequest->required_product }}
             @if($supplierRequest->coverages->count() > 0)
                 {{ __('in').' '.implode(', ', $supplierRequest->coverages->map(fn ($coverage) => $coverage->getCustomName())->toArray()) }}

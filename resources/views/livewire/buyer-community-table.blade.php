@@ -4,14 +4,18 @@
             @if($buyerPost->postable_type == \App\Models\BuyerPublication::class)
                 <x-buyer-publication :publication="$buyerPost->postable">
                     <x-slot name="footer">
-                        <div class="flex flex-row w-72 space-x-1">
-                            <flux:input placeholder="{{ __('Enter comment') }}.."/>
-                            <flux:button variant="ghost" type="submit" icon="paper-airplane" icon-variant="outline"
-                                         x-on:click="$dispatch('notify', { content: '{{ __('Comments will be up and running soon') }}..', type: 'info' })"
-                                         class="!text-[#336699] transition-colors duration-200 hover:!bg-[#336699] hover:!text-white">
-
-                            </flux:button>
-                        </div>
+                        <flux:button class="!text-zinc-400 !font-light w-80 justify-between h-10 cursor-text"
+                                     x-on:click="$dispatch('show-publication-modal', {id: {{ $buyerPost->postable_id }}})"
+                                     icon-trailing="paper-airplane">{{ __('Enter comment') }}..</flux:button>
+                        @if($buyerPost->postable->responses->count())
+                            <div class="flex items-center justify-center">
+                                <flux:button icon-trailing="chat-bubble-left" variant="ghost" icon-variant="outline"
+                                             x-on:click="$dispatch('show-publication-modal', {id: {{ $buyerPost->postable_id }}})"
+                                             x-tooltip="{{ __('See comments') }}"
+                                             class="!text-zinc-500" size="sm"
+                                >{{ $buyerPost->postable->responses->count() }}</flux:button>
+                            </div>
+                        @endif
                     </x-slot>
                 </x-buyer-publication>
             @elseif($buyerPost->postable_type == \App\Models\SupplierRequest::class)

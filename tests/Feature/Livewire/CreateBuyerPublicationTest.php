@@ -15,7 +15,7 @@ test('buyers can create a publication', function () {
         ->assertSee(__('Post'))
         ->set('post', 'How to negotiate with technology suppliers?')
         ->call('save')
-        ->assertDispatched('post-buyer-post');
+        ->assertDispatched('post-buyer-publication');
 
     $this->assertDatabaseHas('buyer_publications', [
         'user_id' => $user->id,

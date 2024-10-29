@@ -9,7 +9,7 @@ rules(['post' => 'required|min:6|max:255']);
 $save = function () {
     $this->validate();
 
-    $this->dispatch('post-buyer-post');
+    $this->dispatch('post-buyer-publication');
 
     auth()->user()->publications()->create([
         'content' => $this->post,

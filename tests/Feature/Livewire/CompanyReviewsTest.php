@@ -1,15 +1,19 @@
 <?php
 
+use App\Livewire\CompanyReviews;
+use App\Models\Company;
+use App\Models\Review;
+
+use function Pest\Laravel\actingAs;
+use function Pest\Livewire\livewire;
+
 test('When a guest click company rating, the company reviews modal should appear', function () {
     // Given a company with reviews
-    $company = \App\Models\Company::factory()->create();
-
-    $reviews = \App\Models\Review::factory()->count(5)->create([
-        'company_id' => $company->id
-    ]);
+    $company = Company::factory()->create();
+    $reviews = Review::factory(5)->recycle($company)->create();
 
     // When a guest click the company rating, the company reviews modal should appear
-    \Pest\Livewire\livewire(\App\Livewire\CompanyReviews::class)
+    livewire(CompanyReviews::class)
         ->fireEvent('show-reviews', $company->id)
         ->assertSet('showModal', true)
         ->assertSee(__('Product/service compliance with requirements'))
@@ -41,12 +45,12 @@ test('When a buyer click companies rating, the rating button should appeared on 
     // Given we have a buyer and a company
     $buyer = \App\Models\User::factory()->buyer()->create();
 
-    $company = \App\Models\Company::factory()->create();
+    $company = Company::factory()->create();
 
     // When the buyer click the company rating
     \Pest\Laravel\actingAs($buyer);
 
-    \Pest\Livewire\livewire(\App\Livewire\CompanyReviews::class)
+    livewire(CompanyReviews::class)
         ->fireEvent('show-reviews', $company->id)
         ->assertSee(__('Enter supplier rating'));
 });
@@ -55,9 +59,9 @@ test('When a buyer click companies rating, the rating button should not appeared
     // Given we have a buyer and a company
     $buyer = \App\Models\User::factory()->buyer()->create();
 
-    $company = \App\Models\Company::factory()->create();
+    $company = Company::factory()->create();
 
-    \App\Models\Review::factory()->create([
+    Review::factory()->create([
         'user_id' => $buyer->id,
         'company_id' => $company->id
     ]);
@@ -65,14 +69,14 @@ test('When a buyer click companies rating, the rating button should not appeared
     // When the buyer click the company rating
     \Pest\Laravel\actingAs($buyer);
 
-    \Pest\Livewire\livewire(\App\Livewire\CompanyReviews::class)
+    livewire(CompanyReviews::class)
         ->fireEvent('show-reviews', $company->id)
         ->assertDontSee(__('Enter supplier rating'));
 });
 
 test('When a reviews comment is null or empty, the "Comments" div is hidden', function () {
     // Given a company with reviews
-    $company = \App\Models\Company::factory()->create();
+    $company = Company::factory()->create();
 
     App\Models\Review::factory()->create([
         'company_id' => $company->id,
@@ -84,7 +88,7 @@ test('When a reviews comment is null or empty, the "Comments" div is hidden', fu
         'comments' => ''
     ]);
 
-    \Pest\Livewire\livewire(\App\Livewire\CompanyReviews::class)
+    livewire(CompanyReviews::class)
         ->fireEvent('show-reviews', $company->id)
         ->assertSet('showModal', true)
         ->assertDontSee(__('Comments'));
@@ -92,14 +96,14 @@ test('When a reviews comment is null or empty, the "Comments" div is hidden', fu
 
 test('sellers cannot rate a company', function () {
     // Given a company and a seller
-    $company = \App\Models\Company::factory()->create();
+    $company = Company::factory()->create();
     $seller = \App\Models\User::factory()->seller()->create();
 
     // When the seller visit the company profile
     \Pest\Laravel\actingAs($seller);
 
     // Then the seller should not see the rate button
-    \Pest\Livewire\livewire(\App\Livewire\CompanyReviews::class)
+    livewire(CompanyReviews::class)
         ->fireEvent('show-reviews', $company->id)
         ->assertDontSee(__('Enter supplier rating'));
 });

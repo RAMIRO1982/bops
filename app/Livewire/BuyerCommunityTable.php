@@ -18,7 +18,8 @@ class BuyerCommunityTable extends Component
     use withPagination;
 
     protected $listeners = [
-        'post-buyer-post' => '$refresh'
+        'post-buyer-publication' => '$refresh',
+        'post-buyer-publication-response' => '$refresh'
     ];
 
     #[Url]

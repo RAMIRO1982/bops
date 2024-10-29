@@ -60,5 +60,6 @@
         </div>
         <livewire:create-supplier-request :$coverages :$segments />
         <livewire:create-buyer-publication/>
+        <livewire:create-buyer-publication-response/>
     </div>
 </x-app-layout>

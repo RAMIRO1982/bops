@@ -15,6 +15,7 @@ class BuyerPublicationFactory extends Factory
     {
         return [
             'user_id' => User::factory(),
+            'buyer_publication_id' => null,
             'content' => $this->faker->word(),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),

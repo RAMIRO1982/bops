@@ -57,7 +57,6 @@ test('buyer should see the type of post', function () {
         ->assertSee(__('Publication'));
 });
 
-//users can reply to a post
 test('buyer can reply to a post', function () {
     $user = User::factory()->buyer()->create();
 
@@ -65,8 +64,7 @@ test('buyer can reply to a post', function () {
 
     actingAs($user)
         ->get(route('buyer-communities.index'))
-        ->assertSee(__('Enter comment'))
-        ->assertSee(__('Comment'));
+        ->assertSee(__('Enter comment'));
 });
 
 test('buyer should see the volt component on the page buyerpost', function () {
@@ -75,5 +73,20 @@ test('buyer should see the volt component on the page buyerpost', function () {
     actingAs($user)
         ->get(route('buyer-communities.index'))
         ->assertSeeVolt('create-buyer-publication');
+});
+
+//if a publication is a reply, the buyer should see the parent publication
+test('buyer should see the parent publication when a publication is a reply', function () {
+    $user = User::factory()->buyer()->create();
+
+    $buyerPublication = BuyerPublication::factory()->create();
+
+    BuyerPublication::factory()->create([
+        'buyer_publication_id' => $buyerPublication->id,
+    ]);
+
+    actingAs($user)
+        ->get(route('buyer-communities.index'))
+        ->assertSee($buyerPublication->content);
 });
 

@@ -1,6 +1,6 @@
 <div {{ $attributes->merge(['class' => 'flex items-center text-left']) }}>
     <img src="{{ $user->profile_photo_url }}"
-         alt="{{ $user->full_name }}" class="hidden md:block rounded-full mr-2 size-8 border border-[#7F9CF5]">
+         alt="{{ $user->full_name }}" class="hidden md:block rounded-full mr-2 size-8">
     <div>
         <div @class(['flex space-x-4' => isset($company)])>
             <flux:heading>
