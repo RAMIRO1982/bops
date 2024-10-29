@@ -7,7 +7,7 @@
                     <img src="{{ auth()->user()->getFilamentAvatarUrl() }}"
                          alt="{{ auth()->user()->full_name }}" class="rounded-full size-11 border border-[#7F9CF5] bg-[#336699] mr-1">
                     <flux:modal.trigger name="show-create-publication-modal">
-                        <flux:subheading size="lg" class="border rounded-full py-3 pl-5 w-full text-slate-500 bg-gray-50">{{ __('What do you want to ask or share?') }}</flux:subheading>
+                        <flux:subheading size="lg" class="border rounded-full py-3 pl-5 w-full text-slate-500 bg-gray-50 cursor-text">{{ __('What do you want to ask or share?') }}</flux:subheading>
                     </flux:modal.trigger>
                 </div>
             </div>
