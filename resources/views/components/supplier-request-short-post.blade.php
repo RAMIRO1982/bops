@@ -7,7 +7,7 @@
     </div>
 
     <div class="flex flex-row items-center space-x-2 mt-3">
-        <flux:badge size="sm" variant="pill">{{ __('Supplier request') }}</flux:badge>
+        <flux:badge size="sm" variant="pill" class="hidden md:block">{{ __('Supplier request') }}</flux:badge>
         <flux:heading class="!font-light">
             {{ $supplierRequest->required_product }}
             @if($supplierRequest->coverages->count() > 0)

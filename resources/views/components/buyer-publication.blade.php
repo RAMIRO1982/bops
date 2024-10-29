@@ -5,7 +5,7 @@
     </div>
 
     <div class="flex flex-row items-center space-x-2 mt-4">
-        <flux:badge size="sm" variant="pill">{{ __('Publication') }}</flux:badge>
+        <flux:badge size="sm" variant="pill" class="hidden md:block">{{ __('Publication') }}</flux:badge>
         <div class="flex flex-row items-end space-x-2">
             <flux:heading class="!font-light">{{ $publication->content }}</flux:heading>
         </div>

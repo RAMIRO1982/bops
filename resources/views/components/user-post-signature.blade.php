@@ -19,7 +19,7 @@
                 <span class="hidden md:inline-block">&nbsp;|&nbsp;&nbsp;{{ $user->department->name }}</span>
             @endif
             @if(isset($user->position))
-                <span class="inline-block">&nbsp;|&nbsp;&nbsp;{{ $user->position->name }}</span>
+                <span class="hidden md:inline-block">&nbsp;|&nbsp;&nbsp;{{ $user->position->name }}</span>
             @endif
         </flux:subheading>
     </div>
