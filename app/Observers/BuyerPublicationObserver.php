@@ -17,6 +17,8 @@ class BuyerPublicationObserver
 
     public function deleting(BuyerPublication $buyerPublication): void
     {
+        $buyerPublication->responses->each->delete();
+
         BuyerPost::where('postable_id', $buyerPublication->id)
             ->where('postable_type', BuyerPublication::class)
             ->delete();
