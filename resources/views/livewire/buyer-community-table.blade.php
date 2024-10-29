@@ -20,7 +20,7 @@
                 </x-buyer-publication>
             @elseif($buyerPost->postable_type == \App\Models\SupplierRequest::class)
                 <x-supplier-request-short-post :supplierRequest="$buyerPost->postable">
-                    @if($buyerPost->state != 'finished')
+                    @if($buyerPost->postable->state != 'finished')
                         <x-slot name="footer">
                             <flux:button variant="ghost" icon="hand-thumb-up" size="sm"
                                          class="!bg-[#f8d525] hover:!bg-yellow-500"
