@@ -27,14 +27,20 @@ $save = function () {
             <flux:subheading>{{ __('Can you give me opinions or references about this supplier?') }}</flux:subheading>
             <flux:subheading class="mt-1">{{ __('Does anyone have a contact for this supplier?') }}</flux:subheading>
             <flux:subheading class="mt-1">{{ __('How to evaluate suppliers of...?') }}</flux:subheading>
-            <flux:subheading class="mt-1">{{ __('If you need a supplier recommendation, request it here') }}</flux:subheading>
+            <div class="flex flex-row space-x-1 mt-1">
+                <flux:subheading>{{ __('If you need a supplier recommendation, request it') }}</flux:subheading>
+                <x-button size="xs" type="button"
+                          x-on:click="loading = true; $wire.showModal=false; $dispatch('show-supplier-request-modal')">
+                    {{ __('here') }}
+                </x-button>
+            </div>
         </div>
         <div>
             <flux:heading size="xl">{{ __('Share information, for example:') }}</flux:heading>
             <flux:subheading>{{ __('Good practices for managing contracts...') }}</flux:subheading>
             <flux:subheading class="mt-1">{{ __('I have a job offer') }}</flux:subheading>
         </div>
-        <flux:input wire:model="post" :placeholder="__('How to negotiate with technology suppliers?')" />
+        <flux:input wire:model="post" :placeholder="__('How to negotiate with technology suppliers?')" autofocus />
         <flux:error name="post" />
         <div class="flex flex-row justify-end items-center space-x-2">
             <x-secondary-button wire:click="$set('showModal', false)">{{ __('Close') }}</x-secondary-button>

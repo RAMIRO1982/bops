@@ -36,7 +36,7 @@ test('buyer should see a modal when clicking the input to ask or share', functio
         ->assertSee(__('Can you give me opinions or references about this supplier?'))
         ->assertSee(__('Does anyone have a contact for this supplier?'))
         ->assertSee(__('How to evaluate suppliers of...?'))
-        ->assertSee(__('If you need a supplier recommendation, request it here'))
+        ->assertSee(__('If you need a supplier recommendation, request it'))
         ->assertSee(__('Share information, for example:'))
         ->assertSee(__('Good practices for managing contracts...'))
         ->assertSee(__('I have a job offer'));
