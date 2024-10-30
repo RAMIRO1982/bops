@@ -53,6 +53,4 @@ test('a buyer can reply a publication', function () {
         'buyer_publication_id' => $this->buyerPublication->id,
         'content' => 'This is a response',
     ]);
-
 });
-

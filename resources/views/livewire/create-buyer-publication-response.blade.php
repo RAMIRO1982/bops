@@ -1,19 +1,32 @@
 <?php
 
 use App\Models\BuyerPublication;
-use function Livewire\Volt\{state, on, rules};
+use function Livewire\Volt\{state, on, rules, mount};
 
 state(['publication', 'showModal' => false, 'content' => '']);
+state(['show_publication'])->url();
 
 rules(['content' => 'required|min:6|max:255']);
 
 on([
     'show-publication-modal' => '$refresh',
     'show-publication-modal' => function ($id) {
-        $this->publication = BuyerPublication::find($id);
-        $this->showModal = true;
+        $this->publication = BuyerPublication::with([
+                'user' => ['company', 'department', 'position']
+            ])
+            ->find($id);
+
+        if($this->publication) {
+            $this->showModal = true;
+        }
     }
 ]);
+
+mount(function () {
+    if($this->show_publication) {
+        $this->dispatch('show-publication-modal', $this->show_publication);
+    }
+});
 
 $save = function () {
     $this->validate();

@@ -19,6 +19,8 @@
                             @endif
                         @elseif($notification->type == \App\Notifications\SentRequestSuggestion::class)
                             @php $link = route('supplier-requests.index').'?request_suggestion_id='.$notification->data['request_suggestion_id'] @endphp
+                        @elseif($notification->type == \App\Notifications\BuyerPublicationResponse::class)
+                            @php $link = route('buyer-communities.index').'?show_publication='.$notification->data['buyer_publication_id'] @endphp
                         @endif
 
                         <flux:cell>
@@ -34,6 +36,8 @@
                                     <flux:subheading>🚀 {{ __("New supplier request in your category!") }}</flux:subheading>
                                 @elseif($notification->type == \App\Notifications\SentRequestSuggestion::class)
                                     <flux:subheading>🎯 {{ __("New recommendation! Check out a supplier suggestion for your search") }}</flux:subheading>
+                                @elseif($notification->type == \App\Notifications\BuyerPublicationResponse::class)
+                                    <flux:subheading>{{ __("Someone has commented on your post") }} 💬</flux:subheading>
                                 @endif
                             </flux:button>
                         </flux:cell>
