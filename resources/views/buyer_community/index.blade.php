@@ -2,12 +2,12 @@
     <div
         class="relative xs:flex sm:flex xs:overflow-x-scroll md:flex md:overflow-x-auto md:justify-start sm:justify-center min-h-screen bg-dots-darker bg-center selection:text-white">
         <div class="max-w-7xl mx-auto w-full">
-            <div class="mx-3 md:mx-0 md:border rounded-lg py-4">
+            <div class="mx-3 md:mx-0 md:border rounded-lg py-4 bg-gray-100">
                 <div class="flex flex-row max-w-3xl items-center mx-auto ">
                     <img src="{{ auth()->user()->getFilamentAvatarUrl() }}"
-                         alt="{{ auth()->user()->full_name }}" class="rounded-full size-11 border border-[#7F9CF5] bg-[#336699] mr-1">
+                         alt="{{ auth()->user()->full_name }}" class="rounded-full size-11 border border-[#7F9CF5] bg-[#336699] mr-2">
                     <flux:modal.trigger name="show-create-publication-modal">
-                        <flux:subheading size="lg" class="border rounded-full py-3 pl-5 w-full text-slate-500 bg-gray-50 cursor-text">{{ __('What do you want to ask or share?') }}</flux:subheading>
+                        <flux:subheading size="lg" class="border rounded-full py-3 pl-5 w-full text-slate-500 bg-white cursor-text">{{ __('What do you want to ask or share?') }}</flux:subheading>
                     </flux:modal.trigger>
                 </div>
             </div>
