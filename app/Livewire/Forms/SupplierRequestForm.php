@@ -25,12 +25,12 @@ class SupplierRequestForm extends Form
     #[Rule(['required', 'array'])]
     #[Rule('max:3', as: ' ')]
     public $segments = [];
-    public $activities = [];
-    public $request_type;
 
     #[Rule(['required', 'max:1000'])]
     public $description;
 
+    public $activities = [];
+    public $request_type;
     public $network_buyers = true;
     public $related_suppliers = false;
 
