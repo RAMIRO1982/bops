@@ -20,6 +20,7 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
         Validator::make($input, [
             'name' => ['required', 'string', 'max:255'],
             'company_id' => ['required'],
+            'community_id' => ['required', 'exists:communities,id'],
             'email' => ['required', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
             'photo' => ['nullable', 'mimes:jpg,jpeg,png', 'max:1024'],
             'city_id' => ['required'],
@@ -41,6 +42,7 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
                 'company_id' => $input['company_id'],
                 'position_id' => $input['position_id'],
                 'department_id' => $input['department_id'],
+                'community_id' => $input['community_id'],
                 'city_id' => $input['city_id'],
                 'whatsapp' => $input['whatsapp'],
                 'phone' => $input['phone'],
@@ -65,6 +67,7 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
             'company_id' => $input['company_id'],
             'position_id' => $input['position_id'],
             'department_id' => $input['department_id'],
+            'community_id' => $input['community_id'],
             'city_id' => $input['city_id'],
             'whatsapp' => $input['whatsapp'],
             'phone' => $input['phone'],

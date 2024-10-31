@@ -116,6 +116,16 @@
             <x-input-error for="phone" class="mt-2"/>
         </div>
 
+        <div class="col-span-3">
+            <flux:select wire:model="state.community_id" :label="__('Community')" :badge="__('Required')">
+                <flux:option value="">{{ __('- Please choose an option -') }}</flux:option>
+                @foreach(\App\Models\Community::orderBy('name')->get() as $community)
+                    <flux:option value="{{ $community->id }}">{{ $community->name }}</flux:option>
+                @endforeach
+            </flux:select>
+            <x-input-error for="community_id" class="mt-2"/>
+        </div>
+
         <!-- Company -->
         <div class="col-span-3">
             <flux:select wire:model="state.company_id" :label="__('Company')" :badge="__('Required')">

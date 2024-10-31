@@ -47,6 +47,7 @@ class UserFactory extends Factory
             'position_id' => Position::factory(),
             'department_id' => Department::factory(),
             'locale' => $this->faker->randomElement(['en', 'es']),
+            'community_id' => null,
         ];
     }
 

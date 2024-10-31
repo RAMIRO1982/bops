@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\City;
+use App\Models\Community;
 use App\Models\Company;
 use App\Models\Department;
 use App\Models\Position;
@@ -27,6 +28,7 @@ class ProfileInformationTest extends TestCase
         $this->assertEquals($user->company_id, $component->state['company_id']);
         $this->assertEquals($user->position_id, $component->state['position_id']);
         $this->assertEquals($user->department_id, $component->state['department_id']);
+        $this->assertEquals($user->community_id, $component->state['community_id']);
         $this->assertEquals($user->city_id, $component->state['city_id']);
         $this->assertEquals($user->whatsapp, $component->state['whatsapp']);
         $this->assertEquals($user->phone, $component->state['phone']);
@@ -38,6 +40,7 @@ class ProfileInformationTest extends TestCase
         $position = Position::factory()->create();
         $department = Department::factory()->create();
         $city = City::factory()->create();
+        $community = Community::factory()->create();
 
         $this->actingAs($user = User::factory()->create());
 
@@ -48,6 +51,7 @@ class ProfileInformationTest extends TestCase
                 'company_id' => $company->id,
                 'position_id' => $position->id,
                 'department_id' => $department->id,
+                'community_id' => $community->id,
                 'city_id' => $city->id,
                 'whatsapp' => '1234567890',
                 'phone' => '1234567890',
@@ -61,6 +65,7 @@ class ProfileInformationTest extends TestCase
             'company_id' => $company->id,
             'position_id' => $position->id,
             'department_id' => $department->id,
+            'community_id' => $community->id,
             'city_id' => $city->id,
             'whatsapp' => '1234567890',
             'phone' => '1234567890',
