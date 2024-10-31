@@ -1,5 +1,5 @@
 <div>
-    <div class="space-y-4">
+    <div class="space-y-4 mb-5">
         @forelse($buyerPosts as $buyerPost)
             @if($buyerPost->postable_type == \App\Models\BuyerPublication::class)
                 <x-buyer-publication :publication="$buyerPost->postable">
