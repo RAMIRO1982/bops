@@ -36,8 +36,8 @@ class DashboardStats extends BaseWidget
                 ->icon('heroicon-o-question-mark-circle')
                 ->url('admin/supplier-requests?activeTab=help'),
             Stat::make(__('Supplier contact'), RequestSuggestion::where('contact_supplier', true)
-            ->where('created_at', '>', $last3days)
-            ->count()
+                ->where('created_at', '>', $last3days)
+                ->count()
             )
                 ->description(__('In the last 3 days'))
                 ->descriptionColor('text-gray-500')
