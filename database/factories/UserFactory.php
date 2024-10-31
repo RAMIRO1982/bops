@@ -5,7 +5,6 @@ namespace Database\Factories;
 use App\Models\City;
 use App\Models\Company;
 use App\Models\Department;
-use App\Models\Need;
 use App\Models\Position;
 use App\Models\Team;
 use App\Models\User;
@@ -26,8 +25,8 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => $this->faker->firstName . ' ' . $this->faker->firstName(),
-            'lastname' => $this->faker->lastName() . ' ' . $this->faker->lastName(),
+            'name' => $this->faker->firstName.' '.$this->faker->firstName(),
+            'lastname' => $this->faker->lastName().' '.$this->faker->lastName(),
             'email' => $this->faker->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => 'password',
@@ -66,15 +65,15 @@ class UserFactory extends Factory
     /**
      * Indicate that the user should have a personal team.
      */
-    public function withPersonalTeam(callable $callback = null): static
+    public function withPersonalTeam(?callable $callback = null): static
     {
-        if (!Features::hasTeamFeatures()) {
+        if (! Features::hasTeamFeatures()) {
             return $this->state([]);
         }
 
         return $this->has(
             Team::factory()
-                ->state(fn(array $attributes, User $user) => [
+                ->state(fn (array $attributes, User $user) => [
                     'name' => $user->name.'\'s Team',
                     'user_id' => $user->id,
                     'personal_team' => true,

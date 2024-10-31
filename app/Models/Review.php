@@ -11,7 +11,7 @@ class Review extends Model
     use HasFactory;
 
     protected $fillable = [
-        'company_id', 'user_id', 'product_service_rating', 'punctuality', 'communication', 'value_for_money', 'customer_support', 'product_service_description', 'comments'
+        'company_id', 'user_id', 'product_service_rating', 'punctuality', 'communication', 'value_for_money', 'customer_support', 'product_service_description', 'comments',
     ];
 
     public function company(): BelongsTo

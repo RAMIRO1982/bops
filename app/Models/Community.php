@@ -24,5 +24,4 @@ class Community extends Model
     {
         return $this->belongsToMany(Segment::class);
     }
-
 }

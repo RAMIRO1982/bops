@@ -13,7 +13,9 @@ class CompanyReviews extends Component
     use WithPagination;
 
     public $companyId = null;
+
     public bool $showModal = false;
+
     public $perPage = 4;
 
     #[On('show-reviews')]
@@ -35,7 +37,7 @@ class CompanyReviews extends Component
     {
         $company = null;
         $reviews = [];
-        if($this->showModal) {
+        if ($this->showModal) {
             $company = Company::find($this->companyId);
             $reviews = Review::with(['user' => ['company', 'department', 'position']])
                 ->where('company_id', $this->companyId)
@@ -45,7 +47,7 @@ class CompanyReviews extends Component
 
         return view('livewire.company-reviews', [
             'reviews' => $reviews,
-            'company' => $company
+            'company' => $company,
         ]);
     }
 

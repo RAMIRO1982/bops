@@ -14,15 +14,19 @@ class ChatBox extends Component
     use withPagination;
 
     public $newMessage = '';
+
     public $chat = null;
+
     public $chatMessageId = null;
+
     public $perPage = 10;
+
     public $autoScroll = true;
 
     public function getListeners(): array
     {
         return [
-            "echo-private:App.Models.User." . \Auth::user()->id .",ChatMessageEvent" => '$refresh',
+            'echo-private:App.Models.User.'.\Auth::user()->id.',ChatMessageEvent' => '$refresh',
         ];
     }
 
@@ -58,7 +62,7 @@ class ChatBox extends Component
 
     public function sendMessage(): void
     {
-        if(empty($this->newMessage)) {
+        if (empty($this->newMessage)) {
             return;
         }
 
@@ -79,7 +83,7 @@ class ChatBox extends Component
         }
 
         return view('livewire.chat_box', [
-            'messages' => $messages ?? new Collection()
+            'messages' => $messages ?? new Collection,
         ]);
     }
 

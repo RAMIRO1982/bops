@@ -6,21 +6,14 @@ use App\Models\Industry;
 
 class IndustryObserver
 {
-    public function created(Industry $industry): void
-    {
+    public function created(Industry $industry): void {}
 
-    }
-
-    public function updated(Industry $industry): void
-    {
-    }
+    public function updated(Industry $industry): void {}
 
     public function deleting(Industry $industry): void
     {
         $industry->segments->each->delete();
     }
 
-    public function deleted(Industry $industry): void
-    {
-    }
+    public function deleted(Industry $industry): void {}
 }

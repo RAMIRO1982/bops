@@ -12,11 +12,14 @@ class CompanyRegistration6 extends Component
     use WithFileUploads;
 
     public $showModal = true;
+
     public $company;
 
     #[Validate('image|max:1024')]
     public $logo;
+
     public $reminder = false;
+
     public $completed = false;
 
     public function mount($reminder = false): void

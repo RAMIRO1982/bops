@@ -12,10 +12,15 @@ use Livewire\Component;
 class CompanyRegistration5 extends Component
 {
     public CompanyRegistrationForm5 $form5;
+
     public $showModal;
+
     public $company;
+
     public $certifications;
+
     public $payments;
+
     public $reminder = false;
 
     public function mount($reminder = false): void
@@ -49,7 +54,7 @@ class CompanyRegistration5 extends Component
     #[On('add-certifications')]
     public function addCertifications($id): void
     {
-        if (!is_numeric($id)) {
+        if (! is_numeric($id)) {
 
             $newCertifification = Certification::create(['name' => $id]);
 

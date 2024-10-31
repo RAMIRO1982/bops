@@ -3,6 +3,7 @@
 use App\Livewire\CommunityFilters;
 use App\Models\Coverage;
 use App\Models\Segment;
+
 use function Pest\Livewire\livewire;
 
 beforeEach(function () {
@@ -28,4 +29,3 @@ it('should have Remove filters', function () {
     livewire(CommunityFilters::class, ['segments' => $this->segments, 'coverages' => $this->coverages])
         ->assertSee(__('Remove filter'));
 });
-

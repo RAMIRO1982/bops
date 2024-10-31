@@ -5,7 +5,6 @@ namespace App\Livewire;
 use App\Models\Activity;
 use App\Models\Certification;
 use App\Models\City;
-use App\Models\Coverage;
 use App\Models\Employee;
 use App\Models\Foundation;
 use App\Models\Industry;
@@ -18,37 +17,49 @@ use Livewire\Component;
 class BuyerHomeFilters extends Component
 {
     public $industryFilter = '';
+
     public $selectedIndustries = [];
+
     public $industries = [];
 
     public $segmentFilter = '';
+
     public $segments = [];
 
     public $locationFilter = '';
+
     public $locations = [];
 
     public $coverageFilter = '';
+
     public $coverages;
 
     public $activityFilter = '';
+
     public $activities = [];
 
     public $companyTypeFilter = '';
+
     public $multinationalFilter = '';
 
     public $employeeFilter = '';
+
     public $employees = [];
 
     public $saleFilter = '';
+
     public $sales = [];
 
     public $certificationFilter = '';
+
     public $certifications = [];
 
     public $paymentFilter = '';
+
     public $payments = [];
 
     public $foundationFilter = '';
+
     public $foundations = [];
 
     public function mount(): void
@@ -85,8 +96,8 @@ class BuyerHomeFilters extends Component
                 $this->selectedIndustries[] = $id;
 
                 $this->segments = Segment::when($this->selectedIndustries, function ($query) {
-                        $query->whereIn('industry_id', $this->selectedIndustries);
-                    })
+                    $query->whereIn('industry_id', $this->selectedIndustries);
+                })
                     ->orderBy('name')
                     ->get();
             }

@@ -13,7 +13,7 @@ class CompanyController extends Controller
     {
         $company->load('activities', 'locations', 'coverages', 'sellerPaymentTerms', 'buyerPaymentTerms', 'coverages.coverageable', 'segments', 'products', 'clients');
 
-        if($company->name !== config('app.name')) {
+        if ($company->name !== config('app.name')) {
             Meta::prependTitle(\Str::title(strtolower($company->name)));
         }
 
@@ -26,15 +26,15 @@ class CompanyController extends Controller
 
         Meta::setDescription($company->description)
             ->setKeywords($keywords)
-            ->setCanonical(config('app.url') . '/companies/' . $company->slug)
-            ->setFavicon(config('app.url') . '/favicon.ico');
+            ->setCanonical(config('app.url').'/companies/'.$company->slug)
+            ->setFavicon(config('app.url').'/favicon.ico');
 
         $og = new OpenGraphPackage($company->name);
-        $og->setTitle($company->name !== config('app.name') ? \Str::title(strtolower($company->name)) . ' - ' . config('app.name') : config('app.name'))
+        $og->setTitle($company->name !== config('app.name') ? \Str::title(strtolower($company->name)).' - '.config('app.name') : config('app.name'))
             ->setSiteName(config('app.name'))
-            ->setUrl(config('app.url') . '/companies/' . $company->slug)
+            ->setUrl(config('app.url').'/companies/'.$company->slug)
             ->setType('website')
-            ->addImage(config('app.url') . '/logo.png', ['secure_url' => config('app.url') . '/logo.png', 'type' => 'image/png', 'width' => 236, 'height' => 170])
+            ->addImage(config('app.url').'/logo.png', ['secure_url' => config('app.url').'/logo.png', 'type' => 'image/png', 'width' => 236, 'height' => 170])
             ->setLocale('es_LA')
             ->addAlternateLocale('en_US');
 
@@ -44,21 +44,20 @@ class CompanyController extends Controller
 
         Meta::registerPackage($og);
 
-//        $card = new TwitterCardPackage($company->name);
-//        $card->setType('summary')
-//            ->setTitle($company->name !== config('app.name') ? $company->name . ' - ' . config('app.name') : config('app.name'))
-//            ->setDescription($company->description)
-//            ->setSite('@bops')
-//            ->setImage(config('app.url') . '/logo.png');
-//        Meta::registerPackage($card);
-
+        //        $card = new TwitterCardPackage($company->name);
+        //        $card->setType('summary')
+        //            ->setTitle($company->name !== config('app.name') ? $company->name . ' - ' . config('app.name') : config('app.name'))
+        //            ->setDescription($company->description)
+        //            ->setSite('@bops')
+        //            ->setImage(config('app.url') . '/logo.png');
+        //        Meta::registerPackage($card);
 
         $companySegments = $segments->pluck('segments.id')->toArray();
         $companyLocations = $company->locations->pluck('cities.id')->toArray();
 
         $similarCompanies = Company::whereHas('segments', function ($query) use ($companySegments) {
-                $query->whereIn('segment_id', $companySegments);
-            })
+            $query->whereIn('segment_id', $companySegments);
+        })
             ->whereHas('locations', function ($query) use ($companyLocations) {
                 $query->whereIn('country_id', $companyLocations);
             })

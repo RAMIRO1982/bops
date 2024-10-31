@@ -4,6 +4,7 @@ namespace App\Filament\Resources;
 
 use App\Enums\SupplierRequestType;
 use App\Filament\Resources\SupplierRequestResource\Pages;
+use App\Filament\Resources\SupplierRequestResource\RelationManagers;
 use App\Models\Coverage;
 use App\Models\SupplierRequest;
 use Filament\Forms;
@@ -13,8 +14,6 @@ use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
-use App\Filament\Resources\SupplierRequestResource\RelationManagers;
 
 class SupplierRequestResource extends Resource
 {
@@ -65,7 +64,7 @@ class SupplierRequestResource extends Resource
                 Forms\Components\Select::make('request_type')
                     ->options(
                         collect(SupplierRequestType::cases())
-                            ->mapWithKeys(fn(SupplierRequestType $type) => [$type->value => __($type->label())])
+                            ->mapWithKeys(fn (SupplierRequestType $type) => [$type->value => __($type->label())])
                             ->toArray()
                     ),
 

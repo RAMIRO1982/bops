@@ -4,7 +4,6 @@ use App\Livewire\CompanyReviews;
 use App\Models\Company;
 use App\Models\Review;
 
-use function Pest\Laravel\actingAs;
 use function Pest\Livewire\livewire;
 
 test('When a guest click company rating, the company reviews modal should appear', function () {
@@ -63,7 +62,7 @@ test('When a buyer click companies rating, the rating button should not appeared
 
     Review::factory()->create([
         'user_id' => $buyer->id,
-        'company_id' => $company->id
+        'company_id' => $company->id,
     ]);
 
     // When the buyer click the company rating
@@ -80,12 +79,12 @@ test('When a reviews comment is null or empty, the "Comments" div is hidden', fu
 
     App\Models\Review::factory()->create([
         'company_id' => $company->id,
-        'comments' => null
+        'comments' => null,
     ]);
 
     App\Models\Review::factory()->create([
         'company_id' => $company->id,
-        'comments' => ''
+        'comments' => '',
     ]);
 
     livewire(CompanyReviews::class)

@@ -4,7 +4,8 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration {
+return new class extends Migration
+{
     public function up(): void
     {
         Schema::table('companies', function (Blueprint $table) {
@@ -15,7 +16,7 @@ return new class extends Migration {
             $uniqueSlug = \Str::slug($company->name);
             $i = 1;
             while (\App\Models\Company::where('slug', $uniqueSlug)->exists()) {
-                $uniqueSlug = \Str::slug($company->name) . '-' . $i;
+                $uniqueSlug = \Str::slug($company->name).'-'.$i;
                 $i++;
             }
 

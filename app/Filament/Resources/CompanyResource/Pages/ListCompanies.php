@@ -26,16 +26,16 @@ class ListCompanies extends ListRecords
             'all' => Tab::make(),
             'Not Confirmed' => Tab::make()
                 ->badge(fn () => Company::where('confirmed', false)
-                    ->whereHas('companyRegistrationForms', function($query) {
+                    ->whereHas('companyRegistrationForms', function ($query) {
                         $query->where('form', 5)->where('completed', 1);
                     })
                     ->count())
                 ->badgeColor('info')
                 ->modifyQueryUsing(fn (Builder $query) => $query->where('confirmed', false)
-                    ->whereHas('companyRegistrationForms', function($query) {
+                    ->whereHas('companyRegistrationForms', function ($query) {
                         $query->where('form', 5)->where('completed', 1);
                     })
-                )
+                ),
         ];
     }
 }

@@ -12,19 +12,25 @@ use Livewire\Component;
 class SellerHomeFilters extends Component
 {
     public $industryFilter = '';
+
     public $selectedIndustries = [];
+
     public $industries = [];
 
     public $segmentFilter = '';
+
     public $segments = [];
 
     public $locationFilter = '';
+
     public $locations = [];
 
     public $coverageFilter = '';
+
     public $coverages;
 
     public $activityFilter = '';
+
     public $activities = [];
 
     public $requestTypeFilter = '';
@@ -76,8 +82,8 @@ class SellerHomeFilters extends Component
                 unset($this->selectedIndustries[$key]);
 
                 $this->segments = Segment::when($this->selectedIndustries, function ($query) {
-                        $query->whereIn('industry_id', $this->selectedIndustries);
-                    })
+                    $query->whereIn('industry_id', $this->selectedIndustries);
+                })
                     ->orderBy('name')
                     ->get();
             }

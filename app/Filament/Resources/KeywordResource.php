@@ -60,7 +60,7 @@ class KeywordResource extends Resource
             ])
             ->headerActions([
                 Tables\Actions\ImportAction::make()
-                    ->importer(KeywordImporter::class)
+                    ->importer(KeywordImporter::class),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([

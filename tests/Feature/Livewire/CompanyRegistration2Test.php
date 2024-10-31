@@ -33,7 +33,7 @@ it('When the "Remind me Later" button is clicked, then the form is hidden', func
         ->for(\App\Models\Company::factory()->create())
         ->create([
             'completed_registration_form' => 1,
-            'registration_reminder' => \Carbon\Carbon::now()->subHours(25)
+            'registration_reminder' => \Carbon\Carbon::now()->subHours(25),
         ]);
 
     // Then the company registration form 2 should be shown

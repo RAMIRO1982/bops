@@ -1,12 +1,13 @@
 <?php
 
+use App\Livewire\HomeSearcher;
 use App\Models\Company;
 use App\Models\Keyword;
 use App\Models\User;
-use App\Livewire\HomeSearcher;
-use function Pest\Livewire\livewire;
+
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\get;
+use function Pest\Livewire\livewire;
 
 it('HomeSearcher renders successfully', function () {
     livewire(HomeSearcher::class)->assertStatus(200);
@@ -25,7 +26,7 @@ it('HomeSearcher is on the page', function () {
 it('see the searched company', function () {
     // Given 3 company
     $companies = Company::factory()->count(3)->create([
-        'confirmed' => 1
+        'confirmed' => 1,
     ]);
 
     // When the company is searched, it appears in the search list

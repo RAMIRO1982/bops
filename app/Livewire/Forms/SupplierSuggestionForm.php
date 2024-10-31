@@ -22,8 +22,11 @@ class SupplierSuggestionForm extends Form
     public $email = '';
 
     public $company_id = null;
+
     public $known = null;
+
     public $website = '';
+
     public $description = '';
 
     public function setSupplierRequest(SupplierRequest $supplierRequest): void
@@ -40,7 +43,7 @@ class SupplierSuggestionForm extends Form
     {
         $this->validate();
 
-        if(!isset($this->company_id)) {
+        if (! isset($this->company_id)) {
             $this->company_id = $this->createCompany();
         } else {
             $this->updateCompanyWebsite();

@@ -9,20 +9,35 @@ use Livewire\Component;
 class HomeSearches extends Component
 {
     public $companies = [];
+
     public $keywords = [];
+
     public $industries = [];
+
     public $locations = [];
+
     public $coverages = [];
+
     public $foundations = [];
+
     public $sales = [];
+
     public $certifications = [];
+
     public $payments = [];
+
     public $employees = [];
+
     public $multinationals = [];
+
     public $company_types = [];
+
     public $segments = [];
+
     public $activities = [];
+
     public array $date_ranges = [];
+
     public array $request_types = [];
 
     #[On('add-filter')]
@@ -71,19 +86,14 @@ class HomeSearches extends Component
         return view('livewire.home-searches');
     }
 
-    /**
-     * @param $class
-     * @param $filter
-     * @param $id
-     * @return false|int
-     */
     private function getElementKey($class, $filter, $id): false|int
     {
         if (empty($class)) {
             $key = collect($this->$filter)->search($id);
         } else {
-            $key = collect($this->$filter)->search(fn($collectionElement) => $collectionElement->id == $id);
+            $key = collect($this->$filter)->search(fn ($collectionElement) => $collectionElement->id == $id);
         }
+
         return $key;
     }
 }

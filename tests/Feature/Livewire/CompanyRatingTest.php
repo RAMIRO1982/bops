@@ -58,7 +58,7 @@ test('set rating type "product_service"', function () {
     \App\Models\Review::factory()
         ->count(3)
         ->create([
-            'company_id' => $company->id
+            'company_id' => $company->id,
         ]);
 
     // When the component is rendered with the rating type "product_service", the rating should be the product_service_rating
@@ -73,7 +73,7 @@ test('set rating type "punctuality"', function () {
     \App\Models\Review::factory()
         ->count(3)
         ->create([
-            'company_id' => $company->id
+            'company_id' => $company->id,
         ]);
 
     // When the component is rendered with the rating type "punctuality", the rating should be the punctuality
@@ -88,7 +88,7 @@ test('set rating type "communication"', function () {
     \App\Models\Review::factory()
         ->count(3)
         ->create([
-            'company_id' => $company->id
+            'company_id' => $company->id,
         ]);
 
     // When the component is rendered with the rating type "communication", the rating should be the communication
@@ -103,7 +103,7 @@ test('set rating type "value_for_money"', function () {
     \App\Models\Review::factory()
         ->count(3)
         ->create([
-            'company_id' => $company->id
+            'company_id' => $company->id,
         ]);
 
     // When the component is rendered with the rating type "value_for_money", the rating should be the value_for_money
@@ -118,7 +118,7 @@ test('set rating type "customer_support"', function () {
     \App\Models\Review::factory()
         ->count(3)
         ->create([
-            'company_id' => $company->id
+            'company_id' => $company->id,
         ]);
 
     // When the component is rendered with the rating type "customer_support", the rating should be the customer_support
@@ -133,7 +133,7 @@ test('when review=false, then the review is hidden', function () {
     \App\Models\Review::factory()
         ->count(3)
         ->create([
-            'company_id' => $company->id
+            'company_id' => $company->id,
         ]);
 
     // When the component is rendered with the rating type "customer_support", the rating should be the customer_support
@@ -150,7 +150,7 @@ test('see a particular user rating for a company', function () {
     \App\Models\Review::factory()
         ->create([
             'company_id' => $company->id,
-            'user_id' => $user->id
+            'user_id' => $user->id,
         ]);
 
     \App\Models\Review::factory()

@@ -43,7 +43,6 @@ class ProfileCompanyForm extends Form
     #[Rule(['nullable', 'max:1000'])]
     public $differential = '';
 
-
     #[Validate('nullable|image|max:1024')]
     public $logo;
 
@@ -54,14 +53,23 @@ class ProfileCompanyForm extends Form
     public $website = '';
 
     public $industry = '';
+
     public $segments = [];
+
     public $activities = [];
+
     public $locations = [];
+
     public $coverages = [];
+
     public $products = [];
+
     public $clients = [];
+
     public $certifications = [];
+
     public $sellerPaymentTerms = [];
+
     public $buyerPaymentTerms = [];
 
     public function setCompany($company): void
@@ -80,7 +88,7 @@ class ProfileCompanyForm extends Form
         $this->address = $company->address;
         $this->differential = $company->differential;
         $this->video_link = $company->video_link;
-        $this->industry = ($company->segments->count() > 0 ) ? $company->segments->first()->industry_id : null;
+        $this->industry = ($company->segments->count() > 0) ? $company->segments->first()->industry_id : null;
         $this->segments = $company->segments->pluck('id')->toArray();
         $this->activities = $company->activities->pluck('id')->toArray();
         $this->locations = $company->locations->pluck('id')->toArray();
@@ -109,7 +117,7 @@ class ProfileCompanyForm extends Form
             'tax_id' => $this->tax_id,
             'address' => $this->address,
             'differential' => $this->differential,
-            'video_link' => $this->video_link
+            'video_link' => $this->video_link,
         ]);
 
         if (isset($this->logo) && in_array($this->logo->getClientOriginalExtension(), ['jpg', 'jpeg', 'png', 'gif'])) {
@@ -121,55 +129,55 @@ class ProfileCompanyForm extends Form
         }
 
         foreach ($this->segments as $segmentId) {
-            if (!$this->company->segments()->where('segment_id', $segmentId)->exists()) {
+            if (! $this->company->segments()->where('segment_id', $segmentId)->exists()) {
                 $this->company->segments()->attach($segmentId);
             }
         }
 
         foreach ($this->activities as $activityId) {
-            if (!$this->company->activities()->where('activity_id', $activityId)->exists()) {
+            if (! $this->company->activities()->where('activity_id', $activityId)->exists()) {
                 $this->company->activities()->attach($activityId);
             }
         }
 
         foreach ($this->locations as $cityId) {
-            if (!$this->company->locations()->where('city_id', $cityId)->exists()) {
+            if (! $this->company->locations()->where('city_id', $cityId)->exists()) {
                 $this->company->locations()->attach($cityId);
             }
         }
 
         foreach ($this->coverages as $coverageId) {
-            if (!$this->company->coverages()->where('coverage_id', $coverageId)->exists()) {
+            if (! $this->company->coverages()->where('coverage_id', $coverageId)->exists()) {
                 $this->company->coverages()->attach($coverageId);
             }
         }
 
         foreach ($this->products as $productId) {
-            if (!$this->company->products()->where('product_id', $productId)->exists()) {
+            if (! $this->company->products()->where('product_id', $productId)->exists()) {
                 $this->company->products()->attach($productId);
             }
         }
 
         foreach ($this->clients as $clientId) {
-            if (!$this->company->clients()->where('client_id', $clientId)->exists()) {
+            if (! $this->company->clients()->where('client_id', $clientId)->exists()) {
                 $this->company->clients()->attach($clientId);
             }
         }
 
         foreach ($this->certifications as $certificationId) {
-            if (!$this->company->certifications()->where('certification_id', $certificationId)->exists()) {
+            if (! $this->company->certifications()->where('certification_id', $certificationId)->exists()) {
                 $this->company->certifications()->attach($certificationId);
             }
         }
 
         foreach ($this->sellerPaymentTerms as $paymentId) {
-            if (!$this->company->sellerPaymentTerms()->where('payment_id', $paymentId)->exists()) {
+            if (! $this->company->sellerPaymentTerms()->where('payment_id', $paymentId)->exists()) {
                 $this->company->sellerPaymentTerms()->attach($paymentId);
             }
         }
 
         foreach ($this->buyerPaymentTerms as $paymentId) {
-            if (!$this->company->buyerPaymentTerms()->where('payment_id', $paymentId)->exists()) {
+            if (! $this->company->buyerPaymentTerms()->where('payment_id', $paymentId)->exists()) {
                 $this->company->buyerPaymentTerms()->attach($paymentId);
             }
         }
@@ -177,7 +185,7 @@ class ProfileCompanyForm extends Form
 
     public function addSegment($id): void
     {
-        if (!$this->company->segments()->where('segment_id', $id)->exists()) {
+        if (! $this->company->segments()->where('segment_id', $id)->exists()) {
             $this->company->segments()->attach($id);
             $this->segments = $this->company->segments->pluck('id')->toArray();
         }
@@ -191,7 +199,7 @@ class ProfileCompanyForm extends Form
 
     public function addActivity($id): void
     {
-        if (!$this->company->activities()->where('activity_id', $id)->exists()) {
+        if (! $this->company->activities()->where('activity_id', $id)->exists()) {
             $this->company->activities()->attach($id);
             $this->activities = $this->company->activities->pluck('id')->toArray();
         }
@@ -205,7 +213,7 @@ class ProfileCompanyForm extends Form
 
     public function addLocation($id): void
     {
-        if (!$this->company->locations()->where('city_id', $id)->exists()) {
+        if (! $this->company->locations()->where('city_id', $id)->exists()) {
             $this->company->locations()->attach($id);
             $this->locations = $this->company->locations->pluck('id')->toArray();
         }
@@ -219,7 +227,7 @@ class ProfileCompanyForm extends Form
 
     public function addCoverage($id): void
     {
-        if (!$this->company->coverages()->where('coverage_id', $id)->exists()) {
+        if (! $this->company->coverages()->where('coverage_id', $id)->exists()) {
             $this->company->coverages()->attach($id);
             $this->coverages = $this->company->coverages->pluck('id')->toArray();
         }
@@ -233,7 +241,7 @@ class ProfileCompanyForm extends Form
 
     public function addClient($id): void
     {
-        if (!$this->company->clients()->where('client_id', $id)->exists()) {
+        if (! $this->company->clients()->where('client_id', $id)->exists()) {
             $this->company->clients()->attach($id);
             $this->clients = $this->company->clients->pluck('id')->toArray();
         }
@@ -247,7 +255,7 @@ class ProfileCompanyForm extends Form
 
     public function addProduct($id): void
     {
-        if (!$this->company->products()->where('product_id', $id)->exists()) {
+        if (! $this->company->products()->where('product_id', $id)->exists()) {
             $this->company->products()->attach($id);
             $this->products = $this->company->products->pluck('id')->toArray();
         }
@@ -261,7 +269,7 @@ class ProfileCompanyForm extends Form
 
     public function addCertification($id): void
     {
-        if (!$this->company->certifications()->where('certification_id', $id)->exists()) {
+        if (! $this->company->certifications()->where('certification_id', $id)->exists()) {
             $this->company->certifications()->attach($id);
             $this->certifications = $this->company->certifications()->pluck('certifications.id')->toArray();
         }
@@ -275,7 +283,7 @@ class ProfileCompanyForm extends Form
 
     public function addSellerPaymentTerm($id): void
     {
-        if (!$this->company->sellerPaymentTerms()->where('payment_id', $id)->exists()) {
+        if (! $this->company->sellerPaymentTerms()->where('payment_id', $id)->exists()) {
             $this->company->sellerPaymentTerms()->attach($id);
             $this->sellerPaymentTerms = $this->company->sellerPaymentTerms()->pluck('payments.id')->toArray();
         }
@@ -289,7 +297,7 @@ class ProfileCompanyForm extends Form
 
     public function addBuyerPaymentTerm($id): void
     {
-        if (!$this->company->buyerPaymentTerms()->where('payment_id', $id)->exists()) {
+        if (! $this->company->buyerPaymentTerms()->where('payment_id', $id)->exists()) {
             $this->company->buyerPaymentTerms()->attach($id);
             $this->buyerPaymentTerms = $this->company->sellerPaymentTerms()->pluck('payments.id')->toArray();
         }

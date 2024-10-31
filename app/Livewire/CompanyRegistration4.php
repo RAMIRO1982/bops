@@ -6,18 +6,23 @@ use App\Livewire\Forms\CompanyRegistrationForm4;
 use App\Models\Client;
 use App\Models\CompanyRegistrationForm;
 use App\Models\Product;
-use App\Models\Segment;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
 class CompanyRegistration4 extends Component
 {
     public CompanyRegistrationform4 $form4;
+
     public $showModal;
+
     public $company;
+
     public $products;
+
     public $clients;
+
     public $segments;
+
     public $reminder = false;
 
     public function mount($reminder = false): void

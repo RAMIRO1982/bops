@@ -6,14 +6,9 @@ use App\Models\Activity;
 
 class ActivityObserver
 {
-    public function created(Activity $activity): void
-    {
+    public function created(Activity $activity): void {}
 
-    }
-
-    public function updated(Activity $activity): void
-    {
-    }
+    public function updated(Activity $activity): void {}
 
     public function deleting(Activity $activity): void
     {
@@ -21,7 +16,5 @@ class ActivityObserver
         $activity->supplierRequests()->detach();
     }
 
-    public function deleted(Activity $activity): void
-    {
-    }
+    public function deleted(Activity $activity): void {}
 }

@@ -1,9 +1,11 @@
 <?php
-use Livewire\Volt\Volt;
+
 use App\Models\BuyerPublication;
 use App\Models\User;
+use Livewire\Volt\Volt;
 
 use function Pest\Laravel\actingAs;
+
 beforeEach(function () {
     $this->buyer = User::factory()->buyer()->create();
     actingAs($this->buyer);
@@ -46,7 +48,6 @@ test('a buyer can reply a publication', function () {
         ->call('save')
         ->assertDispatched('post-buyer-publication-response')
         ->assertDispatched('notify');
-
 
     $this->assertDatabaseHas('buyer_publications', [
         'user_id' => $this->buyer->id,

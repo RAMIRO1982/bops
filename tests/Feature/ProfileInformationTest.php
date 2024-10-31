@@ -69,7 +69,7 @@ class ProfileInformationTest extends TestCase
             'city_id' => $city->id,
             'whatsapp' => '1234567890',
             'phone' => '1234567890',
-            'locale' => 'en'
+            'locale' => 'en',
         ]);
     }
 }

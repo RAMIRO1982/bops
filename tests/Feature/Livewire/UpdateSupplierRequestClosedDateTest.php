@@ -28,9 +28,8 @@ it('buyers can update closed_at datetime of a supplier request', function () {
         ->assertSet('showModal', false)
         ->assertHasNoErrors();
 
-
     // Then the closed_at datetime should be saved
     $this->assertDatabaseHas('supplier_requests', [
-        'closed_at' => \Carbon\Carbon::createFromFormat('d/m/Y H:i', '01/06/1982 12:00')
+        'closed_at' => \Carbon\Carbon::createFromFormat('d/m/Y H:i', '01/06/1982 12:00'),
     ]);
 });

@@ -80,7 +80,7 @@ class SegmentResource extends Resource
             ])
             ->headerActions([
                 Tables\Actions\ImportAction::make()
-                    ->importer(SegmentImporter::class)
+                    ->importer(SegmentImporter::class),
             ]);
     }
 

@@ -5,10 +5,8 @@ namespace App\Livewire;
 use App\Livewire\Forms\ProfileCompanyForm;
 use App\Models\Activity;
 use App\Models\Certification;
-use App\Models\Challenge;
 use App\Models\City;
 use App\Models\Client;
-use App\Models\Coverage;
 use App\Models\Industry;
 use App\Models\Payment;
 use App\Models\Product;
@@ -22,18 +20,28 @@ class ProfileCompany extends Component
     use WithFileUploads;
 
     public ProfileCompanyForm $form;
+
     public $industries;
+
     public $coverages;
+
     public $segments;
+
     public $activities;
+
     public $locations;
+
     public $products;
+
     public $clients;
+
     public $certifications;
+
     public $payments;
 
     public function mount(): void
-    {   $this->form->setCompany(auth()->user()->company);
+    {
+        $this->form->setCompany(auth()->user()->company);
         $this->industries = Industry::orderBy('name')->get();
 
         $this->segments = Segment::query()->industry($this->form->industry)->orderBy('name')->get();
@@ -125,6 +133,7 @@ class ProfileCompany extends Component
     {
         $this->form->removeLocations();
     }
+
     #[On('add-coverages')]
     public function addCoverages($id): void
     {
@@ -202,6 +211,7 @@ class ProfileCompany extends Component
         $this->form->updateCompany();
         $this->dispatch('saved');
     }
+
     public function render()
     {
         return view('livewire.profile-company');

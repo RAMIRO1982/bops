@@ -8,37 +8,42 @@ use Livewire\Component;
 class CompanyRegistrationReminder extends Component
 {
     public $user;
+
     public $showReminder = false;
+
     public $activeForm = false;
+
     public $company;
+
     public $coverages;
+
     public $segments;
 
     public function mount(): void
     {
         $this->user = auth()->user();
         $this->company = $this->user->company;
-        if($this->showReminder = $this->getReminderState()) {
+        if ($this->showReminder = $this->getReminderState()) {
             $this->activeForm = $this->getActiveRegistrationForm();
         }
     }
 
     public function getReminderState(): bool
     {
-        if($this->user->registration_reminder->diffInHours(now()) < 24) {
+        if ($this->user->registration_reminder->diffInHours(now()) < 24) {
             return false;
         }
 
-        if(!$this->user->completed_registration_form) {
+        if (! $this->user->completed_registration_form) {
             return true;
         }
 
-        return ($this->company->getActiveRegistrationForm() !== null);
+        return $this->company->getActiveRegistrationForm() !== null;
     }
 
     public function getActiveRegistrationForm(): ?int
     {
-        if(!$this->user->completed_registration_form) {
+        if (! $this->user->completed_registration_form) {
             return 1;
         }
 

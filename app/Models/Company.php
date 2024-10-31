@@ -33,7 +33,7 @@ class Company extends Model
         'slug',
         'email',
         'whatsapp',
-        'suggested'
+        'suggested',
     ];
 
     public function activities(): BelongsToMany
@@ -123,20 +123,17 @@ class Company extends Model
 
     public function scopeSearch($query, $name)
     {
-        if (!empty($name)) {
+        if (! empty($name)) {
             $query->where('name', 'LIKE', "%$name%");
         }
 
         return $query;
     }
 
-    /**
-     * @return float|int
-     */
     public function getRating($type = 'general'): int|float
     {
         $reviews = $this->reviews;
-        if($reviews->count() === 0) {
+        if ($reviews->count() === 0) {
             return 0;
         }
 
@@ -165,7 +162,7 @@ class Company extends Model
         return number_format($rating, 1, '.', '');
     }
 
-    function setFoundationYearAttribute($value): void
+    public function setFoundationYearAttribute($value): void
     {
         $this->attributes['foundation_year'] = empty($value) ? null : $value;
     }
@@ -174,6 +171,7 @@ class Company extends Model
     {
         if ($value === '') {
             $this->attributes['public'] = null;
+
             return;
         }
 
@@ -194,13 +192,14 @@ class Company extends Model
     {
         if (empty($value)) {
             $this->attributes['multinational'] = 0;
+
             return;
         }
 
         $this->attributes['multinational'] = $value;
     }
 
-    public function getActiveRegistrationForm(): int|null
+    public function getActiveRegistrationForm(): ?int
     {
         return $this->companyRegistrationForms()
             ->where('completed', false)
@@ -208,7 +207,8 @@ class Company extends Model
             ->first()?->form;
     }
 
-    public function getCustomerSupportRating() {
+    public function getCustomerSupportRating()
+    {
         return number_format($this->reviews()->avg('customer_support'), 1, '.', '');
     }
 

@@ -10,8 +10,8 @@ use Livewire\WithPagination;
 
 class ShowNotifications extends Component
 {
-    use WithPagination;
     use WithoutUrlPagination;
+    use WithPagination;
 
     public $showModal = false;
 

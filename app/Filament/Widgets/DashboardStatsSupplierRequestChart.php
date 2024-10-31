@@ -2,7 +2,6 @@
 
 namespace App\Filament\Widgets;
 
-use App\Models\Company;
 use App\Models\SupplierRequest;
 use Filament\Widgets\ChartWidget;
 use Flowframe\Trend\Trend;
@@ -11,8 +10,11 @@ use Flowframe\Trend\TrendValue;
 class DashboardStatsSupplierRequestChart extends ChartWidget
 {
     protected static ?string $heading = 'Supplier Requests';
+
     public ?string $filter = 'month';
+
     protected static string $color = 'success';
+
     protected static ?string $maxHeight = '200px';
 
     protected function getFilters(): ?array
@@ -28,7 +30,7 @@ class DashboardStatsSupplierRequestChart extends ChartWidget
     {
         $filter = $this->filter;
 
-        match($filter) {
+        match ($filter) {
             'week' => $data = Trend::model(SupplierRequest::class)
                 ->between(
                     start: now()->subWeek(),

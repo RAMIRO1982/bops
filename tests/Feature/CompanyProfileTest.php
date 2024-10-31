@@ -3,12 +3,13 @@
 use App\Models\Company;
 use App\Models\Payment;
 use App\Models\User;
+
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\get;
 
 beforeEach(function () {
     $this->company = Company::factory()->confirmed()->create([
-        'user_id' => User::factory()->create()->id
+        'user_id' => User::factory()->create()->id,
     ]);
 
     $this->buyer = User::factory()->buyer()->create();
@@ -67,7 +68,6 @@ test('seller should see buyer payment terms and not see sellers payment terms', 
     $payment = Payment::factory()->create();
     $this->company->buyerPaymentTerms()->attach($payment);
     $this->company->sellerPaymentTerms()->attach($payment);
-
 
     // When a seller visit the company profile, should see the buyer payment terms and not see the sellers payment terms
     actingAs($this->seller)

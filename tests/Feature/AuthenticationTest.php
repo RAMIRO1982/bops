@@ -2,8 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Models\Company;
-use App\Models\Need;
 use App\Models\User;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Testing\RefreshDatabase;

@@ -5,7 +5,6 @@ namespace App\Observers;
 use App\Models\BuyerPost;
 use App\Models\BuyerPublication;
 use App\Notifications\BuyerPublicationResponse;
-use Illuminate\Support\Facades\Notification;
 
 class BuyerPublicationObserver
 {

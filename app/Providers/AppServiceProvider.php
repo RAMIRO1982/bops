@@ -4,8 +4,8 @@ namespace App\Providers;
 
 use App\Models\Coverage;
 use App\Models\Segment;
-use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -22,8 +22,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        if(config('app.env') === 'local') {
-//            Model::preventLazyLoading();
+        if (config('app.env') === 'local') {
+            //            Model::preventLazyLoading();
         }
 
         $this->app->singleton('coverages', function ($app) {

@@ -2,6 +2,7 @@
 
 use App\Models\Chat;
 use App\Models\User;
+
 use function Pest\Laravel\actingAs;
 
 beforeEach(function () {
@@ -31,7 +32,7 @@ test('every time a message is created, the chat updated_at date is updated', fun
     // When we create a message
     $this->chat->messages()->create([
         'user_id' => $this->user->id,
-        'content' => 'Hello World'
+        'content' => 'Hello World',
     ]);
 
     $lastUpdatedAt = $this->chat->refresh()->updated_at->format('Y-m-d H:i:s');

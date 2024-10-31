@@ -12,7 +12,7 @@ class ServiceRegistration extends Component
     #[On('industry-id-updated')]
     public function getSegments($serviceId): void
     {
-        $segments = Segment::selectRaw("id as value, name as label")->where('industry_id', $serviceId)->get();
+        $segments = Segment::selectRaw('id as value, name as label')->where('industry_id', $serviceId)->get();
         $this->dispatch('new-segments', $segments);
     }
 

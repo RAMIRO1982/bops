@@ -12,7 +12,7 @@ class Segment extends Model
     use HasFactory;
 
     protected $fillable = [
-        'name', 'industry_id'
+        'name', 'industry_id',
     ];
 
     public function industry(): BelongsTo
@@ -25,7 +25,7 @@ class Segment extends Model
         return $this->belongsToMany(Company::class);
     }
 
-    public function keywords() : BelongsToMany
+    public function keywords(): BelongsToMany
     {
         return $this->belongsToMany(Keyword::class);
     }
@@ -51,7 +51,7 @@ class Segment extends Model
 
     public function scopeIndustry($query, $industryId)
     {
-        if (!empty($industryId)) {
+        if (! empty($industryId)) {
             $query->where('industry_id', $industryId);
         }
 

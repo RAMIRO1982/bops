@@ -1,10 +1,11 @@
 <?php
 
-use App\Models\Certification;
 use App\Livewire\CompanyRegistration5;
+use App\Models\Certification;
 use App\Models\Company;
 use App\Models\Payment;
 use App\Models\User;
+
 use function Pest\Laravel\actingAs;
 use function Pest\Livewire\livewire;
 

@@ -5,18 +5,13 @@ namespace App\Filament\Resources;
 use App\Filament\Imports\CompanyImporter;
 use App\Filament\Resources\CompanyResource\Pages;
 use App\Filament\Resources\CompanyResource\RelationManagers;
-use App\Models\City;
 use App\Models\Company;
-use App\Models\Continent;
-use App\Models\Country;
-use App\Models\Coverage;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Pages\Page;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Filament\Forms\Components\MorphToSelect;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
@@ -40,7 +35,7 @@ class CompanyResource extends Resource
             Pages\EditCompanyDetailsForm::class,
             Pages\EditLocationAndCoverageForm::class,
             Pages\EditSupplierProductServiceForm::class,
-            Pages\EditDocumentationForm::class
+            Pages\EditDocumentationForm::class,
         ]);
     }
 
@@ -123,7 +118,7 @@ class CompanyResource extends Resource
             ])
             ->headerActions([
                 Tables\Actions\ImportAction::make()
-                    ->importer(CompanyImporter::class)
+                    ->importer(CompanyImporter::class),
             ])
             ->defaultSort('created_at', 'desc');
     }
@@ -132,7 +127,7 @@ class CompanyResource extends Resource
     {
         return [
             RelationManagers\ContactedCompaniesRelationManager::class,
-            RelationManagers\ContactingCompaniesRelationManager::class
+            RelationManagers\ContactingCompaniesRelationManager::class,
         ];
     }
 
@@ -162,7 +157,7 @@ class CompanyResource extends Resource
     public static function getGlobalSearchResultDetails(Model $record): array
     {
         return [
-            $record->description
+            $record->description,
         ];
     }
 }

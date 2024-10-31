@@ -26,7 +26,7 @@ class ReviewFactory extends Factory
             'comments' => $this->faker->text,
 
             'company_id' => Company::factory(),
-            'user_id' => User::factory()
+            'user_id' => User::factory(),
         ];
     }
 }

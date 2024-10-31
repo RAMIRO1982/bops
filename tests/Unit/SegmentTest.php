@@ -20,22 +20,22 @@ test('a segment can be deleted', function () {
 
     // Then the segment should be deleted along with its companies, keywords, users and supplier requests relations
     $this->assertDatabaseMissing('segments', [
-        'id' => $segment->id
+        'id' => $segment->id,
     ]);
 
     $this->assertDatabaseMissing('company_segment', [
-        'segment_id' => $segment->id
+        'segment_id' => $segment->id,
     ]);
 
     $this->assertDatabaseMissing('keyword_segment', [
-        'segment_id' => $segment->id
+        'segment_id' => $segment->id,
     ]);
 
     $this->assertDatabaseMissing('segment_user', [
-        'segment_id' => $segment->id
+        'segment_id' => $segment->id,
     ]);
 
     $this->assertDatabaseMissing('segment_supplier_request', [
-        'segment_id' => $segment->id
+        'segment_id' => $segment->id,
     ]);
 });

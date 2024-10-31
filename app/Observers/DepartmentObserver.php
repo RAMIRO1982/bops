@@ -6,14 +6,9 @@ use App\Models\Department;
 
 class DepartmentObserver
 {
-    public function created(Department $department): void
-    {
+    public function created(Department $department): void {}
 
-    }
-
-    public function updated(Department $department): void
-    {
-    }
+    public function updated(Department $department): void {}
 
     public function deleting(Department $department): void
     {
@@ -22,7 +17,5 @@ class DepartmentObserver
         });
     }
 
-    public function deleted(Department $department): void
-    {
-    }
+    public function deleted(Department $department): void {}
 }

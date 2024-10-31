@@ -10,13 +10,13 @@ class SupplierRequestObserver
     public function created(SupplierRequest $supplierRequest): void
     {
         $buyerCommunityShortURL = app(\AshAllenDesign\ShortURL\Classes\Builder::class)
-            ->destinationUrl(route('buyer-communities.index') . '?request_numbers[0]=' . $supplierRequest->id)
+            ->destinationUrl(route('buyer-communities.index').'?request_numbers[0]='.$supplierRequest->id)
             ->make();
 
         $supplierRequest->update(['buyer_community_short_url_id' => $buyerCommunityShortURL->id]);
 
         $sellerCommunityShortURL = app(\AshAllenDesign\ShortURL\Classes\Builder::class)
-            ->destinationUrl(route('seller-opportunities.index') . '?request_numbers[0]=' . $supplierRequest->id)
+            ->destinationUrl(route('seller-opportunities.index').'?request_numbers[0]='.$supplierRequest->id)
             ->make();
 
         $supplierRequest->update(['seller_community_short_url_id' => $sellerCommunityShortURL->id]);
@@ -29,9 +29,7 @@ class SupplierRequestObserver
         ]);
     }
 
-    public function updated(SupplierRequest $supplierRequest): void
-    {
-    }
+    public function updated(SupplierRequest $supplierRequest): void {}
 
     public function deleting(SupplierRequest $supplierRequest): void
     {
@@ -44,7 +42,5 @@ class SupplierRequestObserver
             ->delete();
     }
 
-    public function deleted(SupplierRequest $supplierRequest): void
-    {
-    }
+    public function deleted(SupplierRequest $supplierRequest): void {}
 }

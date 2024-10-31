@@ -29,11 +29,11 @@ class Continent extends Model
     public static function getRelatedContinentsToCitiesAndCountries(array $cityIds, array $countryIds): Collection
     {
         return self::whereHas('countries', function ($query) use ($countryIds, $cityIds) {
-                $query->whereIn('id', $countryIds)
-                    ->orWhereHas('cities', function ($query) use ($cityIds) {
-                        $query->whereIn('id', $cityIds);
-                    });
-            })
+            $query->whereIn('id', $countryIds)
+                ->orWhereHas('cities', function ($query) use ($cityIds) {
+                    $query->whereIn('id', $cityIds);
+                });
+        })
             ->get();
     }
 }

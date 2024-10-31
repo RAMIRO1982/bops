@@ -11,10 +11,15 @@ use Livewire\Component;
 class BuyerCommunitySuggestion extends Component
 {
     public $showModal = false;
+
     public $showConfirmationModal = false;
+
     public $confirmedCompany = null;
+
     public $companies = [];
+
     public BuyerSuggestionForm $form;
+
     public $supplierRequest;
 
     public function mount(): void
@@ -40,8 +45,8 @@ class BuyerCommunitySuggestion extends Component
     {
         $this->setConfirmedCompany($id);
 
-        if(isset($this->confirmedCompany)) {
-            if(isset($this->confirmedCompany->description)) {
+        if (isset($this->confirmedCompany)) {
+            if (isset($this->confirmedCompany->description)) {
                 $this->showConfirmationModal = true;
             } else {
                 $this->confirmCompany();
@@ -82,7 +87,7 @@ class BuyerCommunitySuggestion extends Component
 
     private function rateSuggestedCompany(): void
     {
-        if ($this->form->known == 'supplier' && !auth()->user()->leftReview($this->form->company_id)) {
+        if ($this->form->known == 'supplier' && ! auth()->user()->leftReview($this->form->company_id)) {
             $this->dispatch('rate-suggested-company', $this->form->company_id);
         } else {
             $this->dispatch('notify', content: __('Your suggestion has been sent successfully.'), type: 'success');
@@ -92,7 +97,7 @@ class BuyerCommunitySuggestion extends Component
     private function setConfirmedCompany($id): void
     {
         $this->confirmedCompany = Company::find($id);
-        if (!isset($this->confirmedCompany)) {
+        if (! isset($this->confirmedCompany)) {
             $this->confirmedCompany = Company::where('name', $id)->first();
         }
     }

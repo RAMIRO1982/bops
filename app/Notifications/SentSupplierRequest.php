@@ -4,10 +4,10 @@ namespace App\Notifications;
 
 use App\Models\SupplierRequest;
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 use Illuminate\Support\HtmlString;
-use Illuminate\Contracts\Queue\ShouldQueue;
 
 class SentSupplierRequest extends Notification implements ShouldQueue
 {
@@ -38,18 +38,18 @@ class SentSupplierRequest extends Notification implements ShouldQueue
      */
     public function toMail(object $notifiable): MailMessage
     {
-        $mailMessage = (new MailMessage())
+        $mailMessage = (new MailMessage)
             ->subject(__('New Supplier Request'))
             ->greeting(__('Hello').' '.$notifiable->name.'!')
             ->line(__('A buyer has published a supplier request and you may be interested in it.'))
-            ->with(new HtmlString("<b>".__('Required products or services').":</b> ".$this->supplierRequest->required_product));
+            ->with(new HtmlString('<b>'.__('Required products or services').':</b> '.$this->supplierRequest->required_product));
 
-        if(!empty($this->supplierRequest->request_type)) {
-            $mailMessage->with(new HtmlString("<b>".__('Request Type').":</b> ".__($this->supplierRequest->request_type->label())));
+        if (! empty($this->supplierRequest->request_type)) {
+            $mailMessage->with(new HtmlString('<b>'.__('Request Type').':</b> '.__($this->supplierRequest->request_type->label())));
         }
 
         return $mailMessage
-            ->with(new HtmlString("<b>".__('Description').":</b> ".$this->supplierRequest->description))
+            ->with(new HtmlString('<b>'.__('Description').':</b> '.$this->supplierRequest->description))
             ->action(__('View supplier request'), SupplierRequest::getShortUrl(route('buyer-communities.index').'?request_numbers[0]='.$this->supplierRequest->id));
     }
 

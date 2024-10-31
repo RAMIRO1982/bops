@@ -15,9 +15,13 @@ class SellerCommunityTable extends Component
 
     #[Url]
     public $request_numbers = [];
+
     public $date_ranges = [];
+
     public $segments = [];
+
     public $coverages = [];
+
     public $perPage = 10;
 
     #[On('add-filter')]
@@ -53,7 +57,7 @@ class SellerCommunityTable extends Component
         $supplierRequests = SupplierRequest::with(
             [
                 'segments', 'coverages', 'activities', 'coverages.coverageable', 'sellerCommunityShortUrl',
-                'user' => ['company', 'department', 'position']
+                'user' => ['company', 'department', 'position'],
             ])
             ->when($this->request_numbers, function ($query) {
                 $query->whereIn('id', $this->request_numbers);
@@ -64,9 +68,9 @@ class SellerCommunityTable extends Component
                         $dates = explode(' - ', $dateRange);
                         $dateRanges = [
                             \Carbon\Carbon::createFromFormat('d/m/Y', $dates[0])->startOfDay(),
-                            \Carbon\Carbon::createFromFormat('d/m/Y', $dates[1])->endOfDay()
+                            \Carbon\Carbon::createFromFormat('d/m/Y', $dates[1])->endOfDay(),
                         ];
-                        if($i === 0) {
+                        if ($i === 0) {
                             $query->whereBetween('created_at', $dateRanges);
                         } else {
                             $query->orWhereBetween('created_at', $dateRanges);

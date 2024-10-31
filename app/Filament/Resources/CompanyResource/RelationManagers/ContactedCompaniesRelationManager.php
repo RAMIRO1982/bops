@@ -7,13 +7,12 @@ use Filament\Forms\Form;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class ContactedCompaniesRelationManager extends RelationManager
 {
     protected static string $relationship = 'contactedCompanies';
+
     protected static ?string $title = 'Contacted companies';
 
     public function form(Form $form): Form

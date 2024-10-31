@@ -58,7 +58,7 @@ it('when a date range is searched, the correct supplier request should appear on
 
     // When a date range is searched, the correct supplier request should appear on the table list
     livewire(\App\Livewire\SupplierRequestTable::class, ['arrayCoverages' => $this->coverages, 'arraySegments' => $this->segments])
-        ->call('addFilter', \Carbon\Carbon::now()->subMonths(4)->format('d/m/Y').' - '. \Carbon\Carbon::now()->format('d/m/Y'), 'date_ranges')
+        ->call('addFilter', \Carbon\Carbon::now()->subMonths(4)->format('d/m/Y').' - '.\Carbon\Carbon::now()->format('d/m/Y'), 'date_ranges')
         ->assertSee($loggedUserSupplierRequest->required_product)
         ->assertDontSee($otherSupplierRequest->required_product);
 });
@@ -107,7 +107,6 @@ it('when a coverage is searched, the correct supplier request should appear on t
         ->assertDontSee($otherSupplierRequest->required_product);
 });
 
-
 it('when a supplier request required_product is searched, the correct supplier request should appear on the table list', function () {
 
     // Given a user and 2 supplier requests
@@ -145,12 +144,12 @@ it('When the clean filters button is clicked, no filter is set', function () {
     // When a required_product is searched, the correct supplier request should appear on the table list
     livewire(\App\Livewire\SupplierRequestTable::class, ['arrayCoverages' => $this->coverages, 'arraySegments' => $this->segments])
         ->set('request_numbers', [$loggedUserSupplierRequest->id])
-        ->set('date_ranges', [\Carbon\Carbon::now()->subDay()->format('d/m/Y').' - '. \Carbon\Carbon::now()->format('d/m/Y')])
+        ->set('date_ranges', [\Carbon\Carbon::now()->subDay()->format('d/m/Y').' - '.\Carbon\Carbon::now()->format('d/m/Y')])
         ->set('segments', [$loggedUserSupplierRequest->segment_id])
         ->set('coverages', [$loggedUserSupplierRequest->coverages->first()->id])
         ->set('required_products', [$loggedUserSupplierRequest->required_product])
         ->assertSet('request_numbers', [$loggedUserSupplierRequest->id])
-        ->assertSet('date_ranges', [\Carbon\Carbon::now()->subDay()->format('d/m/Y').' - '. \Carbon\Carbon::now()->format('d/m/Y')])
+        ->assertSet('date_ranges', [\Carbon\Carbon::now()->subDay()->format('d/m/Y').' - '.\Carbon\Carbon::now()->format('d/m/Y')])
         ->assertSet('segments', [$loggedUserSupplierRequest->segment_id])
         ->assertSet('coverages', [$loggedUserSupplierRequest->coverages->first()->id])
         ->assertSet('required_products', [$loggedUserSupplierRequest->required_product])

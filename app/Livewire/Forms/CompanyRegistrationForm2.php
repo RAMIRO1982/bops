@@ -3,11 +3,11 @@
 namespace App\Livewire\Forms;
 
 use App\Models\Company;
+use App\Rules\FoundationYearRule;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Rule;
 use Livewire\Attributes\Validate;
 use Livewire\Form;
-use App\Rules\FoundationYearRule;
 
 class CompanyRegistrationForm2 extends Form
 {
@@ -15,6 +15,7 @@ class CompanyRegistrationForm2 extends Form
 
     #[Rule(['nullable', 'max:255'])]
     public $website = '';
+
     public $tax_id;
 
     #[Validate(['required'])]
@@ -29,7 +30,7 @@ class CompanyRegistrationForm2 extends Form
     #[Validate(['required'])]
     public $type_clients;
 
-    #[Validate(['nullable', 'integer', 'min:1500', 'max:2050', new FoundationYearRule()])]
+    #[Validate(['nullable', 'integer', 'min:1500', 'max:2050', new FoundationYearRule])]
     public $foundation_year;
 
     #[Rule(['required', 'max:1000'])]
@@ -47,7 +48,6 @@ class CompanyRegistrationForm2 extends Form
         $this->foundation_year = $company->foundation_year;
         $this->description = $company->description;
 
-
     }
 
     #[On('save-company-registration-form-2')]
@@ -58,17 +58,17 @@ class CompanyRegistrationForm2 extends Form
             'description' => $this->description,
             'type_clients' => $this->type_clients,
             'tax_id' => $this->tax_id,
-            'foundation_year' => $this->foundation_year
+            'foundation_year' => $this->foundation_year,
         ]);
 
         foreach ($this->segments as $segmentId) {
-            if (!$this->company->segments()->where('segment_id', $segmentId)->exists()) {
+            if (! $this->company->segments()->where('segment_id', $segmentId)->exists()) {
                 $this->company->segments()->attach($segmentId);
             }
         }
 
         foreach ($this->activities as $activityId) {
-            if (!$this->company->activities()->where('activity_id', $activityId)->exists()) {
+            if (! $this->company->activities()->where('activity_id', $activityId)->exists()) {
                 $this->company->activities()->attach($activityId);
             }
         }
@@ -82,7 +82,7 @@ class CompanyRegistrationForm2 extends Form
 
     public function addSegment($id): void
     {
-        if (!$this->company->segments()->where('segment_id', $id)->exists()) {
+        if (! $this->company->segments()->where('segment_id', $id)->exists()) {
             $this->company->segments()->attach($id);
             $this->segments = $this->company->segments->pluck('id')->toArray();
         }
@@ -90,7 +90,7 @@ class CompanyRegistrationForm2 extends Form
 
     public function addActivity($id): void
     {
-        if (!$this->company->activities()->where('activity_id', $id)->exists()) {
+        if (! $this->company->activities()->where('activity_id', $id)->exists()) {
             $this->company->activities()->attach($id);
             $this->activities = $this->company->activities->pluck('id')->toArray();
         }

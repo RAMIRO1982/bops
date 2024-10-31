@@ -14,23 +14,37 @@ use Livewire\WithPagination;
 
 class BuyerHomeTable extends Component
 {
-    use WithPagination;
     use WithoutUrlPagination;
+    use WithPagination;
 
     public array $industries = [];
+
     public array $companies = [];
+
     public array $keywords = [];
+
     public array $segments = [];
+
     public array $locations = [];
+
     public array $coverages = [];
+
     public $coveragesCollection;
+
     public array $foundations = [];
+
     public array $company_types = [];
+
     public array $multinationals = [];
+
     public array $employees = [];
+
     public array $sales = [];
+
     public array $certifications = [];
+
     public array $payments = [];
+
     public array $activities = [];
 
     #[On('add-filter')]
@@ -58,7 +72,7 @@ class BuyerHomeTable extends Component
     #[On('add-selected-segment')]
     public function addSelectedSegment($id, $notifyCombobox = false): void
     {
-        if (!in_array($id, $this->segments)) {
+        if (! in_array($id, $this->segments)) {
             $this->segments[] = $id;
         }
 
@@ -106,15 +120,15 @@ class BuyerHomeTable extends Component
                 });
             })
             ->when($this->industries, function ($query) {
-                $query->whereHas('segments.industry', fn($query) => $query->whereIn('id', $this->industries));
+                $query->whereHas('segments.industry', fn ($query) => $query->whereIn('id', $this->industries));
             })
             ->when($this->segments, function ($query) {
                 $query->whereHas('segments', function ($query) {
                     $query->whereIn('segments.id', $this->segments);
                 });
             })
-            ->when($this->locations, fn($query) => $query->whereHas('locations',
-                fn($query) => $query->whereIn('city_id', $this->locations)))
+            ->when($this->locations, fn ($query) => $query->whereHas('locations',
+                fn ($query) => $query->whereIn('city_id', $this->locations)))
             ->when($this->coverages, function ($query) {
                 $query->whereHas('coverages', function ($query) {
                     $query->whereIn('coverages.id', Coverage::getCoveragesWithRelatedCoverages($this->coverages));
@@ -129,7 +143,7 @@ class BuyerHomeTable extends Component
 
                         $foundation->searchConditions
                             ->each(function ($searchCondition) use (&$rawConditions) {
-                                if (!empty($rawConditions)) {
+                                if (! empty($rawConditions)) {
                                     $rawConditions .= ' AND ';
                                 }
 
@@ -144,9 +158,9 @@ class BuyerHomeTable extends Component
                     });
             })
             ->when($this->company_types,
-                fn($query) => $query->whereIn('public', $this->company_types))
+                fn ($query) => $query->whereIn('public', $this->company_types))
             ->when($this->multinationals,
-                fn($query) => $query->whereIn('multinational', $this->multinationals))
+                fn ($query) => $query->whereIn('multinational', $this->multinationals))
             ->when($this->employees, function ($query) {
                 Employee::with('searchConditions')
                     ->whereIn('id', $this->employees)
@@ -156,7 +170,7 @@ class BuyerHomeTable extends Component
 
                         $employee->searchConditions
                             ->each(function ($searchCondition) use (&$rawConditions) {
-                                if (!empty($rawConditions)) {
+                                if (! empty($rawConditions)) {
                                     $rawConditions .= ' AND ';
                                 }
 
@@ -179,7 +193,7 @@ class BuyerHomeTable extends Component
 
                         $sale->searchConditions
                             ->each(function ($searchCondition) use (&$rawConditions) {
-                                if (!empty($rawConditions)) {
+                                if (! empty($rawConditions)) {
                                     $rawConditions .= ' AND ';
                                 }
 
@@ -193,12 +207,12 @@ class BuyerHomeTable extends Component
                         }
                     });
             })
-            ->when($this->certifications, fn($query) => $query->whereHas('certifications',
-                fn($query) => $query->whereIn('certifications.id', $this->certifications)))
-            ->when($this->payments, fn($query) => $query->whereHas('sellerPaymentTerms',
-                fn($query) => $query->whereIn('payments.id', $this->payments)))
-            ->when($this->activities, fn($query) => $query->whereHas('activities',
-                fn($query) => $query->whereIn('activities.id', $this->activities)))
+            ->when($this->certifications, fn ($query) => $query->whereHas('certifications',
+                fn ($query) => $query->whereIn('certifications.id', $this->certifications)))
+            ->when($this->payments, fn ($query) => $query->whereHas('sellerPaymentTerms',
+                fn ($query) => $query->whereIn('payments.id', $this->payments)))
+            ->when($this->activities, fn ($query) => $query->whereHas('activities',
+                fn ($query) => $query->whereIn('activities.id', $this->activities)))
             ->orderByRaw('ISNULL(logo)')
             ->orderByRaw('LOWER(name)')
             ->paginate(5);

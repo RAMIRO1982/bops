@@ -1,12 +1,12 @@
 <?php
 
+use App\Livewire\SellerHomeFilters;
 use App\Models\Activity;
 use App\Models\City;
 use App\Models\Coverage;
 use App\Models\Industry;
 use App\Models\Segment;
 use App\Models\User;
-use App\Livewire\SellerHomeFilters;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Livewire\livewire;

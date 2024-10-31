@@ -24,7 +24,7 @@ class RequestSuggestion extends Model
     ];
 
     protected $casts = [
-        'known' => RequestSuggestionType::class
+        'known' => RequestSuggestionType::class,
     ];
 
     public function user(): BelongsTo

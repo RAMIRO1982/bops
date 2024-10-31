@@ -34,7 +34,7 @@ class SegmentImporter extends Importer
         //     'email' => $this->data['email'],
         // ]);
 
-        return new Segment();
+        return new Segment;
     }
 
     public static function getCompletedNotificationBody(Import $import): string

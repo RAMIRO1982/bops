@@ -1,6 +1,7 @@
 <?php
 
 use App\Livewire\ChatSearcher;
+
 use function Pest\Livewire\livewire;
 
 it('see the searched word', function () {
@@ -14,13 +15,13 @@ it('see the searched word', function () {
     $message1 = \App\Models\ChatMessage::factory()->create([
         'chat_id' => $chat->id,
         'user_id' => $user->id,
-        'message' => 'Hello, how are you?'
+        'message' => 'Hello, how are you?',
     ]);
 
     $message2 = \App\Models\ChatMessage::factory()->create([
         'chat_id' => $chat->id,
         'user_id' => $recipient->id,
-        'message' => 'I am fine, thank you!'
+        'message' => 'I am fine, thank you!',
     ]);
 
     \Pest\Laravel\actingAs($user);
@@ -44,13 +45,13 @@ it('message can be selected from the list', function () {
     $message1 = \App\Models\ChatMessage::factory()->create([
         'chat_id' => $chat->id,
         'user_id' => $user->id,
-        'message' => 'Hello, how are you?'
+        'message' => 'Hello, how are you?',
     ]);
 
     $message2 = \App\Models\ChatMessage::factory()->create([
         'chat_id' => $chat->id,
         'user_id' => $recipient->id,
-        'message' => 'I am fine, thank you!'
+        'message' => 'I am fine, thank you!',
     ]);
 
     \Pest\Laravel\actingAs($user);

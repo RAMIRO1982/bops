@@ -7,7 +7,6 @@ use App\Models\Chat;
 use App\Models\ChatMessage;
 use App\Models\Company;
 use App\Models\Coverage;
-use App\Models\SupplierRequest;
 use App\Models\User;
 use Livewire\Attributes\Validate;
 use Livewire\Form;
@@ -24,11 +23,12 @@ class ContactCompanyForm extends Form
     public $purchase_email = '';
 
     public $company;
+
     public $request_type = '';
 
     public function setCompany($id): void
     {
-        $this->company = Company::find($id);;
+        $this->company = Company::find($id);
     }
 
     public function save(): void
@@ -54,30 +54,30 @@ class ContactCompanyForm extends Form
     {
         $message = auth()->user()->full_name;
 
-        if(isset(auth()->user()->position)) {
-            $message .= ' | ' . auth()->user()->position->name;
+        if (isset(auth()->user()->position)) {
+            $message .= ' | '.auth()->user()->position->name;
         }
-        if(isset(auth()->user()->department)) {
-            $message .= ' | ' . auth()->user()->department->name;
+        if (isset(auth()->user()->department)) {
+            $message .= ' | '.auth()->user()->department->name;
         }
-        if(isset(auth()->user()->company)) {
-            $message .= ' | ' . auth()->user()->company->name.', ';
-        }
-
-        $message .= __('is requiring'). ' ' . $this->required_product . ', ';
-        $message .= __('in'). ' '. implode(', ', $this->getCoveragesNames()) . ', ';
-
-        if(!empty($this->request_type)) {
-            $message .= __('is a request for').' '.strtolower(__(SupplierRequestType::getLabelByValue($this->request_type))). ', ';
+        if (isset(auth()->user()->company)) {
+            $message .= ' | '.auth()->user()->company->name.', ';
         }
 
-        $message .= __('please contact me by replying to this message'). ' ';
-        if(!empty($this->purchase_email)) {
-            $message .= __('or by email at'). ' '. $this->purchase_email;
+        $message .= __('is requiring').' '.$this->required_product.', ';
+        $message .= __('in').' '.implode(', ', $this->getCoveragesNames()).', ';
+
+        if (! empty($this->request_type)) {
+            $message .= __('is a request for').' '.strtolower(__(SupplierRequestType::getLabelByValue($this->request_type))).', ';
         }
 
-        if($seller->email === 'contactoproveedor@bops.com.co') {
-            $message .= ', ' . __('message to supplier') . ' ' . $this->company->name;
+        $message .= __('please contact me by replying to this message').' ';
+        if (! empty($this->purchase_email)) {
+            $message .= __('or by email at').' '.$this->purchase_email;
+        }
+
+        if ($seller->email === 'contactoproveedor@bops.com.co') {
+            $message .= ', '.__('message to supplier').' '.$this->company->name;
         }
 
         return $message;

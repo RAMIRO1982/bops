@@ -20,7 +20,9 @@ class BuyerSuggestionForm extends Form
     public $email = '';
 
     public $phone = '';
+
     public $known = null;
+
     public $website = '';
 
     #[Rule('max:1000')]
@@ -30,7 +32,7 @@ class BuyerSuggestionForm extends Form
     {
         $this->validate();
 
-        if(!isset($this->company_id)) {
+        if (! isset($this->company_id)) {
             $this->company_id = $this->createCompany();
         } else {
             $this->updateCompanyWebsite();

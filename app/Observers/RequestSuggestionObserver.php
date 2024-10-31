@@ -10,7 +10,7 @@ class RequestSuggestionObserver
 {
     public function created(RequestSuggestion $requestSuggestion): void
     {
-        if($requestSuggestion->supplierRequest->state === 'active') {
+        if ($requestSuggestion->supplierRequest->state === 'active') {
             $user = $requestSuggestion->supplierRequest->user;
             $user->notify((new SentRequestSuggestion($requestSuggestion))->locale($user->locale));
 
@@ -20,15 +20,9 @@ class RequestSuggestionObserver
         $requestSuggestion->supplierRequest->touch();
     }
 
-    public function updated(RequestSuggestion $requestSuggestion): void
-    {
-    }
+    public function updated(RequestSuggestion $requestSuggestion): void {}
 
-    public function deleting(RequestSuggestion $requestSuggestion): void
-    {
-    }
+    public function deleting(RequestSuggestion $requestSuggestion): void {}
 
-    public function deleted(RequestSuggestion $requestSuggestion): void
-    {
-    }
+    public function deleted(RequestSuggestion $requestSuggestion): void {}
 }

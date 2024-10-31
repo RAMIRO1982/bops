@@ -118,6 +118,6 @@ it('A user can change the state of a Supplier Request',
 
         $this->assertDatabaseHas('supplier_requests', [
             'id' => $this->supplierRequest->id,
-            'state' => 'finished'
+            'state' => 'finished',
         ]);
- });
+    });

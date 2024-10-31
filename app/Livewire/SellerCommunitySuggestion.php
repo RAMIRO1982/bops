@@ -11,11 +11,17 @@ use Livewire\Component;
 class SellerCommunitySuggestion extends Component
 {
     public $supplierRequest;
+
     public $companies = [];
+
     public $showModal = false;
+
     public $sentApplication = false;
+
     public $showConfirmationModal = false;
+
     public $confirmedCompany = null;
+
     public SupplierSuggestionForm $form;
 
     public function mount(): void
@@ -73,7 +79,7 @@ class SellerCommunitySuggestion extends Component
     public function save(): void
     {
         $this->form->save();
-        if(empty($this->supplierRequest->purchase_email)) {
+        if (empty($this->supplierRequest->purchase_email)) {
             $this->showModal = false;
             $this->dispatch('notify', content: __('Your application was sent successfully.'), type: 'success');
         } else {
@@ -84,7 +90,7 @@ class SellerCommunitySuggestion extends Component
     private function setConfirmedCompany($id): void
     {
         $this->confirmedCompany = Company::find($id);
-        if (!isset($this->confirmedCompany)) {
+        if (! isset($this->confirmedCompany)) {
             $this->confirmedCompany = Company::where('name', $id)->first();
         }
     }

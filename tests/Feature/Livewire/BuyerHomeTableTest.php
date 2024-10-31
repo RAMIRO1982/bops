@@ -9,14 +9,15 @@ use App\Models\Country;
 use App\Models\Coverage;
 use App\Models\Employee;
 use App\Models\Foundation;
+use App\Models\Industry;
 use App\Models\Keyword;
 use App\Models\Payment;
 use App\Models\Sale;
 use App\Models\Segment;
-use App\Models\Industry;
 use App\Models\User;
 
-use function Pest\Livewire\livewire, Pest\Laravel\actingAs;
+use function Pest\Laravel\actingAs;
+use function Pest\Livewire\livewire;
 
 beforeEach(function () {
     $this->coverages = Coverage::factory(3)->create();
@@ -32,7 +33,7 @@ it('has the component on the page', function () {
     $user = User::factory()
         ->buyer()
         ->create([
-            'email_verified_at' => now()
+            'email_verified_at' => now(),
         ]);
 
     // When the user visit the home page, he should see the search component
@@ -140,7 +141,7 @@ it('see the company that has the foundations range selected', function () {
 
     $fakeBops = Company::factory()->create([
         'foundation_year' => 2000,
-        'confirmed' => 1
+        'confirmed' => 1,
     ]);
 
     $fakeCompany2 = Company::factory()->create([
@@ -186,7 +187,7 @@ it('see the company that has the employees range selected', function () {
 
     $fakeBops = Company::factory()->create([
         'employees' => 88,
-        'confirmed' => 1
+        'confirmed' => 1,
     ]);
 
     $fakeCompany2 = Company::factory()->create([
@@ -335,7 +336,7 @@ test('a user should not see, under it own company, a contact button', function (
     $company = $buyer->company();
     $company->update([
         'confirmed' => 1,
-        'user_id' => $buyer->id
+        'user_id' => $buyer->id,
     ]);
 
     actingAs($buyer);

@@ -17,6 +17,6 @@ return [
     'sent' => 'Te hemos enviado un email para restablecer la contraseña.',
     'throttled' => 'Please wait before retrying.',
     'token' => 'This password reset token is invalid.',
-    'user' => "No podemos encontrar un usuario con esa dirección de correo electrónico.",
+    'user' => 'No podemos encontrar un usuario con esa dirección de correo electrónico.',
 
 ];

@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Chat;
-use App\Models\User;
 
 class ChatController extends Controller
 {
@@ -14,7 +13,7 @@ class ChatController extends Controller
 
     public function open($userId)
     {
-        $chat = Chat::whereHas('users', function ($query) use ($userId) {
+        $chat = Chat::whereHas('users', function ($query) {
             $query->where('user_id', auth()->id());
         })->whereHas('users', function ($query) use ($userId) {
             $query->where('user_id', $userId);

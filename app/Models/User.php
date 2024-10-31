@@ -13,12 +13,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Illuminate\Support\Facades\Hash;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Jetstream\HasProfilePhoto;
 use Laravel\Sanctum\HasApiTokens;
 
-class User extends Authenticatable implements FilamentUser, MustVerifyEmail, HasAvatar
+class User extends Authenticatable implements FilamentUser, HasAvatar, MustVerifyEmail
 {
     use HasApiTokens;
     use HasFactory;
@@ -71,7 +70,7 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, Has
     protected $casts = [
         'email_verified_at' => 'datetime',
         'registration_reminder' => 'datetime:Y-m-d H:i:s',
-        'password' => 'hashed'
+        'password' => 'hashed',
     ];
 
     /**
@@ -135,9 +134,9 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, Has
 
     public function canAccessPanel(Panel $panel): bool
     {
-//        return str_ends_with($this->email, '@yourdomain.com') && $this->hasVerifiedEmail();
+        //        return str_ends_with($this->email, '@yourdomain.com') && $this->hasVerifiedEmail();
         return in_array($this->email, ['ramirorimoldi@gmail.com', 'andresf.rojasl@gmail.com', 'dolmusm@gmail.com']);
-//        return in_array($this->email, User::where('admin', true)->get()->pluck('email')->toArray());
+        //        return in_array($this->email, User::where('admin', true)->get()->pluck('email')->toArray());
     }
 
     public function receivedSupplierRequests(): \Illuminate\Database\Eloquent\Collection
@@ -184,7 +183,7 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, Has
             ->exists();
     }
 
-    public function getRating($companyId): float|null
+    public function getRating($companyId): ?float
     {
         $review = Review::where('company_id', $companyId)
             ->where('user_id', $this->id)
@@ -196,12 +195,12 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, Has
     public function unreadMessages()
     {
         return ChatMessage::whereHas('chat', function ($query) {
-                $query->whereHas('users', function ($query) {
-                    $query->where('users.id', $this->id);
-                });
-            })
+            $query->whereHas('users', function ($query) {
+                $query->where('users.id', $this->id);
+            });
+        })
             ->whereNull('read_at')
-            ->where('user_id', '!=',$this->id)
+            ->where('user_id', '!=', $this->id)
             ->get();
     }
 
@@ -211,8 +210,9 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, Has
             get: function () {
                 $fullUserName = $this->name;
                 if ($this->lastname) {
-                    $fullUserName .= ' ' . $this->lastname;
+                    $fullUserName .= ' '.$this->lastname;
                 }
+
                 return $fullUserName;
             }
         );
@@ -222,8 +222,8 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, Has
     {
         $name = mb_substr($this->name, 0, 1);
 
-        if(isset($this->lastname)) {
-            $name .= ' ' . mb_substr($this->lastname, 0, 1);
+        if (isset($this->lastname)) {
+            $name .= ' '.mb_substr($this->lastname, 0, 1);
         }
 
         return 'https://ui-avatars.com/api/?name='.urlencode($name).'&color=FFFFFF&background=336699';
@@ -233,8 +233,8 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, Has
     {
         $name = mb_substr($this->name, 0, 1);
 
-        if(isset($this->lastname)) {
-            $name .= ' ' . mb_substr($this->lastname, 0, 1);
+        if (isset($this->lastname)) {
+            $name .= ' '.mb_substr($this->lastname, 0, 1);
         }
 
         return 'https://ui-avatars.com/api/?name='.urlencode($name).'&color=FFFFFF&background=336699';

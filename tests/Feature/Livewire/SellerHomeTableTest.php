@@ -5,7 +5,6 @@ use Livewire\Livewire;
 
 use function Pest\Livewire\livewire;
 
-
 it('home page has the SellerHomeTable component on the page', function () {
     // Given a supplier
     $supplier = \App\Models\User::factory()->seller()->create();

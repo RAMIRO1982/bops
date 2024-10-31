@@ -11,7 +11,7 @@ class Sale extends Model
     use HasFactory;
 
     protected $fillable = [
-        'description', 'order'
+        'description', 'order',
     ];
 
     public function searchConditions(): MorphMany

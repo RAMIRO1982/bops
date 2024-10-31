@@ -2,18 +2,20 @@
 
 namespace App\Livewire;
 
-use Livewire\Attributes\On;
 use Livewire\Component;
 
 class CommunityFilters extends Component
 {
     public $segmentFilter = '';
+
     public $segments;
 
     public $coverageFilter = '';
+
     public $coverages;
 
     public $myInterestsCategories = false;
+
     public $mySegments = false;
 
     public function placeholder()

@@ -10,7 +10,7 @@ class PurchasingSegments extends Component
     #[On('add-purchasing-segments')]
     public function addPurchasingSegments($id): void
     {
-        if (!auth()->user()->purchasingSegments()->where('segment_id', $id)->exists()) {
+        if (! auth()->user()->purchasingSegments()->where('segment_id', $id)->exists()) {
             auth()->user()->purchasingSegments()->attach($id);
         }
     }

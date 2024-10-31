@@ -3,9 +3,10 @@
 use App\Livewire\SupplierRequestFilters;
 use App\Models\Coverage;
 use App\Models\Segment;
-use App\Models\User;
 use App\Models\SupplierRequest;
+use App\Models\User;
 use Carbon\Carbon;
+
 use function Pest\Laravel\actingAs;
 use function Pest\Livewire\livewire;
 
@@ -45,4 +46,3 @@ it('should have Product/Service filter', function () {
         ->assertSee($this->supplierRequest[1]->required_product)
         ->assertSee($this->supplierRequest[2]->required_product);
 });
-

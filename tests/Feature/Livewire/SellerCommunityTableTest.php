@@ -38,8 +38,8 @@ it('when a date range is searched, the correct supplier request should appear on
 
     // When a date range is searched, the correct supplier request should appear on the table list
     livewire(\App\Livewire\SellerCommunityTable::class)
-        ->call('addFilter', \Carbon\Carbon::now()->format('d/m/Y').' - '. \Carbon\Carbon::now()->format('d/m/Y'), 'date_ranges')
-        ->assertSet('date_ranges', [\Carbon\Carbon::now()->format('d/m/Y').' - '. \Carbon\Carbon::now()->format('d/m/Y')])
+        ->call('addFilter', \Carbon\Carbon::now()->format('d/m/Y').' - '.\Carbon\Carbon::now()->format('d/m/Y'), 'date_ranges')
+        ->assertSet('date_ranges', [\Carbon\Carbon::now()->format('d/m/Y').' - '.\Carbon\Carbon::now()->format('d/m/Y')])
         ->assertSee($todaySupplierRequest->required_product)
         ->assertDontSee($yesterdaySupplierRequest->required_product);
 });
@@ -115,8 +115,8 @@ it('When the clean filters button is clicked, no filter is set', function () {
 
     // When the clean filters button is clicked, no filter is set
     livewire(\App\Livewire\SellerCommunityTable::class)
-        ->set('date_ranges', [\Carbon\Carbon::now()->subDay()->format('d/m/Y').' - '. \Carbon\Carbon::now()->format('d/m/Y')])
-        ->assertSet('date_ranges', [\Carbon\Carbon::now()->subDay()->format('d/m/Y').' - '. \Carbon\Carbon::now()->format('d/m/Y')])
+        ->set('date_ranges', [\Carbon\Carbon::now()->subDay()->format('d/m/Y').' - '.\Carbon\Carbon::now()->format('d/m/Y')])
+        ->assertSet('date_ranges', [\Carbon\Carbon::now()->subDay()->format('d/m/Y').' - '.\Carbon\Carbon::now()->format('d/m/Y')])
         ->set('segments', [$supplierRequest1->segments->first()->id])
         ->assertSet('segments', [$supplierRequest1->segments->first()->id])
         ->set('coverages', [$supplierRequest1->coverages->first()->id])

@@ -11,8 +11,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
-use Illuminate\Database\Eloquent\Relations\MorphTo;
-use Illuminate\Support\Facades\DB;
 
 class SupplierRequest extends Model
 {
@@ -37,10 +35,10 @@ class SupplierRequest extends Model
 
     protected $casts = [
         'closed_at' => 'datetime',
-        'request_type' => SupplierRequestType::class
+        'request_type' => SupplierRequestType::class,
     ];
 
-    CONST STATE = ['active', 'finished'];
+    const STATE = ['active', 'finished'];
 
     public function segments(): BelongsToMany
     {
@@ -69,12 +67,12 @@ class SupplierRequest extends Model
 
     public function buyerCommunityShortUrl(): HasOne
     {
-        return $this->hasOne(ShortURL::class, 'id','buyer_community_short_url_id');
+        return $this->hasOne(ShortURL::class, 'id', 'buyer_community_short_url_id');
     }
 
     public function sellerCommunityShortUrl(): HasOne
     {
-        return $this->hasOne(ShortURL::class, 'id','seller_community_short_url_id');
+        return $this->hasOne(ShortURL::class, 'id', 'seller_community_short_url_id');
     }
 
     public static function getShortUrl($url): string
@@ -96,7 +94,7 @@ class SupplierRequest extends Model
     {
         $this->update([
             'state' => 'finished',
-            'closed_at' => now()
+            'closed_at' => now(),
         ]);
     }
 

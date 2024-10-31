@@ -70,8 +70,8 @@ return [
     |
     */
 
-    'timezone' => env('APP_TIMEZONE','America/Bogota'),
-    'schedule_timezone' => env('APP_SCHEDULE_TIMEZONE','America/Bogota'),
+    'timezone' => env('APP_TIMEZONE', 'America/Bogota'),
+    'schedule_timezone' => env('APP_SCHEDULE_TIMEZONE', 'America/Bogota'),
 
     /*
     |--------------------------------------------------------------------------

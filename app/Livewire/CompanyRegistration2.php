@@ -7,18 +7,23 @@ use App\Models\Activity;
 use App\Models\CompanyRegistrationForm;
 use App\Models\Industry;
 use App\Models\Segment;
-use JetBrains\PhpStorm\NoReturn;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
 class CompanyRegistration2 extends Component
 {
     public CompanyRegistrationForm2 $form2;
+
     public $showModal;
+
     public $company;
+
     public $industries;
+
     public $segments;
+
     public $activities;
+
     public $reminder = false;
 
     public function mount($reminder = false): void

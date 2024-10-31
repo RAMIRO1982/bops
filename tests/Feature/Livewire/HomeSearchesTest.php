@@ -1,7 +1,8 @@
 <?php
 
-use App\Models\Keyword;
 use App\Livewire\HomeSearches;
+use App\Models\Keyword;
+
 use function Pest\Livewire\livewire;
 
 it('if the user searched a company, we can see it under the filters', function () {
@@ -28,9 +29,9 @@ it('when we click to remove a searched company, we will not see the remove compa
 it('when a keyword is searched, it appeared on the filters', function () {
 
     // Given 3 companies and 1 keyword
-//    $companies = Company::factory()->count(3)->create();
+    //    $companies = Company::factory()->count(3)->create();
     $keyword = Keyword::factory()->create();
-//    $companies[0]->segments()->attach($keyword->segment);
+    //    $companies[0]->segments()->attach($keyword->segment);
 
     // When a keyword is searched, it appeared on the filters
     livewire(HomeSearches::class)
@@ -40,9 +41,9 @@ it('when a keyword is searched, it appeared on the filters', function () {
 
 it('when the user click to remove a selected keyword, the remove keyword button disappeared', function () {
     // Given 3 companies and 1 keyword
-//    $companies = Company::factory()->count(3)->create();
+    //    $companies = Company::factory()->count(3)->create();
     $keyword = Keyword::factory()->create();
-//    $companies[0]->segments()->attach($keyword->segment);
+    //    $companies[0]->segments()->attach($keyword->segment);
 
     // When the user click to remove a selected keyword, the remove keyword button disappeared
     livewire(HomeSearches::class)
@@ -50,4 +51,3 @@ it('when the user click to remove a selected keyword, the remove keyword button 
         ->dispatch('remove-filter', $keyword->id, 'keywords', 'Keyword')
         ->assertSet('keywords', []);
 });
-

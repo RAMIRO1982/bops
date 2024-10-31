@@ -12,11 +12,17 @@ use Livewire\Component;
 class CreateSupplierRequest extends Component
 {
     public $showModal = false;
+
     public $arrayCoverages;
+
     public $segments;
+
     public $activities = [];
+
     public $successMessage = false;
+
     public $refreshPageOnClose = false;
+
     public SupplierRequestForm $form;
 
     #[Rule('required', 'date_format:d/m/Y H:i')]

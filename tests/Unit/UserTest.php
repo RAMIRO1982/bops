@@ -4,10 +4,10 @@ namespace Tests\Unit;
 
 use App\Models\BuyerPublication;
 use App\Models\Chat;
-use App\Models\SupplierRequest;
 use App\Models\RequestSuggestion;
 use App\Models\Review;
 use App\Models\Segment;
+use App\Models\SupplierRequest;
 use App\Models\User;
 
 it('A user can be deleted', function () {
@@ -17,19 +17,19 @@ it('A user can be deleted', function () {
     $user->purchasingSegments()->attach(Segment::factory()->create()->id);
 
     Review::factory()->create([
-        'user_id' => $user->id
+        'user_id' => $user->id,
     ]);
 
     SupplierRequest::factory()->create([
-        'user_id' => $user->id
+        'user_id' => $user->id,
     ]);
 
     RequestSuggestion::factory()->create([
-        'user_id' => $user->id
+        'user_id' => $user->id,
     ]);
 
     $user->company->update([
-        'user_id' => $user->id
+        'user_id' => $user->id,
     ]);
 
     $chat = Chat::factory()->create();
@@ -77,7 +77,7 @@ it('leftReview method returns if the user left a review to a company', function 
 
     Review::factory()->create([
         'user_id' => $user->id,
-        'company_id' => $company->id
+        'company_id' => $company->id,
     ]);
 
     // When we call getReview method
@@ -97,13 +97,13 @@ test('unreadMessages method should return the user unread messages', function ()
 
     $userMessage = \App\Models\ChatMessage::factory()->create([
         'chat_id' => $chat->id,
-        'user_id' => $user->id
+        'user_id' => $user->id,
     ]);
 
     \App\Models\ChatMessage::factory()->count(3)->create([
         'chat_id' => $chat->id,
         'user_id' => $recipient->id,
-        'read_at' => null
+        'read_at' => null,
     ]);
 
     // When we call the unreadMessages method

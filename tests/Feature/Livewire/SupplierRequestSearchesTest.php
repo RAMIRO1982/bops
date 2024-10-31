@@ -7,7 +7,7 @@ it('when a supplier request number is searched, should appear above the filters'
     // Given a user and a supplier request
     $user = \App\Models\User::factory()->create();
     $supplierRequest = \App\Models\SupplierRequest::factory()->create([
-        'user_id' => $user->id
+        'user_id' => $user->id,
     ]);
 
     \Pest\Laravel\actingAs($user);
@@ -23,7 +23,7 @@ it('when a supplier request number is clicked to remove, the supplier request nu
     // Given a user and a supplier request
     $user = \App\Models\User::factory()->create();
     $supplierRequest = \App\Models\SupplierRequest::factory()->create([
-        'user_id' => $user->id
+        'user_id' => $user->id,
     ]);
 
     \Pest\Laravel\actingAs($user);
@@ -40,7 +40,7 @@ it('if a date range is searched, should appear above the filters', function () {
     // Given a user and a supplier request
     $user = \App\Models\User::factory()->create();
     $supplierRequest = \App\Models\SupplierRequest::factory()->create([
-        'user_id' => $user->id
+        'user_id' => $user->id,
     ]);
 
     \Pest\Laravel\actingAs($user);
@@ -56,7 +56,7 @@ it('when a date range is clicked to remove, the date range button should be remo
     // Given a user and a supplier request
     $user = \App\Models\User::factory()->create();
     $supplierRequest = \App\Models\SupplierRequest::factory()->create([
-        'user_id' => $user->id
+        'user_id' => $user->id,
     ]);
 
     \Pest\Laravel\actingAs($user);
@@ -67,7 +67,6 @@ it('when a date range is clicked to remove, the date range button should be remo
         ->dispatch('remove-filter', '22/02/2024 - 22/03/2024', 'date_ranges', '')
         ->assertSet('date_ranges', []);
 });
-
 
 it('if a segment is searched, should appear above the filters', function () {
 
@@ -132,7 +131,7 @@ it('if a supplier request product is searched, should appear above the filters',
     // Given a user and a supplier request
     $user = \App\Models\User::factory()->create();
     $supplierRequest = \App\Models\SupplierRequest::factory()->create([
-        'user_id' => $user->id
+        'user_id' => $user->id,
     ]);
 
     \Pest\Laravel\actingAs($user);
@@ -148,7 +147,7 @@ it('when a supplier request product is clicked to remove, the supplier request p
     // Given a user and a supplier request
     $user = \App\Models\User::factory()->create();
     $supplierRequest = \App\Models\SupplierRequest::factory()->create([
-        'user_id' => $user->id
+        'user_id' => $user->id,
     ]);
 
     \Pest\Laravel\actingAs($user);
@@ -159,4 +158,3 @@ it('when a supplier request product is clicked to remove, the supplier request p
         ->dispatch('remove-filter', $supplierRequest->id, 'required_products', '')
         ->assertSet('required_products', []);
 });
-

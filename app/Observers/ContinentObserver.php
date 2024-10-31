@@ -2,7 +2,6 @@
 
 namespace App\Observers;
 
-use App\Models\City;
 use App\Models\Continent;
 use App\Models\Coverage;
 

@@ -7,7 +7,6 @@ use App\Models\BuyerPublication;
 use App\Models\Company;
 use App\Models\Coverage;
 use App\Models\SupplierRequest;
-use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -19,15 +18,20 @@ class BuyerCommunityTable extends Component
 
     protected $listeners = [
         'post-buyer-publication' => '$refresh',
-        'post-buyer-publication-response' => '$refresh'
+        'post-buyer-publication-response' => '$refresh',
     ];
 
     #[Url]
     public $request_numbers = [];
+
     public $date_ranges = [];
+
     public $segments = [];
+
     public $coverages = [];
+
     public $companies = [];
+
     public $perPage = 8;
 
     #[On('add-filter')]
@@ -104,49 +108,49 @@ class BuyerCommunityTable extends Component
     public function render()
     {
         $buyerPosts = BuyerPost::with('postable')
-        ->when($this->request_numbers, function ($query) {
-            $query->whereIn('postable_id', $this->request_numbers)
-                ->where('postable_type', SupplierRequest::class);
-        })
-        ->when($this->date_ranges, function ($query) {
-            $query->where(function ($query) {
-                collect($this->date_ranges)->each(function ($dateRange, $i) use ($query) {
-                    $dates = explode(' - ', $dateRange);
-                    $dateRanges = [
-                        \Carbon\Carbon::createFromFormat('d/m/Y', $dates[0])->startOfDay(),
-                        \Carbon\Carbon::createFromFormat('d/m/Y', $dates[1])->endOfDay()
-                    ];
-                    if($i === 0) {
-                        $query->whereBetween('created_at', $dateRanges);
-                    } else {
-                        $query->orWhereBetween('created_at', $dateRanges);
-                    }
+            ->when($this->request_numbers, function ($query) {
+                $query->whereIn('postable_id', $this->request_numbers)
+                    ->where('postable_type', SupplierRequest::class);
+            })
+            ->when($this->date_ranges, function ($query) {
+                $query->where(function ($query) {
+                    collect($this->date_ranges)->each(function ($dateRange, $i) use ($query) {
+                        $dates = explode(' - ', $dateRange);
+                        $dateRanges = [
+                            \Carbon\Carbon::createFromFormat('d/m/Y', $dates[0])->startOfDay(),
+                            \Carbon\Carbon::createFromFormat('d/m/Y', $dates[1])->endOfDay(),
+                        ];
+                        if ($i === 0) {
+                            $query->whereBetween('created_at', $dateRanges);
+                        } else {
+                            $query->orWhereBetween('created_at', $dateRanges);
+                        }
+                    });
                 });
-            });
-        })
-        ->when($this->segments, function ($query) {
-            $query->whereHasMorph('postable', [SupplierRequest::class], function ($query) {
-                $query->whereHas('segments', function ($query) {
-                    $query->whereIn('segments.id', $this->segments);
+            })
+            ->when($this->segments, function ($query) {
+                $query->whereHasMorph('postable', [SupplierRequest::class], function ($query) {
+                    $query->whereHas('segments', function ($query) {
+                        $query->whereIn('segments.id', $this->segments);
+                    });
                 });
-            });
-        })
-        ->when($this->coverages, function ($query) {
-            $query->whereHasMorph('postable', [SupplierRequest::class], function ($query) {
-                $query->whereHas('coverages', function ($query) {
-                    $query->whereIn('coverages.id', Coverage::getCoveragesWithRelatedCoverages($this->coverages));
+            })
+            ->when($this->coverages, function ($query) {
+                $query->whereHasMorph('postable', [SupplierRequest::class], function ($query) {
+                    $query->whereHas('coverages', function ($query) {
+                        $query->whereIn('coverages.id', Coverage::getCoveragesWithRelatedCoverages($this->coverages));
+                    });
                 });
-            });
-        })
-        ->when($this->companies, function ($query) {
-            $query->whereHasMorph('postable', [SupplierRequest::class, BuyerPublication::class], function ($query) {
-                $query->whereHas('user', function ($query) {
-                    $query->whereIn('company_id', $this->companies);
+            })
+            ->when($this->companies, function ($query) {
+                $query->whereHasMorph('postable', [SupplierRequest::class, BuyerPublication::class], function ($query) {
+                    $query->whereHas('user', function ($query) {
+                        $query->whereIn('company_id', $this->companies);
+                    });
                 });
-            });
-        })
-        ->orderBy('created_at', 'desc')
-        ->cursorPaginate($this->perPage);
+            })
+            ->orderBy('created_at', 'desc')
+            ->cursorPaginate($this->perPage);
 
         return view('livewire.buyer-community-table', [
             'buyerPosts' => $buyerPosts,

@@ -34,7 +34,7 @@ class CountryImporter extends Importer
         //     'email' => $this->data['email'],
         // ]);
 
-        return new Country();
+        return new Country;
     }
 
     public static function getCompletedNotificationBody(Import $import): string

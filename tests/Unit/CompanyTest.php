@@ -1,8 +1,9 @@
 <?php
+
 beforeEach(function () {
     $this->company = \App\Models\Company::factory()
         ->create([
-            'user_id' => \App\Models\User::factory()->create()->id
+            'user_id' => \App\Models\User::factory()->create()->id,
         ]);
 });
 
@@ -12,7 +13,7 @@ test('when a company is created, it is also created the forms to be completed', 
         'company_id' => $this->company->id,
         'form' => 1,
         'user_type' => 'any',
-        'completed' => 1
+        'completed' => 1,
     ]);
 
     // the company should have the registration forms 2 to be completed
@@ -20,7 +21,7 @@ test('when a company is created, it is also created the forms to be completed', 
         'company_id' => $this->company->id,
         'form' => 2,
         'user_type' => 'any',
-        'completed' => 0
+        'completed' => 0,
     ]);
 
     // the company should have the registration forms 3 to be completed
@@ -28,7 +29,7 @@ test('when a company is created, it is also created the forms to be completed', 
         'company_id' => $this->company->id,
         'form' => 3,
         'user_type' => 'any',
-        'completed' => 0
+        'completed' => 0,
     ]);
 
     // the company should have the registration forms 4 to be completed
@@ -36,7 +37,7 @@ test('when a company is created, it is also created the forms to be completed', 
         'company_id' => $this->company->id,
         'form' => 4,
         'user_type' => 'seller',
-        'completed' => 0
+        'completed' => 0,
     ]);
 
     // the company should have the registration forms 5 to be completed
@@ -44,7 +45,7 @@ test('when a company is created, it is also created the forms to be completed', 
         'company_id' => $this->company->id,
         'form' => 5,
         'user_type' => 'any',
-        'completed' => 0
+        'completed' => 0,
     ]);
 
     // the company should have the registration forms 5 to be completed
@@ -52,7 +53,7 @@ test('when a company is created, it is also created the forms to be completed', 
         'company_id' => $this->company->id,
         'form' => 6,
         'user_type' => 'any',
-        'completed' => 0
+        'completed' => 0,
     ]);
 });
 
@@ -70,10 +71,10 @@ it('a company can be deleted', function () {
     $this->company->products()->attach(\App\Models\Product::factory()->create());
     $this->company->clients()->attach(\App\Models\Client::factory()->create());
     \App\Models\Review::factory()->create([
-        'company_id' => $this->company->id
+        'company_id' => $this->company->id,
     ]);
     \App\Models\User::factory()->create([
-        'company_id' => $this->company->id
+        'company_id' => $this->company->id,
     ]);
 
     // When the company is deleted
@@ -81,40 +82,40 @@ it('a company can be deleted', function () {
 
     // Then the company should be deleted and also it relationships
     $this->assertDatabaseMissing('companies', [
-        'id' => $this->company->id
+        'id' => $this->company->id,
     ]);
     $this->assertDatabaseMissing('activity_company', [
-        'company_id' => $this->company->id
+        'company_id' => $this->company->id,
     ]);
     $this->assertDatabaseMissing('city_company', [
-        'company_id' => $this->company->id
+        'company_id' => $this->company->id,
     ]);
     $this->assertDatabaseMissing('company_coverage', [
-        'company_id' => $this->company->id
+        'company_id' => $this->company->id,
     ]);
     $this->assertDatabaseMissing('company_segment', [
-        'company_id' => $this->company->id
+        'company_id' => $this->company->id,
     ]);
     $this->assertDatabaseMissing('certification_company', [
-        'company_id' => $this->company->id
+        'company_id' => $this->company->id,
     ]);
     $this->assertDatabaseMissing('company_buyer_payment', [
-        'company_id' => $this->company->id
+        'company_id' => $this->company->id,
     ]);
     $this->assertDatabaseMissing('company_seller_payment', [
-        'company_id' => $this->company->id
+        'company_id' => $this->company->id,
     ]);
     $this->assertDatabaseMissing('challenge_company', [
-        'company_id' => $this->company->id
+        'company_id' => $this->company->id,
     ]);
     $this->assertDatabaseMissing('company_product', [
-        'company_id' => $this->company->id
+        'company_id' => $this->company->id,
     ]);
     $this->assertDatabaseMissing('client_company', [
-        'company_id' => $this->company->id
+        'company_id' => $this->company->id,
     ]);
     $this->assertDatabaseMissing('reviews', [
-        'company_id' => $this->company->id
+        'company_id' => $this->company->id,
     ]);
 });
 
@@ -124,7 +125,7 @@ test('a company has a unique slug', function () {
 
     // When a company with the same name is created
     $company2 = \App\Models\Company::factory()->create([
-        'name' => $this->company->name
+        'name' => $this->company->name,
     ]);
 
     // Then the company should have a different slug

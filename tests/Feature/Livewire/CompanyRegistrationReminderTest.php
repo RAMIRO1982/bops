@@ -7,8 +7,9 @@ use App\Models\Coverage;
 use App\Models\Segment;
 use App\Models\User;
 use Illuminate\Support\Carbon;
-use function Pest\Livewire\livewire;
+
 use function Pest\Laravel\actingAs;
+use function Pest\Livewire\livewire;
 
 beforeEach(function () {
     $this->company = Company::factory()->create();
@@ -43,7 +44,7 @@ it('when a seller clicks the "Next" button, then the reminder message should be 
             ->seller()
             ->recycle($this->company)
             ->create([
-                'registration_reminder' => Carbon::now()->subHours(25)
+                'registration_reminder' => Carbon::now()->subHours(25),
             ]);
 
         actingAs($seller);
@@ -81,7 +82,7 @@ test('if the active registration form 2 is not completed, then the company regis
         ->recycle($this->company)
         ->create([
             'completed_registration_form' => 1,
-            'registration_reminder' => Carbon::now()->subHours(25)
+            'registration_reminder' => Carbon::now()->subHours(25),
         ]);
 
     // Then the company registration form 2 should be shown
@@ -107,7 +108,7 @@ test('if a seller has completed the company registration form 3, then the compan
         ->recycle($this->company)
         ->create([
             'completed_registration_form' => 1,
-            'registration_reminder' => Carbon::now()->subHours(25)
+            'registration_reminder' => Carbon::now()->subHours(25),
         ]);
 
     // Then the company registration form 4 should be shown
@@ -133,7 +134,7 @@ test('if a buyer has completed the company registration form 3, then the company
         ->recycle($this->company)
         ->create([
             'completed_registration_form' => 1,
-            'registration_reminder' => Carbon::now()->subHours(25)
+            'registration_reminder' => Carbon::now()->subHours(25),
         ]);
 
     // Then the company registration form 5 should be shown
@@ -161,7 +162,7 @@ test('if the user has completed the company registration form 4, then the compan
         ->recycle($this->company)
         ->create([
             'completed_registration_form' => 1,
-            'registration_reminder' => Carbon::now()->subHours(25)
+            'registration_reminder' => Carbon::now()->subHours(25),
         ]);
 
     // Then the company registration form 5 should be shown
@@ -193,7 +194,7 @@ test('if the user has completed the company registration form 5, then the compan
         ->recycle($this->company)
         ->create([
             'completed_registration_form' => 1,
-            'registration_reminder' => Carbon::now()->subHours(25)
+            'registration_reminder' => Carbon::now()->subHours(25),
         ]);
 
     // Then the company registration form 6 should be shown
@@ -202,4 +203,3 @@ test('if the user has completed the company registration form 5, then the compan
         ->assertSet('activeForm', 6)
         ->assertSee(__('Company Logo'));
 });
-

@@ -18,7 +18,7 @@ class CoverageFactory extends Factory
         $coverageable = $this->faker->randomElement([
             City::class,
             Country::class,
-            Continent::class
+            Continent::class,
         ]);
 
         return [

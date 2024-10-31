@@ -93,4 +93,3 @@ test('buyer should see the parent publication when a publication is a reply', fu
 //        ->get(route('buyer-communities.index'))
 //        ->assertSee(__('Filter by'));
 //});
-

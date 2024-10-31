@@ -8,6 +8,7 @@ use Livewire\Component;
 class HomeSearcher extends Component
 {
     public $inputSearch;
+
     public $suggestions = [];
 
     public function clearSuggestions(): void
@@ -26,6 +27,7 @@ class HomeSearcher extends Component
     {
         if ($this->inputSearch == '') {
             $this->clearSuggestions();
+
             return;
         }
 

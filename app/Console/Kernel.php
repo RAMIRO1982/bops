@@ -8,8 +8,6 @@ use App\Notifications\CompleteProfileSellerNotification;
 use App\Notifications\PostFirstSupplierRequestNotification;
 use App\Notifications\SellerOpportunitiesNotification;
 use App\Notifications\SuggestSellersNotification;
-use App\Notifications\WelcomeBuyerNotification;
-use App\Notifications\WelcomeSellerNotification;
 use Carbon\Carbon;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;

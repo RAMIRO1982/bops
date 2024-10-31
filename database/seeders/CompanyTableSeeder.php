@@ -141,14 +141,14 @@ class CompanyTableSeeder extends Seeder
             'name' => 'Ramiro Martin',
             'lastname' => 'Rimoldi',
             'email' => 'ramirorimoldi@gmail.com',
-            'password' => 'password'
+            'password' => 'password',
         ]);
 
         $sellers[0]->update([
             'name' => 'Andrés',
             'lastname' => 'Rojas',
             'email' => 'contactoproveedor@bops.com.co',
-            'password' => 'password'
+            'password' => 'password',
         ]);
 
         Review::factory(25)

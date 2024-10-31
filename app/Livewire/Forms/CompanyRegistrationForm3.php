@@ -3,19 +3,18 @@
 namespace App\Livewire\Forms;
 
 use App\Models\Company;
-use App\Rules\RequiredForBuyerRule;
-use Illuminate\Validation\Rule;
-use Livewire\Attributes\On;
-use Livewire\Attributes\Validate;
-use Livewire\Form;
 use App\Rules\RequiredForSellerRule;
+use Livewire\Attributes\On;
+use Livewire\Form;
 
 class CompanyRegistrationForm3 extends Form
 {
     public Company $company;
 
     public $locations = [];
+
     public $address;
+
     public $coverages = [];
 
     public function rules(): array
@@ -23,7 +22,7 @@ class CompanyRegistrationForm3 extends Form
         return [
             'address' => 'max:255',
             'locations' => 'required',
-            'coverages' => new RequiredForSellerRule(),
+            'coverages' => new RequiredForSellerRule,
         ];
     }
 
@@ -43,13 +42,13 @@ class CompanyRegistrationForm3 extends Form
         ]);
 
         foreach ($this->locations as $cityId) {
-            if (!$this->company->locations()->where('city_id', $cityId)->exists()) {
+            if (! $this->company->locations()->where('city_id', $cityId)->exists()) {
                 $this->company->locations()->attach($cityId);
             }
         }
 
         foreach ($this->coverages as $coverageId) {
-            if (!$this->company->coverages()->where('coverage_id', $coverageId)->exists()) {
+            if (! $this->company->coverages()->where('coverage_id', $coverageId)->exists()) {
                 $this->company->coverages()->attach($coverageId);
             }
         }
@@ -63,7 +62,7 @@ class CompanyRegistrationForm3 extends Form
 
     public function addLocation($id): void
     {
-        if (!$this->company->locations()->where('city_id', $id)->exists()) {
+        if (! $this->company->locations()->where('city_id', $id)->exists()) {
             $this->company->locations()->attach($id);
             $this->locations = $this->company->locations->pluck('id')->toArray();
         }
@@ -77,7 +76,7 @@ class CompanyRegistrationForm3 extends Form
 
     public function addCoverage($id): void
     {
-        if (!$this->company->coverages()->where('coverage_id', $id)->exists()) {
+        if (! $this->company->coverages()->where('coverage_id', $id)->exists()) {
             $this->company->coverages()->attach($id);
             $this->coverages = $this->company->coverages->pluck('id')->toArray();
         }
@@ -88,5 +87,4 @@ class CompanyRegistrationForm3 extends Form
         $this->coverages = [];
         $this->company->coverages()->detach();
     }
-
 }

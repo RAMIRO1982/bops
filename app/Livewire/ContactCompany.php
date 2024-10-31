@@ -9,7 +9,9 @@ use Livewire\Component;
 class ContactCompany extends Component
 {
     public $showModal = false;
+
     public ContactCompanyForm $form;
+
     public $arrayCoverages;
 
     public function mount($coverages): void

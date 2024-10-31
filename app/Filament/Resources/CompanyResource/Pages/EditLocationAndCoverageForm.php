@@ -4,7 +4,6 @@ namespace App\Filament\Resources\CompanyResource\Pages;
 
 use App\Filament\Resources\CompanyResource;
 use App\Models\Coverage;
-use Filament\Actions;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
@@ -39,5 +38,4 @@ class EditLocationAndCoverageForm extends EditRecord
                 ->required(),
         ]);
     }
-
 }

@@ -7,6 +7,7 @@ use App\Models\Department;
 use App\Models\Position;
 use App\Models\Segment;
 use App\Models\User;
+
 use function Pest\Laravel\actingAs;
 use function Pest\Livewire\livewire;
 
@@ -101,7 +102,6 @@ it('When the "Next" button is clicked and the form is completed, then the data i
         'segment_id' => $this->segments[0]->id,
     ]);
 });
-
 
 it('When the "Next" button is clicked and the form is completed, then the form 2 should be shown if active_registration_form is 2', function () {
     // Given a user and an incomplete company

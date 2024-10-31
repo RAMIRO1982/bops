@@ -14,11 +14,17 @@ class SupplierRequestTable extends Component
 
     #[Url]
     public $request_numbers = [];
+
     public $date_ranges = [];
+
     public $segments = [];
+
     public $coverages = [];
+
     public $required_products = [];
+
     public $arrayCoverages;
+
     public $arraySegments;
 
     #[On('add-filter')]
@@ -68,9 +74,9 @@ class SupplierRequestTable extends Component
                             $dates = explode(' - ', $dateRange);
                             $dateRanges = [
                                 \Carbon\Carbon::createFromFormat('d/m/Y', $dates[0])->startOfDay(),
-                                \Carbon\Carbon::createFromFormat('d/m/Y', $dates[1])->endOfDay()
+                                \Carbon\Carbon::createFromFormat('d/m/Y', $dates[1])->endOfDay(),
                             ];
-                            if($i === 0) {
+                            if ($i === 0) {
                                 $query->whereBetween('created_at', $dateRanges);
                             } else {
                                 $query->orWhereBetween('created_at', $dateRanges);
@@ -100,7 +106,7 @@ class SupplierRequestTable extends Component
                     });
                 })
                 ->orderByRaw('state, updated_at desc')
-                ->paginate(5)
+                ->paginate(5),
         ]);
     }
 }

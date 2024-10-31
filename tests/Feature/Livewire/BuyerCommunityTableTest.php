@@ -1,9 +1,10 @@
 <?php
 
+use App\Livewire\BuyerCommunityTable;
 use App\Models\BuyerPost;
 use App\Models\SupplierRequest;
-use App\Livewire\BuyerCommunityTable;
 use Carbon\Carbon;
+
 use function Pest\Livewire\livewire;
 
 beforeEach(function () {
@@ -15,7 +16,7 @@ it('given supplier requests, the supplier request should appear on the list', fu
 
     // Given a user and 2 supplier requests
     $supplierRequests = SupplierRequest::factory()->count(2)->create([
-        'network_buyers' => true
+        'network_buyers' => true,
     ]);
 
     // the supplier request should appear in the livewire component
@@ -42,8 +43,8 @@ it('when a date range is searched, the correct supplier request should appear on
 
     // When a date range is searched, the correct supplier request should appear on the table list
     livewire(BuyerCommunityTable::class)
-        ->call('addFilter', Carbon::now()->format('d/m/Y').' - '. Carbon::now()->format('d/m/Y'), 'date_ranges')
-        ->assertSet('date_ranges', [Carbon::now()->format('d/m/Y').' - '. Carbon::now()->format('d/m/Y')])
+        ->call('addFilter', Carbon::now()->format('d/m/Y').' - '.Carbon::now()->format('d/m/Y'), 'date_ranges')
+        ->assertSet('date_ranges', [Carbon::now()->format('d/m/Y').' - '.Carbon::now()->format('d/m/Y')])
         ->assertSee($todaySupplierRequest->required_product)
         ->assertDontSee($yesterdaySupplierRequest->required_product);
 });
@@ -111,8 +112,8 @@ it('When the clean filters button is clicked, no filter is set', function () {
 
     // When the clean filters button is clicked, no filter is set
     livewire(BuyerCommunityTable::class)
-        ->set('date_ranges', [Carbon::now()->subDay()->format('d/m/Y').' - '. Carbon::now()->format('d/m/Y')])
-        ->assertSet('date_ranges', [Carbon::now()->subDay()->format('d/m/Y').' - '. Carbon::now()->format('d/m/Y')])
+        ->set('date_ranges', [Carbon::now()->subDay()->format('d/m/Y').' - '.Carbon::now()->format('d/m/Y')])
+        ->assertSet('date_ranges', [Carbon::now()->subDay()->format('d/m/Y').' - '.Carbon::now()->format('d/m/Y')])
         ->set('segments', [$supplierRequest1->segments->first()->id])
         ->assertSet('segments', [$supplierRequest1->segments->first()->id])
         ->set('coverages', [$supplierRequest1->coverages->first()->id])

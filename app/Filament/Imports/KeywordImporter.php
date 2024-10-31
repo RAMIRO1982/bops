@@ -29,7 +29,7 @@ class KeywordImporter extends Importer
         //     'email' => $this->data['email'],
         // ]);
 
-        return new Keyword();
+        return new Keyword;
     }
 
     public static function getCompletedNotificationBody(Import $import): string

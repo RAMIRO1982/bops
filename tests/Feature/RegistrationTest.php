@@ -16,7 +16,7 @@ class RegistrationTest extends TestCase
 
     public function test_registration_screen_can_be_rendered(): void
     {
-        if (!Features::enabled(Features::registration())) {
+        if (! Features::enabled(Features::registration())) {
             $this->markTestSkipped('Registration support is not enabled.');
 
             return;
@@ -48,7 +48,7 @@ class RegistrationTest extends TestCase
 
     public function test_new_users_without_a_registered_company_can_register(): void
     {
-        if (!Features::enabled(Features::registration())) {
+        if (! Features::enabled(Features::registration())) {
             $this->markTestSkipped('Registration support is not enabled.');
 
             return;
@@ -75,7 +75,7 @@ class RegistrationTest extends TestCase
 
     public function test_new_users_with_a_registered_company_can_register(): void
     {
-        if (!Features::enabled(Features::registration())) {
+        if (! Features::enabled(Features::registration())) {
             $this->markTestSkipped('Registration support is not enabled.');
 
             return;
@@ -106,5 +106,4 @@ class RegistrationTest extends TestCase
         $this->get('/register')
             ->assertSee(__('You must enter your personal email'));
     }
-
 }

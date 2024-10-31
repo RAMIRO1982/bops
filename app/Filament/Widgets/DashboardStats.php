@@ -19,7 +19,7 @@ class DashboardStats extends BaseWidget
         return [
             Stat::make(__('Companies to review'),
                 Company::where('confirmed', false)
-                    ->whereHas('companyRegistrationForms', function($query) {
+                    ->whereHas('companyRegistrationForms', function ($query) {
                         $query->where('form', 5)->where('completed', 1);
                     })
                     ->count())
@@ -28,17 +28,17 @@ class DashboardStats extends BaseWidget
                 ->icon('heroicon-o-building-storefront')
                 ->url('admin/companies?activeTab=Not+Confirmed'),
             Stat::make(__('Help with a request'), SupplierRequest::where('sos', true)
-                    ->where('created_at', '>', $last3days)
-                    ->count()
-                )
+                ->where('created_at', '>', $last3days)
+                ->count()
+            )
                 ->description(__('In the last 3 days'))
                 ->descriptionColor('text-gray-500')
                 ->icon('heroicon-o-question-mark-circle')
                 ->url('admin/supplier-requests?activeTab=help'),
             Stat::make(__('Supplier contact'), RequestSuggestion::where('contact_supplier', true)
-                    ->where('created_at', '>', $last3days)
-                    ->count()
-                )
+            ->where('created_at', '>', $last3days)
+            ->count()
+            )
                 ->description(__('In the last 3 days'))
                 ->descriptionColor('text-gray-500')
                 ->color('text-blue-600')

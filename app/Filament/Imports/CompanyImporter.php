@@ -70,6 +70,7 @@ class CompanyImporter extends Importer
                     } elseif ($state == 'Yes') {
                         return true;
                     }
+
                     return null;
                 })
                 ->rules(['required', 'boolean'])
@@ -89,7 +90,7 @@ class CompanyImporter extends Importer
         //     'email' => $this->data['email'],
         // ]);
 
-        return new Company();
+        return new Company;
     }
 
     public static function getCompletedNotificationBody(Import $import): string

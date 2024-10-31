@@ -3,12 +3,12 @@
 namespace App\Livewire;
 
 use App\Models\ChatMessage;
-use Illuminate\Support\Str;
 use Livewire\Component;
 
 class ChatSearcher extends Component
 {
     public $inputSearch;
+
     public $messages = [];
 
     public function clearMessages(): void
@@ -27,6 +27,7 @@ class ChatSearcher extends Component
     {
         if ($this->inputSearch == '') {
             $this->clearMessages();
+
             return;
         }
 

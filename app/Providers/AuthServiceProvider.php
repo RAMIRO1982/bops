@@ -3,9 +3,9 @@
 namespace App\Providers;
 
 // use Illuminate\Support\Facades\Gate;
+use App\Models\SupplierRequest;
 use App\Policies\SupplierRequestPolicy;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
-use App\Models\SupplierRequest;
 
 class AuthServiceProvider extends ServiceProvider
 {

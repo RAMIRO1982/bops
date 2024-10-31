@@ -21,6 +21,6 @@ class ChatMessageEvent implements ShouldBroadcast
 
     public function broadcastOn(): PrivateChannel
     {
-        return new PrivateChannel('App.Models.User.' . $this->userId);
+        return new PrivateChannel('App.Models.User.'.$this->userId);
     }
 }

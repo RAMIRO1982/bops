@@ -10,11 +10,17 @@ use Livewire\Form;
 class CompanyRegistrationForm1 extends Form
 {
     public Company $company;
+
     public $purchasing_segments;
+
     public $sales_email;
+
     public $position_id;
+
     public $whatsapp;
+
     public $phone;
+
     public $department_id;
 
     public function rules(): array
@@ -22,7 +28,7 @@ class CompanyRegistrationForm1 extends Form
         return [
             'sales_email' => Rule::when(auth()->user()->isSeller(), ['required', 'email']),
             'whatsapp' => Rule::when(auth()->user()->isSeller(), ['required']),
-            'purchasing_segments' => new RequiredForBuyerRule(),
+            'purchasing_segments' => new RequiredForBuyerRule,
         ];
     }
 
@@ -48,7 +54,7 @@ class CompanyRegistrationForm1 extends Form
         ]);
 
         foreach ($this->purchasing_segments as $segmentId) {
-            if (!auth()->user()->purchasingSegments()->where('segment_id', $segmentId)->exists()) {
+            if (! auth()->user()->purchasingSegments()->where('segment_id', $segmentId)->exists()) {
                 auth()->user()->purchasingSegments()->attach($segmentId);
             }
         }
@@ -62,7 +68,7 @@ class CompanyRegistrationForm1 extends Form
 
     public function addPurchasingSegment($id): void
     {
-        if (!auth()->user()->purchasingSegments()->where('segment_id', $id)->exists()) {
+        if (! auth()->user()->purchasingSegments()->where('segment_id', $id)->exists()) {
             auth()->user()->purchasingSegments()->attach($id);
             $this->purchasing_segments = auth()->user()->purchasingSegments()->pluck('segment_id')->toArray();
         }

@@ -13,7 +13,6 @@ test('when a buyer publication is created, a buyer post is created', function ()
     ]);
 });
 
-
 test('when a BuyerPublication is deleted, a BuyerPost is also deleted', function () {
     // Given a buyer publication
     $buyerPublication = BuyerPublication::factory()->create();
@@ -31,6 +30,3 @@ test('when a BuyerPublication is deleted, a BuyerPost is also deleted', function
         'postable_type' => BuyerPublication::class,
     ]);
 });
-
-
-

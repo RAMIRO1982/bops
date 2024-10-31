@@ -10,7 +10,7 @@ it('an industry can be deleted', function () {
 
     // Then the segment is also deleted
     $this->assertDatabaseMissing('segments', [
-        'id' => $segment->id
+        'id' => $segment->id,
     ]);
 
 });

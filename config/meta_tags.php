@@ -7,11 +7,10 @@ return [
      * Meta title section
      */
     'title' => [
-        'default' => env('APP_NAME'). ' | Business Opportunities',
+        'default' => env('APP_NAME').' | Business Opportunities',
         'separator' => '-',
         'max_length' => 255,
     ],
-
 
     /*
      * Meta description section
@@ -21,13 +20,12 @@ return [
         'max_length' => 255,
     ],
 
-
     /*
      * Meta keywords section
      */
     'keywords' => [
         'default' => null,
-        'max_length' => 255
+        'max_length' => 255,
     ],
 
     /*

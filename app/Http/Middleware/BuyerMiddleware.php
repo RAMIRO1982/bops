@@ -9,7 +9,7 @@ class BuyerMiddleware
 {
     public function handle(Request $request, Closure $next)
     {
-        if(\auth()->check() && \auth()->user()->isBuyer()) {
+        if (\auth()->check() && \auth()->user()->isBuyer()) {
             return $next($request);
         }
 

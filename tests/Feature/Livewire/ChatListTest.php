@@ -1,9 +1,10 @@
 <?php
 
-use App\Models\Chat;
 use App\Livewire\ChatList;
+use App\Models\Chat;
 use App\Models\ChatMessage;
 use App\Models\User;
+
 use function Pest\Laravel\actingAs;
 use function Pest\Livewire\livewire;
 
@@ -24,7 +25,7 @@ test('show the chat list', function () {
 
     $lastMessage = ChatMessage::factory()->create([
         'user_id' => $recipient->id,
-        'chat_id' => $chat->id
+        'chat_id' => $chat->id,
     ]);
 
     actingAs($user);

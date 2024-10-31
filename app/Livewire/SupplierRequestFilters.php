@@ -6,14 +6,16 @@ use Livewire\Component;
 
 class SupplierRequestFilters extends Component
 {
-
     public $requestFilter = '';
+
     public $supplierRequests = [];
 
     public $segmentFilter = '';
+
     public $segments;
 
     public $coverageFilter = '';
+
     public $coverages;
 
     public function mount(): void
@@ -32,6 +34,7 @@ class SupplierRequestFilters extends Component
     {
         return view('livewire.placeholders.skeleton_supplier_requests_filters');
     }
+
     public function render()
     {
         return view('livewire.supplier_request.filters');

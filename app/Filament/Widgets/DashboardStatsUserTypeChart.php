@@ -8,6 +8,7 @@ use Filament\Widgets\ChartWidget;
 class DashboardStatsUserTypeChart extends ChartWidget
 {
     protected static ?string $heading = 'Users';
+
     protected static ?string $maxHeight = '200px';
 
     protected function getData(): array
@@ -27,8 +28,8 @@ class DashboardStatsUserTypeChart extends ChartWidget
                         'rgb(255, 99, 132)',
                         'rgb(255, 205, 86)',
                     ],
-                ]
-            ]
+                ],
+            ],
         ];
     }
 

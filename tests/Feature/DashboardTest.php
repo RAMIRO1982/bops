@@ -5,21 +5,22 @@ use App\Models\RequestSuggestion;
 use App\Models\SupplierRequest;
 use App\Models\User;
 use Carbon\Carbon;
+
 use function Pest\Laravel\actingAs;
 
 test('When sellers are logged, they should see buttons to see request details and apply to the request', function () {
 
-        // Given we have a logged seller user and a supplier request
-        $user = User::factory()->seller()->create();
-        SupplierRequest::factory()->active()->create([
-            'related_suppliers' => 1
-        ]);
+    // Given we have a logged seller user and a supplier request
+    $user = User::factory()->seller()->create();
+    SupplierRequest::factory()->active()->create([
+        'related_suppliers' => 1,
+    ]);
 
-        // When the user visit the homepage, then the user should see the request details and apply buttons
-        actingAs($user)
-            ->get(route('dashboard'))
-            ->assertSee(__('Apply'));
-    });
+    // When the user visit the homepage, then the user should see the request details and apply buttons
+    actingAs($user)
+        ->get(route('dashboard'))
+        ->assertSee(__('Apply'));
+});
 
 test('users can see the messages icon', function () {
 
@@ -41,7 +42,7 @@ it('when the user has an incomplete registration form and the user registration_
         $user = User::factory()
             ->buyer()
             ->create([
-                'registration_reminder' => Carbon::now()->subHours(25)
+                'registration_reminder' => Carbon::now()->subHours(25),
             ]);
 
         // Then the reminder modal should be shown
@@ -55,7 +56,7 @@ test('if the user has completed all the registration forms, then the reminder sh
     // Given a user that has completed the user registration form and the company registration form 5
     $user = User::factory()->create([
         'completed_registration_form' => 1,
-        'registration_reminder' => Carbon::now()->subHours(25)
+        'registration_reminder' => Carbon::now()->subHours(25),
     ]);
 
     CompanyRegistrationForm::where('company_id', $user->company_id)
@@ -96,7 +97,7 @@ test('a seller only can apply to a supplier request once', function () {
     // Given we have a logged seller user and a supplier request
     $seller = User::factory()->seller()->create();
     $supplierRequest = SupplierRequest::factory()->active()->create([
-        'related_suppliers' => 1
+        'related_suppliers' => 1,
     ]);
 
     // When the seller apply to the supplier request
@@ -120,4 +121,3 @@ test('if the logged user is a buyer, then the user should see the community sect
         ->get(route('dashboard'))
         ->assertSee(__('Community'));
 });
-

@@ -11,11 +11,17 @@ use Livewire\Component;
 class EditSupplierRequest extends Component
 {
     public $showModal = false;
+
     public $arrayCoverages;
+
     public $segments;
+
     public $activities = [];
+
     public $successMessage = false;
+
     public $refreshPageOnClose = false;
+
     public SupplierRequestForm $form;
 
     public function mount($coverages): void
@@ -104,7 +110,6 @@ class EditSupplierRequest extends Component
         $this->dispatch('update-supplier-request-table')->to(SupplierRequestTable::class);
         $this->dispatch('notify', content: __('Supplier request updated successfully'), type: 'success');
     }
-
 
     public function render()
     {

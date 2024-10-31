@@ -5,17 +5,21 @@ namespace App\Livewire;
 use App\Livewire\Forms\CompanyRegistrationForm3;
 use App\Models\City;
 use App\Models\CompanyRegistrationForm;
-use App\Models\Coverage;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
 class CompanyRegistration3 extends Component
 {
     public CompanyRegistrationform3 $form3;
+
     public $showModal;
+
     public $company;
+
     public $locations;
+
     public $coverages;
+
     public $reminder = false;
 
     public function mount($reminder = false): void
@@ -47,6 +51,7 @@ class CompanyRegistration3 extends Component
     {
         $this->form3->removeLocations();
     }
+
     #[On('add-coverages')]
     public function addCoverages($id): void
     {

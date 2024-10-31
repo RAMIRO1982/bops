@@ -3,9 +3,9 @@
 namespace App\Policies;
 
 use App\Models\RequestSuggestion;
+use App\Models\SupplierRequest;
 use App\Models\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
-use App\Models\SupplierRequest;
 
 class SupplierRequestPolicy
 {

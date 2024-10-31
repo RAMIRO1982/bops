@@ -3,23 +3,25 @@
 namespace App\Livewire;
 
 use App\Livewire\Forms\CompanyRegistrationForm1;
-use App\Models\Activity;
-use App\Models\CompanyRegistrationForm;
 use App\Models\Department;
-use App\Models\Industry;
 use App\Models\Position;
-use App\Models\Segment;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
 class CompanyRegistration1 extends Component
 {
     public CompanyRegistrationForm1 $form1;
+
     public $showModal;
+
     public $company;
+
     public $purchasingSegments;
+
     public $positions;
+
     public $departments;
+
     public $reminder = false;
 
     public function mount($reminder = false): void

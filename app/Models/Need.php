@@ -11,7 +11,7 @@ class Need extends Model
     use HasFactory;
 
     protected $fillable = [
-        'description', 'type'
+        'description', 'type',
     ];
 
     public function users(): HasMany

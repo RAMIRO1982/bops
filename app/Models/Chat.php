@@ -21,7 +21,7 @@ class Chat extends Model
         return $this->hasMany(ChatMessage::class);
     }
 
-    public function getRecipient(): User|null
+    public function getRecipient(): ?User
     {
         return $this->users->where('id', '!=', auth()->id())->first();
     }
@@ -42,11 +42,11 @@ class Chat extends Model
         return $chat;
     }
 
-    public static function getSeller(Company $company): User|null
+    public static function getSeller(Company $company): ?User
     {
         $seller = $company->sellers()->first();
 
-        if(!isset($seller)) {
+        if (! isset($seller)) {
             $seller = User::where('email', 'contactoproveedor@bops.com.co')->first();
         }
 

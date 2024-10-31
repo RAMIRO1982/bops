@@ -15,27 +15,28 @@ use Livewire\WithPagination;
 
 class SupplierRequestSuggestions extends Component
 {
-    use WithPagination, WithoutUrlPagination;
+    use WithoutUrlPagination, WithPagination;
 
     public $supplierRequest = null;
+
     public $showModal = false;
 
     public function render()
     {
-        if(!is_null(request('request_suggestion_id'))) {
+        if (! is_null(request('request_suggestion_id'))) {
             $this->showModal = true;
         }
 
         $suggestions = [];
 
-        if(!is_null(request('request_suggestion_id')) || isset($this->supplierRequest)) {
+        if (! is_null(request('request_suggestion_id')) || isset($this->supplierRequest)) {
             $suggestions = RequestSuggestion::with(
                 ['user' => ['company', 'department', 'position'], 'company'])
-                ->when($this->supplierRequest, function($query) {
+                ->when($this->supplierRequest, function ($query) {
                     return $query->where('supplier_request_id', $this->supplierRequest->id);
                 })
-                ->when(request('request_suggestion_id'), function($query) {
-                    return $query->orderByRaw("id = ".request('request_suggestion_id')." DESC");
+                ->when(request('request_suggestion_id'), function ($query) {
+                    return $query->orderByRaw('id = '.request('request_suggestion_id').' DESC');
                 })
                 ->simplePaginate(1, pageName: 'suggestion-page');
 
@@ -83,31 +84,31 @@ class SupplierRequestSuggestions extends Component
     {
         $message = auth()->user()->full_name;
 
-        if(isset(auth()->user()->position)) {
-            $message .= ' | ' . auth()->user()->position->name;
+        if (isset(auth()->user()->position)) {
+            $message .= ' | '.auth()->user()->position->name;
         }
-        if(isset(auth()->user()->department)) {
-            $message .= ' | ' . auth()->user()->department->name;
+        if (isset(auth()->user()->department)) {
+            $message .= ' | '.auth()->user()->department->name;
         }
-        if(isset(auth()->user()->company)) {
-            $message .= ' | ' . auth()->user()->company->name.', ';
-        }
-
-        $message .= __('is requiring'). ' ' . $this->supplierRequest->required_product . ', ';
-
-        $message .= __('in'). ' '. implode(', ', $this->supplierRequest->coverages->map(fn ($coverage) => $coverage->getCustomName())->toArray()) . ', ';
-
-        if(!empty($this->supplierRequest->request_type)) {
-            $message .= __('is a request for').' '.strtolower(__($this->supplierRequest->request_type->label())). ', ';
+        if (isset(auth()->user()->company)) {
+            $message .= ' | '.auth()->user()->company->name.', ';
         }
 
-        $message .= __('please contact me by replying to this message'). ' ';
-        if(!empty($this->supplierRequest->purchase_email)) {
-            $message .= __('or by email at'). ' '. $this->supplierRequest->purchase_email;
+        $message .= __('is requiring').' '.$this->supplierRequest->required_product.', ';
+
+        $message .= __('in').' '.implode(', ', $this->supplierRequest->coverages->map(fn ($coverage) => $coverage->getCustomName())->toArray()).', ';
+
+        if (! empty($this->supplierRequest->request_type)) {
+            $message .= __('is a request for').' '.strtolower(__($this->supplierRequest->request_type->label())).', ';
         }
 
-        if($seller->email === 'contactoproveedor@bops.com.co') {
-            $message .= ', ' . __('message to supplier') . ' ' . $company->name;
+        $message .= __('please contact me by replying to this message').' ';
+        if (! empty($this->supplierRequest->purchase_email)) {
+            $message .= __('or by email at').' '.$this->supplierRequest->purchase_email;
+        }
+
+        if ($seller->email === 'contactoproveedor@bops.com.co') {
+            $message .= ', '.__('message to supplier').' '.$company->name;
         }
 
         return $message;
@@ -130,16 +131,16 @@ class SupplierRequestSuggestions extends Component
 
     public function getContactRecommenderMessage(): string
     {
-        $message = __('Hello, I\'m'). ' '. auth()->user()->full_name;
+        $message = __('Hello, I\'m').' '.auth()->user()->full_name;
 
-        if(isset(auth()->user()->position)) {
-            $message .= ' | ' . auth()->user()->position->name;
+        if (isset(auth()->user()->position)) {
+            $message .= ' | '.auth()->user()->position->name;
         }
-        if(isset(auth()->user()->department)) {
-            $message .= ' | ' . auth()->user()->department->name;
+        if (isset(auth()->user()->department)) {
+            $message .= ' | '.auth()->user()->department->name;
         }
-        if(isset(auth()->user()->company)) {
-            $message .= ' | ' . auth()->user()->company->name.'. ';
+        if (isset(auth()->user()->company)) {
+            $message .= ' | '.auth()->user()->company->name.'. ';
         }
 
         $message .= __('Thank you for supporting me in my search for suppliers. I would like to consult you..');

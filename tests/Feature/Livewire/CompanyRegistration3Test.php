@@ -1,13 +1,10 @@
 <?php
 
-use App\Livewire\CompanyRegistrationReminder;
 use App\Livewire\CompanyRegistration3;
 use App\Models\City;
 use App\Models\Company;
-use App\Models\CompanyRegistrationForm;
 use App\Models\Coverage;
 use App\Models\User;
-use Carbon\Carbon;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Livewire\livewire;
@@ -79,7 +76,6 @@ it('When the address input is longer than 255 characters and the "Next" button i
             ->call('save')
             ->assertHasErrors('form3.address');
     });
-
 
 it('When the location input is empty and the "Next" button is clicked, then the error message should be shown',
     function () {

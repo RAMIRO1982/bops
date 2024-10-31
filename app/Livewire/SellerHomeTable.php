@@ -10,17 +10,25 @@ use Livewire\WithPagination;
 
 class SellerHomeTable extends Component
 {
-    use WithPagination;
     use WithoutUrlPagination;
+    use WithPagination;
 
     public array $companies = [];
+
     public array $industries = [];
+
     public array $keywords = [];
+
     public array $segments = [];
+
     public array $locations = [];
+
     public array $coverages = [];
+
     public array $activities = [];
+
     public array $date_ranges = [];
+
     public array $request_types = [];
 
     public function getListeners(): array
@@ -55,7 +63,7 @@ class SellerHomeTable extends Component
     #[On('add-selected-segment')]
     public function addSelectedSegment($id, $notifyCombobox = false): void
     {
-        if (!in_array($id, $this->segments)) {
+        if (! in_array($id, $this->segments)) {
             $this->segments[] = $id;
         }
 
@@ -91,7 +99,7 @@ class SellerHomeTable extends Component
             'supplierRequests' => \App\Models\SupplierRequest::with(
                 [
                     'user' => ['company', 'department', 'position'],
-                    'segments', 'coverages.coverageable', 'activities'
+                    'segments', 'coverages.coverageable', 'activities',
                 ])
                 ->when($this->companies, function ($query) {
                     $query->whereHas('user', function ($query) {
@@ -104,7 +112,7 @@ class SellerHomeTable extends Component
                     });
                 })
                 ->when($this->industries, function ($query) {
-                    $query->whereHas('segments.industry', fn($query) => $query->whereIn('id', $this->industries));
+                    $query->whereHas('segments.industry', fn ($query) => $query->whereIn('id', $this->industries));
                 })
                 ->when($this->segments, function ($query) {
                     $query->whereHas('segments', function ($query) {
@@ -112,7 +120,7 @@ class SellerHomeTable extends Component
                     });
                 })
                 ->when($this->locations, function ($query) {
-                    $query->whereHas('user.company.locations',function($query) {
+                    $query->whereHas('user.company.locations', function ($query) {
                         $query->whereIn('city_id', $this->locations);
                     });
                 })
@@ -122,7 +130,7 @@ class SellerHomeTable extends Component
                     });
                 })
                 ->when($this->activities, function ($query) {
-                    $query->whereHas('activities',function($query) {
+                    $query->whereHas('activities', function ($query) {
                         $query->whereIn('activities.id', $this->activities);
                     });
                 })
@@ -132,9 +140,9 @@ class SellerHomeTable extends Component
                             $dates = explode(' - ', $dateRange);
                             $dateRanges = [
                                 \Carbon\Carbon::createFromFormat('d/m/Y', $dates[0])->startOfDay(),
-                                \Carbon\Carbon::createFromFormat('d/m/Y', $dates[1])->endOfDay()
+                                \Carbon\Carbon::createFromFormat('d/m/Y', $dates[1])->endOfDay(),
                             ];
-                            if($i === 0) {
+                            if ($i === 0) {
                                 $query->whereBetween('created_at', $dateRanges);
                             } else {
                                 $query->orWhereBetween('created_at', $dateRanges);
@@ -142,10 +150,10 @@ class SellerHomeTable extends Component
                         });
                     });
                 })
-                ->when($this->request_types, fn($query) => $query->whereIn('request_type', $this->request_types))
+                ->when($this->request_types, fn ($query) => $query->whereIn('request_type', $this->request_types))
                 ->where('related_suppliers', 1)
                 ->orderBy('created_at', 'desc')
-                ->paginate(8)
+                ->paginate(8),
         ]);
     }
 }

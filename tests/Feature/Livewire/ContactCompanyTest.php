@@ -5,6 +5,7 @@ use App\Livewire\ContactCompany;
 use App\Models\Company;
 use App\Models\Coverage;
 use App\Models\User;
+
 use function Pest\Laravel\actingAs;
 use function Pest\Livewire\livewire;
 
@@ -82,19 +83,19 @@ it('When the form is fully fill and the "Contact" button is clicked, then no err
 
         $message = $this->buyer->full_name.' | '.$this->buyer->position->name.' | '.$this->buyer->department->name.' | '.$this->buyer->company->name.', ';
         $message .= __('is requiring').' Some product, ';
-        $message .= __('in'). ' '. $this->coverages[0]->coverageable->name. ', '. $this->coverages[2]->coverageable->name . ', ';
+        $message .= __('in').' '.$this->coverages[0]->coverageable->name.', '.$this->coverages[2]->coverageable->name.', ';
         $message .= __('is a request for').' '.strtolower(__(SupplierRequestType::getLabelByValue('regular_purchase'))).', ';
-        $message .= __('please contact me by replying to this message'). ' ';
-        $message .= __('or by email at'). ' purchase@email.com';
+        $message .= __('please contact me by replying to this message').' ';
+        $message .= __('or by email at').' purchase@email.com';
 
         $this->assertDatabaseHas('chat_messages', [
             'user_id' => $this->buyer->id,
-            'message' => $message
+            'message' => $message,
         ]);
 
         $this->assertDatabaseHas('company_contacts', [
             'contacting_company_id' => $this->buyer->company_id,
-            'contacted_company_id' => $this->company->id
+            'contacted_company_id' => $this->company->id,
         ]);
     });
 
@@ -121,19 +122,19 @@ it('When the company to contact does not have a seller, then the message should 
 
         $message = $this->buyer->full_name.' | '.$this->buyer->position->name.' | '.$this->buyer->department->name.' | '.$this->buyer->company->name.', ';
         $message .= __('is requiring').' Some product, ';
-        $message .= __('in'). ' '. $this->coverages[0]->coverageable->name. ', '. $this->coverages[2]->coverageable->name . ', ';
+        $message .= __('in').' '.$this->coverages[0]->coverageable->name.', '.$this->coverages[2]->coverageable->name.', ';
         $message .= __('is a request for').' '.strtolower(__(SupplierRequestType::getLabelByValue('regular_purchase'))).', ';
-        $message .= __('please contact me by replying to this message'). ' ';
-        $message .= __('or by email at'). ' purchase@email.com';
-        $message .= ', ' . __('message to supplier') . ' ' . $company->name;
+        $message .= __('please contact me by replying to this message').' ';
+        $message .= __('or by email at').' purchase@email.com';
+        $message .= ', '.__('message to supplier').' '.$company->name;
 
         $this->assertDatabaseHas('chat_messages', [
             'user_id' => $this->buyer->id,
-            'message' => $message
+            'message' => $message,
         ]);
 
         $this->assertDatabaseHas('company_contacts', [
             'contacting_company_id' => $this->buyer->company_id,
-            'contacted_company_id' => $company->id
+            'contacted_company_id' => $company->id,
         ]);
     });

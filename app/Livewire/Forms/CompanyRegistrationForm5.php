@@ -14,10 +14,12 @@ class CompanyRegistrationForm5 extends Form
     public Company $company;
 
     public $sellerPaymentTerms = [];
+
     public $buyerPaymentTerms = [];
+
     public $public;
 
-    #[Validate(new RequiredForSellerRule())]
+    #[Validate(new RequiredForSellerRule)]
     public $certifications = [];
 
     #[Validate(['integer'])]
@@ -47,19 +49,19 @@ class CompanyRegistrationForm5 extends Form
         ]);
 
         foreach ($this->certifications as $certificationId) {
-            if (!$this->company->certifications()->where('certification_id', $certificationId)->exists()) {
+            if (! $this->company->certifications()->where('certification_id', $certificationId)->exists()) {
                 $this->company->certifications()->attach($certificationId);
             }
         }
 
         foreach ($this->sellerPaymentTerms as $paymentId) {
-            if (!$this->company->sellerPaymentTerms()->where('payment_id', $paymentId)->exists()) {
+            if (! $this->company->sellerPaymentTerms()->where('payment_id', $paymentId)->exists()) {
                 $this->company->sellerPaymentTerms()->attach($paymentId);
             }
         }
 
         foreach ($this->buyerPaymentTerms as $paymentId) {
-            if (!$this->company->buyerPaymentTerms()->where('payment_id', $paymentId)->exists()) {
+            if (! $this->company->buyerPaymentTerms()->where('payment_id', $paymentId)->exists()) {
                 $this->company->buyerPaymentTerms()->attach($paymentId);
             }
         }
@@ -67,7 +69,7 @@ class CompanyRegistrationForm5 extends Form
 
     public function addCertification($id): void
     {
-        if (Certification::where('id', $id)->exists() && !$this->company->certifications()->where('certification_id', $id)->exists()) {
+        if (Certification::where('id', $id)->exists() && ! $this->company->certifications()->where('certification_id', $id)->exists()) {
             $this->company->certifications()->attach($id);
             $this->certifications = $this->company->certifications()->pluck('certifications.id')->toArray();
         }
@@ -81,7 +83,7 @@ class CompanyRegistrationForm5 extends Form
 
     public function addSellerPaymentTerm($id): void
     {
-        if (!$this->company->sellerPaymentTerms()->where('payment_id', $id)->exists()) {
+        if (! $this->company->sellerPaymentTerms()->where('payment_id', $id)->exists()) {
             $this->company->sellerPaymentTerms()->attach($id);
             $this->sellerPaymentTerms = $this->company->sellerPaymentTerms()->pluck('payments.id')->toArray();
         }
@@ -95,7 +97,7 @@ class CompanyRegistrationForm5 extends Form
 
     public function addBuyerPaymentTerm($id): void
     {
-        if (!$this->company->buyerPaymentTerms()->where('payment_id', $id)->exists()) {
+        if (! $this->company->buyerPaymentTerms()->where('payment_id', $id)->exists()) {
             $this->company->buyerPaymentTerms()->attach($id);
             $this->buyerPaymentTerms = $this->company->buyerPaymentTerms()->pluck('payments.id')->toArray();
         }

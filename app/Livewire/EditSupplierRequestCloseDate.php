@@ -11,8 +11,8 @@ use Livewire\Component;
 class EditSupplierRequestCloseDate extends Component
 {
     public $showModal = false;
-    public $supplierRequest;
 
+    public $supplierRequest;
 
     #[Rule(['required', 'date_format:d/m/Y H:i'])]
     public $closedAt;

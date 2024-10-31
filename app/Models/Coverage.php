@@ -96,7 +96,7 @@ class Coverage extends Model
 
     public function getCustomName(): string
     {
-        if(isset($this->coverageable)) {
+        if (isset($this->coverageable)) {
             return ($this->coverage_type == \App\Models\City::class) ? $this->coverageable->getNameWithCountry() : $this->coverageable->name;
         }
 
@@ -128,15 +128,15 @@ class Coverage extends Model
 
     public static function getCoveragesByCitiesAndCountriesAndContinents($cities, $countries, $continents): array
     {
-        return self::where(function($query) use ($cities) {
-                return $query->whereIn('coverageable_id', $cities->pluck('id')->toArray())
-                    ->city();
-            })
-            ->orWhere(function($query) use ($countries) {
+        return self::where(function ($query) use ($cities) {
+            return $query->whereIn('coverageable_id', $cities->pluck('id')->toArray())
+                ->city();
+        })
+            ->orWhere(function ($query) use ($countries) {
                 return $query->whereIn('coverageable_id', $countries->pluck('id')->toArray())
                     ->country();
             })
-            ->orWhere(function($query) use ($continents) {
+            ->orWhere(function ($query) use ($continents) {
                 return $query->whereIn('coverageable_id', $continents->pluck('id')->toArray())
                     ->continent();
             })

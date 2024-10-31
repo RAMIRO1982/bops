@@ -9,9 +9,13 @@ use Livewire\Component;
 class SupplierRequestSearches extends Component
 {
     public $request_numbers = [];
+
     public $date_ranges = [];
+
     public $segments = [];
+
     public $coverages = [];
+
     public $required_products = [];
 
     #[On('add-filter')]
@@ -49,19 +53,14 @@ class SupplierRequestSearches extends Component
         return view('livewire.supplier_request.searches');
     }
 
-    /**
-     * @param $class
-     * @param $filter
-     * @param $id
-     * @return false|int
-     */
     private function getElementKey($class, $filter, $id): false|int
     {
         if (empty($class)) {
             $key = collect($this->$filter)->search($id);
         } else {
-            $key = collect($this->$filter)->search(fn($collectionElement) => $collectionElement->id == $id);
+            $key = collect($this->$filter)->search(fn ($collectionElement) => $collectionElement->id == $id);
         }
+
         return $key;
     }
 }

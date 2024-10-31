@@ -11,7 +11,7 @@ it('A continent can be deleted', function () {
 
     $this->assertDatabaseHas('coverages', [
         'coverageable_id' => $continent->id,
-        'coverageable_type' => Continent::class
+        'coverageable_type' => Continent::class,
     ]);
 
     // When the continent is deleted
@@ -20,10 +20,10 @@ it('A continent can be deleted', function () {
     // Then the continent is not a coverage and no countries are not related with the continent
     $this->assertDatabaseMissing('coverages', [
         'coverageable_id' => $continent->id,
-        'coverageable_type' => Continent::class
+        'coverageable_type' => Continent::class,
     ]);
 
     $this->assertDatabaseMissing('countries', [
-        'continent_id' => $continent->id
+        'continent_id' => $continent->id,
     ]);
 });

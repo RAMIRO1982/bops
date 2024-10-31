@@ -10,7 +10,9 @@ use Livewire\Component;
 class RateCompany extends Component
 {
     public RateCompanyForm $form;
+
     public $showModal = false;
+
     public $suggestedCompany = false;
 
     public $elementsToRate = [
@@ -18,7 +20,7 @@ class RateCompany extends Component
         'punctuality' => 'On-time delivery',
         'communication' => 'Clear communication',
         'value_for_money' => 'Value for money',
-        'customer_support' => 'Customer support'
+        'customer_support' => 'Customer support',
     ];
 
     #[On('rate-company')]
@@ -42,7 +44,7 @@ class RateCompany extends Component
     public function save(): void
     {
         $this->form->save();
-        $this->dispatch('notify',content:  __('Company rated successfully'), type: 'success');
+        $this->dispatch('notify', content: __('Company rated successfully'), type: 'success');
         $this->dispatch('refresh-rating', $this->form->company->id);
         $this->suggestedCompany = false;
         $this->showModal = false;

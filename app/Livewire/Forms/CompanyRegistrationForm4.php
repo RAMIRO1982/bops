@@ -22,10 +22,10 @@ class CompanyRegistrationForm4 extends Form
     #[Rule(['nullable', 'max:255'])]
     public $catalog;
 
-//    #[Validate(new RequiredForSellerRule())]
+    //    #[Validate(new RequiredForSellerRule())]
     public $products;
 
-//    #[Validate(new RequiredForSellerRule())]
+    //    #[Validate(new RequiredForSellerRule())]
     public $clients;
 
     public function setCompany(Company $company): void
@@ -48,13 +48,13 @@ class CompanyRegistrationForm4 extends Form
         ]);
 
         foreach ($this->products as $productId) {
-            if (!$this->company->products()->where('product_id', $productId)->exists()) {
+            if (! $this->company->products()->where('product_id', $productId)->exists()) {
                 $this->company->products()->attach($productId);
             }
         }
 
         foreach ($this->clients as $clientId) {
-            if (!$this->company->clients()->where('client_id', $clientId)->exists()) {
+            if (! $this->company->clients()->where('client_id', $clientId)->exists()) {
                 $this->company->clients()->attach($clientId);
             }
         }
@@ -68,7 +68,7 @@ class CompanyRegistrationForm4 extends Form
 
     public function addClient($id): void
     {
-        if (!$this->company->clients()->where('client_id', $id)->exists()) {
+        if (! $this->company->clients()->where('client_id', $id)->exists()) {
             $this->company->clients()->attach($id);
             $this->clients = $this->company->clients->pluck('id')->toArray();
         }
@@ -82,7 +82,7 @@ class CompanyRegistrationForm4 extends Form
 
     public function addProduct($id): void
     {
-        if (!$this->company->products()->where('product_id', $id)->exists()) {
+        if (! $this->company->products()->where('product_id', $id)->exists()) {
             $this->company->products()->attach($id);
             $this->products = $this->company->products->pluck('id')->toArray();
         }

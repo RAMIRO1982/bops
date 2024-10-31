@@ -25,7 +25,6 @@ class FoundationResource extends Resource
         return __('Foundation');
     }
 
-
     public static function form(Form $form): Form
     {
         return $form

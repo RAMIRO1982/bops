@@ -3,17 +3,12 @@
 namespace App\Filament\Resources\SupplierRequestResource\RelationManagers;
 
 use App\Enums\RequestSuggestionType;
-use App\Models\Company;
-use App\Models\RequestSuggestion;
 use App\Models\User;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
-use phpDocumentor\Reflection\DocBlock\Tags\Author;
 
 class SuggestionsRelationManager extends RelationManager
 {
@@ -30,7 +25,7 @@ class SuggestionsRelationManager extends RelationManager
                 Forms\Components\Select::make('user_id')
                     ->label('Who suggested this?')
                     ->relationship('user', 'name')
-                    ->getOptionLabelFromRecordUsing(fn (User $user) => $user->name . ' ' . $user->lastname),
+                    ->getOptionLabelFromRecordUsing(fn (User $user) => $user->name.' '.$user->lastname),
 
                 Forms\Components\TextInput::make('phone')
                     ->maxLength(255),
@@ -45,7 +40,7 @@ class SuggestionsRelationManager extends RelationManager
                 Forms\Components\Select::make('known')
                     ->options(
                         collect(RequestSuggestionType::cases())
-                            ->mapWithKeys(fn(RequestSuggestionType $type) => [$type->value => __($type->label())])
+                            ->mapWithKeys(fn (RequestSuggestionType $type) => [$type->value => __($type->label())])
                             ->toArray()
                     ),
 
@@ -67,7 +62,7 @@ class SuggestionsRelationManager extends RelationManager
                     ->trueIcon('heroicon-o-hand-raised')
                     ->falseIcon('')
                     ->alignCenter(),
-                Tables\Columns\TextColumn::make('created_at')->sortable()
+                Tables\Columns\TextColumn::make('created_at')->sortable(),
             ])
             ->filters([
                 //

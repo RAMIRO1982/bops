@@ -3,7 +3,6 @@
 namespace App\Livewire;
 
 use App\Models\Segment;
-use App\Models\Industry;
 use Illuminate\Support\Collection;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -11,6 +10,7 @@ use Livewire\Component;
 class SegmentDropdown extends Component
 {
     public $options = [];
+
     public $industry_id = null;
 
     public function mount()
@@ -32,6 +32,7 @@ class SegmentDropdown extends Component
             ? []
             : Segment::query()->industry($this->industry_id)->orderBy('name')->get();
     }
+
     public function render()
     {
         return view('livewire.segment-dropdown', [

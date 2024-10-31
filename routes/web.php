@@ -1,12 +1,12 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\CompanyController;
-use App\Http\Controllers\SupplierRequestController;
 use App\Http\Controllers\BuyerCommunityController;
 use App\Http\Controllers\ChatController;
+use App\Http\Controllers\CompanyController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\SellerOpportunityController;
+use App\Http\Controllers\SupplierRequestController;
+use Illuminate\Support\Facades\Route;
 use Laravel\Jetstream\Http\Controllers\Livewire\UserProfileController;
 
 /*
@@ -37,7 +37,7 @@ Route::get('companies/{company:slug}', CompanyController::class)
     ->name('company.show');
 
 Route::middleware([
-    'auth:sanctum', config('jetstream.auth_session'), 'verified', 'share.coverages', 'share.segments'
+    'auth:sanctum', config('jetstream.auth_session'), 'verified', 'share.coverages', 'share.segments',
 ])->group(function () {
 
     Route::get('dashboard', DashboardController::class)
@@ -58,7 +58,7 @@ Route::middleware([
         ->name('seller-opportunities.index')
         ->middleware('seller');
 
-    Route::get('chat',  [ChatController::class, 'index'])
+    Route::get('chat', [ChatController::class, 'index'])
         ->name('chat.index');
 
     Route::get('chat/open/{user}', [ChatController::class, 'open'])
@@ -71,4 +71,3 @@ Route::get('finalize-request/{id}', function ($id) {
 
     return view('finalize-request');
 })->name('finalize-request');
-

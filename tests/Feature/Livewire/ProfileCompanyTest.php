@@ -1,9 +1,9 @@
 <?php
 
-use App\Livewire\ProfileCompany;
 use App\Models\Company;
 use App\Models\Coverage;
 use App\Models\User;
+
 use function Pest\Laravel\actingAs;
 use function Pest\Livewire\livewire;
 

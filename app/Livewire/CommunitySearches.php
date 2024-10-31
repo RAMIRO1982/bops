@@ -9,8 +9,11 @@ use Livewire\Component;
 class CommunitySearches extends Component
 {
     public $date_ranges = [];
+
     public $segments = [];
+
     public $coverages = [];
+
     public $companies = [];
 
     #[On('add-filter')]
@@ -47,19 +50,14 @@ class CommunitySearches extends Component
         return view('livewire.community-searches');
     }
 
-    /**
-     * @param $class
-     * @param $filter
-     * @param $id
-     * @return false|int
-     */
     private function getElementKey($class, $filter, $id): false|int
     {
         if (empty($class)) {
             $key = collect($this->$filter)->search($id);
         } else {
-            $key = collect($this->$filter)->search(fn($collectionElement) => $collectionElement->id == $id);
+            $key = collect($this->$filter)->search(fn ($collectionElement) => $collectionElement->id == $id);
         }
+
         return $key;
     }
 }

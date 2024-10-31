@@ -18,7 +18,7 @@ class ChatList extends Component
     public function getListeners(): array
     {
         return [
-            "echo-private:App.Models.User." . \Auth::user()->id .",ChatMessageEvent" => 'setChats',
+            'echo-private:App.Models.User.'.\Auth::user()->id.',ChatMessageEvent' => 'setChats',
         ];
     }
 
@@ -32,11 +32,11 @@ class ChatList extends Component
     public function setChats(): void
     {
         $this->chats = Chat::with([
-                'messages',
-                'users' => function ($users) {
-                    $users->with('position', 'company');
-                }
-            ])
+            'messages',
+            'users' => function ($users) {
+                $users->with('position', 'company');
+            },
+        ])
             ->whereHas('users', function ($query) {
                 $query->where('users.id', auth()->id());
             })

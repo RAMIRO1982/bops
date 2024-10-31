@@ -22,12 +22,12 @@ it('method getCoveragesWithRelatedCoverages return Argentina and Sudamerica if t
     $country = \App\Models\Country::factory()
         ->create([
             'name' => 'Argentina',
-            'continent_id' => $continent->id
+            'continent_id' => $continent->id,
         ]);
     $city = \App\Models\City::factory()
         ->create([
             'name' => 'General Pico',
-            'country_id' => $country->id
+            'country_id' => $country->id,
         ]);
 
     // When the user choose General Pico, then we get Argentina and Sudamerica
@@ -57,12 +57,12 @@ it('method getCoveragesWithRelatedCoverages return General Pico and Sudamerica i
     $country = \App\Models\Country::factory()
         ->create([
             'name' => 'Argentina',
-            'continent_id' => $continent->id
+            'continent_id' => $continent->id,
         ]);
     $city = \App\Models\City::factory()
         ->create([
             'name' => 'General Pico',
-            'country_id' => $country->id
+            'country_id' => $country->id,
         ]);
 
     // When the user choose Argentina, then we get General Pico and Sudamerica
@@ -86,7 +86,6 @@ it('method getCoveragesWithRelatedCoverages return General Pico and Sudamerica i
     $this->assertContains($SudamericaCoverage->id, $relatedCoverages);
 });
 
-
 it('method getCoveragesWithRelatedCoverages return General Pico and Argentina if the user choose Sudamerica', function () {
     // Given a city, a country and a continent
     $continent = \App\Models\Continent::factory()
@@ -94,12 +93,12 @@ it('method getCoveragesWithRelatedCoverages return General Pico and Argentina if
     $country = \App\Models\Country::factory()
         ->create([
             'name' => 'Argentina',
-            'continent_id' => $continent->id
+            'continent_id' => $continent->id,
         ]);
     $city = \App\Models\City::factory()
         ->create([
             'name' => 'General Pico',
-            'country_id' => $country->id
+            'country_id' => $country->id,
         ]);
 
     // When the user choose Sudamerica, then we get General Pico and Argentina

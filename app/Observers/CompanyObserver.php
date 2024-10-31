@@ -12,7 +12,7 @@ class CompanyObserver
         $uniqueSlug = \Str::slug($company->name);
         $i = 1;
         while (Company::where('slug', $uniqueSlug)->exists()) {
-            $uniqueSlug = \Str::slug($company->name) . '-' . $i;
+            $uniqueSlug = \Str::slug($company->name).'-'.$i;
             $i++;
         }
 
@@ -31,9 +31,7 @@ class CompanyObserver
         ]);
     }
 
-    public function updated(Company $company): void
-    {
-    }
+    public function updated(Company $company): void {}
 
     public function deleting(Company $company): void
     {
@@ -52,7 +50,5 @@ class CompanyObserver
         User::where('company_id', $company->id)->get()->each(fn ($user) => $user->delete());
     }
 
-    public function deleted(Company $company): void
-    {
-    }
+    public function deleted(Company $company): void {}
 }

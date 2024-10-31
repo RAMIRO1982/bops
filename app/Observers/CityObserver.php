@@ -36,7 +36,7 @@ class CityObserver
 
         $coverage->companies()->detach();
         $coverage->delete();
-        $city->users()->each(fn ($user)  => $user->update(['city_id' => null]));
+        $city->users()->each(fn ($user) => $user->update(['city_id' => null]));
     }
 
     /**

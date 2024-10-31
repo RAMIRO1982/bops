@@ -11,11 +11,17 @@ use Livewire\Component;
 class SellerHomeSuggestion extends Component
 {
     public $supplierRequest;
+
     public $companies = [];
+
     public $showModal = false;
+
     public $sentApplication = false;
+
     public $showConfirmationModal = false;
+
     public $confirmedCompany = null;
+
     public SupplierSuggestionForm $form;
 
     public function mount(): void
@@ -91,7 +97,7 @@ class SellerHomeSuggestion extends Component
     private function setConfirmedCompany($id): void
     {
         $this->confirmedCompany = Company::find($id);
-        if (!isset($this->confirmedCompany)) {
+        if (! isset($this->confirmedCompany)) {
             $this->confirmedCompany = Company::where('name', $id)->first();
         }
     }

@@ -65,7 +65,7 @@ it('if a date range is searched, should appear under the filters', function () {
     // Given a user and a supplier request
     $user = \App\Models\User::factory()->create();
     \App\Models\SupplierRequest::factory()->create([
-        'user_id' => $user->id
+        'user_id' => $user->id,
     ]);
 
     \Pest\Laravel\actingAs($user);
@@ -81,7 +81,7 @@ it('when a date range is clicked to remove, the date range button should be remo
     // Given a user and a supplier request
     $user = \App\Models\User::factory()->create();
     $supplierRequest = \App\Models\SupplierRequest::factory()->create([
-        'user_id' => $user->id
+        'user_id' => $user->id,
     ]);
 
     \Pest\Laravel\actingAs($user);

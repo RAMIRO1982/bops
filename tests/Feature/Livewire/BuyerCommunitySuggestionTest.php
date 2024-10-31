@@ -4,7 +4,9 @@ use App\Livewire\BuyerCommunitySuggestion;
 use App\Models\Company;
 use App\Models\SupplierRequest;
 use App\Models\User;
-use function Pest\Laravel\actingAs, Pest\Livewire\livewire;
+
+use function Pest\Laravel\actingAs;
+use function Pest\Livewire\livewire;
 
 beforeEach(function () {
     $this->user = User::factory()->buyer()->create();
@@ -135,7 +137,6 @@ it('if a buyer suggest a stored company without a website, the website should be
     ]);
 });
 
-
 it('a buyer can see the company confirm modal', function () {
     // Given we have a buyer, a supplier request and a company
     $company = Company::factory()->create();
@@ -163,7 +164,6 @@ it('a buyer cannot see the company confirm modal if the company does not have de
         ->assertSet('form.company_id', $company->id)
         ->assertSet('form.company_name', $company->name);
 });
-
 
 it('a buyer cannot see the company confirm modal if the company does not exist', function () {
     // When the buyer suggests the supplier request, then the buyer should not see the company confirm modal
