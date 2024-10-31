@@ -106,6 +106,9 @@ class UserResource extends Resource
                     ->relationship('purchasingSegments', 'name')
                     ->preload()
                     ->multiple(),
+
+                Forms\Components\Select::make('community_id')
+                    ->relationship('community', 'name'),
             ]);
     }
 

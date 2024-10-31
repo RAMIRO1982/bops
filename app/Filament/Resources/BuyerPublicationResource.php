@@ -23,7 +23,7 @@ class BuyerPublicationResource extends Resource
 
     protected static ?string $slug = 'buyer-publications';
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'heroicon-o-newspaper';
 
     public static function form(Form $form): Form
     {

@@ -48,6 +48,7 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, Has
         'completed_registration_form',
         'locale',
         'type',
+        'community_id',
     ];
 
     /**
@@ -242,5 +243,10 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, Has
     public function publications(): HasMany
     {
         return $this->hasMany(BuyerPublication::class);
+    }
+
+    public function community(): BelongsTo
+    {
+        return $this->belongsTo(Community::class);
     }
 }
