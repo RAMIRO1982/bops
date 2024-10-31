@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Models\Community;
 use App\Models\Company;
-use App\Models\Segment;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Fortify\Features;
@@ -54,7 +54,7 @@ class RegistrationTest extends TestCase
             return;
         }
 
-        $segments = Segment::factory()->count(2)->create();
+        $community = Community::factory()->create();
 
         $response = $this->post('/register', [
             'name' => 'Test User',
@@ -62,8 +62,7 @@ class RegistrationTest extends TestCase
             'email' => 'test@example.com',
             'company_name' => 'Test Company',
             'company_id' => '',
-            'industry_id' => $segments[0]->industry_id,
-            'segments' => $segments[0]->id.','.$segments[1]->id,
+            'community_id' => $community->id,
             'user_type' => 'seller',
             'password' => 'password',
             'password_confirmation' => 'password',
@@ -83,6 +82,7 @@ class RegistrationTest extends TestCase
         }
 
         $company = Company::factory()->create();
+        $community = Community::factory()->create();
 
         $response = $this->post('/register', [
             'name' => 'Test User',
@@ -90,7 +90,7 @@ class RegistrationTest extends TestCase
             'email' => 'test@example.com',
             'company_name' => $company->name,
             'company_id' => $company->id,
-            'segments' => null,
+            'community_id' => $community->id,
             'user_type' => 'buyer',
             'password' => 'password',
             'password_confirmation' => 'password',

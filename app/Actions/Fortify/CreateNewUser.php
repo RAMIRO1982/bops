@@ -25,6 +25,7 @@ class CreateNewUser implements CreatesNewUsers
             'lastname' => ['required', 'string', 'max:100'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'company_name' => ['required', 'string', 'max:150'],
+            'community_id' => ['required', 'exists:communities,id'],
             'user_type' => ['required', Rule::in(['buyer', 'seller'])],
             'password' => $this->passwordRules(),
             'terms' => Jetstream::hasTermsAndPrivacyPolicyFeature() ? ['accepted', 'required'] : '',
@@ -32,12 +33,6 @@ class CreateNewUser implements CreatesNewUsers
 
         if (!is_numeric($input['company_id']) || !Company::find($input['company_id'])) {
             $company = Company::create(['name' => $input['company_name']]);
-
-            if(!empty($input['segments'])) {
-                foreach (explode(',', $input['segments']) as $segment) {
-                    $company->segments()->attach($segment);
-                }
-            }
             $companyId = $company->id;
         }
 
@@ -48,9 +43,10 @@ class CreateNewUser implements CreatesNewUsers
             'company_id' => $companyId ?? $input['company_id'],
             'type' => $input['user_type'],
             'password' => $input['password'],
+            'community_id' => $input['community_id'],
         ]);
 
-        if(isset($company)) {
+        if(isset($company) && $company->user_id === null) {
             $company->update(['user_id' => $user->id]);
         }
 

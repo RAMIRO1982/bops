@@ -45,12 +45,6 @@
                 let currentSelection = $(this.$refs.companies).select2('data')
                 this.company_id = currentSelection[0].id
                 $('input[name=company_name]').val(currentSelection[0].text);
-
-                if(isNaN(this.company_id)) {
-                    $dispatch('choose-industry');
-                } else {
-                    $dispatch('hide-industry');
-                }
             })
 
             this.$watch('this.company_id', () => refreshSelect2())

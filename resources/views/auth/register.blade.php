@@ -35,27 +35,17 @@
 
                 </div>
             </div>
-            <div id="serviceSegmentBlock" x-data @hide-industry.window="$('#serviceSegmentBlock').slideUp(150)"
-                 @choose-industry.window="$('#serviceSegmentBlock').slideDown(300)"
-                 @class(['space-y-6', 'hidden' => !is_null(old('company_id')) && is_numeric(old('company_id')) ])>
-                <flux:select wire:model="industry_id" :label="__('Industry')"
-                             x-on:change="$dispatch('industry-changed', { id: $el.value })">
-                    <option value="">{{ __('- Please choose an option -') }}</option>
-                    @foreach(App\Models\Industry::orderBy('name')->get() as $industry)
-                        @if($industry->id == old('industry_id'))
-                            <flux:option value="{{ $industry->id }}" selected>{{ $industry->name }}</flux:option>
-                        @else
-                            <flux:option value="{{ $industry->id }}">{{ $industry->name }}</flux:option>
-                        @endif
-                    @endforeach
-                </flux:select>
 
-                <flux:field>
-                    <flux:label>{{ __('Segments') }}</flux:label>
-
-                    <livewire:segment-dropdown :industry_id="old('industry_id')"/>
-                </flux:field>
-            </div>
+            <flux:select wire:model="community_id" :label="__('Community')" :badge="__('Required')">
+                <option value="">{{ __('- Please choose an option -') }}</option>
+                @foreach(App\Models\Community::orderBy('name')->get() as $community)
+                    @if($community->id == old('community_id'))
+                        <flux:option value="{{ $community->id }}" selected>{{ $community->name }}</flux:option>
+                    @else
+                        <flux:option value="{{ $community->id }}">{{ $community->name }}</flux:option>
+                    @endif
+                @endforeach
+            </flux:select>
 
             <flux:field>
                 <flux:label>{{ __('How can BOPS help you?') }}</flux:label>
