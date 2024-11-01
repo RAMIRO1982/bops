@@ -68,9 +68,18 @@
     <flux:fieldset>
         <flux:legend>{{ __('Tell us who will be able to see the request') }}</flux:legend>
 
-        <div class="flex gap-4 *:gap-x-2">
-            <flux:checkbox wire:model="form.network_buyers" checked value="1" :label="__('Network buyers')" />
-            <flux:checkbox wire:model="form.related_suppliers" value="1" :label="__('Suppliers that may match the search')" />
+        <div class="space-y-3">
+            <flux:field variant="inline" class="w-full flex justify-between">
+                <flux:switch wire:model="form.network_buyers" />
+                <flux:label>{{ __('Network buyers') }}</flux:label>
+                <flux:error name="form.network_buyers" />
+            </flux:field>
+
+            <flux:field variant="inline" class="w-full flex justify-between">
+                <flux:switch wire:model.live="form.related_suppliers" />
+                <flux:label>{{ __('Suppliers that may match the search') }}</flux:label>
+                <flux:error name="form.related_suppliers" />
+            </flux:field>
         </div>
     </flux:fieldset>
 </div>
