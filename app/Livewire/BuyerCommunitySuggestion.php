@@ -5,6 +5,7 @@ namespace App\Livewire;
 use App\Livewire\Forms\BuyerSuggestionForm;
 use App\Models\Company;
 use App\Models\SupplierRequest;
+use Flux\Flux;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -90,7 +91,11 @@ class BuyerCommunitySuggestion extends Component
         if ($this->form->known == 'supplier' && ! auth()->user()->leftReview($this->form->company_id)) {
             $this->dispatch('rate-suggested-company', $this->form->company_id);
         } else {
-            $this->dispatch('notify', content: __('Your suggestion has been sent successfully.'), type: 'success');
+            Flux::toast(
+                variant: 'success',
+                heading: __('Suggestion sent'),
+                text: __('Your suggestion has been sent successfully.'),
+            );
         }
     }
 

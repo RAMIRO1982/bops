@@ -32,7 +32,7 @@ it('a buyer can suggest a new company in a supplier request', function () {
         ->set('form.description', 'I have had it as a supplier')
         ->assertSet('form.description', 'I have had it as a supplier')
         ->call('save')
-        ->assertDispatched('notify');
+        ->assertHasNoErrors();
 
     // Then the company should be saved
     $this->assertDatabaseHas('companies', [
@@ -77,7 +77,7 @@ it('a buyer can suggest a stored company in a supplier request', function () {
         ->set('form.description', 'I have had it as a supplier')
         ->assertSet('form.description', 'I have had it as a supplier')
         ->call('save')
-        ->assertDispatched('notify');
+        ->assertHasNoErrors();
 
     // Then the suggestion should be saved
     $this->assertDatabaseHas('request_suggestions', [
@@ -116,7 +116,7 @@ it('if a buyer suggest a stored company without a website, the website should be
         ->set('form.description', 'I have had it as a supplier')
         ->assertSet('form.description', 'I have had it as a supplier')
         ->call('save')
-        ->assertDispatched('notify');
+        ->assertHasNoErrors();
 
     // Then the suggestion should be saved
     $this->assertDatabaseHas('request_suggestions', [
