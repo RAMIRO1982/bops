@@ -31,7 +31,7 @@
     </main>
 </div>
 <x-alpine-notifications/>
-
+<flux:toast position="top right"/>
 <!-- Feedback -->
 <div
     @class([
