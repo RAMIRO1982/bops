@@ -46,8 +46,8 @@ test('a buyer can reply a publication', function () {
         ->dispatch('show-publication-modal', $this->buyerPublication->id)
         ->set('content', 'This is a response')
         ->call('save')
-        ->assertDispatched('post-buyer-publication-response')
-        ->assertDispatched('notify');
+        ->assertHasNoErrors()
+        ->assertDispatched('post-buyer-publication-response');
 
     $this->assertDatabaseHas('buyer_publications', [
         'user_id' => $this->buyer->id,

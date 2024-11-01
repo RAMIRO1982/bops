@@ -39,7 +39,12 @@ $save = function () {
     $this->content = '';
     $this->showModal = false;
     $this->dispatch('post-buyer-publication-response');
-    $this->dispatch('notify', content: __('Comment posted successfully!'), type: 'success');
+
+    Flux::toast(
+        variant: 'success',
+        heading: __('Comment Posted'),
+        text: __('Your comment has been posted successfully!')
+    );
 };
 
 ?>
