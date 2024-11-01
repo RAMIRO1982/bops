@@ -106,7 +106,6 @@ it('When the form is fully fill and the "Send request" button is clicked, then n
             ->call('save')
             ->assertHasNoErrors()
             ->assertDispatched('update-supplier-request-table')
-            ->assertDispatched('notify')
             ->assertSet('showModal', false);
     });
 

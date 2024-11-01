@@ -5,6 +5,7 @@ namespace App\Livewire;
 use App\Livewire\Forms\SupplierRequestForm;
 use App\Models\Activity;
 use App\Models\SupplierRequest;
+use Flux\Flux;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -85,7 +86,13 @@ class EditSupplierRequest extends Component
     {
         $this->form->save();
         $this->dispatch('update-supplier-request-table')->to(SupplierRequestTable::class);
-        $this->dispatch('notify', content: __('Supplier request updated successfully'), type: 'success');
+
+        Flux::toast(
+            variant: 'success',
+            heading: __('Supplier request updated'),
+            text: __('Your supplier request has been updated successfully!')
+        );
+
         $this->showModal = false;
     }
 
@@ -108,7 +115,12 @@ class EditSupplierRequest extends Component
 
         $this->dispatch('hide-loading');
         $this->dispatch('update-supplier-request-table')->to(SupplierRequestTable::class);
-        $this->dispatch('notify', content: __('Supplier request updated successfully'), type: 'success');
+
+        Flux::toast(
+            variant: 'success',
+            heading: __('Supplier request updated'),
+            text: __('Your supplier request has been updated successfully!')
+        );
     }
 
     public function render()
