@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use App\Events\SupplierRequestSuggestedEvent;
+use Flux\Flux;
 use Livewire\Attributes\On;
 use Livewire\Component;
 use Livewire\WithoutUrlPagination;
@@ -31,7 +32,11 @@ class ShowNotifications extends Component
     public function delete($id): void
     {
         auth()->user()->notifications()->where('id', $id)->delete();
-        $this->dispatch('notify', content: __('Your notification was successfully deleted.'), type: 'success');
+        Flux::toast(
+            variant: 'success',
+            heading: __('Notification Deleted'),
+            text: __('Your notification was successfully deleted.'),
+        );
     }
 
     public function render()
