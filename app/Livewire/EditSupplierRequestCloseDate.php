@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Models\SupplierRequest;
 use Carbon\Carbon;
+use Flux\Flux;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Rule;
 use Livewire\Component;
@@ -37,7 +38,13 @@ class EditSupplierRequestCloseDate extends Component
         $this->validate();
         $this->supplierRequest->update(['closed_at' => Carbon::createFromFormat('d/m/Y H:i', $this->closedAt)]);
         $this->showModal = false;
-        $this->dispatch('notify', content: __('Supplier request updated successfully'), type: 'success');
+
+        Flux::toast(
+            variant: 'success',
+            heading: __('Supplier request updated'),
+            text: __('Your supplier request has been updated successfully!')
+        );
+
         $this->dispatch('update-supplier-request-table')->to(SupplierRequestTable::class);
     }
 
