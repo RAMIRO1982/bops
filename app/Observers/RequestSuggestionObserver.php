@@ -5,16 +5,21 @@ namespace App\Observers;
 use App\Events\SupplierRequestSuggestedEvent;
 use App\Models\RequestSuggestion;
 use App\Notifications\SentRequestSuggestion;
+use App\Notifications\SuggestedSellerRegistrationNotification;
 
 class RequestSuggestionObserver
 {
     public function created(RequestSuggestion $requestSuggestion): void
     {
-        if ($requestSuggestion->supplierRequest->state === 'active') {
-            $user = $requestSuggestion->supplierRequest->user;
-            $user->notify((new SentRequestSuggestion($requestSuggestion))->locale($user->locale));
+        $user = $requestSuggestion->supplierRequest->user;
+        $user->notify((new SentRequestSuggestion($requestSuggestion))->locale($user->locale));
 
-            event(new SupplierRequestSuggestedEvent($user->id));
+        event(new SupplierRequestSuggestedEvent($user->id));
+
+        if(!is_null($requestSuggestion->email)) {
+            if($requestSuggestion->company->user_id == null) {
+                $requestSuggestion->notify(new SuggestedSellerRegistrationNotification($requestSuggestion));
+            }
         }
 
         $requestSuggestion->supplierRequest->touch();

@@ -46,7 +46,7 @@ class CreateNewUser implements CreatesNewUsers
             'community_id' => $input['community_id'],
         ]);
 
-        if (isset($company) && $company->user_id === null) {
+        if (isset($company) && is_null($company->user_id)) {
             $company->update(['user_id' => $user->id]);
         }
 

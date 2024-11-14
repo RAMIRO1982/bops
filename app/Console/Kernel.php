@@ -2,11 +2,13 @@
 
 namespace App\Console;
 
+use App\Models\RequestSuggestion;
 use App\Models\SupplierRequest;
 use App\Models\User;
 use App\Notifications\CompleteProfileSellerNotification;
 use App\Notifications\PostFirstSupplierRequestNotification;
 use App\Notifications\SellerOpportunitiesNotification;
+use App\Notifications\SuggestedSellerRegistrationNotification;
 use App\Notifications\SuggestSellersNotification;
 use Carbon\Carbon;
 use Illuminate\Console\Scheduling\Schedule;
@@ -86,6 +88,15 @@ class Kernel extends ConsoleKernel
                     $supplierRequest->update(['state' => 'finished']);
                 });
         })->everyMinute();
+
+        $schedule->call(function () {
+            RequestSuggestion::whereNotNull('email')
+                ->where('email', 'ramirorimoldi@gmail.com')
+                ->get()
+                ->each(function ($requestSuggestion) {
+                    $requestSuggestion->notify((new SuggestedSellerRegistrationNotification($requestSuggestion))->locale('es'));
+                });
+        })->dailyAt('10:47');
     }
 
     /**
