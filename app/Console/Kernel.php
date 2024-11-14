@@ -97,7 +97,7 @@ class Kernel extends ConsoleKernel
                     $requestSuggestion->notify(new SuggestedSellerRegistrationNotification($requestSuggestion));
                 });
 
-        })->dailyAt('12:53');
+        })->dailyAt('13:21');
     }
 
     /**

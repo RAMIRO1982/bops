@@ -544,12 +544,11 @@
     "Suggestion sent": "Recomendación enviada",
     "Notification Deleted": "Notificación eliminada",
     "dear_company_team": "Estimado equipo de :Company",
-    "supplier_email_presentation_supplier_request": "Les escribo porque uno de nuestros compradores, :Company, ha publicado una solicitud en nuestra plataforma buscando :segments.",
-    "Other buyers have recommended your company as a potential supplier that could help them meet this need.": "Otros compradores han recomendado a su empresa como un proveedor potencial que podría ayudarles a satisfacer esta necesidad.",
+    "supplier_email_presentation_supplier_request": "Les escribo porque uno de nuestros usuarios, :Company, ha publicado una solicitud en nuestra plataforma buscando :segments.",
+    "Other users of our system have recommended your company as a potential supplier that could help them meet this need." : "Otros usuarios de nuestro sistema han recomendado a su empresa como un posible proveedor que podría ayudarles a satisfacer esta necesidad.",
     "supplier_email_invitation_register": "Los invitamos a registrarse en nuestra plataforma para que puedan conectar directamente con :Company y explorar cómo pueden ayudarles. Nos encantaría contar con su experiencia y oferta de servicios.",
-    "Register in BOPS": "Registrarse en BOPS",
-    "To register, simply click on the following link and complete the registration form:": "Para registrarse, simplemente hagan clic en el siguiente enlace y completen el formulario de registro:",
+    "To visit our website, click here:" : "Para visitar nuestro sitio web, haz clic aquí:",
     "Thank you and we hope to see you soon on our platform!": "¡Gracias y esperamos verlos pronto en nuestra plataforma!",
     "Opportunity to Connect with a Buyer": "Oportunidad de Conexión con un Comprador",
-    "I hope this message finds you well. My name is Ramiro and I am part of BOPS.": "Espero que este mensaje les encuentre bien. Mi nombre es Ramiro y formo parte de BOPS."
+    "I hope this message finds you well. My name is Ramiro and I am part of BOPS, a platform dedicated to helping companies find reliable suppliers and optimize purchasing management.": "Espero que este mensaje los encuentre bien. Mi nombre es Ramiro y formo parte de BOPS, una plataforma dedicada a ayudar a las empresas a encontrar proveedores confiables y optimizar la gestión de compras."
 }
