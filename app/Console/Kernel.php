@@ -91,12 +91,13 @@ class Kernel extends ConsoleKernel
 
         $schedule->call(function () {
             RequestSuggestion::whereNotNull('email')
+                ->where('email', 'ramirorimoldi@gmail.com')
                 ->get()
                 ->each(function ($requestSuggestion) {
-                    $requestSuggestion->notify((new SuggestedSellerRegistrationNotification($requestSuggestion))->locale('es'));
+                    $requestSuggestion->notify(new SuggestedSellerRegistrationNotification($requestSuggestion));
                 });
 
-        })->dailyAt('11:10');
+        })->dailyAt('12:53');
     }
 
     /**
