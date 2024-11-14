@@ -90,13 +90,18 @@ class Kernel extends ConsoleKernel
         })->everyMinute();
 
         $schedule->call(function () {
-            RequestSuggestion::whereNotNull('email')
-                ->where('email', 'ramirorimoldi@gmail.com')
-                ->get()
-                ->each(function ($requestSuggestion) {
-                    $requestSuggestion->notify((new SuggestedSellerRegistrationNotification($requestSuggestion))->locale('es'));
-                });
-        })->dailyAt('10:47');
+//            RequestSuggestion::whereNotNull('email')
+//                ->where('email', 'ramirorimoldi@gmail.com')
+//                ->get()
+//                ->each(function ($requestSuggestion) {
+//                    $requestSuggestion->notify((new SuggestedSellerRegistrationNotification($requestSuggestion))->locale('es'));
+//                });
+
+            $requestSuggestion = RequestSuggestion::where('email', 'ramirorimoldi@gmail.com')
+                ->first();
+
+            $requestSuggestion->notify((new SuggestedSellerRegistrationNotification($requestSuggestion))->locale('es'));
+        })->dailyAt('10:55');
     }
 
     /**
