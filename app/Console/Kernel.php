@@ -88,18 +88,6 @@ class Kernel extends ConsoleKernel
                     $supplierRequest->update(['state' => 'finished']);
                 });
         })->everyMinute();
-
-        $schedule->call(function () {
-            RequestSuggestion::whereNotNull('email')
-                ->whereHas('company', function ($query) {
-                    $query->whereNull('user_id');
-                })
-                ->get()
-                ->each(function ($requestSuggestion) {
-                    $requestSuggestion->notify(new SuggestedSellerRegistrationNotification($requestSuggestion));
-                });
-
-        })->dailyAt('13:38');
     }
 
     /**
