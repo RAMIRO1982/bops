@@ -2,13 +2,11 @@
 
 namespace App\Console;
 
-use App\Models\RequestSuggestion;
 use App\Models\SupplierRequest;
 use App\Models\User;
 use App\Notifications\CompleteProfileSellerNotification;
 use App\Notifications\PostFirstSupplierRequestNotification;
 use App\Notifications\SellerOpportunitiesNotification;
-use App\Notifications\SuggestedSellerRegistrationNotification;
 use App\Notifications\SuggestSellersNotification;
 use Carbon\Carbon;
 use Illuminate\Console\Scheduling\Schedule;
