@@ -16,8 +16,8 @@ class RequestSuggestionObserver
 
         event(new SupplierRequestSuggestedEvent($user->id));
 
-        if(!is_null($requestSuggestion->email)) {
-            if($requestSuggestion->company->user_id == null) {
+        if (! is_null($requestSuggestion->email)) {
+            if ($requestSuggestion->company->user_id == null) {
                 $requestSuggestion->notify(new SuggestedSellerRegistrationNotification($requestSuggestion));
             }
         }
