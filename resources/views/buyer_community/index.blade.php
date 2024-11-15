@@ -39,7 +39,7 @@
                                     <flux:navlist.item @my_community.window="all = false; my_interest = false; my_industry = false; my_community = true"
                                                        x-on:click="all = false; my_interest = false; my_industry = false; my_community = true; $dispatch('clear-segments'); $dispatch('clear-companies'); $dispatch('show-community-requests', {id: {{ auth()->user()->community_id }} })"
                                                        x-bind:class="{ '!text-[#336699]': my_community, '!text-gray-500': !my_community, '!bg-blue-100': my_community, '!bg-transparent': !my_community }"
-                                                       icon="user-group">{{ auth()->user()->community->name }}</flux:navlist.item>
+                                                       icon="user-group" x-tooltip="{{ auth()->user()->community->name }}">{{ Str::limit(auth()->user()->community->name, 29, '...') }}</flux:navlist.item>
                                 @endif
                             </flux:navlist.group>
 
