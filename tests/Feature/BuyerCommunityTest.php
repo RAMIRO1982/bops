@@ -28,7 +28,7 @@ test('if a buyer belong to a community, the page heading change', function () {
 
     $this->actingAs($this->buyer)
         ->get(route('buyer-communities.index'))
-        ->assertSee(__('Community') . ': ' . $community->name);
+        ->assertSee(__('Community').': '.$community->name);
 });
 
 test('buyer can see the input to ask or share', function () {
