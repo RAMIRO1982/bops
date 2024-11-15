@@ -33,6 +33,7 @@ class BuyerCommunityTable extends Component
     public $companies = [];
 
     public $perPage = 8;
+
     public $communityId = null;
 
     public function mount(): void
