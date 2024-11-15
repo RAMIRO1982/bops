@@ -398,7 +398,6 @@
     "My requests": "Mis solicitudes",
     "Go to my requests": "Ir a mis solicitudes",
     "Buyers are asking for supplier recommendations": "Los compradores están solicitando recomendaciones de proveedores",
-    "View requests": "Ver solicitudes",
     "My interest categories": "Mis categorías de interés",
     "Companies in my industry": "Empresas en mi industria",
     "All": "Todas",
@@ -524,7 +523,6 @@
     "Saved.": "Guardado.",
     "Profile stored successfully!": "¡Perfil almacenado exitosamente!",
     "What do you want to ask or share?": "¿Qué quieres preguntar o compartir?",
-    "Posts from the buyer community": "Publicaciones de la comunidad de compradores",
     "Ask the community a question, for example:": "Hazle una pregunta a la comunidad, por ejemplo:",
     "Can you give me opinions or references about this supplier?": "¿Pueden darme opiniones o referencias sobre este proveedor?",
     "Does anyone have a contact for this supplier?": "¿Alguien tiene un contacto para este proveedor?",
@@ -550,5 +548,10 @@
     "To visit our website, click here:" : "Para visitar nuestro sitio web, haz clic aquí:",
     "Thank you and we hope to see you soon on our platform!": "¡Gracias y esperamos verlos pronto en nuestra plataforma!",
     "Opportunity to Connect with a Buyer": "Oportunidad de Conexión con un Comprador",
-    "I hope this message finds you well. My name is Ramiro and I am part of BOPS, a platform dedicated to helping companies find reliable suppliers and optimize purchasing management.": "Espero que este mensaje los encuentre bien. Mi nombre es Ramiro y formo parte de BOPS, una plataforma dedicada a ayudar a las empresas a encontrar proveedores confiables y optimizar la gestión de compras."
+    "I hope this message finds you well. My name is Ramiro and I am part of BOPS, a platform dedicated to helping companies find reliable suppliers and optimize purchasing management.": "Espero que este mensaje los encuentre bien. Mi nombre es Ramiro y formo parte de BOPS, una plataforma dedicada a ayudar a las empresas a encontrar proveedores confiables y optimizar la gestión de compras.",
+    "Members": "Miembros",
+    "Your shortcuts": "Tus accesos directos",
+    "The entire BOPS community": "Toda la comunidad de BOPS",
+    "Requests in your interest categories": "Solicitudes en tus categorías de interés",
+    "Publications in your business sector": "Publicaciones en tu sector empresarial"
 }

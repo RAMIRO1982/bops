@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\BuyerPublication;
+use App\Models\Community;
 use App\Models\SupplierRequest;
 use App\Models\User;
 
@@ -17,7 +18,17 @@ test('only buyers can see the buyer community page', function () {
 
     $this->actingAs($this->buyer)
         ->get(route('buyer-communities.index'))
-        ->assertSee(__('Posts from the buyer community'));
+        ->assertSee(__('The entire BOPS community'));
+});
+
+test('if a buyer belong to a community, the page heading change', function () {
+
+    $community = Community::factory()->create();
+    $this->buyer->update(['community_id' => $community->id]);
+
+    $this->actingAs($this->buyer)
+        ->get(route('buyer-communities.index'))
+        ->assertSee(__('Community') . ': ' . $community->name);
 });
 
 test('buyer can see the input to ask or share', function () {
@@ -86,10 +97,17 @@ test('buyer should see the parent publication when a publication is a reply', fu
         ->assertSee($buyerPublication->content);
 });
 
-////A buyer can see a dropdown to filter the community posts
-//test('buyer can see a dropdown to filter the community posts', function () {
-//
-//    actingAs($this->buyer)
-//        ->get(route('buyer-communities.index'))
-//        ->assertSee(__('Filter by'));
-//});
+test('buyer can see a list of shortcuts', function () {
+    actingAs($this->buyer)
+        ->get(route('buyer-communities.index'))
+        ->assertSee(__('Your shortcuts'))
+        ->assertSee(__('The entire BOPS community'))
+        ->assertSee(__('Requests in your interest categories'))
+        ->assertSee(__('Publications in your business sector'));
+});
+
+test('buyer should see the community members livewire component', function () {
+    actingAs($this->buyer)
+        ->get(route('buyer-communities.index'))
+        ->assertSeeLivewire('community-members');
+});

@@ -1,5 +1,7 @@
-<div class="hidden md:flex md:flex-col space-y-6 w-fit">
-    <flux:heading size="lg">{{ __('Search for supplier request by:') }}</flux:heading>
+<div class="hidden md:flex md:flex-col space-y-3 ml-3">
+    <div>
+        <flux:subheading class="font-medium !text-zinc-400">{{ __('Search for supplier request by:') }}</flux:subheading>
+    </div>
     <div class="hidden md:flex md:flex-col space-y-3 w-52">
         <div>
             <flux:autocomplete wire:model.live="segmentFilter"  :placeholder="__('Segment')">
