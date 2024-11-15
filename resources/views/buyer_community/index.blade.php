@@ -20,7 +20,7 @@
                             {{ __('Community') . ': ' . $communityName }}
                         @endif
                     </flux:heading>
-                    <flux:button icon="user-circle" size="sm" variant="filled" x-on:click="$dispatch('show-community-members', {community: {{ auth()->user()->community_id }}})">{{ $communityMembers }} {{ __('Miembros') }}</flux:button>
+                    <flux:button icon="user-circle" size="sm" variant="filled" x-on:click="$dispatch('show-community-members', {community: {{ auth()->user()->community_id ?? null }}})">{{ $communityMembers }} {{ __('Miembros') }}</flux:button>
                 </div>
                 <div class="flex flex-row justify-end items-center space-x-2">
                     <x-button type="button" icon="user-plus" iconVariant="outline"
