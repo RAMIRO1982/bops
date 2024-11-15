@@ -1,13 +1,14 @@
 <?php
 
-use App\Models\Community;
 use App\Livewire\BuyerCommunityTable;
 use App\Models\BuyerPost;
+use App\Models\Community;
 use App\Models\Coverage;
 use App\Models\Segment;
 use App\Models\SupplierRequest;
 use App\Models\User;
 use Carbon\Carbon;
+
 use function Pest\Laravel\actingAs;
 use function Pest\Livewire\livewire;
 
@@ -132,7 +133,6 @@ it('a buyer only sees supplier requests that are part of his community', functio
         ->assertSee($supplierRequest1->required_product)
         ->assertDontSee($supplierRequest2->required_product);
 });
-
 
 // When the buyer selects all the communities, he sees all the supplier requests
 it('when the buyer selects all the communities, he sees all the supplier requests', function () {
