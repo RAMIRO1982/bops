@@ -3,6 +3,7 @@
 use App\Models\Community;
 use App\Models\User;
 use Livewire\Volt\Volt;
+
 use function Pest\Laravel\actingAs;
 
 beforeEach(function () {
@@ -19,14 +20,14 @@ test('A buyer should see the members list when clicking on the members link', fu
 
     Volt::test('community-members')
         ->dispatch('show-community-members')
-        ->assertSee(__('Community') . ': ' .  __('The entire BOPS community'))
-        ->assertSee('7 ' . __('Members'))
+        ->assertSee(__('Community').': '.__('The entire BOPS community'))
+        ->assertSee('7 '.__('Members'))
         ->set('showModal', false);
 
     Volt::test('community-members')
         ->dispatch('show-community-members', $this->community->id)
-        ->assertSee(__('Community') . ': ' .  $this->community->name)
-        ->assertSee('3 ' . __('Members'))
+        ->assertSee(__('Community').': '.$this->community->name)
+        ->assertSee('3 '.__('Members'))
         ->assertSee($this->communityUsers->first()->name)
         ->assertSee($this->communityUsers->last()->name)
         ->assertDontSee($this->generalUsers->first()->name)
