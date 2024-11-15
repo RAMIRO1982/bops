@@ -12,16 +12,7 @@
                 </div>
             </div>
             <div class="flex justify-between items-center py-3 px-5">
-                <div class="mr-1 md:mr-0 flex flex-row items-center justify-center space-x-2">
-                    <flux:heading class="!text-lg md:!text-xl">
-                        @if(is_null(auth()->user()->community))
-                            {{ __('Welcome to the BOPS community') }}
-                        @else
-                            {{ __('Community') . ': ' . $communityName }}
-                        @endif
-                    </flux:heading>
-                    <flux:button icon="user-circle" size="sm" variant="filled" x-on:click="$dispatch('show-community-members'{{ auth()->user()->community_id ? ', {community: ' . auth()->user()->community_id . '}'  : '' }})">{{ $communityMembers }} {{ __('Miembros') }}</flux:button>
-                </div>
+                <livewire:community-members/>
                 <div class="flex flex-row justify-end items-center space-x-2">
                     <x-button type="button" icon="user-plus" iconVariant="outline"
                                  x-tooltip="{{ __('Request a supplier') }}"
@@ -38,18 +29,27 @@
                 <!-- Filter Section -->
                 <div class="w-0 md:w-1/4 space-y-8">
                     <flux:navlist.group :heading="__('Your shortcuts')">
-                        <flux:navlist x-data="{ all: false, my_interest: false, my_industry: false }">
-                            <flux:navlist.item @all.window="all = true; my_interest = false; my_industry = false"
-                                               x-data
-                                               x-on:click="all = true; my_interest = false; my_industry = false; $dispatch('clear-segments'); $dispatch('clear-companies')"
-                                               x-bind:class="{ '!text-[#336699]': all, '!text-gray-500': !all, '!bg-blue-100': all, '!bg-transparent': !all }"
-                                               icon="user-group">{{ __('The entire BOPS community') }}</flux:navlist.item>
-                            <flux:navlist.item x-on:click="all = false; my_interest = true; my_industry = false; $dispatch('show-request-in-my-interest')"
+                        <flux:navlist x-data="{ all: {{ is_null(auth()->user()->community_id) ? 'true' : 'false'  }}, my_interest: false, my_industry: false, my_community: {{ is_null(auth()->user()->community_id) ? 'false' : 'true' }} }">
+                            <flux:navlist.group :heading="__('Communities')" expandable>
+                                <flux:navlist.item @all.window="all = true; my_interest = false; my_industry = false; my_community = false"
+                                                   x-on:click="all = true; my_interest = false; my_industry = false; my_community = false; $dispatch('clear-segments'); $dispatch('clear-companies'); $dispatch('clear-communities')"
+                                                   x-bind:class="{ '!text-[#336699]': all, '!text-gray-500': !all, '!bg-blue-100': all, '!bg-transparent': !all }"
+                                                   icon="user-group">{{ __('The entire BOPS community') }}</flux:navlist.item>
+                                @if(auth()->user()->community_id)
+                                    <flux:navlist.item @my_community.window="all = false; my_interest = false; my_industry = false; my_community = true"
+                                                       x-on:click="all = false; my_interest = false; my_industry = false; my_community = true; $dispatch('clear-segments'); $dispatch('clear-companies'); $dispatch('show-community-requests', {id: {{ auth()->user()->community_id }} })"
+                                                       x-bind:class="{ '!text-[#336699]': my_community, '!text-gray-500': !my_community, '!bg-blue-100': my_community, '!bg-transparent': !my_community }"
+                                                       icon="user-group">{{ auth()->user()->community->name }}</flux:navlist.item>
+                                @endif
+                            </flux:navlist.group>
+
+                            <flux:navlist.item x-on:click="all = false; my_interest = true; my_industry = false; my_community = false; $dispatch('clear-segments'); $dispatch('clear-companies'); $dispatch('clear-communities'); $dispatch('show-request-in-my-interest')"
                                                x-bind:class="{ '!text-[#336699]': my_interest, '!text-gray-500': !my_interest, '!bg-blue-100': my_interest, '!bg-transparent': !my_interest }"
-                                               icon="user-group">{{ __('Requests in your interest categories') }}</flux:navlist.item>
-                            <flux:navlist.item x-on:click="all = false; my_interest = false; my_industry = true; $dispatch('show-companies-in-my-industry')"
+                                               icon="list-bullet">{{ __('Requests in your interest categories') }}</flux:navlist.item>
+
+                            <flux:navlist.item x-on:click="all = false; my_interest = false; my_industry = true; my_community = false; $dispatch('clear-segments'); $dispatch('clear-companies'); $dispatch('clear-communities'); $dispatch('show-companies-in-my-industry')"
                                                x-bind:class="{ '!text-[#336699]': my_industry, '!text-gray-500': !my_industry, '!bg-blue-100': my_industry, '!bg-transparent': !my_industry }"
-                                               icon="user-group">{{ __('Publications in your business sector') }}</flux:navlist.item>
+                                               icon="list-bullet">{{ __('Publications in your business sector') }}</flux:navlist.item>
                         </flux:navlist>
                     </flux:navlist.group>
 
@@ -69,6 +69,5 @@
         <livewire:create-supplier-request :$coverages :$segments />
         <livewire:create-buyer-publication/>
         <livewire:create-buyer-publication-response/>
-        <livewire:community-members/>
     </div>
 </x-app-layout>

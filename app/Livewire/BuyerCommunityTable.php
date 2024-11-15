@@ -33,6 +33,12 @@ class BuyerCommunityTable extends Component
     public $companies = [];
 
     public $perPage = 8;
+    public $communityId = null;
+
+    public function mount(): void
+    {
+        $this->communityId = auth()->user()->community_id;
+    }
 
     #[On('add-filter')]
     public function addFilter($id, $filter): void
@@ -61,6 +67,18 @@ class BuyerCommunityTable extends Component
         $this->segments = [];
         $this->coverages = [];
         $this->companies = [];
+    }
+
+    #[On('clear-communities')]
+    public function clearCommunities(): void
+    {
+        $this->communityId = null;
+    }
+
+    #[On('show-community-requests')]
+    public function showCommunityRequests($id): void
+    {
+        $this->communityId = $id;
     }
 
     #[On('show-request-in-my-interest')]
@@ -108,6 +126,13 @@ class BuyerCommunityTable extends Component
     public function render()
     {
         $buyerPosts = BuyerPost::with('postable')
+            ->where(function ($query) {
+                $query->where(function ($query) {
+                    $query->whereHasMorph('postable', [SupplierRequest::class], function ($query) {
+                        $query->where('network_buyers', true);
+                    });
+                })->orWhere('postable_type', BuyerPublication::class);
+            })
             ->when($this->request_numbers, function ($query) {
                 $query->whereIn('postable_id', $this->request_numbers)
                     ->where('postable_type', SupplierRequest::class);
@@ -146,6 +171,13 @@ class BuyerCommunityTable extends Component
                 $query->whereHasMorph('postable', [SupplierRequest::class, BuyerPublication::class], function ($query) {
                     $query->whereHas('user', function ($query) {
                         $query->whereIn('company_id', $this->companies);
+                    });
+                });
+            })
+            ->when($this->communityId, function ($query) {
+                $query->whereHasMorph('postable', [SupplierRequest::class, BuyerPublication::class], function ($query) {
+                    $query->whereHas('user', function ($query) {
+                        $query->where('community_id', $this->communityId);
                     });
                 });
             })

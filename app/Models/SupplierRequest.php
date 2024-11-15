@@ -36,6 +36,7 @@ class SupplierRequest extends Model
     protected $casts = [
         'closed_at' => 'datetime',
         'request_type' => SupplierRequestType::class,
+        'network_buyers' => 'boolean'
     ];
 
     const STATE = ['active', 'finished'];

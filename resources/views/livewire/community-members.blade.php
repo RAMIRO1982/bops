@@ -2,24 +2,53 @@
 
 use App\Models\Community;
 use App\Models\User;
-use function Livewire\Volt\{state, computed, on};
+use function Livewire\Volt\{state, computed, on, mount, protect};
 
-state(['showModal' => false, 'members' => [], 'community_name' => '']);
+state(['showModal' => false, 'members' => [], 'communityName' => '', 'community' => null, 'communityCount' => 0]);
 
-on(['show-community-members' => function (Community $community = null) {
-    $this->members = User::when($community->id, function ($query) use ($community) {
-        $query->where('community_id', $community->id);
+mount(function () {
+    $this->setCommunity(auth()->user()->community_id);
+});
+
+$showCommunityMembers = function () {
+    $this->members = User::when($this->community, function ($query) {
+        $query->where('community_id', $this->community->id);
     })->get();
 
-    $this->community_name = $community->name ?? 'The entire BOPS community';
     $this->showModal = true;
+};
+
+on(['show-community-requests' => function ($id) {
+    $this->setCommunity($id);
 }]);
+
+on(['clear-communities' => function () {
+    $this->setCommunity(null);
+}]);
+
+$setCommunity = protect(function ($communityId) {
+    $this->community = Community::find($communityId);
+
+    $this->communityCount = User::when($this->community, function ($query) {
+        $query->where('community_id', $this->community->id);
+    })->count();
+
+    $this->communityName = $this->community ? $this->community->name : __('The entire BOPS community');
+});
+
 ?>
 
 <div>
+    <div class="flex flex-row items-center justify-center space-x-2">
+        <flux:heading class="!text-lg md:!text-xl">
+            {{ __('Community') . ': ' . $this->communityName }}
+        </flux:heading>
+        <flux:button icon="user-circle" size="sm" variant="filled" wire:click="showCommunityMembers">{{ $this->communityCount }} {{ __('Members') }}</flux:button>
+    </div>
+
     <flux:modal wire:model.self="showModal" variant="flyout" class="space-y-6">
-        <div>
-            <flux:heading size="lg">{{ __('Community') . ': ' . $this->community_name }}</flux:heading>
+        <div class="mt-2">
+            <flux:heading size="lg">{{ __('Community') . ': ' . $this->communityName }}</flux:heading>
             <flux:subheading>{{ count($this->members) . ' ' . __('Members') }}</flux:subheading>
         </div>
         <div class="space-y-4">

@@ -35,7 +35,7 @@
 <!-- Feedback -->
 <div
     @class([
-    'md:flex fixed bottom-5 right-0.5 md:right-5 max-w-xs flex-col sm:justify-start cursor-pointer group',
+    'md:flex fixed bottom-5 right-5 max-w-xs flex-col sm:justify-start cursor-pointer group',
     'hidden' => request()->routeIs('chat.index') || request()->routeIs('chat.open'),
     'flex' => !(request()->routeIs('chat.index') || request()->routeIs('chat.open'))
     ])>
@@ -43,7 +43,7 @@
          @click="loading = true; $dispatch('show-feedback-modal')">
         <x-icons.callcenter class="size-8 fill-gray-500 group-hover:fill-[#336699] transition-colors duration-300"
                             />
-        <div class="text-sm text-gray-800 group-hover:text-[#336699]">Hablemos</div>
+        <div class="text-sm text-gray-800 group-hover:text-[#336699]">{{ __('Let\'s talk') }}</div>
     </div>
 </div>
 <livewire:feedback lazy>

@@ -1,28 +1,31 @@
 <?php
 
+use App\Models\Community;
 use App\Livewire\BuyerCommunityTable;
 use App\Models\BuyerPost;
+use App\Models\Coverage;
+use App\Models\Segment;
 use App\Models\SupplierRequest;
+use App\Models\User;
 use Carbon\Carbon;
-
+use function Pest\Laravel\actingAs;
 use function Pest\Livewire\livewire;
 
 beforeEach(function () {
-    $this->user = \App\Models\User::factory()->create();
-    \Pest\Laravel\actingAs($this->user);
+    $this->user = User::factory()->create();
+    actingAs($this->user);
 });
 
-it('given supplier requests, the supplier request should appear on the list', function () {
+it('given supplier requests, the correct supplier request should appear on the list', function () {
 
     // Given a user and 2 supplier requests
-    $supplierRequests = SupplierRequest::factory()->count(2)->create([
-        'network_buyers' => true,
-    ]);
+    $supplierRequest01 = SupplierRequest::factory()->create(['network_buyers' => true]);
+    $supplierRequest02 = SupplierRequest::factory()->create(['network_buyers' => false]);
 
-    // the supplier request should appear in the livewire component
+    // When the user access the buyer community page, the correct supplier request should appear on the list
     livewire(BuyerCommunityTable::class)
-        ->assertSee($supplierRequests[0]->required_product)
-        ->assertSee($supplierRequests[1]->required_product);
+        ->assertSee($supplierRequest01->required_product)
+        ->assertDontSee($supplierRequest02->required_product);
 });
 
 it('when a date range is searched, the correct supplier request should appear on the table list', function () {
@@ -52,16 +55,12 @@ it('when a date range is searched, the correct supplier request should appear on
 it('when a segment is searched, the correct supplier request should appear on the table list', function () {
 
     // Given a user and 2 supplier requests
-    $segment = \App\Models\Segment::factory()->create();
+    $segment = Segment::factory()->create();
 
-    $supplierRequest1 = SupplierRequest::factory()->create([
-        'network_buyers' => true,
-    ]);
+    $supplierRequest1 = SupplierRequest::factory()->create(['network_buyers' => true]);
     $supplierRequest1->segments()->attach($segment->id);
 
-    $supplierRequest2 = SupplierRequest::factory()->create([
-        'network_buyers' => true,
-    ]);
+    $supplierRequest2 = SupplierRequest::factory()->create(['network_buyers' => true]);
 
     // When a segment is searched, the correct supplier request should appear on the table list
     livewire(BuyerCommunityTable::class)
@@ -74,17 +73,12 @@ it('when a segment is searched, the correct supplier request should appear on th
 it('when a coverage is searched, the correct supplier request should appear on the table list', function () {
 
     // Given a user and 2 supplier requests
-    $coverage = \App\Models\Coverage::factory()->create();
+    $coverage = Coverage::factory()->create();
 
-    $supplierRequest1 = SupplierRequest::factory()->create([
-        'network_buyers' => true,
-    ]);
-
+    $supplierRequest1 = SupplierRequest::factory()->create(['network_buyers' => true]);
     $supplierRequest1->coverages()->attach($coverage->id);
 
-    $supplierRequest2 = SupplierRequest::factory()->create([
-        'network_buyers' => true,
-    ]);
+    $supplierRequest2 = SupplierRequest::factory()->create(['network_buyers' => true]);
 
     // When a coverage is searched, the correct supplier request should appear on the table list
     livewire(BuyerCommunityTable::class)
@@ -97,18 +91,14 @@ it('when a coverage is searched, the correct supplier request should appear on t
 it('When the clean filters button is clicked, no filter is set', function () {
 
     // Given a user and 2 supplier requests
-    $coverage = \App\Models\Coverage::factory()->create();
-    $segment = \App\Models\Segment::factory()->create();
+    $coverage = Coverage::factory()->create();
+    $segment = Segment::factory()->create();
 
-    $supplierRequest1 = SupplierRequest::factory()->create([
-        'network_buyers' => true,
-    ]);
+    $supplierRequest1 = SupplierRequest::factory()->create(['network_buyers' => true]);
     $supplierRequest1->coverages()->attach($coverage);
     $supplierRequest1->segments()->attach($segment);
 
-    SupplierRequest::factory()->create([
-        'network_buyers' => true,
-    ]);
+    SupplierRequest::factory()->create(['network_buyers' => true]);
 
     // When the clean filters button is clicked, no filter is set
     livewire(BuyerCommunityTable::class)
@@ -122,4 +112,68 @@ it('When the clean filters button is clicked, no filter is set', function () {
         ->assertSet('date_ranges', [])
         ->assertSet('segments', [])
         ->assertSet('coverages', []);
+});
+
+// A buyer only sees supplier requests that are part of his community
+it('a buyer only sees supplier requests that are part of his community', function () {
+
+    // Given a community and two users, one of them is part of the community
+    $community = Community::factory()->create();
+    $this->user->update(['community_id' => $community->id]);
+    $user01 = User::factory()->create(['community_id' => $community->id]);
+    $user02 = User::factory()->create();
+
+    $supplierRequest1 = SupplierRequest::factory()->recycle($user01)->create(['network_buyers' => true]);
+    $supplierRequest2 = SupplierRequest::factory()->recycle($user02)->create(['network_buyers' => true]);
+
+    // When the user access the buyer community page, the correct supplier request should appear on the list
+    livewire(BuyerCommunityTable::class)
+        ->assertSet('communityId', $community->id)
+        ->assertSee($supplierRequest1->required_product)
+        ->assertDontSee($supplierRequest2->required_product);
+});
+
+
+// When the buyer selects all the communities, he sees all the supplier requests
+it('when the buyer selects all the communities, he sees all the supplier requests', function () {
+
+    // Given a community and two users, one of them is part of the community
+    $community = Community::factory()->create();
+    $this->user->update(['community_id' => $community->id]);
+    $user01 = User::factory()->create(['community_id' => $community->id]);
+    $user02 = User::factory()->create();
+
+    $supplierRequest1 = SupplierRequest::factory()->recycle($user01)->create(['network_buyers' => true]);
+    $supplierRequest2 = SupplierRequest::factory()->recycle($user02)->create(['network_buyers' => true]);
+
+    // When the user access the buyer community page, the correct supplier request should appear on the list
+    livewire(BuyerCommunityTable::class)
+        ->dispatch('clear-communities')
+        ->assertSet('communityId', null)
+        ->assertSee($supplierRequest1->required_product)
+        ->assertSee($supplierRequest2->required_product);
+});
+
+// When the buyer selects all the communities and then selects a specific community, he sees only the supplier requests from that community
+it('when the buyer selects all the communities and then selects a specific community, he sees only the supplier requests from that community', function () {
+
+    // Given a community and two users, one of them is part of the community
+    $community = Community::factory()->create();
+    $this->user->update(['community_id' => $community->id]);
+    $user01 = User::factory()->create(['community_id' => $community->id]);
+    $user02 = User::factory()->create();
+
+    $supplierRequest1 = SupplierRequest::factory()->recycle($user01)->create(['network_buyers' => true]);
+    $supplierRequest2 = SupplierRequest::factory()->recycle($user02)->create(['network_buyers' => true]);
+
+    // When the user access the buyer community page, the correct supplier request should appear on the list
+    livewire(BuyerCommunityTable::class)
+        ->dispatch('clear-communities')
+        ->assertSet('community', null)
+        ->assertSee($supplierRequest1->required_product)
+        ->assertSee($supplierRequest2->required_product)
+        ->dispatch('show-community-requests', $community->id)
+        ->assertSet('communityId', $community->id)
+        ->assertSee($supplierRequest1->required_product)
+        ->assertDontSee($supplierRequest2->required_product);
 });

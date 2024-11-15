@@ -19,13 +19,14 @@ beforeEach(function () {
 test('A buyer should see the members list when clicking on the members link', function () {
 
     Volt::test('community-members')
-        ->dispatch('show-community-members')
+        ->call('showCommunityMembers')
         ->assertSee(__('Community').': '.__('The entire BOPS community'))
         ->assertSee('7 '.__('Members'))
         ->set('showModal', false);
 
     Volt::test('community-members')
-        ->dispatch('show-community-members', $this->community->id)
+        ->dispatch('show-community-requests', $this->community->id)
+        ->call('showCommunityMembers')
         ->assertSee(__('Community').': '.$this->community->name)
         ->assertSee('3 '.__('Members'))
         ->assertSee($this->communityUsers->first()->name)
