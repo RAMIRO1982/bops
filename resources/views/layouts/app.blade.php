@@ -35,13 +35,15 @@
 <!-- Feedback -->
 <div
     @class([
-    'md:flex fixed bottom-0.5 right-0.5 md:right-5 max-w-xs flex-col sm:justify-start cursor-pointer group',
+    'md:flex fixed bottom-5 right-0.5 md:right-5 max-w-xs flex-col sm:justify-start cursor-pointer group',
     'hidden' => request()->routeIs('chat.index') || request()->routeIs('chat.open'),
     'flex' => !(request()->routeIs('chat.index') || request()->routeIs('chat.open'))
     ])>
-    <div class="border border-gray-500 group-hover:border-[#336699] rounded-full p-3 transition-colors duration-300">
-        <x-icons.callcenter class="!size-10 md:!size-14 fill-gray-500 group-hover:fill-[#336699] transition-colors duration-300"
-                            @click="loading = true; $dispatch('show-feedback-modal')"/>
+    <div class="group-hover:border-[#336699] rounded-full p-3 transition-colors duration-300 flex flex-row items-center justify-center bg-gray-200 space-x-1"
+         @click="loading = true; $dispatch('show-feedback-modal')">
+        <x-icons.callcenter class="size-8 fill-gray-500 group-hover:fill-[#336699] transition-colors duration-300"
+                            />
+        <div class="text-sm text-gray-800 group-hover:text-[#336699]">Hablemos</div>
     </div>
 </div>
 <livewire:feedback lazy>
