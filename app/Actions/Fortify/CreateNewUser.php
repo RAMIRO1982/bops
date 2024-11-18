@@ -34,6 +34,8 @@ class CreateNewUser implements CreatesNewUsers
         if (! is_numeric($input['company_id']) || ! Company::find($input['company_id'])) {
             $company = Company::create(['name' => $input['company_name']]);
             $companyId = $company->id;
+        } else {
+            $company = Company::find($input['company_id']);
         }
 
         $user = User::create([
@@ -47,6 +49,7 @@ class CreateNewUser implements CreatesNewUsers
         ]);
 
         if (isset($company) && is_null($company->user_id)) {
+
             $company->update(['user_id' => $user->id]);
         }
 
