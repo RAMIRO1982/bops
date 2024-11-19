@@ -99,6 +99,11 @@ class SupplierRequest extends Model
         ]);
     }
 
+    public function isFinished(): bool
+    {
+        return $this->state === 'finished';
+    }
+
     public function buyerPost(): MorphOne
     {
         return $this->morphOne(BuyerPost::class, 'postable')
