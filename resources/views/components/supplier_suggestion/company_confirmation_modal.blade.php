@@ -1,24 +1,15 @@
-@props([
-    /** @var \null */
-    'confirmedCompany'
-])
-
-<x-confirmation-modal wire:model.live="showConfirmationModal" {{ $attributes }}>
-    <x-slot:title>
-        @if(isset($confirmedCompany))
-            <div class="text-sm"><span
-                    class="text-base font-bold mr-1">{{ $confirmedCompany->name }}:</span>{{ $confirmedCompany->description }}
-            </div>
-        @endif
-    </x-slot:title>
-    <x-slot:content>
-        <div class="text-center text-base font-bold">{{ __('Is this the company you want to recommend?') }}</div>
-    </x-slot:content>
-    <x-slot:footer>
-        <div class="flex space-x-2">
-            <x-button type="button" wire:click="confirmCompany">{{ __('Yes') }}</x-button>
-            <x-secondary-button type="button"
-                                x-on:click="$dispatch('clear-selected-company'); $dispatch('remove-confirm-company'); show = false">{{ __('No') }}</x-secondary-button>
+<flux:modal wire:model.self="showConfirmationModal" class="space-y-6" :closable="false">
+    @if(isset($confirmedCompany))
+        <div>
+            <flux:heading size="xl">{{ $confirmedCompany->name }}</flux:heading>
+            <flux:subheading>{{ $confirmedCompany->description }}</flux:subheading>
         </div>
-    </x-slot:footer>
-</x-confirmation-modal>
+    @endif
+    <flux:heading>{{ __('Is this the company you want to recommend?') }}</flux:heading>
+
+    <div class="flex justify-end space-x-2">
+        <x-button type="button" x-on:click="$wire.showConfirmationModal = false">{{ __('Yes') }}</x-button>
+        <x-secondary-button type="button"
+                            x-on:click="$dispatch('clear-selected-company'); $dispatch('remove-confirm-company'); $wire.showConfirmationModal = false">{{ __('No') }}</x-secondary-button>
+    </div>
+</flux:modal>
