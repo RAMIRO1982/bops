@@ -22,9 +22,9 @@
                 <x-supplier-request-short-post :supplierRequest="$buyerPost->postable">
                     @if($buyerPost->postable->state != 'finished')
                         <x-slot name="footer">
-                            <flux:button variant="ghost" icon="hand-thumb-up" size="sm"
+                            <flux:button variant="ghost" icon="hand-thumb-up" size="sm" x-on:click="loading = true"
                                          class="!bg-[#f8d525] hover:!bg-yellow-500"
-                                         x-on:click="loading = true; $dispatch('open-supplier-suggestion-modal', {id: {{ $buyerPost->postable_id }}})"
+                                         :href="route('buyer-suggestion-form', ['supplierRequest' => $buyerPost->postable->id])"
                             >{{ __('Enter recommendation') }}</flux:button>
                             <x-share-buttons :message="__('Check out this supplier request in BOPS')"
                                 :shortUrl="$buyerPost->postable->buyerCommunityShortUrl->default_short_url"/>
@@ -37,9 +37,6 @@
                 <p class="text-[#336699] font-bold uppercase">{{ __('No results found.') }}</p>
             </div>
         @endforelse
-
-        <livewire:buyer-community-suggestion/>
-        <livewire:rate-company lazy />
 
         @if($buyerPosts->hasMorePages())
             <div x-data x-intersect="$wire.loadMore()"></div>
