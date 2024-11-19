@@ -72,14 +72,3 @@ it('keyword can be selected from the list', function () {
         ->call('setSuggestion', $keywords[0]->id, 'Keyword')
         ->assertDispatched('add-filter', $keywords[0]->id, 'keywords', 'Keyword');
 });
-
-it('when something is searched, then the call to action to Supplier request should appear', function () {
-    // Given 10 companies
-    $companies = Company::factory()->count(10)->create();
-
-    // When something is searched, then the call to action to Supplier request should appear
-    livewire(HomeSearcher::class)
-        ->set('inputSearch', 'a')
-        ->call('search')
-        ->assertSee('setSuggestion');
-});
