@@ -103,6 +103,7 @@ it('When the form is fully fill and the "Send request" button is clicked, then n
         $this->supplierRequest->update(['network_buyers' => true]);
         livewire(EditSupplierRequest::class, ['coverages' => $this->coverages, 'segments' => $this->segments])
             ->call('showEditSupplierRequestModal', $this->supplierRequest->id)
+            ->set('form.network_buyers', 1)
             ->call('save')
             ->assertHasNoErrors()
             ->assertDispatched('update-supplier-request-table')
