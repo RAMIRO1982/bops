@@ -50,8 +50,12 @@ Route::middleware([
         ->name('supplier-requests.index')
         ->middleware('buyer');
 
-    Route::get('buyer-community', BuyerCommunityController::class)
+    Route::get('buyer-community', [BuyerCommunityController::class, 'index'])
         ->name('buyer-communities.index')
+        ->middleware('buyer');
+
+    Route::get('buyer-suggestion/{supplierRequest}', [BuyerCommunityController::class, 'createSuggestion'])
+        ->name('buyer-suggestion')
         ->middleware('buyer');
 
     Route::get('seller-opportunities', SellerOpportunityController::class)

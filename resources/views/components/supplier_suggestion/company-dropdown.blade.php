@@ -1,75 +1,83 @@
 <div
-    wire:ignore class="w-full" id="companies" x-cloak
+    wire:ignore
+    id="companies"
+    x-cloak
     x-data="{
-        value: null,
+        value: '',
         options: [
-            @foreach($companies as $company)
-                { value: {{ $company->id }}, label: '{{ htmlentities($company->name) }}' },
+            { value: '', label: '' },
+        @if(isset($options))
+            @foreach($options as $option)
+                { value: {{ $option->id }}, label: '{!! htmlspecialchars(addslashes($option->name)) !!}' },
             @endforeach
+        @endif
         ],
         init() {
-            this.$nextTick(() => {
-                let choices = new Choices(this.$refs.companies, {
-                    removeItemButton: true,
-                    allowHTML: true,
-                    addChoices: true,
-                    addItemText: (value) => '{{ __('Press Enter to add') }} <b>' + value + '</b>',
-                    itemSelectText: '',
-                    shouldSort: false,
+            let bootSelect2 = () => {
+                let selections = [this.value]
+
+                $(this.$refs.companies).select2({
+                    multiple: false,
+                    placeholder: '',
+                    tags: true,
+                    data: this.options.map(i => ({
+                        id: i.value,
+                        text: i.label,
+                        selected: selections.map(i => String(i)).includes(String(i.value)),
+                    })),
                 })
+            }
 
-                let refreshChoices = () => {
-                    let selection = [this.value];
+            let refreshSelect2 = () => {
+                $(this.$refs.companies).select2('destroy')
+                this.$refs.companies.innerHTML = ''
+                bootSelect2()
+                console.log('refreshed')
+            }
 
-                    choices.clearStore()
-                    choices.setChoices(this.options.map(({ value, label }) => ({
-                        value,
-                        label,
-                        selected: selection.includes(value),
-                    })))
-                }
+            bootSelect2()
 
-                refreshChoices()
+            $(this.$refs.companies).on('select2:select', function (e) {
+                $dispatch('open-company-confirmation-modal', {id: e.params.data.id})
+            });
 
-                this.$refs.companies.addEventListener('change', () => {
+            document.addEventListener('clear-selected-company', (event) => {
+                this.value = ''
+                console.log('cleared')
+                refreshSelect2()
+            });
 
-                    $dispatch('remove-confirm-company')
-
-                    // is a number or undefined
-                    if(!isNaN(choices.getValue(true)) || choices.getValue(true) == undefined) {
-                        this.value = choices.getValue(true)
-                    }
-
-                    // if the value is not undefined, then open the confirmation modal
-                    if(choices.getValue(true) != undefined) {
-                        $dispatch('open-company-confirmation-modal', {id: choices.getValue(true)})
-                    }
-                })
-
-                document.addEventListener('clear-selected-company', (event) => {
-                    this.value = null
-                });
-
-                document.addEventListener('select-company', (event) => {
-                    this.value = event.detail[0];
-                });
-
-                this.$watch('value', () => refreshChoices())
-                this.$watch('options', () => refreshChoices())
-            })
-        }
+            this.$watch('options', () => refreshSelect2())
+        },
     }"
+    class="w-full h-11"
 >
-    <select x-ref="companies"></select>
-    <style>
-        #companies .choices {
-            margin-bottom: 0;
-        }
-        #companies .choices__inner {
-            min-height: 42px;
-            max-height: 42px;
-            border-color: rgb(214, 218, 223);
-            border-radius: 0.375rem;
-        }
-    </style>
+    <select x-ref="companies" class="w-full" name="company_id"></select>
 </div>
+
+<style>
+    #companies .select2.select2-container.select2-container--default {
+        width: 100% !important;
+    }
+
+    #companies .select2-container--default .select2-selection--single {
+        border-color: rgb(214, 218, 223) !important;
+    }
+
+    #companies .select2-container--default .select2-selection--single {
+        min-height: 42px !important;
+    }
+
+    #companies .select2-container--default .select2-selection--single .select2-selection__rendered {
+        line-height: 40px;
+        font-size: 14px;
+    }
+
+    #companies .select2-selection__arrow {
+        display: none;
+    }
+
+    .select2-results__option--selectable {
+        font-size: 14px !important;
+    }
+</style>

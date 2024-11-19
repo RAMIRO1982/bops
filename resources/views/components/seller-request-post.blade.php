@@ -14,8 +14,8 @@
     </flux:heading>
 
     @if($supplierRequest->activities->count() > 0)
-        <div class="flex flex-wrap items-center justify-left">
-            <flux:subheading class="mb-1 mr-1">{{ __('Seeking') }}</flux:subheading>
+        <div class="flex flex-wrap items-center justify-left space-x-1">
+            <flux:subheading class="mb-1">{{ __('Seeking') }}</flux:subheading>
             @foreach($supplierRequest->activities as $activity)
                 <flux:badge variant="pill" size="sm" color="lime">{{ $activity->description }}</flux:badge>
             @endforeach
@@ -23,8 +23,8 @@
     @endif
 
     @if($supplierRequest->segments->count() > 0)
-        <div class="flex flex-wrap items-center justify-left">
-            <flux:subheading class="mb-1 mr-1">{{ __('in the categories of') }}</flux:subheading>
+        <div class="flex flex-wrap items-center justify-left space-x-1">
+            <flux:subheading class="mb-1">{{ __('in the categories of') }}</flux:subheading>
             @foreach($supplierRequest->segments as $segment)
                 <flux:badge variant="pill" size="sm" color="lime">{{ $segment->name }}</flux:badge>
             @endforeach
@@ -32,8 +32,8 @@
     @endif
 
     @if(!empty($supplierRequest->request_type))
-        <div class="flex flex-wrap items-center justify-left">
-            <flux:subheading class="mb-1 mr-1">{{ __('for') }}</flux:subheading>
+        <div class="flex flex-wrap items-center justify-left space-x-1">
+            <flux:subheading class="mb-1">{{ __('for') }}</flux:subheading>
             @if($supplierRequest->request_type == 'urgent_purchase')
                 <flux:badge variant="pill" size="sm" color="red">
                     {{ __($supplierRequest->request_type->label()) }}
@@ -48,7 +48,7 @@
 
     <div>
         <flux:subheading class="text-left">
-            {{ __('Search details') }}: {{ $supplierRequest->description }}
+            <span class="underline underline-offset-2">{{ __('Search details') }}</span>: {{ $supplierRequest->description }}
         </flux:subheading>
     </div>
 

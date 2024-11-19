@@ -24,7 +24,7 @@
                         <x-slot name="footer">
                             <flux:button variant="ghost" icon="hand-thumb-up" size="sm" x-on:click="loading = true"
                                          class="!bg-[#f8d525] hover:!bg-yellow-500"
-                                         :href="route('buyer-suggestion-form', ['supplierRequest' => $buyerPost->postable->id])"
+                                         :href="route('buyer-suggestion', ['supplierRequest' => $buyerPost->postable->id])"
                             >{{ __('Enter recommendation') }}</flux:button>
                             <x-share-buttons :message="__('Check out this supplier request in BOPS')"
                                 :shortUrl="$buyerPost->postable->buyerCommunityShortUrl->default_short_url"/>

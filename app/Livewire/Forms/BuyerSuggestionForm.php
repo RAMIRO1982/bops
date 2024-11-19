@@ -12,27 +12,23 @@ class BuyerSuggestionForm extends Form
     public $supplierRequestId;
 
     #[Rule('required')]
-    public $company_name = '';
-
     public $company_id = null;
 
     #[Rule(['nullable', 'email'])]
-    public $email = '';
+    public $email = null;
 
-    public $phone = '';
-
+    public $phone = null;
     public $known = null;
-
-    public $website = '';
+    public $website = null;
 
     #[Rule('max:1000')]
-    public $description = '';
+    public $description = null;
 
     public function save(): void
     {
         $this->validate();
 
-        if (! isset($this->company_id)) {
+        if (! is_numeric($this->company_id) || Company::find($this->company_id) === null) {
             $this->company_id = $this->createCompany();
         } else {
             $this->updateCompanyWebsite();
@@ -54,7 +50,7 @@ class BuyerSuggestionForm extends Form
     private function createCompany(): int
     {
         $company = Company::create([
-            'name' => $this->company_name,
+            'name' => $this->company_id,
             'website' => $this->website,
             'suggested' => true,
         ]);
