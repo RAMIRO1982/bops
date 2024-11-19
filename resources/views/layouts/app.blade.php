@@ -39,12 +39,10 @@
     'hidden' => request()->routeIs('chat.index') || request()->routeIs('chat.open'),
     'flex' => !(request()->routeIs('chat.index') || request()->routeIs('chat.open'))
     ])>
-    <div class="group-hover:border-[#336699] rounded-full p-3 transition-colors duration-300 flex flex-row items-center justify-center bg-gray-200 space-x-1"
-         @click="loading = true; $dispatch('show-feedback-modal')">
-        <x-icons.callcenter class="size-8 fill-gray-500 group-hover:fill-[#336699] transition-colors duration-300"
-                            />
-        <div class="text-sm text-gray-800 group-hover:text-[#336699]">{{ __('Let\'s talk') }}</div>
-    </div>
+    <flux:badge as="button" variant="pill" @click="loading = true; $dispatch('show-feedback-modal')">
+        <x-icons.callcenter class="size-8 fill-gray-500"/>
+        <div>{{ __('Let\'s talk') }}</div>
+    </flux:badge>
 </div>
 <livewire:feedback lazy>
 <x-loading-page x-cloak x-show="loading" x-on:hide-loading.window="loading= false"/>
