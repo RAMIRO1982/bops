@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Community;
 use App\Models\Company;
+use App\Models\User;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Fortify\Features;
@@ -105,5 +106,36 @@ class RegistrationTest extends TestCase
     {
         $this->get('/register')
             ->assertSee(__('You must enter your personal email'));
+    }
+
+    //A user who chooses an existing company without an admin becomes its admin
+    public function test_user_becomes_company_admin(): void
+    {
+        if (!Features::enabled(Features::registration())) {
+            $this->markTestSkipped('Registration support is not enabled.');
+
+            return;
+        }
+
+        $company = Company::factory()->create();
+        $community = Community::factory()->create();
+
+        $response = $this->post('/register', [
+            'name' => 'Test User',
+            'lastname' => 'Test User Last Name',
+            'email' => 'john.doe@gmail.com',
+            'company_name' => $company->name,
+            'company_id' => $company->id,
+            'community_id' => $community->id,
+            'user_type' => 'buyer',
+            'password' => 'password',
+            'password_confirmation' => 'password',
+            'terms' => Jetstream::hasTermsAndPrivacyPolicyFeature(),
+        ]);
+
+        $this->assertDatabaseHas('companies', [
+            'id' => $company->id,
+            'user_id' => User::all()->first()->id,
+        ]);
     }
 }
