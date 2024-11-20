@@ -564,5 +564,7 @@
     "Recommend supplier": "Recomienda proveedor",
     "1 new message awaits your response": "1 nuevo mensaje espera tu respuesta",
     "just messaged you": "te envió un mensaje",
-    "View message": "Ver mensaje"
+    "View message": "Ver mensaje",
+    "This request is already finished": "Esta solicitud ya está finalizada",
+    "You can not suggest a supplier for this request anymore": "Ya no puedes sugerir un proveedor para esta solicitud"
 }
