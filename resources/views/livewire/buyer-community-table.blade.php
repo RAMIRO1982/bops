@@ -22,10 +22,10 @@
                 <x-supplier-request-short-post :supplierRequest="$buyerPost->postable">
                     @if($buyerPost->postable->state != 'finished')
                         <x-slot name="footer">
-                            <flux:button variant="ghost" icon="hand-thumb-up" size="sm" x-on:click="loading = true"
+                            <flux:button variant="ghost" icon-trailing="hand-thumb-up" size="sm" x-on:click="loading = true"
                                          class="!bg-[#f8d525] hover:!bg-yellow-500"
                                          :href="route('buyer-suggestion', ['supplierRequest' => $buyerPost->postable->id])"
-                            >{{ __('Enter recommendation') }}</flux:button>
+                            >{{ __('Recommend supplier') }}</flux:button>
                             <x-share-buttons :message="__('Check out this supplier request in BOPS')"
                                 :shortUrl="$buyerPost->postable->buyerCommunityShortUrl->default_short_url"/>
                         </x-slot>
