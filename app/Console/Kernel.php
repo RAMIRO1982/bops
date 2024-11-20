@@ -107,7 +107,7 @@ class Kernel extends ConsoleKernel
                         $user->notify(new NewMessageNotification($chat->getRecipient(), $user->locale));
                     }
                 });
-        })->dailyAt('10:06');
+        })->dailyAt('9:00');
     }
 
     /**
