@@ -5,6 +5,7 @@ namespace App\Console;
 use App\Models\SupplierRequest;
 use App\Models\User;
 use App\Notifications\CompleteProfileSellerNotification;
+use App\Notifications\NewMessageNotification;
 use App\Notifications\PostFirstSupplierRequestNotification;
 use App\Notifications\SellerOpportunitiesNotification;
 use App\Notifications\SuggestSellersNotification;
@@ -86,6 +87,27 @@ class Kernel extends ConsoleKernel
                     $supplierRequest->update(['state' => 'finished']);
                 });
         })->everyMinute();
+
+        $schedule->call(function () {
+            // Get all users with unread messages in their chats
+            User::whereHas('chats.messages', function ($query) {
+                $query->whereNull('read_at')
+                    ->whereColumn('user_id', '!=', 'users.id');
+            })
+            ->get()
+            ->each(function ($user) {
+                // Get the chats with unread messages for the current user
+                $unreadChats = $user->chats()->whereHas('messages', function ($query) use ($user) {
+                    $query->whereNull('read_at')
+                        ->where('user_id', '!=', $user->id);
+                })->get();
+
+                // Send notification for each chat with unread messages
+                foreach ($unreadChats as $chat) {
+                    $user->notify(new NewMessageNotification($chat->getRecipient(), $user->locale));
+                }
+            });
+        })->dailyAt('10:06');
     }
 
     /**
