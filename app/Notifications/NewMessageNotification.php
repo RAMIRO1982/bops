@@ -30,19 +30,19 @@ class NewMessageNotification extends Notification implements ShouldQueue
     {
         $chatterSignature = $this->chatter->company->name;
 
-        if(isset($this->chatter->department)) {
-            $chatterSignature .= ' | ' . $this->chatter->department->name;
+        if (isset($this->chatter->department)) {
+            $chatterSignature .= ' | '.$this->chatter->department->name;
         }
 
-        if(isset($this->chatter->position)) {
-            $chatterSignature .= ' | ' . $this->chatter->position->name;
+        if (isset($this->chatter->position)) {
+            $chatterSignature .= ' | '.$this->chatter->position->name;
         }
 
         return (new MailMessage)
-            ->subject($this->chatter->name .' '. __('from') .' '. $this->chatter->company->name .' '. __('just messaged you'))
+            ->subject($this->chatter->name.' '.__('from').' '.$this->chatter->company->name.' '.__('just messaged you'))
             ->greeting(__('Hello').' '.$notifiable->name.'!')
             ->line(__('1 new message awaits your response'))
-            ->with(new HtmlString('<div><b>'. $this->chatter->full_name.'</b></div><div>'.$chatterSignature.'</div>'))
+            ->with(new HtmlString('<div><b>'.$this->chatter->full_name.'</b></div><div>'.$chatterSignature.'</div>'))
             ->action(__('View message'), url(route('chat.index')));
     }
 }

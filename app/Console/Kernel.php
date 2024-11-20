@@ -94,19 +94,19 @@ class Kernel extends ConsoleKernel
                 $query->whereNull('read_at')
                     ->whereColumn('user_id', '!=', 'users.id');
             })
-            ->get()
-            ->each(function ($user) {
-                // Get the chats with unread messages for the current user
-                $unreadChats = $user->chats()->whereHas('messages', function ($query) use ($user) {
-                    $query->whereNull('read_at')
-                        ->where('user_id', '!=', $user->id);
-                })->get();
+                ->get()
+                ->each(function ($user) {
+                    // Get the chats with unread messages for the current user
+                    $unreadChats = $user->chats()->whereHas('messages', function ($query) use ($user) {
+                        $query->whereNull('read_at')
+                            ->where('user_id', '!=', $user->id);
+                    })->get();
 
-                // Send notification for each chat with unread messages
-                foreach ($unreadChats as $chat) {
-                    $user->notify(new NewMessageNotification($chat->getRecipient(), $user->locale));
-                }
-            });
+                    // Send notification for each chat with unread messages
+                    foreach ($unreadChats as $chat) {
+                        $user->notify(new NewMessageNotification($chat->getRecipient(), $user->locale));
+                    }
+                });
         })->dailyAt('10:06');
     }
 
