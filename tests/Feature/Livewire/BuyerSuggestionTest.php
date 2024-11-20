@@ -116,6 +116,7 @@ it('a buyer can see the company confirm modal', function () {
     // When the buyer suggests the supplier request, then the buyer should see the company confirm modal
     livewire(BuyerSuggestion::class, ['supplierRequest' => $this->supplierRequest])
         ->dispatch('open-company-confirmation-modal', $company->id)
+        ->assertSet('form.company_id', $company->id)
         ->assertSet('showConfirmationModal', true)
         ->assertSee($company->name)
         ->assertSee($company->description);
@@ -128,19 +129,8 @@ it('a buyer cannot see the company confirm modal if the company does not have de
     // When the buyer suggests the supplier request, then the buyer should not see the company confirm modal
     livewire(BuyerSuggestion::class, ['supplierRequest' => $this->supplierRequest])
         ->dispatch('open-company-confirmation-modal', $company->id)
+        ->assertSet('form.company_id', $company->id)
         ->assertSet('showConfirmationModal', false);
-});
-
-it('a buyer can confirm a company', function () {
-    // Given we have a buyer, a supplier request and a company
-    $company = Company::factory()->create();
-
-    // When the buyer suggests the supplier request, then the buyer can confirm a company
-    livewire(BuyerSuggestion::class, ['supplierRequest' => $this->supplierRequest])
-        ->dispatch('open-company-confirmation-modal', $company->id)
-        ->call('confirmCompany')
-        ->assertSet('showConfirmationModal', false)
-        ->assertSet('form.company_id', $company->id);
 });
 
 test('if the buyer suggest a supplier whose was also his supplier, then he can leave a review if he already did not do so', function () {

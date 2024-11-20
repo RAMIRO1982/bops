@@ -3,14 +3,14 @@
     id="companies"
     x-cloak
     x-data="{
-        value: '',
+        value: '{{ $value ?? '' }}',
         options: [
             { value: '', label: '' },
-        @if(isset($options))
-            @foreach($options as $option)
-                { value: {{ $option->id }}, label: '{!! htmlspecialchars(addslashes($option->name)) !!}' },
-            @endforeach
-        @endif
+            @if(isset($options))
+                @foreach($options as $option)
+                    { value: {{ $option->id }}, label: '{!! htmlspecialchars(addslashes($option->name)) !!}' },
+                @endforeach
+            @endif
         ],
         init() {
             let bootSelect2 = () => {

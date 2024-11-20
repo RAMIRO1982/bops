@@ -4,7 +4,7 @@ use App\Http\Controllers\BuyerCommunityController;
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\SellerOpportunityController;
+use App\Http\Controllers\SellerSuggestionController;
 use App\Http\Controllers\SupplierRequestController;
 use Illuminate\Support\Facades\Route;
 use Laravel\Jetstream\Http\Controllers\Livewire\UserProfileController;
@@ -58,8 +58,8 @@ Route::middleware([
         ->name('buyer-suggestion')
         ->middleware('buyer');
 
-    Route::get('seller-opportunities', SellerOpportunityController::class)
-        ->name('seller-opportunities.index')
+    Route::get('seller-suggestion/{supplierRequest}', SellerSuggestionController::class)
+        ->name('seller-suggestion')
         ->middleware('seller');
 
     Route::get('chat', [ChatController::class, 'index'])

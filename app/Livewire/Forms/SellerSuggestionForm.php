@@ -8,32 +8,29 @@ use App\Models\SupplierRequest;
 use Livewire\Attributes\Rule;
 use Livewire\Form;
 
-class SupplierSuggestionForm extends Form
+class SellerSuggestionForm extends Form
 {
     public $supplierRequest;
 
     #[Rule('required')]
-    public $company_name = '';
-
-    #[Rule('required')]
-    public $phone = '';
-
-    #[Rule(['required', 'email'])]
-    public $email = '';
-
     public $company_id = null;
 
+    #[Rule('required')]
+    public $phone = null;
+
+    #[Rule(['required', 'email'])]
+    public $email = null;
+
     public $known = null;
+    public $website = null;
 
-    public $website = '';
-
-    public $description = '';
+    #[Rule('max:1000')]
+    public $description = null;
 
     public function setSupplierRequest(SupplierRequest $supplierRequest): void
     {
         $this->supplierRequest = $supplierRequest;
-        $this->company_name = auth()->user()->company->name;
-        $this->company_id = auth()->user()->company->id;
+        $this->company_id = auth()->user()->company_id;
         $this->email = auth()->user()->sales_email;
         $this->phone = auth()->user()->whatsapp;
         $this->website = auth()->user()->company->website;
@@ -43,7 +40,7 @@ class SupplierSuggestionForm extends Form
     {
         $this->validate();
 
-        if (! isset($this->company_id)) {
+        if (! is_numeric($this->company_id) || Company::find($this->company_id) === null) {
             $this->company_id = $this->createCompany();
         } else {
             $this->updateCompanyWebsite();
@@ -64,7 +61,7 @@ class SupplierSuggestionForm extends Form
     private function createCompany(): int
     {
         $company = Company::create([
-            'name' => $this->company_name,
+            'name' => $this->company_id,
             'website' => $this->website,
             'suggested' => true,
         ]);

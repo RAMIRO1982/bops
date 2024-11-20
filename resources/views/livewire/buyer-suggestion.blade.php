@@ -1,6 +1,6 @@
 <div>
     @if($suggestionSent)
-        <flux:card class="space-y-6 bg-green-100 border border-green-400">
+        <flux:card class="space-y-6 !bg-green-100 border !border-green-400">
             <div>
                 <flux:heading size="lg">{{ __('Suggestion sent') }}!</flux:heading>
                 <flux:subheading class="!text-green-700">{{ __('Your suggestion has been sent successfully.') }}</flux:subheading>

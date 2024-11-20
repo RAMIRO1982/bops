@@ -62,8 +62,9 @@
                         <flux:cell>
                             @if($supplierRequest->state == 'active')
                                 @can('apply', $supplierRequest)
-                                    <flux:button type="button" size="xs" variant="ghost" icon-trailing="paper-airplane"
-                                                 x-on:click="loading = true; $dispatch('open-supplier-suggestion-modal', { id: {{ $supplierRequest->id }} })"
+                                    <flux:button :href="route('seller-suggestion', $supplierRequest)" size="xs"
+                                                 variant="ghost" icon-trailing="paper-airplane"
+                                                 x-on:click="loading = true"
                                                  class="!bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800">
                                         {{ __('Apply') }}
                                     </flux:button>
@@ -80,7 +81,6 @@
                         </flux:cell>
                     </flux:row>
                 @endforelse
-                <livewire:seller-home-suggestion  />
                 </flux:rows>
             </flux:table>
         </div>

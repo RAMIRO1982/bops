@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\SupplierRequest;
 use App\Models\User;
 
 use function Pest\Laravel\actingAs;

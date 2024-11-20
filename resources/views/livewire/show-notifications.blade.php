@@ -13,9 +13,9 @@
 
                         @if($notification->type == \App\Notifications\SentSupplierRequest::class)
                             @if(auth()->user()->isBuyer())
-                                @php $link = route('buyer-communities.index').'?request_numbers[0]='.$notification->data['supplier_request_id'] @endphp
+                                @php $link = route('buyer-suggestion', $notification->data['supplier_request_id']) @endphp
                             @else
-                                @php $link = route('seller-opportunities.index').'?request_numbers[0]='.$notification->data['supplier_request_id'] @endphp
+                                @php $link = route('seller-suggestion', $notification->data['supplier_request_id']) @endphp
                             @endif
                         @elseif($notification->type == \App\Notifications\SentRequestSuggestion::class)
                             @php $link = route('supplier-requests.index').'?request_suggestion_id='.$notification->data['request_suggestion_id'] @endphp
