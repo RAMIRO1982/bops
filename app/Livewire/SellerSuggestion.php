@@ -4,7 +4,6 @@ namespace App\Livewire;
 
 use App\Livewire\Forms\SellerSuggestionForm;
 use App\Models\Company;
-use App\Models\SupplierRequest;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -37,11 +36,11 @@ class SellerSuggestion extends Component
     public function openCompanyConfirmationModal($id): void
     {
         $this->form->company_id = $id;
-        if(is_numeric($id) && Company::exists($id)) {
+        if (is_numeric($id) && Company::exists($id)) {
             $this->confirmedCompany = Company::find($id);
             $this->form->website = $this->confirmedCompany->website;
 
-            if (isset($this->confirmedCompany->description) && !empty($this->confirmedCompany->description)) {
+            if (isset($this->confirmedCompany->description) && ! empty($this->confirmedCompany->description)) {
                 $this->showConfirmationModal = true;
             }
         }

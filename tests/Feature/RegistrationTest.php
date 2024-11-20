@@ -111,7 +111,7 @@ class RegistrationTest extends TestCase
     //A user who chooses an existing company without an admin becomes its admin
     public function test_user_becomes_company_admin(): void
     {
-        if (!Features::enabled(Features::registration())) {
+        if (! Features::enabled(Features::registration())) {
             $this->markTestSkipped('Registration support is not enabled.');
 
             return;

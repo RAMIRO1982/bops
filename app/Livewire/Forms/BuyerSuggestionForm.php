@@ -18,7 +18,9 @@ class BuyerSuggestionForm extends Form
     public $email = null;
 
     public $phone = null;
+
     public $known = null;
+
     public $website = null;
 
     #[Rule('max:1000')]

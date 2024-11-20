@@ -14,9 +14,9 @@ class SupplierRequestPolicy
     public function apply(User $seller, SupplierRequest $supplierRequest): bool
     {
         return ! RequestSuggestion::whereHas('supplierRequest', function ($query) use ($supplierRequest) {
-                $query->where('id', $supplierRequest->id)
-                    ->where('state', 'active');
-            })
+            $query->where('id', $supplierRequest->id)
+                ->where('state', 'active');
+        })
             ->where('user_id', $seller->id)
             ->exists();
     }

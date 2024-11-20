@@ -22,6 +22,7 @@ class SellerSuggestionForm extends Form
     public $email = null;
 
     public $known = null;
+
     public $website = null;
 
     #[Rule('max:1000')]

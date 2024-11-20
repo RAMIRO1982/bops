@@ -59,7 +59,7 @@ it('a seller can suggest a new company in a supplier request', function () {
         'user_id' => $this->seller->id,
         'company_id' => $company->id,
         'phone' => $this->seller->whatsapp,
-        'email' => $this->seller->sales_email
+        'email' => $this->seller->sales_email,
     ]);
 });
 
@@ -88,4 +88,3 @@ it('the seller can see the buyer email in the supplier request details after pre
         ->assertSet('suggestionSent', true)
         ->assertSee($this->supplierRequest->purchase_email);
 });
-

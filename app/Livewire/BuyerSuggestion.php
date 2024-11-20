@@ -4,18 +4,21 @@ namespace App\Livewire;
 
 use App\Livewire\Forms\BuyerSuggestionForm;
 use App\Models\Company;
-use App\Models\SupplierRequest;
-use Flux\Flux;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
 class BuyerSuggestion extends Component
 {
     public $showConfirmationModal = false;
+
     public $confirmedCompany = null;
+
     public $companies = [];
+
     public BuyerSuggestionForm $form;
+
     public $supplierRequest;
+
     public $suggestionSent = false;
 
     public function mount(): void
@@ -29,11 +32,11 @@ class BuyerSuggestion extends Component
     public function openCompanyConfirmationModal($id): void
     {
         $this->form->company_id = $id;
-        if(is_numeric($id) && Company::exists($id)) {
+        if (is_numeric($id) && Company::exists($id)) {
             $this->confirmedCompany = Company::find($id);
             $this->form->website = $this->confirmedCompany->website;
 
-            if (isset($this->confirmedCompany->description) && !empty($this->confirmedCompany->description)) {
+            if (isset($this->confirmedCompany->description) && ! empty($this->confirmedCompany->description)) {
                 $this->showConfirmationModal = true;
             }
         }
