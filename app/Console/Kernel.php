@@ -92,6 +92,7 @@ class Kernel extends ConsoleKernel
             // Get all users with unread messages in their chats
             User::whereHas('chats.messages', function ($query) {
                 $query->whereNull('read_at')
+                    ->where('created_at', '>=', now()->subDays(1))
                     ->whereColumn('user_id', '!=', 'users.id');
             })
                 ->get()
