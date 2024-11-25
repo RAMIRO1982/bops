@@ -34,3 +34,15 @@ test('A buyer should see the members list when clicking on the members link', fu
         ->assertDontSee($this->generalUsers->first()->name)
         ->assertDontSee($this->generalUsers->last()->name);
 });
+
+test('A buyer should see the title "Requests in your interest categories" when clicking on the "Requests in your interest categories" link', function () {
+    Volt::test('community-members')
+        ->dispatch('show-request-in-my-interest')
+        ->assertSee(__('Requests in your interest categories'));
+});
+
+test('A buyer should see the title "Publications in your business sector" when clicking on the "Publications in your business sector" link', function () {
+    Volt::test('community-members')
+        ->dispatch('show-companies-in-my-industry')
+        ->assertSee(__('Publications in your business sector'));
+});

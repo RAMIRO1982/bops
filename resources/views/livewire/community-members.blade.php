@@ -4,7 +4,7 @@ use App\Models\Community;
 use App\Models\User;
 use function Livewire\Volt\{state, computed, on, mount, protect};
 
-state(['showModal' => false, 'members' => [], 'communityName' => '', 'community' => null, 'communityCount' => 0]);
+state(['showModal' => false, 'members' => [], 'community' => null, 'communityCount' => 0, 'title' => '']);
 
 mount(function () {
     $this->setCommunity(auth()->user()->community_id);
@@ -12,19 +12,32 @@ mount(function () {
 
 $showCommunityMembers = function () {
     $this->members = User::when($this->community, function ($query) {
-        $query->where('community_id', $this->community->id);
-    })->get();
+            $query->where('community_id', $this->community->id);
+        })
+        ->whereDoesntHave('company', function ($query) {
+            $query->where('name', 'BOPS');
+        })
+        ->get();
 
     $this->showModal = true;
 };
 
-on(['show-community-requests' => function ($id) {
-    $this->setCommunity($id);
-}]);
-
-on(['clear-communities' => function () {
-    $this->setCommunity(null);
-}]);
+on([
+    'show-community-requests' => function ($id) {
+        $this->setCommunity($id);
+    },
+    'clear-communities' => function () {
+        $this->setCommunity(null);
+    },
+    'show-request-in-my-interest' => function () {
+        $this->communityCount = 0;
+        $this->title = __('Requests in your interest categories');
+    },
+    'show-companies-in-my-industry' => function () {
+        $this->communityCount = 0;
+        $this->title = __('Publications in your business sector');
+    }
+]);
 
 $setCommunity = protect(function ($communityId) {
     $this->community = Community::find($communityId);
@@ -33,22 +46,24 @@ $setCommunity = protect(function ($communityId) {
         $query->where('community_id', $this->community->id);
     })->count();
 
-    $this->communityName = $this->community ? $this->community->name : __('The entire BOPS community');
+    $this->title = __('Community') . ': ';
+    $this->title .= $this->community ? $this->community->name : __('The entire BOPS community');
 });
-
 ?>
 
 <div>
     <div class="flex flex-row items-center justify-center space-x-2">
         <flux:heading class="!text-lg md:!text-xl">
-            {{ __('Community') . ': ' . $this->communityName }}
+            {{ $this->title }}
         </flux:heading>
-        <flux:button icon="user-circle" size="sm" variant="filled" wire:click="showCommunityMembers">{{ $this->communityCount }} {{ __('Members') }}</flux:button>
+        @if($this->communityCount > 0)
+            <flux:button icon="user-circle" size="sm" variant="filled" wire:click="showCommunityMembers">{{ $this->communityCount }} {{ __('Members') }}</flux:button>
+        @endif
     </div>
 
     <flux:modal wire:model.self="showModal" variant="flyout" class="space-y-6">
         <div class="mt-2">
-            <flux:heading size="lg">{{ __('Community') . ': ' . $this->communityName }}</flux:heading>
+            <flux:heading size="lg">{{ $this->title }}</flux:heading>
             <flux:subheading>{{ count($this->members) . ' ' . __('Members') }}</flux:subheading>
         </div>
         <div class="space-y-4">
