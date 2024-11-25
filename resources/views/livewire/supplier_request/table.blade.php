@@ -1,5 +1,5 @@
 <div>
-    <div class="relative overflow-x-auto shadow-xl rounded-lg">
+    <div class="relative overflow-x-auto shadow-xl rounded-lg px-4 pb-2 mt-3">
         <flux:table class="w-full" :paginate="$supplierRequests">
             <flux:columns class="bg-[#336699]">
                 <flux:column class="hidden md:table-cell w-32">
