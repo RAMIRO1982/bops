@@ -32,6 +32,7 @@
                         <livewire:seller-suggestion :$supplierRequest/>
                     @endif
                 </div>
+            </div>
         </div>
     </div>
 </x-app-layout>

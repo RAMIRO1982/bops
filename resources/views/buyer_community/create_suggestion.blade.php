@@ -33,6 +33,7 @@
                         <livewire:rate-company lazy />
                     @endif
                 </div>
+            </div>
         </div>
     </div>
 </x-app-layout>
