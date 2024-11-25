@@ -47,14 +47,13 @@ class Kernel extends ConsoleKernel
             $startDate = Carbon::now()->subDays(17)->startOfDay();
 
             User::where('type', 'buyer')
-                ->where('email', 'ramirorimoldi@gmail.com')
                 ->where('created_at', '<', $startDate)
                 ->whereDoesntHave('supplierRequests')
                 ->get()
                 ->each(function ($user) {
                     $user->notify(new PostFirstSupplierRequestNotification($user->locale));
                 });
-        })->twiceMonthly(10, 25, '6:35');
+        })->twiceMonthly(10, 25, '9:00');
 
         $schedule->call(function () {
             $startDate = Carbon::now()->subDays(2)->startOfDay();
