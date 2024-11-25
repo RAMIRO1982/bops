@@ -53,7 +53,7 @@ class Kernel extends ConsoleKernel
                 ->each(function ($user) {
                     $user->notify(new PostFirstSupplierRequestNotification($user->locale));
                 });
-        })->twiceMonthly(12, 27, '9:00');
+        })->twiceMonthly(10, 25, '9:14');
 
         $schedule->call(function () {
             $startDate = Carbon::now()->subDays(2)->startOfDay();
