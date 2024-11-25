@@ -17,7 +17,7 @@
         <div class="flex flex-wrap items-center justify-left space-x-1">
             <flux:subheading class="mb-1">{{ __('Seeking') }}</flux:subheading>
             @foreach($supplierRequest->activities as $activity)
-                <flux:badge variant="pill" size="sm" color="lime">{{ $activity->description }}</flux:badge>
+                <flux:badge variant="pill" size="sm" color="lime" class="mb-1">{{ $activity->description }}</flux:badge>
             @endforeach
         </div>
     @endif
@@ -26,7 +26,7 @@
         <div class="flex flex-wrap items-center justify-left space-x-1">
             <flux:subheading class="mb-1">{{ __('in the categories of') }}</flux:subheading>
             @foreach($supplierRequest->segments as $segment)
-                <flux:badge variant="pill" size="sm" color="lime">{{ $segment->name }}</flux:badge>
+                <flux:badge variant="pill" size="sm" color="lime" class="mb-1">{{ $segment->name }}</flux:badge>
             @endforeach
         </div>
     @endif
