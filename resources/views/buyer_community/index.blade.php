@@ -3,7 +3,7 @@
         class="relative xs:flex sm:flex xs:overflow-x-scroll md:flex md:overflow-x-auto md:justify-start sm:justify-center min-h-screen bg-dots-darker bg-center selection:text-white">
         <div class="max-w-screen-xl mx-auto w-full">
             <div class="mx-3 md:mx-0 md:border rounded-lg py-4 bg-gray-100">
-                <div class="flex flex-row max-w-3xl items-center mx-auto ">
+                <div class="flex flex-row max-w-3xl items-center mx-auto px-2 md:px-0">
                     <img src="{{ auth()->user()->getFilamentAvatarUrl() }}"
                          alt="{{ auth()->user()->full_name }}" class="rounded-full size-11 border border-[#7F9CF5] bg-[#336699] mr-2">
                     <flux:modal.trigger name="show-create-publication-modal">
@@ -11,7 +11,7 @@
                     </flux:modal.trigger>
                 </div>
             </div>
-            <div class="flex justify-between items-center py-3 px-5">
+            <div class="flex justify-between items-center py-3 px-5 space-x-1">
                 <livewire:community-members/>
                 <div class="flex flex-row justify-end items-center space-x-2">
                     <x-button type="button" icon="user-plus" iconVariant="outline"
@@ -27,7 +27,7 @@
             <div class="mx-auto px-0 md:px-4 flex w-full !mt-10">
 
                 <!-- Filter Section -->
-                <div class="w-0 md:w-1/4 space-y-8">
+                <div class="hidden md:block md:w-1/4 space-y-8">
                     <flux:navlist.group :heading="__('Your shortcuts')">
                         <flux:navlist x-data="{ all: {{ is_null(auth()->user()->community_id) ? 'true' : 'false'  }}, my_interest: false, my_industry: false, my_community: {{ is_null(auth()->user()->community_id) ? 'false' : 'true' }} }">
                             <flux:navlist.group :heading="__('Communities')" expandable>

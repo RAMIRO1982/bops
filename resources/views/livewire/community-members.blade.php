@@ -57,7 +57,7 @@ $setCommunity = protect(function ($communityId) {
             {{ $this->title }}
         </flux:heading>
         @if($this->communityCount > 0)
-            <flux:button icon="user-circle" size="sm" variant="filled" wire:click="showCommunityMembers">{{ $this->communityCount }} {{ __('Members') }}</flux:button>
+            <flux:button icon="user-circle" size="sm" variant="filled" wire:click="showCommunityMembers" class="hidden md:flex">{{ $this->communityCount }} {{ __('Members') }}</flux:button>
         @endif
     </div>
 
