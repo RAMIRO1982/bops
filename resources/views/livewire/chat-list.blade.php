@@ -1,5 +1,5 @@
 <div>
-    <div class="flex flex-col items-start justify-start chat-list overflow-y-auto bg-white dark:bg-black divide-y border-b">
+    <div class="flex flex-col items-start justify-start chat-list overflow-y-auto bg-white dark:bg-black divide-y">
         @foreach ($chats as $chat)
             @php
                 $lastMessage = $chat->messages->last();

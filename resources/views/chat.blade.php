@@ -1,6 +1,6 @@
 <x-app-layout>
     <div
-        class="relative xs:flex sm:flex md:flex md:overflow-x-auto md:justify-start sm:justify-center min-h-fit bg-center selection:text-white">
+        class="relative xs:flex sm:flex md:flex md:overflow-x-auto md:justify-start sm:justify-center bg-center selection:text-white">
         <div class="flex flex-row w-full md:w-9/12 mx-auto border-0 md:border shadow-lg divide-x chat-full"
              x-data="{ showChatList: true }" x-cloak>
             <div class="left w-full md:w-2/5 divide-y-2 md:block" :class="showChatList ? 'block' : 'hidden'">
