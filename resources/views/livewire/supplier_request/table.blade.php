@@ -43,9 +43,10 @@
                     <flux:cell class="!text-wrap">{{ $supplierRequest->required_product }}</flux:cell>
                     <flux:cell>
                         <div class="flex justify-center">
-                            <flux:button variant="ghost" icon="envelope" iconVariant="outline"
+                            <flux:button :href="route('supplier-requests.show', $supplierRequest)" variant="ghost"
+                                         icon="envelope" iconVariant="outline" x-on:click="loading = true"
                                          x-tooltip="{{ $supplierRequest->suggestions_count }} {{ __('Messages') }}"
-                                         x-on:click="loading = true; $dispatch('show-supplier-suggestions-modal', {id: {{ $supplierRequest->id }} })">
+                            >
                                 <div
                                     class="absolute top-0 right-1.5 h-4 w-4 rounded-full ring-2 ring-yellow-500 bg-[#f8d525]">
                                     <div class="font-bold text-center w-4 text-gray-700 text-xs">
@@ -90,7 +91,6 @@
             @endforeach
             <livewire:edit-supplier-request :coverages="$arrayCoverages" :segments="$arraySegments"/>
             <livewire:edit-supplier-request-close-date/>
-            <livewire:supplier-request-suggestions/>
             </flux:rows>
         </flux:table>
     </div>

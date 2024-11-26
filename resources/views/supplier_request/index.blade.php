@@ -1,6 +1,6 @@
 <x-app-layout>
     <div
-        class="relative xs:flex sm:flex xs:overflow-x-scroll md:flex md:overflow-x-auto md:justify-start sm:justify-center min-h-screen bg-dots-darker bg-center selection:text-white">
+        class="relative xs:flex sm:flex xs:overflow-x-scroll md:flex md:overflow-x-auto md:justify-start sm:justify-center min-h-[80vh] bg-dots-darker bg-center selection:text-white">
         <div class="max-w-7xl mx-auto">
             <div class="flex justify-between items-center px-5 pt-5 pb-3 mb-3 border-b">
                 <flux:heading size="xl" class="!text-[#336699]">{{ __('My Requests') }}</flux:heading>
