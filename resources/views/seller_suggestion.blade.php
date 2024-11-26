@@ -1,6 +1,6 @@
 <x-app-layout>
     <div
-        class="relative xs:flex sm:flex xs:overflow-x-scroll md:flex md:overflow-x-auto md:justify-start sm:justify-center min-h-screen bg-dots-darker bg-center selection:text-white">
+        class="relative xs:flex sm:flex xs:overflow-x-scroll md:flex md:overflow-x-auto md:justify-start sm:justify-center bg-dots-darker bg-center selection:text-white">
         <div class="max-w-screen-xl mx-auto w-full">
             <div class="flex justify-end items-center py-3 px-5">
                 <flux:button :href="route('dashboard')" icon="arrow-uturn-left" variant="filled"
