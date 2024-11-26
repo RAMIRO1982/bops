@@ -57,4 +57,3 @@ test('see supplier request details', function () {
         ->assertSee(__($this->supplierRequest->request_type->label()))
         ->assertSee($this->supplierRequest->description);
 });
-
