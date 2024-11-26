@@ -2,8 +2,8 @@
 
 use App\Models\SupplierRequest;
 use App\Models\User;
-
 use Livewire\Volt\Volt;
+
 use function Pest\Laravel\actingAs;
 
 it('buyers can ask for help if they do not found suppliers', function () {
@@ -22,5 +22,3 @@ it('buyers can ask for help if they do not found suppliers', function () {
         ->call('askForHelp')
         ->assertSee(__('One of our advisors will contact you shortly to provide you with support'));
 });
-
-
