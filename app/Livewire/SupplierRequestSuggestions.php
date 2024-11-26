@@ -17,49 +17,20 @@ class SupplierRequestSuggestions extends Component
 {
     use WithoutUrlPagination, WithPagination;
 
-    public $supplierRequest = null;
-
-    public $showModal = false;
+    public $supplierRequest;
 
     public function render()
     {
-        if (! is_null(request('request_suggestion_id'))) {
-            $this->showModal = true;
-        }
-
-        $suggestions = [];
-
-        if (! is_null(request('request_suggestion_id')) || isset($this->supplierRequest)) {
-            $suggestions = RequestSuggestion::with(
-                ['user' => ['company', 'department', 'position'], 'company'])
-                ->when($this->supplierRequest, function ($query) {
-                    return $query->where('supplier_request_id', $this->supplierRequest->id);
-                })
-                ->when(request('request_suggestion_id'), function ($query) {
-                    return $query->orderByRaw('id = '.request('request_suggestion_id').' DESC');
-                })
-                ->simplePaginate(1, pageName: 'suggestion-page');
-
-            $this->supplierRequest = $this->supplierRequest ?? $suggestions->first()->supplierRequest;
-        }
+        $suggestions = RequestSuggestion::with(['user' => ['company', 'department', 'position'], 'company'])
+            ->where('supplier_request_id', $this->supplierRequest->id)
+            ->when(request('request_suggestion_id'), function ($query) {
+                return $query->orderByRaw('id = '.request('request_suggestion_id').' DESC');
+            })
+            ->simplePaginate(1);
 
         return view('livewire.supplier_request.suggestions', [
             'suggestions' => $suggestions,
         ]);
-    }
-
-    #[On('show-supplier-suggestions-modal')]
-    public function openModal($id): void
-    {
-        $this->resetPage('suggestion-page');
-        $this->supplierRequest = SupplierRequest::with('coverages.coverageable')->find($id);
-        $this->showModal = true;
-        $this->dispatch('hide-loading');
-    }
-
-    public function askForHelp(): void
-    {
-        $this->supplierRequest->update(['sos' => 1]);
     }
 
     public function contactSupplier(RequestSuggestion $requestSuggestion): void

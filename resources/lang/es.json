@@ -267,7 +267,7 @@
     "Submit rating": "Enviar calificación",
     "The product/service description is required": "La descripción del producto/servicio es requerida",
     "Company rated successfully": "Empresa calificada exitosamente",
-    "Send message to suggester": "Mensaje al que recomendó",
+    "Send message to suggester": "Contacta recomendador",
     "Select a chat to start talking": "Selecciona un chat para empezar a hablar",
     "Received messages": "Mensajes recibidos",
     "Contact": "Contactar",
@@ -566,5 +566,9 @@
     "just messaged you": "te envió un mensaje",
     "View message": "Ver mensaje",
     "This request is already finished": "Esta solicitud ya está finalizada",
-    "You can not suggest a supplier for this request anymore": "Ya no puedes sugerir un proveedor para esta solicitud"
+    "You can not suggest a supplier for this request anymore": "Ya no puedes sugerir un proveedor para esta solicitud",
+    "Not provided": "No proporcionado",
+    "He has already been contacted": "Ya ha sido contactado",
+    "There are no suggestions for this request yet": "Aún no hay sugerencias para esta solicitud",
+    "Back to your requests": "Volver a tus solicitudes"
 }

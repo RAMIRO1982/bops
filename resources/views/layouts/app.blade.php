@@ -22,7 +22,7 @@
 <body class="dark:bg-black font-sans antialiased" x-data="{ search: '', otherFilters: false, loading: false }">
 <x-banner/>
 
-<div class="min-h-fit">
+<div class="min-h-dvh">
     @livewire('navigation-menu')
 
     <!-- Page Content -->

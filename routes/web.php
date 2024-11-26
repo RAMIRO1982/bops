@@ -46,8 +46,12 @@ Route::middleware([
     Route::get('/user/profile', [UserProfileController::class, 'show'])
         ->name('profile.show');
 
-    Route::get('supplier-requests', SupplierRequestController::class)
+    Route::get('supplier-requests', [SupplierRequestController::class, 'index'])
         ->name('supplier-requests.index')
+        ->middleware('buyer');
+
+    Route::get('supplier-requests/{supplierRequest}', [SupplierRequestController::class, 'show'])
+        ->name('supplier-requests.show')
         ->middleware('buyer');
 
     Route::get('buyer-community', [BuyerCommunityController::class, 'index'])

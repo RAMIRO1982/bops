@@ -29,32 +29,13 @@ beforeEach(function () {
     User::factory()->seller()->create(['email' => 'contactoproveedor@bops.com.co']);
 });
 
-test('see supplier request details', function () {
-    // Given a supplier request with coverages and activities
-    // When the user visits the supplier request suggestions page
-    actingAs($this->supplierRequest->user);
-
-    // Then the user should see the supplier request details
-    livewire(SupplierRequestSuggestions::class)
-        ->call('openModal', $this->supplierRequest->id)
-        ->assertSee(__('Request Details'))
-        ->assertSee($this->supplierRequest->required_product)
-        ->assertSee($this->supplierRequest->coverages->first()->coverageable->name)
-        ->assertSee($this->supplierRequest->purchase_email)
-        ->assertSee($this->supplierRequest->activities()->first()->description)
-        ->assertSee(__($this->supplierRequest->request_type->label()))
-        ->assertSee($this->supplierRequest->description);
-});
-
 test('see supplier request suggestions', function () {
     // Given a supplier request with coverages and activities, and a suggestion
     // When the user visits the supplier request suggestions page
     actingAs($this->supplierRequest->user);
 
     // Then the user should see the suggestion details
-    livewire(SupplierRequestSuggestions::class)
-        ->call('openModal', $this->supplierRequest->id)
-        ->assertSee(__('Supplier information'))
+    livewire(SupplierRequestSuggestions::class, ['supplierRequest' => $this->supplierRequest])
         ->assertSee($this->suggestion->company->name)
         ->assertSee($this->suggestion->email)
         ->assertSee($this->suggestion->phone)
@@ -65,18 +46,6 @@ test('see supplier request suggestions', function () {
         ->assertSee($this->suggestion->user->company->name);
 });
 
-it('buyers can ask for help if they do not found suppliers', function () {
-    // Given a buyer and a supplier request
-    // When visit the supplier request, the buyer can ask for help
-    actingAs($this->buyer);
-
-    // Then the buyer should see the "Ask for help" button
-    livewire(SupplierRequestSuggestions::class, ['supplierRequest' => $this->supplierRequest])
-        ->assertSee(__('Send your request to our advisors to receive extra help'))
-        ->call('askForHelp')
-        ->assertSee(__('One of our advisors will contact you shortly to provide you with support'));
-});
-
 test('a buyer should see "Send message to suggester" button under the user who recommended if the recommender is a buyer', function () {
     // Given a supplier request and a suggestion, and the suggestion user is a buyer
     $this->suggestion->update(['user_id' => User::factory()->buyer()->create()->id]);
@@ -85,8 +54,7 @@ test('a buyer should see "Send message to suggester" button under the user who r
     actingAs($this->supplierRequest->user);
 
     // Then the user should see the "Send message to suggester" button
-    livewire(SupplierRequestSuggestions::class)
-        ->call('openModal', $this->supplierRequest->id)
+    livewire(SupplierRequestSuggestions::class, ['supplierRequest' => $this->supplierRequest])
         ->assertSee(__('Send message to suggester'));
 });
 
@@ -98,8 +66,7 @@ test('user should not see "Send message to suggester" button under the user who 
     actingAs($this->buyer);
 
     // Then the user should not see the "Send message to suggester" button
-    livewire(SupplierRequestSuggestions::class)
-        ->call('openModal', $this->supplierRequest->id)
+    livewire(SupplierRequestSuggestions::class, ['supplierRequest' => $this->supplierRequest])
         ->assertDontSee(__('Send message to suggester'));
 });
 
@@ -107,8 +74,7 @@ test('a buyer can contact the suggested supplier pressing the button "Contact su
     // Given a supplier request and a suggestion
     // When the user visits the supplier request suggestions page and press the "Contact supplier" button
     actingAs($this->buyer);
-    livewire(SupplierRequestSuggestions::class)
-        ->call('openModal', $this->supplierRequest->id)
+    livewire(SupplierRequestSuggestions::class, ['supplierRequest' => $this->supplierRequest])
         ->assertSee(__('Contact supplier'))
         ->call('contactSupplier', $this->suggestion->id);
 
@@ -139,8 +105,7 @@ test('a buyer can contact the recommender pressing the button "Send message to s
     $this->suggestion->update(['user_id' => User::factory()->buyer()->create()->id]);
 
     actingAs($this->buyer);
-    livewire(SupplierRequestSuggestions::class)
-        ->call('openModal', $this->supplierRequest->id)
+    livewire(SupplierRequestSuggestions::class, ['supplierRequest' => $this->supplierRequest])
         ->assertSee(__('Send message to suggester'))
         ->call('contactRecommender', $this->suggestion->id);
 
@@ -165,8 +130,20 @@ test('if a seller made a supplier suggestion, the user should not see the "Send 
     actingAs($this->supplierRequest->user);
 
     // When the user visits the supplier request suggestions page
-    livewire(SupplierRequestSuggestions::class)
-        ->call('openModal', $this->supplierRequest->id)
+    livewire(SupplierRequestSuggestions::class, ['supplierRequest' => $this->supplierRequest])
         ->assertDontSee(__('Send message to suggester'));
 
+});
+
+//if there is no suggestion, the user should see a message
+test('if there is no suggestion, the user should see a message', function () {
+    // Given a supplier request without suggestions
+    $this->supplierRequest->suggestions()->delete();
+
+    // When the user visits the supplier request suggestions page
+    actingAs($this->supplierRequest->user);
+
+    // Then the user should see the message
+    livewire(SupplierRequestSuggestions::class, ['supplierRequest' => $this->supplierRequest])
+        ->assertSee(__('There are no suggestions for this request'));
 });

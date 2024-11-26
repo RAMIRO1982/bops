@@ -18,7 +18,7 @@ test('given a request suggestion, a link to the suggestion should be shown', fun
     // Then the suggestion link should be shown in the notifications modal
     actingAs($user);
     livewire(ShowNotifications::class)
-        ->assertSee(route('supplier-requests.index').'?request_suggestion_id='.$suggestion->id);
+        ->assertSee(route('supplier-requests.show', $supplierRequest).'?request_suggestion_id='.$suggestion->id);
 });
 
 test('when the bell counter is clicked, the notifications modal should be shown and the bell counter should be reset', function () {

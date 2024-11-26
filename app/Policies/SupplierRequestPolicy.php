@@ -20,4 +20,9 @@ class SupplierRequestPolicy
             ->where('user_id', $seller->id)
             ->exists();
     }
+
+    public function view(User $user, SupplierRequest $supplierRequest): bool
+    {
+        return $supplierRequest->user_id === $user->id;
+    }
 }

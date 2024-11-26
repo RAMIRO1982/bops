@@ -1,6 +1,6 @@
 <x-app-layout>
     <div
-        class="relative xs:flex sm:flex xs:overflow-x-scroll md:flex md:overflow-x-auto md:justify-start sm:justify-center min-h-screen bg-dots-darker bg-center selection:text-white">
+        class="relative xs:flex sm:flex xs:overflow-x-scroll md:flex md:overflow-x-auto md:justify-start sm:justify-center bg-dots-darker bg-center selection:text-white">
         <div class="max-w-screen-xl mx-auto w-full">
             <div class="mx-3 md:mx-0 md:border rounded-lg py-4 bg-gray-100">
                 <div class="flex flex-row max-w-3xl items-center mx-auto px-2 md:px-0">

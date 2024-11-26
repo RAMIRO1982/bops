@@ -18,7 +18,7 @@
                                 @php $link = route('seller-suggestion', $notification->data['supplier_request_id']) @endphp
                             @endif
                         @elseif($notification->type == \App\Notifications\SentRequestSuggestion::class)
-                            @php $link = route('supplier-requests.index').'?request_suggestion_id='.$notification->data['request_suggestion_id'] @endphp
+                            @php $link = route('supplier-requests.show', $notification->data['supplier_request_id']).'?request_suggestion_id='.$notification->data['request_suggestion_id'] @endphp
                         @elseif($notification->type == \App\Notifications\BuyerPublicationResponse::class)
                             @php $link = route('buyer-communities.index').'?show_publication='.$notification->data['buyer_publication_id'] @endphp
                         @endif
