@@ -41,6 +41,8 @@ new class extends Component {
             ->orWhereHas('segments.industry', function ($query) use ($value) {
                 $query->where('name', 'like', "%$value%");
             })
+            ->orderByRaw('ISNULL(logo)')
+            ->orderByRaw('LOWER(name)')
             ->get();
     }
 }
