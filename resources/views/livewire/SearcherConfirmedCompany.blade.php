@@ -45,6 +45,11 @@ new class extends Component {
             ->orderByRaw('LOWER(name)')
             ->get();
     }
+
+    public function closeModal(): void
+    {
+        Flux::modal('search-companies')->close();
+    }
 }
 ?>
 
@@ -100,5 +105,17 @@ new class extends Component {
                 @endforeach
             </div>
         @endif
+        <div class="flex items-center cursor-default justify-center gap-2 w-full px-3 py-2 text-sm bg-blue-600 text-white font-bold hover:bg-blue-500">
+            <a type="button" href="#"
+               wire:click="closeModal; $dispatch('show-supplier-request-modal')"
+               class="block flex items-center transition easy-in-out duration-100 py-1 text-sm">
+                <div class="text-center">
+                    <p>{{ __('Can\'t find what you need?') }}</p>
+                    <p>{{ __('Try') }} <span
+                            class="underline underline-offset-2 font-bold capitalize">{{ __('Request a supplier') }}</span>
+                    </p>
+                </div>
+            </a>
+        </div>
     </flux:modal>
 </div>
