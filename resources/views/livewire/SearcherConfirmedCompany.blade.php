@@ -74,7 +74,7 @@ new class extends Component {
 
         @if($this->companies === null)
             <div class="flex flex-col items-center justify-center space-y-4">
-                <div class=" text-4xl">😴</div>
+                <div class=" text-4xl">🔍</div>
                 <flux:subheading>{{ __('Search results will appear here.') }}</flux:subheading>
             </div>
         @else
