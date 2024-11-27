@@ -1,7 +1,7 @@
 <x-app-layout>
     @if(request()->route()->getName() == 'dashboard' && auth()->user()->isBuyer())
         <div class="flex justify-center items-center my-2">
-            <livewire:home-searcher/>
+            @livewire('SearcherConfirmedCompany')
         </div>
     @endif
 

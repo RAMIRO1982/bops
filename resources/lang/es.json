@@ -387,7 +387,8 @@
     "Language": "Idioma",
     "Searches": "Búsquedas",
     "Requests": "Solicitudes",
-    "Search companies by keyword": "Buscar empresas por palabra clave",
+    "Company Search:": "Búsqueda de Empresas:",
+    "name, services or characteristics": "nombre, servicios o características",
     "My Requests": "Mis Solicitudes",
     "Request": "Solicitar",
     "Recommend": "Recomendar",
@@ -570,5 +571,6 @@
     "Not provided": "No proporcionado",
     "He has already been contacted": "Ya ha sido contactado",
     "There are no suggestions for this request yet": "Aún no hay sugerencias para esta solicitud",
-    "Back to your requests": "Volver a tus solicitudes"
+    "Back to your requests": "Volver a tus solicitudes",
+    "Search results will appear here.": "Los resultados de la búsqueda aparecerán aquí."
 }

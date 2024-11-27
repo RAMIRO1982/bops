@@ -1,0 +1,98 @@
+<?php
+
+use App\Models\Company;
+use Illuminate\Support\Collection;
+use Livewire\Volt\Component;
+
+new class extends Component {
+
+    public string $search = '';
+    public ?Collection $companies = null;
+
+    public function updatedSearch($value): void
+    {
+        if (empty($value)) {
+            $this->companies = null;
+            return;
+        }
+
+        $this->companies = Company::where('confirmed', 1)
+            ->where('name', 'like', "%$value%")
+            ->orWhere('description', 'like', "%$value%")
+            ->orWhere('differential', 'like', "%$value%")
+            ->orWhereHas('segments', function ($query) use ($value) {
+                $query->where('name', 'like', "%$value%");
+            })
+            ->orWhereHas('locations', function ($query) use ($value) {
+                $query->where('name', 'like', "%$value%");
+            })
+            ->orWhereHas('activities', function ($query) use ($value) {
+                $query->where('description', 'like', "%$value%");
+            })
+            ->orWhereHas('coverages.coverageable', function ($query) use ($value) {
+                $query->where('name', 'like', "%$value%");
+            })
+            ->orWhereHas('certifications', function ($query) use ($value) {
+                $query->where('name', 'like', "%$value%");
+            })
+            ->orWhereHas('segments.keywords', function ($query) use ($value) {
+                $query->where('name', 'like', "%$value%");
+            })
+            ->orWhereHas('segments.industry', function ($query) use ($value) {
+                $query->where('name', 'like', "%$value%");
+            })
+            ->get();
+    }
+}
+?>
+
+<div>
+    <flux:modal.trigger name="search-companies">
+        <div class="relative w-full">
+            <div class="absolute flex justify-start items-center inset-0 pl-5">
+                <flux:icon.magnifying-glass class="!text-zinc-500"/>
+            </div>
+            <input type="search"
+                   class="block md:w-[490px] h-14 pl-14 border border-gray-300 rounded-full shadow-md placeholder:text-sm"
+                   placeholder="{{ __('Company Search:') . ' ' . __('name, services or characteristics') }}...">
+        </div>
+    </flux:modal.trigger>
+
+    <flux:modal name="search-companies" class="md:w-[32rem] space-y-6" :closable="false">
+        <div>
+            <flux:input wire:model.live.debounce="search" icon="magnifying-glass" :placeholder="__('Search companies')"/>
+        </div>
+
+        <flux:separator/>
+
+        @if($this->companies === null)
+            <div class="flex flex-col items-center justify-center space-y-4">
+                <div class=" text-4xl">😴</div>
+                <flux:subheading>{{ __('Search results will appear here.') }}</flux:subheading>
+            </div>
+        @else
+            <div class="space-y-4">
+                @foreach($this->companies as $company)
+
+                    <flux:card class="flex flex-row items-center justify-center space-x-4 cursor-pointer hover:bg-blue-100"
+                               x-on:click="document.location.href='{{ route('company.show', $company) }}'">
+                        <div class="flex items-center justify-center w-12 h-12 bg-gray-200 rounded-lg">
+                            <div class="flex justify-center items-center size-28">
+                                @if($company->logo)
+                                    <img src="{{ Storage::disk('s3')->url($company->logo) }}" alt="" />
+                                @else
+                                    <flux:icon.building-storefront class="!text-zinc-500"/>
+                                @endif
+                            </div>
+                        </div>
+                        <div>
+                            <flux:heading>{{ $company->name }}</flux:heading>
+                            <flux:subheading>{{ Str::limit($company->description, 200, '...') }}</flux:subheading>
+                        </div>
+                </flux:card>
+
+                @endforeach
+            </div>
+        @endif
+    </flux:modal>
+</div>
