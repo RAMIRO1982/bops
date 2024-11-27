@@ -74,17 +74,21 @@ new class extends Component {
             <div class="space-y-4">
                 @foreach($this->companies as $company)
 
-                    <flux:card class="flex flex-row items-center justify-start space-x-4 cursor-pointer hover:bg-blue-100"
+                    <flux:card class="flex flex-row items-center justify-start space-x-4 cursor-pointer !bg-gray-50 hover:!bg-blue-100 shadow-md"
                                x-on:click="document.location.href='{{ route('company.show', $company) }}'">
-                        <div class="flex items-center justify-center w-12 h-12 rounded-lg">
-                            <div class="flex justify-center items-center size-28">
-                                @if($company->logo)
+                            @if($company->logo)
+                            <div class="flex items-center justify-center w-12 h-12 rounded-lg">
+                                <div class="flex justify-center items-center size-28">
                                     <img src="{{ Storage::disk('s3')->url($company->logo) }}" alt="" />
-                                @else
-                                    <flux:icon.building-storefront class="!text-zinc-500"/>
-                                @endif
+                                </div>
                             </div>
-                        </div>
+                            @else
+                            <div class="flex items-center justify-center w-12 h-12 rounded-lg bg-gray-200">
+                                <div class="flex justify-center items-center size-28 ">
+                                    <flux:icon.building-storefront class="!text-zinc-500"/>
+                                </div>
+                            </div>
+                            @endif
                         <div>
                             <flux:heading>{{ $company->name }}</flux:heading>
                             <flux:subheading>{{ Str::limit($company->description, 200, '...') }}</flux:subheading>
