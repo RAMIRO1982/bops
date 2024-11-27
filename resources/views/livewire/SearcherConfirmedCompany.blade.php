@@ -16,7 +16,7 @@ new class extends Component {
             return;
         }
 
-        $this->companies = Company::where('confirmed', 1)
+        $this->companies = Company::where('confirmed', true)
             ->where('name', 'like', "%$value%")
             ->orWhere('description', 'like', "%$value%")
             ->orWhere('differential', 'like', "%$value%")
