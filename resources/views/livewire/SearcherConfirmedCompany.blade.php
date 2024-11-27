@@ -74,9 +74,9 @@ new class extends Component {
             <div class="space-y-4">
                 @foreach($this->companies as $company)
 
-                    <flux:card class="flex flex-row items-center justify-center space-x-4 cursor-pointer hover:bg-blue-100"
+                    <flux:card class="flex flex-row items-center justify-start space-x-4 cursor-pointer hover:bg-blue-100"
                                x-on:click="document.location.href='{{ route('company.show', $company) }}'">
-                        <div class="flex items-center justify-center w-12 h-12 bg-gray-200 rounded-lg">
+                        <div class="flex items-center justify-center w-12 h-12 rounded-lg">
                             <div class="flex justify-center items-center size-28">
                                 @if($company->logo)
                                     <img src="{{ Storage::disk('s3')->url($company->logo) }}" alt="" />
