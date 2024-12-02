@@ -3,9 +3,6 @@
 namespace App\Livewire\Forms;
 
 use App\Models\SupplierRequest;
-use App\Models\User;
-use App\Notifications\SentSupplierRequest;
-use Illuminate\Support\Facades\Notification;
 use Livewire\Attributes\Rule;
 use Livewire\Form;
 
@@ -86,33 +83,19 @@ class SupplierRequestForm extends Form
                 'network_buyers' => $this->network_buyers,
                 'related_suppliers' => $this->related_suppliers,
             ]);
-
-            $notification = Notification::locale(auth()->user()->locale);
-
-            if ($this->related_suppliers == 1) {
-
-                $sellers = User::where('id', '!=', \Auth::id())
-                    ->where('type', 'seller')
-                    ->whereHas('company.segments', function ($segment) {
-                        $segment->whereIn('segment_id', $this->segments);
-                    })
-                    ->get();
-
-                $notification->send($sellers, new SentSupplierRequest($this->supplierRequest));
-            }
-
-            if ($this->network_buyers == 1) {
-
-                $buyers = User::where('id', '!=', \Auth::id())
-                    ->where('type', 'buyer')
-                    ->whereHas('purchasingSegments', function ($segment) {
-                        $segment->whereIn('segment_id', $this->segments);
-                    })
-                    ->get();
-
-                $notification->send($buyers, new SentSupplierRequest($this->supplierRequest));
-            }
         }
+
+        $this->supplierRequest = SupplierRequest::updateOrCreate(
+            ['user_id' => \Auth::id()],
+            [
+                'required_product' => $this->required_product,
+                'purchase_email' => $this->purchase_email,
+                'request_type' => $this->request_type,
+                'description' => $this->description,
+                'network_buyers' => $this->network_buyers,
+                'related_suppliers' => $this->related_suppliers,
+            ]
+        );
 
         $this->supplierRequest->coverages()->detach();
         foreach ($this->coverages as $coverageId) {
