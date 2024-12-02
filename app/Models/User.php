@@ -249,4 +249,9 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, MustVerif
     {
         return $this->belongsTo(Community::class);
     }
+
+    public function stopNotifications(): HasMany
+    {
+        return $this->hasMany(StopNotification::class);
+    }
 }

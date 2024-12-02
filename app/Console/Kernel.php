@@ -59,6 +59,9 @@ class Kernel extends ConsoleKernel
                         ->whereHas('company.segments', function ($segment) use ($supplierRequest) {
                             $segment->whereIn('segments.id', $supplierRequest->segments->pluck('id'));
                         })
+                        ->whereDoesntHave('stopNotifications', function ($query) use ($supplierRequest) {
+                            $query->where('notification_type', 'supplier-request-seller-notification');
+                        })
                         ->get()
                         ->each(function ($seller) use ($supplierRequest) {
                             $seller->notify(new SupplierRequestSellerNotification($supplierRequest, $seller->locale));
@@ -66,23 +69,29 @@ class Kernel extends ConsoleKernel
                 });
         })->dailyAt('9:00');
 
-        //        $schedule->call(function () {
-        //            SupplierRequest::with('user')
-        //                ->where('state', 'active')
-        //                ->where('network_buyers', 1)
-        //                ->where('created_at', '>', now()->subDay()->startOfDay())
-        //                ->get()
-        //                ->each(function ($supplierRequest) {
-        //                    $buyers = User::where('id', '!=', $supplierRequest->user_id)
-        //                        ->where('type', 'buyer')
-        //                        ->whereHas('purchasingSegments', function ($segment) use ($supplierRequest) {
-        //                            $segment->whereIn('segment_id', $supplierRequest->segments->pluck('id'));
-        //                        })
-        //                        ->get();
-        //
-        //                    $notification->send($buyers, new SentSupplierRequest($supplierRequest->supplierRequest));
-        //                });
-        //        })->everyMinute();
+//        $schedule->call(function () {
+//            SupplierRequest::with('user', 'segments')
+//                ->where('state', 'active')
+//                ->where('network_buyers', true)
+//                ->where('created_at', '>', now()->subDay()->startOfDay())
+//                ->get()
+//                ->each(function ($supplierRequest) {
+//                    User::where('id', '!=', $supplierRequest->user_id)
+//                        ->where('type', 'buyer')
+//                        ->where(function ($query) use ($supplierRequest) {
+//                            $query->whereHas('purchasingSegments', function ($segment) use ($supplierRequest) {
+//                                    $segment->whereIn('segments.id', $supplierRequest->segments->pluck('id'));
+//                                })
+//                                ->orWhereHas('community.segments', function ($segment) use ($supplierRequest) {
+//                                    $segment->whereIn('segments.id', $supplierRequest->segments->pluck('id'));
+//                                });
+//                        })
+//                        ->get()
+//                        ->each(function ($seller) use ($supplierRequest) {
+//                            $seller->notify(new SentSupplierRequest($supplierRequest, $seller->locale));
+//                        });
+//                });
+//        })->everyMinute();
 
         $schedule->call(function () {
             $startDate = Carbon::now()->subDays(2)->startOfDay();

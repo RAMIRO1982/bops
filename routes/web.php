@@ -79,3 +79,10 @@ Route::get('finalize-request/{id}', function ($id) {
 
     return view('finalize-request');
 })->name('finalize-request');
+
+Route::get('stop-notification/{type}/{id}', function ($type, $id) {
+    $user = App\Models\User::whereRaw('MD5(CONCAT(id, "bops")) = ?', [$id])->firstOrFail();
+    $user->stopNotifications()->create(['notification_type' => $type]);
+
+    return view('stop-notification');
+})->name('stop-notification');
