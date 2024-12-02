@@ -11,7 +11,7 @@
                 @forelse ($notifications as $notification)
                     <flux:row :key="$notification->id">
 
-                        @if($notification->type == \App\Notifications\SentSupplierRequest::class)
+                        @if(in_array($notification->type, [\App\Notifications\SupplierRequestSellerNotification::class, \App\Notifications\SentSupplierRequest::class]))
                             @if(auth()->user()->isBuyer())
                                 @php $link = route('buyer-suggestion', $notification->data['supplier_request_id']) @endphp
                             @else
@@ -32,7 +32,7 @@
 
                         <flux:cell>
                             <flux:button variant="ghost" :href="$link">
-                                @if($notification->type == \App\Notifications\SentSupplierRequest::class)
+                                @if(in_array($notification->type, [\App\Notifications\SupplierRequestSellerNotification::class, \App\Notifications\SentSupplierRequest::class]))
                                     <flux:subheading>🚀 {{ __("New supplier request in your category!") }}</flux:subheading>
                                 @elseif($notification->type == \App\Notifications\SentRequestSuggestion::class)
                                     <flux:subheading>🎯 {{ __("New recommendation! Check out a supplier suggestion for your search") }}</flux:subheading>

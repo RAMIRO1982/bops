@@ -5,7 +5,7 @@ namespace App\Observers;
 use App\Events\SupplierRequestSuggestedEvent;
 use App\Models\RequestSuggestion;
 use App\Notifications\SentRequestSuggestion;
-use App\Notifications\SuggestedSellerRegistrationNotification;
+use App\Notifications\SuggestedNewSellerNotification;
 
 class RequestSuggestionObserver
 {
@@ -18,7 +18,7 @@ class RequestSuggestionObserver
 
         if (! is_null($requestSuggestion->email)) {
             if ($requestSuggestion->company->user_id == null) {
-                $requestSuggestion->notify(new SuggestedSellerRegistrationNotification($requestSuggestion));
+                $requestSuggestion->notify(new SuggestedNewSellerNotification($requestSuggestion));
             }
         }
 

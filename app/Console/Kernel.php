@@ -8,10 +8,13 @@ use App\Notifications\CompleteProfileSellerNotification;
 use App\Notifications\NewMessageNotification;
 use App\Notifications\PostFirstSupplierRequestNotification;
 use App\Notifications\SellerOpportunitiesNotification;
+use App\Notifications\SentSupplierRequest;
 use App\Notifications\SuggestSellersNotification;
+use App\Notifications\SupplierRequestSellerNotification;
 use Carbon\Carbon;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
+use Illuminate\Support\Facades\Notification;
 
 class Kernel extends ConsoleKernel
 {
@@ -44,16 +47,43 @@ class Kernel extends ConsoleKernel
         })->dailyAt('9:00');
 
         $schedule->call(function () {
-            $startDate = Carbon::now()->subDays(17)->startOfDay();
-
-            User::where('type', 'buyer')
-                ->where('created_at', '<', $startDate)
-                ->whereDoesntHave('supplierRequests')
+            SupplierRequest::with('user', 'segments')
+                ->where('state', 'active')
+                ->where('related_suppliers', true)
+//                ->where('created_at', '>', now()->subDay()->startOfDay())
                 ->get()
-                ->each(function ($user) {
-                    $user->notify(new PostFirstSupplierRequestNotification($user->locale));
+                ->each(function ($supplierRequest) {
+                    User::where('id', '!=', $supplierRequest->user_id)
+                        ->where('type', 'seller')
+                        ->where('company_id', '!=', $supplierRequest->user->company_id)
+                        ->where('email', 'ramirorimoldi@gmail.com')
+                        ->whereHas('company.segments', function ($segment) use ($supplierRequest) {
+                            $segment->whereIn('segments.id', $supplierRequest->segments->pluck('id'));
+                        })
+                        ->get()
+                        ->each(function ($seller) use ($supplierRequest) {
+                            $seller->notify(new SupplierRequestSellerNotification($supplierRequest, $seller->locale));
+                        });
                 });
-        })->twiceMonthly(10, 25, '9:00');
+        })->dailyAt('8:57');
+
+//        $schedule->call(function () {
+//            SupplierRequest::with('user')
+//                ->where('state', 'active')
+//                ->where('network_buyers', 1)
+//                ->where('created_at', '>', now()->subDay()->startOfDay())
+//                ->get()
+//                ->each(function ($supplierRequest) {
+//                    $buyers = User::where('id', '!=', $supplierRequest->user_id)
+//                        ->where('type', 'buyer')
+//                        ->whereHas('purchasingSegments', function ($segment) use ($supplierRequest) {
+//                            $segment->whereIn('segment_id', $supplierRequest->segments->pluck('id'));
+//                        })
+//                        ->get();
+//
+//                    $notification->send($buyers, new SentSupplierRequest($supplierRequest->supplierRequest));
+//                });
+//        })->everyMinute();
 
         $schedule->call(function () {
             $startDate = Carbon::now()->subDays(2)->startOfDay();
