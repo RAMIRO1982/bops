@@ -37,6 +37,7 @@ class SupplierRequest extends Model
         'closed_at' => 'datetime',
         'request_type' => SupplierRequestType::class,
         'network_buyers' => 'boolean',
+        'related_suppliers' => 'boolean',
         'sos' => 'boolean',
     ];
 
