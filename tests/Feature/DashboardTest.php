@@ -132,5 +132,3 @@ it('Searcher is on the page', function () {
     get(route('dashboard'))
         ->assertSeeVolt('SearcherConfirmedCompany');
 });
-
-
