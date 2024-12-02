@@ -73,25 +73,23 @@ class Kernel extends ConsoleKernel
             SupplierRequest::with('user', 'segments')
                 ->where('state', 'active')
                 ->where('network_buyers', true)
-                ->where('created_at', '>', now()->subWeek()->startOfDay())
 //                ->where('created_at', '>', now()->subDay()->startOfDay())
                 ->get()
                 ->each(function ($supplierRequest) {
                     User::where('id', '!=', $supplierRequest->user_id)
                         ->where('type', 'buyer')
-                        ->where('email', 'ramirorimoldi@gmail.com')
-//                        ->whereHas('purchasingSegments', function ($segment) use ($supplierRequest) {
-//                            $segment->whereIn('segment_id', $supplierRequest->segments->pluck('id'));
-//                        })
+                        ->whereHas('purchasingSegments', function ($segment) use ($supplierRequest) {
+                            $segment->whereIn('segment_id', $supplierRequest->segments->pluck('id'));
+                        })
                         ->whereDoesntHave('stopNotifications', function ($query) {
                             $query->where('notification_type', 'sent-supplier-request');
                         })
                         ->get()
-                        ->each(function ($seller) use ($supplierRequest) {
-                            $seller->notify(new SentSupplierRequest($supplierRequest, $seller->locale));
+                        ->each(function ($buyer) use ($supplierRequest) {
+                            $buyer->notify(new SentSupplierRequest($supplierRequest, $buyer->locale));
                         });
                 });
-        })->dailyAt('13:25');
+        })->dailyAt('13:34');
 
         $schedule->call(function () {
             $startDate = Carbon::now()->subDays(2)->startOfDay();
