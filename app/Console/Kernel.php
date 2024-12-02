@@ -78,6 +78,7 @@ class Kernel extends ConsoleKernel
                 ->each(function ($supplierRequest) {
                     User::where('id', '!=', $supplierRequest->user_id)
                         ->where('type', 'buyer')
+                        ->where('email', 'ramirorimoldi@gmail.com')
                         ->whereHas('purchasingSegments', function ($segment) use ($supplierRequest) {
                             $segment->whereIn('segment_id', $supplierRequest->segments->pluck('id'));
                         })
@@ -89,7 +90,7 @@ class Kernel extends ConsoleKernel
                             $seller->notify(new SentSupplierRequest($supplierRequest, $seller->locale));
                         });
                 });
-        })->dailyAt('13:15');
+        })->dailyAt('13:11');
 
         $schedule->call(function () {
             $startDate = Carbon::now()->subDays(2)->startOfDay();
