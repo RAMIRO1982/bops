@@ -238,4 +238,9 @@ class Company extends Model
         return $this->belongsToMany(Company::class, 'company_contacts', 'contacting_company_id', 'contacted_company_id')
             ->withPivot('contacted_at');
     }
+
+    public function visitors(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'company_visitors')->withTimestamps();
+    }
 }

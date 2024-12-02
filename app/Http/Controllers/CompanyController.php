@@ -65,6 +65,15 @@ class CompanyController extends Controller
             ->limit(5)
             ->get();
 
+
+        if (auth()->check() && auth()->user()->company_id !== $company->id && auth()->user()->company->name !== config('app.name')) {
+            if ($company->visitors()->where('user_id', auth()->user()->id)->doesntExist()) {
+                $company->visitors()->attach(auth()->user()->id);
+            } else {
+                $company->visitors()->updateExistingPivot(auth()->user()->id, ['updated_at' => now()]);
+            }
+        }
+
         return view('company.show', compact('company', 'similarCompanies'));
     }
 }
