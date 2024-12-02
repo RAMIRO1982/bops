@@ -73,7 +73,7 @@ class Kernel extends ConsoleKernel
             SupplierRequest::with('user', 'segments')
                 ->where('state', 'active')
                 ->where('network_buyers', true)
-//                ->where('created_at', '>', now()->subDay()->startOfDay())
+                ->where('created_at', '>', now()->subDay()->startOfDay())
                 ->get()
                 ->each(function ($supplierRequest) {
                     User::where('id', '!=', $supplierRequest->user_id)
@@ -89,7 +89,7 @@ class Kernel extends ConsoleKernel
                             $buyer->notify(new SentSupplierRequest($supplierRequest, $buyer->locale));
                         });
                 });
-        })->dailyAt('13:34');
+        })->dailyAt('9:00');
 
         $schedule->call(function () {
             $startDate = Carbon::now()->subDays(2)->startOfDay();
