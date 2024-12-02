@@ -7,6 +7,7 @@ use App\Models\User;
 use Carbon\Carbon;
 
 use function Pest\Laravel\actingAs;
+use function Pest\Laravel\get;
 
 test('When sellers are logged, they should see buttons to see request details and apply to the request', function () {
 
@@ -121,3 +122,15 @@ test('if the logged user is a buyer, then the user should see the community sect
         ->get(route('dashboard'))
         ->assertSee(__('Community'));
 });
+
+it('Searcher is on the page', function () {
+    // Given an authenticated user
+    $user = User::factory()->buyer()->create();
+    actingAs($user);
+
+    // When the user visits the dashboard
+    get(route('dashboard'))
+        ->assertSeeVolt('SearcherConfirmedCompany');
+});
+
+
