@@ -1,7 +1,7 @@
 <?php
 
-use Livewire\Volt\Volt;
 use App\Models\Company;
+use Livewire\Volt\Volt;
 
 it('Searcher renders successfully', function () {
     Volt::test('SearcherConfirmedCompany')->assertStatus(200);
