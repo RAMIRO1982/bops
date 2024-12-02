@@ -91,7 +91,7 @@ class Kernel extends ConsoleKernel
                             $seller->notify(new SentSupplierRequest($supplierRequest, $seller->locale));
                         });
                 });
-        })->dailyAt('13:20');
+        })->dailyAt('13:25');
 
         $schedule->call(function () {
             $startDate = Carbon::now()->subDays(2)->startOfDay();
