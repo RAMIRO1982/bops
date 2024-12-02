@@ -82,7 +82,7 @@ class Kernel extends ConsoleKernel
                         ->whereHas('purchasingSegments', function ($segment) use ($supplierRequest) {
                             $segment->whereIn('segment_id', $supplierRequest->segments->pluck('id'));
                         })
-                        ->whereDoesntHave('stopNotifications', function ($query) use ($supplierRequest) {
+                        ->whereDoesntHave('stopNotifications', function ($query) {
                             $query->where('notification_type', 'sent-supplier-request');
                         })
                         ->get()
