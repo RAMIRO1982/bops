@@ -68,23 +68,23 @@ class Kernel extends ConsoleKernel
                 });
         })->dailyAt('9:04');
 
-//        $schedule->call(function () {
-//            SupplierRequest::with('user')
-//                ->where('state', 'active')
-//                ->where('network_buyers', 1)
-//                ->where('created_at', '>', now()->subDay()->startOfDay())
-//                ->get()
-//                ->each(function ($supplierRequest) {
-//                    $buyers = User::where('id', '!=', $supplierRequest->user_id)
-//                        ->where('type', 'buyer')
-//                        ->whereHas('purchasingSegments', function ($segment) use ($supplierRequest) {
-//                            $segment->whereIn('segment_id', $supplierRequest->segments->pluck('id'));
-//                        })
-//                        ->get();
-//
-//                    $notification->send($buyers, new SentSupplierRequest($supplierRequest->supplierRequest));
-//                });
-//        })->everyMinute();
+        //        $schedule->call(function () {
+        //            SupplierRequest::with('user')
+        //                ->where('state', 'active')
+        //                ->where('network_buyers', 1)
+        //                ->where('created_at', '>', now()->subDay()->startOfDay())
+        //                ->get()
+        //                ->each(function ($supplierRequest) {
+        //                    $buyers = User::where('id', '!=', $supplierRequest->user_id)
+        //                        ->where('type', 'buyer')
+        //                        ->whereHas('purchasingSegments', function ($segment) use ($supplierRequest) {
+        //                            $segment->whereIn('segment_id', $supplierRequest->segments->pluck('id'));
+        //                        })
+        //                        ->get();
+        //
+        //                    $notification->send($buyers, new SentSupplierRequest($supplierRequest->supplierRequest));
+        //                });
+        //        })->everyMinute();
 
         $schedule->call(function () {
             $startDate = Carbon::now()->subDays(2)->startOfDay();
