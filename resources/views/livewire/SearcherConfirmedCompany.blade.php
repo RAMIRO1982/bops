@@ -74,7 +74,8 @@ new class extends Component {
 
         @if($this->companies === null)
             <div class="flex flex-col items-center justify-center space-y-4">
-                <div class=" text-4xl">🔍</div>
+                <div class="text-4xl">🔍</div>
+                <flux:icon.loading wire:loading />
                 <flux:subheading>{{ __('Search results will appear here.') }}</flux:subheading>
             </div>
         @else
@@ -82,7 +83,7 @@ new class extends Component {
                 @foreach($this->companies as $company)
 
                     <flux:card class="flex flex-row items-center justify-start space-x-4 cursor-pointer !bg-gray-50 hover:!bg-blue-100 shadow-md"
-                               x-on:click="document.location.href='{{ route('company.show', $company) }}'">
+                               x-on:click="loading = true; document.location.href='{{ route('company.show', $company) }}'">
                             @if($company->logo)
                             <div class="flex items-center justify-center w-12 h-12 rounded-lg">
                                 <div class="flex justify-center items-center size-28">
@@ -100,9 +101,9 @@ new class extends Component {
                             <flux:heading>{{ $company->name }}</flux:heading>
                             <flux:subheading>{{ Str::limit($company->description, 200, '...') }}</flux:subheading>
                         </div>
-                </flux:card>
-
+                    </flux:card>
                 @endforeach
+                <x-loading-page x-cloak x-show="loading" x-on:hide-loading.window="loading= false"/>
             </div>
         @endif
         <div class="flex items-center cursor-default justify-center gap-2 w-full px-3 py-2 text-sm bg-blue-600 text-white font-bold hover:bg-blue-500">
