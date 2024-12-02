@@ -18,8 +18,9 @@ class SentSupplierRequest extends Notification implements ShouldQueue
     /**
      * Create a new notification instance.
      */
-    public function __construct(SupplierRequest $supplierRequest)
+    public function __construct(SupplierRequest $supplierRequest, $locale = 'en')
     {
+        $this->locale = $locale;
         $this->supplierRequest = $supplierRequest->load('user');
     }
 
@@ -30,7 +31,7 @@ class SentSupplierRequest extends Notification implements ShouldQueue
      */
     public function via(object $notifiable): array
     {
-        return ['database'];
+        return ['database', 'mail'];
     }
 
     /**
@@ -38,19 +39,15 @@ class SentSupplierRequest extends Notification implements ShouldQueue
      */
     public function toMail(object $notifiable): MailMessage
     {
-        $mailMessage = (new MailMessage)
-            ->subject(__('New Supplier Request'))
-            ->greeting(__('Hello').' '.$notifiable->name.'!')
-            ->line(__('A buyer has published a supplier request and you may be interested in it.'))
-            ->with(new HtmlString('<b>'.__('Required products or services').':</b> '.$this->supplierRequest->required_product));
+        return (new MailMessage)
+            ->subject(__('🌟 New Supplier Requests in Your Categories!'))
+            ->greeting(__('Hello').' '.$notifiable->name.',')
+            ->line(__('Great news! 🎉 Other buyers in your areas of interest have published new supplier requests.'))
+            ->line(__('This is a fantastic opportunity for you to explore and connect with potential suppliers that match your needs.'))
+            ->line(__('We encourage you to check out these requests related to your company’s categories.'))
+            ->action(__('View Supplier Requests'), route('buyer-suggestion', $this->supplierRequest))
+            ->line(new HtmlString('<p>'.__('If you\'d prefer not to receive notifications like this, you can manage your preferences by clicking').' <a href="'.route('stop-notification', ['sent-supplier-request', md5($notifiable->id.'bops')]).'" target="_blank" style="color:#336699; text-decoration:underline;">'.__('here').'</a>.</p>'));
 
-        if (! empty($this->supplierRequest->request_type)) {
-            $mailMessage->with(new HtmlString('<b>'.__('Request Type').':</b> '.__($this->supplierRequest->request_type->label())));
-        }
-
-        return $mailMessage
-            ->with(new HtmlString('<b>'.__('Description').':</b> '.$this->supplierRequest->description))
-            ->action(__('View supplier request'), SupplierRequest::getShortUrl(route('buyer-communities.index').'?request_numbers[0]='.$this->supplierRequest->id));
     }
 
     /**
