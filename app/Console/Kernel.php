@@ -51,22 +51,20 @@ class Kernel extends ConsoleKernel
                 ->where('state', 'active')
                 ->where('related_suppliers', true)
 //                ->where('created_at', '>', now()->subDay()->startOfDay())
-                ->where('created_at', '>', now()->subWeek()->startOfDay())
                 ->get()
                 ->each(function ($supplierRequest) {
                     User::where('id', '!=', $supplierRequest->user_id)
                         ->where('type', 'seller')
                         ->where('company_id', '!=', $supplierRequest->user->company_id)
-                        ->where('email', 'ramirorimoldi@gmail.com')
-//                        ->whereHas('company.segments', function ($segment) use ($supplierRequest) {
-//                            $segment->whereIn('segments.id', $supplierRequest->segments->pluck('id'));
-//                        })
+                        ->whereHas('company.segments', function ($segment) use ($supplierRequest) {
+                            $segment->whereIn('segments.id', $supplierRequest->segments->pluck('id'));
+                        })
                         ->get()
                         ->each(function ($seller) use ($supplierRequest) {
                             $seller->notify(new SupplierRequestSellerNotification($supplierRequest, $seller->locale));
                         });
                 });
-        })->dailyAt('9:04');
+        })->dailyAt('9:12');
 
         //        $schedule->call(function () {
         //            SupplierRequest::with('user')
