@@ -13,6 +13,6 @@
         class="py-1 px-0.5 rounded hover:bg-gray-100 text-zinc-500"
         href="mailto:?subject={{ $message }}&body={{ $shortUrl }}" target="_blank"
         x-tooltip="{{ __('Share by email') }}">
-        <x-icons.mail width="5"/>
+        <flux:icon.envelope class="!size-5" />
     </a>
 </div>
