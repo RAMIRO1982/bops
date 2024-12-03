@@ -32,6 +32,8 @@ class SupplierRequestsByIndustrySellerNotification extends Notification implemen
             ->subject(__('🌟 New Sales Opportunities in Your Industry!'))
             ->greeting(__('Hello').' '.$notifiable->name.'!')
             ->line(__('We have found several new supplier requests in your industry that might interest you. Take a look and don\'t miss out on these opportunities! 📈'))
+            ->line('')
+            ->line('')
             ->line('');
 
         foreach ($this->supplierRequests as $request) {
@@ -42,7 +44,7 @@ class SupplierRequestsByIndustrySellerNotification extends Notification implemen
                 ->line('');
         }
 
-        $mailMessage->action(__('Go to BOPS'), route('dashboard'))
+        $mailMessage->action(new HtmlString('<b>' . __('Go to BOPS') . '</b>'), route('dashboard'))
             ->line(new HtmlString('<p>'.__('If you no longer wish to receive notifications of this type, you can manage it by clicking').' <a href="'.route('stop-notification', ['supplier-requests-by-industry-seller-notification', md5($notifiable->id.'bops')]).'" target="_blank" style="color:#336699; text-decoration:underline;">'.__('here').'</a>.</p>'));
 
         return $mailMessage;
