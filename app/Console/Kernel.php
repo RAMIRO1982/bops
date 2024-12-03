@@ -81,8 +81,8 @@ class Kernel extends ConsoleKernel
                 ->each(function ($seller) {
 
                     $supplierRequests = SupplierRequest::whereHas('segments', function ($segment) use ($seller) {
-                            $segment->whereIn('segments.industry_id', $seller->company->segments->pluck('industry_id'));
-                        })
+                        $segment->whereIn('segments.industry_id', $seller->company->segments->pluck('industry_id'));
+                    })
                         ->whereDoesntHave('user', function ($user) use ($seller) {
                             $user->where('company_id', $seller->company_id);
                         })

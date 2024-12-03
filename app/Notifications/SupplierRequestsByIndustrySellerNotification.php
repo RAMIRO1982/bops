@@ -35,7 +35,7 @@ class SupplierRequestsByIndustrySellerNotification extends Notification implemen
             ->line('');
 
         foreach ($this->supplierRequests as $request) {
-            $productLine = new HtmlString('🔹 <b style="color: #336699; font-size: 18px">' . $request->required_product . '</b><br>' . $request->user->company->name . ' | ' . implode(', ', $request->coverages->map(fn ($coverage) => $coverage->coverageable->name)->toArray()));
+            $productLine = new HtmlString('🔹 <b style="color: #336699; font-size: 18px">'.$request->required_product.'</b><br>'.$request->user->company->name.' | '.implode(', ', $request->coverages->map(fn ($coverage) => $coverage->coverageable->name)->toArray()));
 
             $mailMessage->line($productLine)
                 ->line('')
