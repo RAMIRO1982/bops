@@ -49,6 +49,7 @@ new class extends Component {
     public function closeModal(): void
     {
         Flux::modal('search-companies')->close();
+        $this->reset(['search', 'companies']);
     }
 }
 ?>
@@ -83,7 +84,7 @@ new class extends Component {
                 @foreach($this->companies as $company)
 
                     <flux:card class="flex flex-row items-center justify-start space-x-4 cursor-pointer !bg-gray-50 hover:!bg-blue-100 shadow-md"
-                               x-on:click="loading = true; document.location.href='{{ route('company.show', $company) }}'">
+                               x-on:click="$wire.closeModal; $dispatch('add-filter', {id: {{ $company->id }}, filter: 'companies', class: 'Company'})">
                             @if($company->logo)
                             <div class="flex items-center justify-center w-12 h-12 rounded-lg">
                                 <div class="flex justify-center items-center size-28">
@@ -103,7 +104,6 @@ new class extends Component {
                         </div>
                     </flux:card>
                 @endforeach
-                <x-loading-page x-cloak x-show="loading" x-on:hide-loading.window="loading= false"/>
             </div>
         @endif
         <div class="flex items-center cursor-default justify-center gap-2 w-full px-3 py-2 text-sm bg-blue-600 text-white font-bold hover:bg-blue-500">
