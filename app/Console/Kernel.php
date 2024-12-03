@@ -10,6 +10,7 @@ use App\Notifications\PostFirstSupplierRequestNotification;
 use App\Notifications\SellerOpportunitiesNotification;
 use App\Notifications\SentSupplierRequest;
 use App\Notifications\SuggestSellersNotification;
+use App\Notifications\SupplierRequestsByIndustrySellerNotification;
 use App\Notifications\SupplierRequestSellerNotification;
 use Carbon\Carbon;
 use Illuminate\Console\Scheduling\Schedule;
@@ -68,6 +69,31 @@ class Kernel extends ConsoleKernel
                         });
                 });
         })->dailyAt('9:00');
+
+        $schedule->call(function () {
+
+            User::where('type', 'seller')
+                ->whereDoesntHave('stopNotifications', function ($query) {
+                    $query->where('notification_type', 'supplier-requests-by-industry-seller-notification');
+                })
+                ->where('email', 'ramirorimoldi@gmail.com')
+                ->get()
+                ->each(function ($seller) {
+
+                    $supplierRequests = SupplierRequest::whereHas('segments', function ($segment) use ($seller) {
+                            $segment->whereIn('segments.industry_id', $seller->company->segments->pluck('industry_id'));
+                        })
+                        ->whereDoesntHave('user', function ($user) use ($seller) {
+                            $user->where('company_id', $seller->company_id);
+                        })
+                        ->where('state', 'active')
+                        ->where('related_suppliers', true)
+//                        ->where('created_at', '>', now()->subDay()->startOfDay())
+                        ->get();
+
+                    $seller->notify(new SupplierRequestsByIndustrySellerNotification($supplierRequests, $seller->locale));
+                });
+        })->dailyAt('11:21');
 
         $schedule->call(function () {
             SupplierRequest::with('user', 'segments')
