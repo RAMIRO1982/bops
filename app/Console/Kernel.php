@@ -95,7 +95,7 @@ class Kernel extends ConsoleKernel
                         $seller->notify(new SupplierRequestsByIndustrySellerNotification($supplierRequests, $seller->locale));
                     }
                 });
-        })->dailyAt('11:33');
+        })->dailyAt('11:35');
 
         $schedule->call(function () {
             SupplierRequest::with('user', 'segments')
