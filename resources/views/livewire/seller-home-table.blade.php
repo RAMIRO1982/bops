@@ -60,18 +60,22 @@
                                 @endforeach
                         </flux:cell>
                         <flux:cell>
-                            @if($supplierRequest->state == 'active')
-                                @can('apply', $supplierRequest)
-                                    <flux:button :href="route('seller-suggestion', $supplierRequest)" size="xs"
-                                                 variant="ghost" icon-trailing="paper-airplane"
-                                                 x-on:click="loading = true"
-                                                 class="!bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800">
-                                        {{ __('Apply') }}
-                                    </flux:button>
-                                @else
-                                    <flux:badge icon-trailing="check-circle" size="sm">{{ __('Applied') }}</flux:badge>
-                                @endcan
-                            @endif
+                            <div class="flex flex-col items-center justify-center space-y-1">
+                                @if($supplierRequest->state == 'active')
+                                    @can('apply', $supplierRequest)
+                                        <flux:button :href="route('seller-suggestion', $supplierRequest)" size="sm"
+                                                     variant="ghost" icon-trailing="paper-airplane"
+                                                     x-on:click="loading = true"
+                                                     class="!bg-[#f8d525] hover:!bg-yellow-500 !text-gray-800">
+                                            {{ __('Apply') }}
+                                        </flux:button>
+                                    @else
+                                        <flux:badge icon-trailing="check-circle" size="sm">{{ __('Applied') }}</flux:badge>
+                                    @endcan
+                                    <x-share-buttons :message="__('Check out this supplier request in BOPS')"
+                                                     :shortUrl="$supplierRequest->sellerCommunityShortUrl->default_short_url"/>
+                                @endif
+                            </div>
                         </flux:cell>
                     </flux:row>
                 @empty
