@@ -76,7 +76,6 @@ class Kernel extends ConsoleKernel
                 ->whereDoesntHave('stopNotifications', function ($query) {
                     $query->where('notification_type', 'supplier-requests-by-industry-seller-notification');
                 })
-                ->where('email', 'ramirorimoldi@gmail.com')
                 ->get()
                 ->each(function ($seller) {
 
@@ -86,7 +85,7 @@ class Kernel extends ConsoleKernel
                         ->whereDoesntHave('user', function ($user) use ($seller) {
                             $user->where('company_id', $seller->company_id);
                         })
-//                        ->where('state', 'active')
+                        ->where('state', 'active')
                         ->where('related_suppliers', true)
 //                        ->where('created_at', '>', now()->subDay()->startOfDay())
                         ->get();
@@ -95,7 +94,7 @@ class Kernel extends ConsoleKernel
                         $seller->notify(new SupplierRequestsByIndustrySellerNotification($supplierRequests, $seller->locale));
                     }
                 });
-        })->dailyAt('11:43');
+        })->dailyAt('11:49');
 
         $schedule->call(function () {
             SupplierRequest::with('user', 'segments')
