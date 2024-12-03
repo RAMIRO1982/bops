@@ -21,6 +21,7 @@ class CompanyController extends Controller
         $industry = is_null($segments->first()) ? [] : [$segments->first()->industry->name];
         $segmentsArray = $segments->pluck('name')->toArray();
         $activities = $company->activities->pluck('description')->toArray();
+        $image = $company->logo ? \Storage::disk('s3')->url($company->logo) : config('app.url').'/logo.png';
 
         $keywords = array_merge([\Str::title(strtolower($company->name))], $industry, $segmentsArray, $activities);
 
@@ -34,7 +35,7 @@ class CompanyController extends Controller
             ->setSiteName(config('app.name'))
             ->setUrl(config('app.url').'/companies/'.$company->slug)
             ->setType('website')
-            ->addImage(config('app.url').'/logo.png', ['secure_url' => config('app.url').'/logo.png', 'type' => 'image/png', 'width' => 236, 'height' => 170])
+            ->addImage($image, ['secure_url' => $image, 'type' => 'image/png', 'width' => 236, 'height' => 170])
             ->setLocale('es_LA')
             ->addAlternateLocale('en_US');
 

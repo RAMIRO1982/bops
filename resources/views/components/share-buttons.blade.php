@@ -7,7 +7,7 @@
                  x-on:click="window.open('whatsapp://send?text={{ $message }}: {{ $shortUrl}}', '_blank')"
                 class="!text-zinc-500"
     >
-    <x-icons.whatsapp width="6"/>
+    <x-icons.whatsapp />
     </flux:button>
     <a
         class="p-1 rounded hover:bg-gray-100 text-zinc-500"

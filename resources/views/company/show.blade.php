@@ -65,7 +65,7 @@
                                         class="flex flex-row items-center font-medium justify-center space-x-2 dark:disabled:opacity-75 h-8 text-sm rounded-md px-3 bg-transparent hover:bg-zinc-800/5 dark:hover:bg-white/15 text-zinc-800 dark:text-white !text-[#336699] w-fit"
                                         href="whatsapp://send?phone={{ preg_replace('/[^0-9]/', '', $company->whatsapp) }}&text={{ __('Hello! I saw your contact on BOPS') }}"
                                         x-tooltip="{{ __('Company WhatsApp') }}" target="_blank">
-                                        <x-icons.whatsapp width="6"/>
+                                        <x-icons.whatsapp class="!fill-[#336699]"/>
                                         <div>{{ $company->whatsapp }}</div>
                                     </a>
                                 @endif
@@ -87,7 +87,7 @@
                                                 class="flex flex-row items-center font-medium justify-center space-x-2 dark:disabled:opacity-75 h-8 text-sm rounded-md px-3 bg-transparent hover:bg-zinc-800/5 dark:hover:bg-white/15 text-zinc-800 dark:text-white !text-[#336699] w-fit"
                                                 href="whatsapp://send?phone={{ preg_replace('/[^0-9]/', '', $seller->whatsapp) }}&text={{ __('Hello! I saw your contact on BOPS') }}"
                                                 x-tooltip="{{ __('Sales WhatsApp') }}" target="_blank">
-                                                <x-icons.whatsapp width="6"/>
+                                                <x-icons.whatsapp class="!fill-[#336699]"/>
                                                 <div>{{ $seller->whatsapp }}</div>
                                             </a>
                                         @endif
