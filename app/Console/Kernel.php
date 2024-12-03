@@ -86,14 +86,16 @@ class Kernel extends ConsoleKernel
                         ->whereDoesntHave('user', function ($user) use ($seller) {
                             $user->where('company_id', $seller->company_id);
                         })
-                        ->where('state', 'active')
+//                        ->where('state', 'active')
                         ->where('related_suppliers', true)
 //                        ->where('created_at', '>', now()->subDay()->startOfDay())
                         ->get();
 
-                    $seller->notify(new SupplierRequestsByIndustrySellerNotification($supplierRequests, $seller->locale));
+                    if ($supplierRequests->count() > 0) {
+                        $seller->notify(new SupplierRequestsByIndustrySellerNotification($supplierRequests, $seller->locale));
+                    }
                 });
-        })->dailyAt('11:23');
+        })->dailyAt('11:27');
 
         $schedule->call(function () {
             SupplierRequest::with('user', 'segments')
