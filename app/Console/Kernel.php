@@ -87,14 +87,13 @@ class Kernel extends ConsoleKernel
                         })
                         ->where('state', 'active')
                         ->where('related_suppliers', true)
-//                        ->where('created_at', '>', now()->subDay()->startOfDay())
                         ->get();
 
                     if ($supplierRequests->count() > 0) {
                         $seller->notify(new SupplierRequestsByIndustrySellerNotification($supplierRequests, $seller->locale));
                     }
                 });
-        })->dailyAt('11:49');
+        })->weeklyOn(1, '9:00');
 
         $schedule->call(function () {
             SupplierRequest::with('user', 'segments')
