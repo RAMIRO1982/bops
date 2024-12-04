@@ -97,9 +97,13 @@ class SupplierRequestResource extends Resource
                 Tables\Columns\TextColumn::make('user.full_name')
                     ->sortable(),
 
-                Tables\Columns\TextColumn::make('request_type')
-                    ->searchable()
-                    ->sortable(),
+                Tables\Columns\TextColumn::make('state')
+                    ->label('Status')
+                    ->badge()
+                    ->color(fn (string $state): string => match ($state) {
+                        'finished' => 'gray',
+                        'active' => 'success',
+                    }),
 
                 Tables\Columns\IconColumn::make('sos')
                     ->label('Help')
