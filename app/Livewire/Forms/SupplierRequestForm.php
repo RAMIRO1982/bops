@@ -85,18 +85,6 @@ class SupplierRequestForm extends Form
             ]);
         }
 
-        $this->supplierRequest = SupplierRequest::updateOrCreate(
-            ['user_id' => \Auth::id()],
-            [
-                'required_product' => $this->required_product,
-                'purchase_email' => $this->purchase_email,
-                'request_type' => $this->request_type,
-                'description' => $this->description,
-                'network_buyers' => $this->network_buyers,
-                'related_suppliers' => $this->related_suppliers,
-            ]
-        );
-
         $this->supplierRequest->coverages()->detach();
         foreach ($this->coverages as $coverageId) {
             $this->supplierRequest->coverages()->attach($coverageId);
