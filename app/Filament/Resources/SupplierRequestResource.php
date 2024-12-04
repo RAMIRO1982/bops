@@ -49,7 +49,6 @@ class SupplierRequestResource extends Resource
 
                 Forms\Components\TextInput::make('purchase_email')
                     ->email()
-                    ->required()
                     ->maxLength(255),
 
                 Forms\Components\Select::make('segments')
