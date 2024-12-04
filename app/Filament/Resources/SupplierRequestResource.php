@@ -171,4 +171,19 @@ class SupplierRequestResource extends Resource
             'edit' => Pages\EditSupplierRequest::route('/{record}/edit'),
         ];
     }
+
+    public static function getNavigationBadge(): ?string
+    {
+        return SupplierRequest::where('state', 'active')->count();
+    }
+
+    public static function getNavigationBadgeColor(): ?string
+    {
+        return 'success';
+    }
+
+    public static function getNavigationBadgeTooltip(): ?string
+    {
+        return __('Active');
+    }
 }
