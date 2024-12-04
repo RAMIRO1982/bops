@@ -103,7 +103,8 @@ class SupplierRequestResource extends Resource
                     ->color(fn (string $state): string => match ($state) {
                         'finished' => 'gray',
                         'active' => 'success',
-                    }),
+                    })
+                    ->sortable(),
 
                 Tables\Columns\IconColumn::make('sos')
                     ->label('Help')
