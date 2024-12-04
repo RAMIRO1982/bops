@@ -42,9 +42,9 @@ class SupplierRequestResource extends Resource
                     ->multiple()
                     ->relationship('coverages')
                     ->options(
-                        Coverage::all()->pluck('coverageable.name', 'id')->toArray()
+                        Coverage::all()->pluck('coverageable.name', 'id')
                     )
-                    ->searchable()
+                    ->preload()
                     ->required(),
 
                 Forms\Components\TextInput::make('purchase_email')
