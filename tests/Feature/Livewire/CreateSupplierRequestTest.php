@@ -92,7 +92,7 @@ it('Required valid coverage', function (array $badData, array|string $error) {
         ->assertHasErrors($error);
 })->with([
     [['coverages' => []], 'form.coverages'],
-    [['coverages' => [4,5,6]], 'form.coverages'],
+    [['coverages' => [4, 5, 6]], 'form.coverages'],
 ]);
 
 it('Required valid purchase_email', function (array $badData, array|string $error) {
@@ -145,8 +145,8 @@ it('Required valid segments', function (array $badData, array|string $error) {
         ->assertHasErrors($error);
 })->with([
     [['segments' => []], 'form.segments'],
-    [['segments' => [5,6,7]], 'form.segments'],
-    [['segments' => [1,2,3,4]], 'form.segments'],
+    [['segments' => [5, 6, 7]], 'form.segments'],
+    [['segments' => [1, 2, 3, 4]], 'form.segments'],
 ]);
 
 it('Required valid activities', function (array $badData, array|string $error) {
@@ -173,7 +173,7 @@ it('Required valid activities', function (array $badData, array|string $error) {
         ->call('save')
         ->assertHasErrors($error);
 })->with([
-    [['activities' => [4,5,6]], 'form.activities'],
+    [['activities' => [4, 5, 6]], 'form.activities'],
 ]);
 
 it('Required valid description', function (array $badData, array|string $error) {
