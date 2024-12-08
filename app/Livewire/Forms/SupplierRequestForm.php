@@ -3,27 +3,22 @@
 namespace App\Livewire\Forms;
 
 use App\Models\SupplierRequest;
-use Livewire\Attributes\Rule;
+use Illuminate\Validation\Rule;
+use Livewire\Attributes\Validate;
 use Livewire\Form;
 
 class SupplierRequestForm extends Form
 {
     public $supplierRequest = null;
 
-    #[Rule('required')]
-    public $required_product;
+    public $required_product = null;
 
-    #[Rule('required')]
     public $coverages = [];
 
-    #[Rule(['nullable', 'email'])]
-    public $purchase_email;
+    public $purchase_email = null;
 
-    #[Rule(['required', 'array'])]
-    #[Rule('max:3', as: ' ')]
     public $segments = [];
 
-    #[Rule(['required', 'max:1000'])]
     public $description;
 
     public $activities = [];
@@ -34,11 +29,37 @@ class SupplierRequestForm extends Form
 
     public $related_suppliers = false;
 
+    protected function rules(): array
+    {
+        return [
+            'required_product' => 'required|max:255',
+            'purchase_email' => 'nullable|email',
+            'description' => 'required|max:1000',
+            'network_buyers' => 'boolean',
+            'related_suppliers' => 'boolean',
+            'activities' => [
+                Rule::exists('activities', 'id'),
+                'array'
+            ],
+            'coverages' => [
+                Rule::exists('coverages', 'id'),
+                'array',
+                'required'
+            ],
+            'segments' => [
+                Rule::exists('segments', 'id'),
+                'array',
+                'required',
+                'max:3'
+            ],
+        ];
+    }
+
     public function boot(): void
     {
         $this->withValidator(function ($validator) {
             $validator->after(function ($validator) {
-                if ($this->network_buyers === false && $this->related_suppliers === false) {
+                if (in_array($this->network_buyers, [0, false, '']) && in_array($this->related_suppliers, [0, false, ''])) {
                     $validator->errors()->add('network_buyers', __('Choose at least one option'));
                     $validator->errors()->add('related_suppliers', __('Choose at least one option'));
                 }
@@ -64,41 +85,27 @@ class SupplierRequestForm extends Form
     {
         $this->validate();
 
+        $arrayValues = [
+            'user_id' => auth()->id(),
+            'required_product' => $this->required_product,
+            'purchase_email' => $this->purchase_email,
+            'request_type' => $this->request_type,
+            'description' => $this->description,
+            'network_buyers' => $this->network_buyers,
+            'related_suppliers' => $this->related_suppliers,
+        ];
+
         if ($this->supplierRequest) {
-            $this->supplierRequest->update([
-                'required_product' => $this->required_product,
-                'purchase_email' => $this->purchase_email,
-                'request_type' => $this->request_type,
-                'description' => $this->description,
-                'network_buyers' => $this->network_buyers,
-                'related_suppliers' => $this->related_suppliers,
-            ]);
+            $this->supplierRequest->update($arrayValues);
         } else {
-            $this->supplierRequest = SupplierRequest::create([
-                'user_id' => \Auth::id(),
-                'required_product' => $this->required_product,
-                'purchase_email' => $this->purchase_email,
-                'request_type' => $this->request_type,
-                'description' => $this->description,
-                'network_buyers' => $this->network_buyers,
-                'related_suppliers' => $this->related_suppliers,
-            ]);
+            $this->supplierRequest = SupplierRequest::create($arrayValues);
         }
 
-        $this->supplierRequest->coverages()->detach();
-        foreach ($this->coverages as $coverageId) {
-            $this->supplierRequest->coverages()->attach($coverageId);
-        }
+        $this->supplierRequest->coverages()->sync($this->coverages);
 
-        $this->supplierRequest->activities()->detach();
-        foreach ($this->activities as $activityId) {
-            $this->supplierRequest->activities()->attach($activityId);
-        }
+        $this->supplierRequest->activities()->sync($this->activities);
 
-        $this->supplierRequest->segments()->detach();
-        foreach ($this->segments as $segmentId) {
-            $this->supplierRequest->segments()->attach($segmentId);
-        }
+        $this->supplierRequest->segments()->sync($this->segments);
     }
 
     public function addCoverage($id): void

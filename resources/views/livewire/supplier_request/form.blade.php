@@ -76,7 +76,7 @@
             </flux:field>
 
             <flux:field variant="inline" class="w-full flex justify-between">
-                <flux:switch wire:model.live="form.related_suppliers" />
+                <flux:switch wire:model="form.related_suppliers" />
                 <flux:label>{{ __('Suppliers that may match the search') }}</flux:label>
                 <flux:error name="form.related_suppliers" />
             </flux:field>

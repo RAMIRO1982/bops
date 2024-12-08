@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Livewire\Forms\SupplierRequestForm;
 use App\Models\Activity;
+use App\Models\SupplierRequest;
 use Carbon\Carbon;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Rule;
@@ -13,9 +14,9 @@ class CreateSupplierRequest extends Component
 {
     public $showModal = false;
 
-    public $arrayCoverages;
+    public $arrayCoverages = [];
 
-    public $segments;
+    public $segments = [];
 
     public $activities = [];
 
@@ -28,8 +29,10 @@ class CreateSupplierRequest extends Component
     #[Rule('required', 'date_format:d/m/Y H:i')]
     public $closedAt;
 
-    public function mount($coverages): void
+    public function mount($coverages ): void
     {
+        $this->authorize('create', SupplierRequest::class);
+
         $this->arrayCoverages = $coverages
             ->filter(fn ($coverage) => isset($coverage->coverageable))
             ->map(function ($coverage) {

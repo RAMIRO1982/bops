@@ -11,6 +11,11 @@ class SupplierRequestPolicy
 {
     use HandlesAuthorization;
 
+    public function create(User $user): bool
+    {
+        return $user->isBuyer();
+    }
+
     public function apply(User $seller, SupplierRequest $supplierRequest): bool
     {
         return ! RequestSuggestion::whereHas('supplierRequest', function ($query) use ($supplierRequest) {
