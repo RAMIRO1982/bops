@@ -2,7 +2,6 @@
 
 namespace App\Livewire\Forms;
 
-use App\Enums\SupplierRequestType;
 use App\Models\SupplierRequest;
 use Illuminate\Validation\Rule;
 use Livewire\Form;
