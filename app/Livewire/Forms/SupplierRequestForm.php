@@ -4,7 +4,6 @@ namespace App\Livewire\Forms;
 
 use App\Models\SupplierRequest;
 use Illuminate\Validation\Rule;
-use Livewire\Attributes\Validate;
 use Livewire\Form;
 
 class SupplierRequestForm extends Form
@@ -39,18 +38,18 @@ class SupplierRequestForm extends Form
             'related_suppliers' => 'boolean',
             'activities' => [
                 Rule::exists('activities', 'id'),
-                'array'
+                'array',
             ],
             'coverages' => [
                 Rule::exists('coverages', 'id'),
                 'array',
-                'required'
+                'required',
             ],
             'segments' => [
                 Rule::exists('segments', 'id'),
                 'array',
                 'required',
-                'max:3'
+                'max:3',
             ],
         ];
     }

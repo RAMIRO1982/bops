@@ -29,7 +29,7 @@ class CreateSupplierRequest extends Component
     #[Rule('required', 'date_format:d/m/Y H:i')]
     public $closedAt;
 
-    public function mount($coverages ): void
+    public function mount($coverages): void
     {
         $this->authorize('create', SupplierRequest::class);
 
