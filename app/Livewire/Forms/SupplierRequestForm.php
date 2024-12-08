@@ -2,9 +2,9 @@
 
 namespace App\Livewire\Forms;
 
+use App\Enums\SupplierRequestType;
 use App\Models\SupplierRequest;
 use Illuminate\Validation\Rule;
-use Livewire\Attributes\Validate;
 use Livewire\Form;
 
 class SupplierRequestForm extends Form
@@ -19,11 +19,11 @@ class SupplierRequestForm extends Form
 
     public $segments = [];
 
-    public $description;
-
     public $activities = [];
 
-    public $request_type;
+    public $request_type = null;
+
+    public $description = null;
 
     public $network_buyers = true;
 
@@ -51,7 +51,7 @@ class SupplierRequestForm extends Form
                 'array',
                 'required',
                 'max:3'
-            ],
+            ]
         ];
     }
 
@@ -74,8 +74,8 @@ class SupplierRequestForm extends Form
         $this->purchase_email = $this->supplierRequest->purchase_email;
         $this->request_type = $this->supplierRequest->request_type;
         $this->description = $this->supplierRequest->description;
-        $this->network_buyers = $this->supplierRequest->network_buyers === 1;
-        $this->related_suppliers = $this->supplierRequest->related_suppliers === 1;
+        $this->network_buyers = $this->supplierRequest->network_buyers;
+        $this->related_suppliers = $this->supplierRequest->related_suppliers;
         $this->coverages = $this->supplierRequest->coverages->pluck('id')->toArray();
         $this->activities = $this->supplierRequest->activities->pluck('id')->toArray();
         $this->segments = $this->supplierRequest->segments->pluck('id')->toArray();

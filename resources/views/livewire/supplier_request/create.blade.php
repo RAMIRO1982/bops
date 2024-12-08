@@ -75,7 +75,7 @@
                     {{ __('Cancel') }}
                 </x-secondary-button>
 
-                <x-button class="ml-4" type="submit" wire:click="save" wire:loading.attr="disabled">
+                <x-button class="ml-4" wire:click="save" wire:loading.attr="disabled">
                     {{ __('Send request') }}
                 </x-button>
             @endif

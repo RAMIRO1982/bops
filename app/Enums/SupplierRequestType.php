@@ -4,6 +4,7 @@ namespace App\Enums;
 
 enum SupplierRequestType: string
 {
+    case None = 'none';
     case UrgentPurchase = 'urgent_purchase';
     case RegularPurchase = 'regular_purchase';
     case SupplierProspecting = 'supplier_prospecting';
@@ -13,6 +14,7 @@ enum SupplierRequestType: string
     public function label(): string
     {
         return match ($this) {
+            self::None => '- Please choose an option -',
             self::UrgentPurchase => 'Urgent purchase',
             self::RegularPurchase => 'Regular purchase',
             self::SupplierProspecting => 'Supplier prospecting',

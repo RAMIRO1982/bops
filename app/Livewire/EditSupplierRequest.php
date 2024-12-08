@@ -100,6 +100,8 @@ class EditSupplierRequest extends Component
     public function showEditSupplierRequestModal($id): void
     {
         $this->form->setSupplierRequest($id);
+        $this->authorize('update', $this->form->supplierRequest);
+
         $this->showModal = true;
         $this->dispatch('hide-loading');
     }
@@ -107,11 +109,14 @@ class EditSupplierRequest extends Component
     #[On('finish-supplier-request')]
     public function finishSupplierRequest($id): void
     {
-        SupplierRequest::where('id', $id)
-            ->update([
-                'state' => 'finished',
-                'closed_at' => now(),
-            ]);
+        $supplierRequest = SupplierRequest::find($id);
+
+        $this->authorize('update', $supplierRequest);
+
+        $supplierRequest->update([
+            'state' => 'finished',
+            'closed_at' => now(),
+        ]);
 
         $this->dispatch('hide-loading');
         $this->dispatch('update-supplier-request-table')->to(SupplierRequestTable::class);

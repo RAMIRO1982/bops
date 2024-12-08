@@ -16,6 +16,11 @@ class SupplierRequestPolicy
         return $user->isBuyer();
     }
 
+    public function update(User $user, SupplierRequest $supplierRequest): bool
+    {
+        return $supplierRequest->user_id === $user->id;
+    }
+
     public function apply(User $seller, SupplierRequest $supplierRequest): bool
     {
         return ! RequestSuggestion::whereHas('supplierRequest', function ($query) use ($supplierRequest) {
