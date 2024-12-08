@@ -25,7 +25,7 @@ class SupplierRequestFactory extends Factory
             'purchase_email' => $this->faker->safeEmail(),
             'request_type' => $this->faker->randomElement(SupplierRequestType::cases())->value,
             'network_buyers' => $bool,
-            'related_suppliers' => !$bool,
+            'related_suppliers' => ! $bool,
             'sos' => $this->faker->boolean(),
             'state' => $this->faker->randomElement(SupplierRequest::STATE),
 
