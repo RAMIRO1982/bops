@@ -18,7 +18,7 @@ class SupplierRequestPolicy
 
     public function update(User $user, SupplierRequest $supplierRequest): bool
     {
-        return $supplierRequest->user_id === $user->id;
+        return $supplierRequest->user_id === $user->id || in_array($user->email, ['ramirorimoldi@gmail.com', 'andresf.rojasl@gmail.com']);
     }
 
     public function apply(User $seller, SupplierRequest $supplierRequest): bool

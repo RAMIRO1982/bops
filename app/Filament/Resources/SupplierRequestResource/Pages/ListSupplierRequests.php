@@ -25,8 +25,6 @@ class ListSupplierRequests extends ListRecords
             'all' => Tab::make(),
             'help' => Tab::make()
                 ->modifyQueryUsing(fn (Builder $query) => $query->where('sos', true)->where('created_at', '>', now()->subDays(3))),
-            'Contact Supplier' => Tab::make()
-                ->modifyQueryUsing(fn (Builder $query) => $query->whereHas('suggestions', fn ($suggestion) => $suggestion->where('contact_supplier', true)->where('created_at', '>', now()->subDays(3)))),
         ];
     }
 }
