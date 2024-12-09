@@ -2,6 +2,7 @@
 
 namespace App\Console;
 
+use App\Models\RequestSuggestion;
 use App\Models\SupplierRequest;
 use App\Models\User;
 use App\Notifications\CompleteProfileSellerNotification;
@@ -15,6 +16,7 @@ use App\Notifications\SupplierRequestSellerNotification;
 use Carbon\Carbon;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
+use Illuminate\Support\Facades\Notification;
 
 class Kernel extends ConsoleKernel
 {
@@ -109,6 +111,7 @@ class Kernel extends ConsoleKernel
                 });
         })->dailyAt('9:00');
 
+        // Send notifications to sellers with supplier requests that match their industries
         $schedule->call(function () {
             User::where('type', 'seller')
                 ->whereDoesntHave('stopNotifications', function ($query) {
@@ -132,6 +135,32 @@ class Kernel extends ConsoleKernel
                     }
                 });
         })->weeklyOn(1, '9:00');
+
+        $schedule->call(function () {
+            RequestSuggestion::with('supplierRequest.segments')
+                ->whereDoesntHave('stopNotifications', function ($query) {
+                    $query->where('notification_type', 'supplier-requests-by-industry-seller-notification');
+                })
+                ->whereDoesntHave('company', function ($company) {
+                    $company->whereNull('user_id');
+                })
+                ->whereHas('supplierRequest.segments')
+                ->whereNotNull('email')
+                ->get()
+                ->each(function ($requestSuggestion) {
+
+                    $supplierRequests = SupplierRequest::whereHas('segments', function ($segment) use ($requestSuggestion) {
+                            $segment->whereIn('segments.industry_id', $requestSuggestion->supplierRequest->segments->pluck('industry_id'));
+                        })
+                        ->where('state', 'active')
+                        ->where('related_suppliers', true)
+                        ->get();
+
+                    if ($supplierRequests->count() > 0) {
+                        $requestSuggestion->notify(new SupplierRequestsByIndustrySellerNotification($supplierRequests, 'es'));
+                    }
+                });
+        })->weeklyOn(1, '10:43');
 
         $schedule->call(function () {
             SupplierRequest::with('user', 'segments')

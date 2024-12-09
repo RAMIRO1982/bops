@@ -3,6 +3,7 @@
 use App\Http\Controllers\BuyerCommunityController;
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\CompanyController;
+use App\Http\Controllers\CompanyVisitsController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\SellerSuggestionController;
 use App\Http\Controllers\SupplierRequestController;
@@ -66,6 +67,10 @@ Route::middleware([
         ->name('seller-suggestion')
         ->middleware('seller');
 
+    Route::get('company-visits', CompanyVisitsController::class)
+        ->name('company-visits.index')
+        ->middleware('seller');
+
     Route::get('chat', [ChatController::class, 'index'])
         ->name('chat.index');
 
@@ -81,8 +86,13 @@ Route::get('finalize-request/{id}', function ($id) {
 })->name('finalize-request');
 
 Route::get('stop-notification/{type}/{id}', function ($type, $id) {
-    $user = App\Models\User::whereRaw('MD5(CONCAT(id, "bops")) = ?', [$id])->firstOrFail();
-    $user->stopNotifications()->create(['notification_type' => $type]);
+    $model = App\Models\User::whereRaw('MD5(CONCAT(id, "bops")) = ?', [$id])->first();
+
+    if (! $model) {
+        $model = App\Models\RequestSuggestion::whereRaw('MD5(CONCAT(id, "bops")) = ?', [$id])->firstOrFail();
+    }
+
+    $model->stopNotifications()->create(['notification_type' => $type]);
 
     return view('stop-notification');
 })->name('stop-notification');

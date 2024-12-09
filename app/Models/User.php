@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
@@ -250,8 +251,13 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, MustVerif
         return $this->belongsTo(Community::class);
     }
 
-    public function stopNotifications(): HasMany
+    public function stopNotifications(): MorphMany
     {
-        return $this->hasMany(StopNotification::class);
+        return $this->morphMany(StopNotification::class, 'notifiable');
+    }
+
+    public function visitors(): BelongsToMany
+    {
+        return $this->belongsToMany(Company::class, 'company_visitors')->withTimestamps();
     }
 }

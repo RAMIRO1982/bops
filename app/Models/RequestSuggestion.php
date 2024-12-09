@@ -6,6 +6,7 @@ use App\Enums\RequestSuggestionType;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Notifications\Notifiable;
 
 class RequestSuggestion extends Model
@@ -41,5 +42,10 @@ class RequestSuggestion extends Model
     public function company(): BelongsTo
     {
         return $this->belongsTo(Company::class);
+    }
+
+    public function stopNotifications(): MorphMany
+    {
+        return $this->morphMany(StopNotification::class, 'notifiable');
     }
 }
