@@ -140,7 +140,7 @@ class Kernel extends ConsoleKernel
                 ->whereDoesntHave('stopNotifications', function ($query) {
                     $query->where('notification_type', 'supplier-requests-by-industry-seller-notification');
                 })
-                ->whereDoesntHave('company', function ($company) {
+                ->whereHas('company', function ($company) {
                     $company->whereNull('user_id');
                 })
                 ->whereHas('supplierRequest.segments')
@@ -159,7 +159,7 @@ class Kernel extends ConsoleKernel
                         $requestSuggestion->notify(new SupplierRequestsByIndustrySellerNotification($supplierRequests, 'es'));
                     }
                 });
-        })->weeklyOn(1, '10:43');
+        })->weeklyOn(1, '11:07');
 
         $schedule->call(function () {
             SupplierRequest::with('user', 'segments')
