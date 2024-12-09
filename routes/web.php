@@ -67,9 +67,9 @@ Route::middleware([
         ->name('seller-suggestion')
         ->middleware('seller');
 
-    Route::get('company-visits', CompanyVisitsController::class)
-        ->name('company-visits.index')
-        ->middleware('seller');
+//    Route::get('company-visits', CompanyVisitsController::class)
+//        ->name('company-visits.index')
+//        ->middleware('seller');
 
     Route::get('chat', [ChatController::class, 'index'])
         ->name('chat.index');
