@@ -43,6 +43,7 @@ class NewMessageNotification extends Notification implements ShouldQueue
             ->greeting(__('Hello').' '.$notifiable->name.'!')
             ->line(__('1 new message awaits your response'))
             ->with(new HtmlString('<div><b>'.$this->chatter->full_name.'</b></div><div>'.$chatterSignature.'</div>'))
-            ->action(__('View message'), url(route('chat.index')));
+            ->action(__('View message'), url(route('chat.index')))
+            ->line(new HtmlString('<p>'.__('If you\'d prefer not to receive notifications like this, you can manage your preferences by clicking').' <a href="'.route('stop-notification', ['unread-messages', md5($notifiable->id.'bops')]).'" target="_blank" style="color:#336699; text-decoration:underline;">'.__('here').'</a>.</p>'));
     }
 }

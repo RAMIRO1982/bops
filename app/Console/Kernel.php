@@ -15,7 +15,6 @@ use App\Notifications\SupplierRequestSellerNotification;
 use Carbon\Carbon;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
-use Illuminate\Support\Facades\Notification;
 
 class Kernel extends ConsoleKernel
 {
@@ -34,6 +33,7 @@ class Kernel extends ConsoleKernel
     {
         // $schedule->command('inspire')->hourly();
 
+        // Send notifications to buyers 2 days after registration to post their first supplier request
         $schedule->call(function () {
             $startDate = Carbon::now()->subDays(2)->startOfDay();
             $endDate = Carbon::now()->subDays(2)->endOfDay();
@@ -44,6 +44,45 @@ class Kernel extends ConsoleKernel
                 ->get()
                 ->each(function ($user) {
                     $user->notify(new PostFirstSupplierRequestNotification($user->locale));
+                });
+        })->dailyAt('9:00');
+
+        // Send notifications to buyers 4 days after registration to advise them to suggest suppliers
+        $schedule->call(function () {
+            $startDate = Carbon::now()->subDays(4)->startOfDay();
+            $endDate = Carbon::now()->subDays(4)->endOfDay();
+
+            User::where('type', 'buyer')
+                ->whereBetween('created_at', [$startDate, $endDate])
+                ->get()
+                ->each(function ($user) {
+                    $user->notify(new SuggestSellersNotification($user->locale));
+                });
+        })->dailyAt('9:00');
+
+        // Send notifications to sellers 2 days after registration to complete their profile
+        $schedule->call(function () {
+            $startDate = Carbon::now()->subDays(2)->startOfDay();
+            $endDate = Carbon::now()->subDays(2)->endOfDay();
+
+            User::where('type', 'seller')
+                ->whereBetween('created_at', [$startDate, $endDate])
+                ->get()
+                ->each(function ($user) {
+                    $user->notify(new CompleteProfileSellerNotification($user->locale));
+                });
+        })->dailyAt('9:00');
+
+        // Send notifications to sellers 4 days after registration to advise them to explore sales opportunities
+        $schedule->call(function () {
+            $startDate = Carbon::now()->subDays(4)->startOfDay();
+            $endDate = Carbon::now()->subDays(4)->endOfDay();
+
+            User::where('type', 'seller')
+                ->whereBetween('created_at', [$startDate, $endDate])
+                ->get()
+                ->each(function ($user) {
+                    $user->notify(new SellerOpportunitiesNotification($user->locale));
                 });
         })->dailyAt('9:00');
 
@@ -71,7 +110,6 @@ class Kernel extends ConsoleKernel
         })->dailyAt('9:00');
 
         $schedule->call(function () {
-
             User::where('type', 'seller')
                 ->whereDoesntHave('stopNotifications', function ($query) {
                     $query->where('notification_type', 'supplier-requests-by-industry-seller-notification');
@@ -117,42 +155,42 @@ class Kernel extends ConsoleKernel
                 });
         })->dailyAt('9:00');
 
+        // Send notifications to users with unread messages in their chats
         $schedule->call(function () {
-            $startDate = Carbon::now()->subDays(2)->startOfDay();
-            $endDate = Carbon::now()->subDays(2)->endOfDay();
-
-            User::where('type', 'seller')
-                ->whereBetween('created_at', [$startDate, $endDate])
+            User::whereHas('chats.messages', function ($query) {
+                    $query->whereNull('read_at')
+                        ->where('created_at', '>=', now()->subDays(1))
+                        ->whereColumn('user_id', '!=', 'users.id');
+                })
+                ->whereDoesntHave('stopNotifications', function ($query) {
+                    $query->where('notification_type', 'unread-messages');
+                })
                 ->get()
                 ->each(function ($user) {
-                    $user->notify(new CompleteProfileSellerNotification($user->locale));
+                    // Get the chats with unread messages for the current user
+                    $user->chats()
+                        ->whereHas('messages', function ($query) use ($user) {
+                            $query->whereNull('read_at')
+                                ->where('user_id', '!=', $user->id);
+                        })
+                        ->get()
+                        ->each(function ($chat) use ($user) {
+                            $user->notify(new NewMessageNotification($chat->getRecipient(), $user->locale));
+                        });
                 });
         })->dailyAt('9:00');
 
-        $schedule->call(function () {
-            $startDate = Carbon::now()->subDays(4)->startOfDay();
-            $endDate = Carbon::now()->subDays(4)->endOfDay();
+        //        $schedule->call(function () {
+        //            Company::with('user')
+        //                ->whereHas('visitors')
+        //                ->get()
+        //                ->each(function ($company) {
+        //                    $userAdmin = $company->user;
+        //                    $userAdmin->notify(new CompanyProfileSeenSellerNotification($userAdmin->locale));
+        //                });
+        //        })->everyMinute();
 
-            User::where('type', 'buyer')
-                ->whereBetween('created_at', [$startDate, $endDate])
-                ->get()
-                ->each(function ($user) {
-                    $user->notify(new SuggestSellersNotification($user->locale));
-                });
-        })->dailyAt('9:00');
-
-        $schedule->call(function () {
-            $startDate = Carbon::now()->subDays(4)->startOfDay();
-            $endDate = Carbon::now()->subDays(4)->endOfDay();
-
-            User::where('type', 'seller')
-                ->whereBetween('created_at', [$startDate, $endDate])
-                ->get()
-                ->each(function ($user) {
-                    $user->notify(new SellerOpportunitiesNotification($user->locale));
-                });
-        })->dailyAt('9:00');
-
+        // Close supplier requests that have expired
         $schedule->call(function () {
             SupplierRequest::where('state', 'active')
                 ->where('closed_at', '<', now())
@@ -161,28 +199,6 @@ class Kernel extends ConsoleKernel
                     $supplierRequest->update(['state' => 'finished']);
                 });
         })->everyMinute();
-
-        $schedule->call(function () {
-            // Get all users with unread messages in their chats
-            User::whereHas('chats.messages', function ($query) {
-                $query->whereNull('read_at')
-                    ->where('created_at', '>=', now()->subDays(1))
-                    ->whereColumn('user_id', '!=', 'users.id');
-            })
-                ->get()
-                ->each(function ($user) {
-                    // Get the chats with unread messages for the current user
-                    $unreadChats = $user->chats()->whereHas('messages', function ($query) use ($user) {
-                        $query->whereNull('read_at')
-                            ->where('user_id', '!=', $user->id);
-                    })->get();
-
-                    // Send notification for each chat with unread messages
-                    foreach ($unreadChats as $chat) {
-                        $user->notify(new NewMessageNotification($chat->getRecipient(), $user->locale));
-                    }
-                });
-        })->dailyAt('9:00');
     }
 
     /**
