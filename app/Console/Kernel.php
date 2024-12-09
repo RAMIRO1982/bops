@@ -16,7 +16,6 @@ use App\Notifications\SupplierRequestSellerNotification;
 use Carbon\Carbon;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
-use Illuminate\Support\Facades\Notification;
 
 class Kernel extends ConsoleKernel
 {
@@ -150,8 +149,8 @@ class Kernel extends ConsoleKernel
                 ->each(function ($requestSuggestion) {
 
                     $supplierRequests = SupplierRequest::whereHas('segments', function ($segment) use ($requestSuggestion) {
-                            $segment->whereIn('segments.industry_id', $requestSuggestion->supplierRequest->segments->pluck('industry_id'));
-                        })
+                        $segment->whereIn('segments.industry_id', $requestSuggestion->supplierRequest->segments->pluck('industry_id'));
+                    })
                         ->where('state', 'active')
                         ->where('related_suppliers', true)
                         ->get();
