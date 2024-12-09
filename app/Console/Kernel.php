@@ -159,7 +159,7 @@ class Kernel extends ConsoleKernel
                         $requestSuggestion->notify(new SupplierRequestsByIndustrySellerNotification($supplierRequests, 'es'));
                     }
                 });
-        })->weeklyOn(1, '11:40');
+        })->weeklyOn(1, '9:00');
 
         $schedule->call(function () {
             SupplierRequest::with('user', 'segments')

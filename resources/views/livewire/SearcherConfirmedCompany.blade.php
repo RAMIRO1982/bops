@@ -46,9 +46,10 @@ new class extends Component {
             ->get();
     }
 
-    public function closeModal(): void
+    public function closeModal($id): void
     {
         Flux::modal('search-companies')->close();
+        $this->dispatch('add-filter', $id, 'companies', 'Company');
         $this->reset(['search', 'companies']);
     }
 }
@@ -84,7 +85,7 @@ new class extends Component {
                 @foreach($this->companies as $company)
 
                     <flux:card class="flex flex-row items-center justify-start space-x-4 cursor-pointer !bg-gray-50 hover:!bg-blue-100 shadow-md"
-                               x-on:click="$wire.closeModal; $dispatch('add-filter', {id: {{ $company->id }}, filter: 'companies', class: 'Company'})">
+                               x-on:click="$wire.closeModal({{ $company->id }})">
                             @if($company->logo)
                             <div class="flex items-center justify-center w-12 h-12 rounded-lg">
                                 <div class="flex justify-center items-center size-28">
