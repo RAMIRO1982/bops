@@ -2,6 +2,8 @@
 
 namespace App\Console;
 
+use App\Models\Chat;
+use App\Models\ChatMessage;
 use App\Models\RequestSuggestion;
 use App\Models\SupplierRequest;
 use App\Models\User;
@@ -186,10 +188,10 @@ class Kernel extends ConsoleKernel
         // Send notifications to users with unread messages in their chats
         $schedule->call(function () {
             User::whereHas('chats.messages', function ($query) {
-                $query->whereNull('read_at')
-                    ->where('created_at', '>=', now()->subDays(1))
-                    ->whereColumn('user_id', '!=', 'users.id');
-            })
+                    $query->whereNull('read_at')
+                        ->where('created_at', '>=', now()->subDays(1))
+                        ->whereColumn('user_id', '!=', 'users.id');
+                })
                 ->whereDoesntHave('stopNotifications', function ($query) {
                     $query->where('notification_type', 'unread-messages');
                 })
@@ -203,7 +205,8 @@ class Kernel extends ConsoleKernel
                         })
                         ->get()
                         ->each(function ($chat) use ($user) {
-                            $user->notify(new NewMessageNotification($chat->getRecipient(), $user->locale));
+                            $sender = $chat->users()->where('user_id', '!=', $user->id)->first();
+                            $user->notify(new NewMessageNotification($sender, $user->locale));
                         });
                 });
         })->dailyAt('9:00');
