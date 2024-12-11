@@ -22,8 +22,6 @@ class BuyerCommunityTable extends Component
     ];
 
     #[Url]
-    public $request_numbers = [];
-
     public $date_ranges = [];
 
     public $segments = [];
@@ -133,10 +131,6 @@ class BuyerCommunityTable extends Component
                         $query->where('network_buyers', true);
                     });
                 })->orWhere('postable_type', BuyerPublication::class);
-            })
-            ->when($this->request_numbers, function ($query) {
-                $query->whereIn('postable_id', $this->request_numbers)
-                    ->where('postable_type', SupplierRequest::class);
             })
             ->when($this->date_ranges, function ($query) {
                 $query->where(function ($query) {
