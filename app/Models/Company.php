@@ -36,6 +36,10 @@ class Company extends Model
         'suggested',
     ];
 
+    protected $casts = [
+        'confirmed' => 'boolean',
+    ];
+
     public function activities(): BelongsToMany
     {
         return $this->belongsToMany(Activity::class);
