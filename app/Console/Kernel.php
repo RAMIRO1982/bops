@@ -187,7 +187,7 @@ class Kernel extends ConsoleKernel
         $schedule->call(function () {
             User::whereHas('chats.messages', function ($query) {
                 $query->whereNull('read_at')
-                    ->where('created_at', '>=', now()->subDays(1))
+                    ->where('created_at', '<', now()->subDays(1))
                     ->whereColumn('user_id', '!=', 'users.id');
             })
                 ->whereDoesntHave('stopNotifications', function ($query) {
@@ -207,7 +207,7 @@ class Kernel extends ConsoleKernel
                             $user->notify(new NewMessageNotification($sender, $user->locale));
                         });
                 });
-        })->dailyAt('9:00');
+        })->dailyAt('11:46');
 
         //        $schedule->call(function () {
         //            Company::with('user')
