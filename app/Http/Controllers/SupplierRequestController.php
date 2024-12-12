@@ -21,4 +21,11 @@ class SupplierRequestController extends Controller
 
         return view('supplier_request.show', compact('supplierRequest'));
     }
+
+    public function rate(SupplierRequest $supplierRequest)
+    {
+        $this->authorize('rate', $supplierRequest);
+
+        return view('supplier_request.rate', compact('supplierRequest'));
+    }
 }

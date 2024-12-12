@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Coverage;
+use App\Models\RequestSuggestion;
 use App\Models\Segment;
 use App\Livewire\SupplierRequestTable;
 use App\Models\SupplierRequest;
@@ -164,6 +165,8 @@ it('When a supplier request is closed, the buyer should see the rating button', 
         'closed_at' => now(),
         'rated' => false
     ]);
+
+    RequestSuggestion::factory()->recycle($this->supplierRequest)->create();
 
     // Then the buyer should see the rating button
     livewire(SupplierRequestTable::class, ['arrayCoverages' => $this->coverages, 'arraySegments' => $this->segments])

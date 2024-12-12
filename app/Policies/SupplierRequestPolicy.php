@@ -35,4 +35,9 @@ class SupplierRequestPolicy
     {
         return $supplierRequest->user_id === $user->id;
     }
+
+    public function rate(User $user, SupplierRequest $supplierRequest): bool
+    {
+        return $supplierRequest->user_id === $user->id;
+    }
 }

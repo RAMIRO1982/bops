@@ -85,10 +85,11 @@
                                     </flux:menu.item>
                                 </flux:menu>
                             </flux:dropdown>
-                        @elseif(!$supplierRequest->rated)
-                            <flux:button variant="ghost" icon="star" class="!text-gray-400 hover:!text-yellow-400"
+                        @elseif(!$supplierRequest->rated && $supplierRequest->suggestions()->count() > 0)
+                            <flux:button :href="route('supplier-requests.rate', $supplierRequest)" variant="ghost"
+                                         icon="star" class="!text-gray-400 hover:!text-yellow-400"
                                          x-tooltip="{{ __('Rate supplier') }}"
-                                         x-on:click="loading = true; $dispatch('rate-supplier', {id: {{ $supplierRequest->id }}})"></flux:button>
+                                         x-on:click="loading = true"></flux:button>
                         @endif
                     </flux:cell>
                 </flux:row>

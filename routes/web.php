@@ -55,6 +55,10 @@ Route::middleware([
         ->name('supplier-requests.show')
         ->middleware('buyer');
 
+    Route::get('supplier-requests/{supplierRequest}/rate', [SupplierRequestController::class, 'rate'])
+        ->name('supplier-requests.rate')
+        ->middleware('buyer');
+
     Route::get('buyer-community', [BuyerCommunityController::class, 'index'])
         ->name('buyer-communities.index')
         ->middleware('buyer');
