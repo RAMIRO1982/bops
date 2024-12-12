@@ -195,3 +195,6 @@ it('a buyer cannot reactivate or edit finished supplier request', function () {
     livewire(\App\Livewire\SupplierRequestTable::class, ['arrayCoverages' => $this->coverages, 'arraySegments' => $this->segments])
         ->assertDontSee(__('Closing date'));
 });
+
+todo('When a supplier request is closed, the buyer should see the rating button');
+todo('When a supplier request is closed and the buyer already rated the supplier, the buyer should see the rating button with the rating value');
