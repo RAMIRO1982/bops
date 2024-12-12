@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Notifications\CompleteProfileSellerNotification;
 use App\Notifications\NewMessageNotification;
 use App\Notifications\PostFirstSupplierRequestNotification;
+use App\Notifications\RateSupplierRequestNotification;
 use App\Notifications\SellerOpportunitiesNotification;
 use App\Notifications\SentSupplierRequest;
 use App\Notifications\SuggestSellersNotification;
@@ -208,6 +209,21 @@ class Kernel extends ConsoleKernel
                         });
                 });
         })->dailyAt('9:00');
+
+        //Send notifications to buyers who have completed supplier requests for rate. It must have closed more than 45 days ago
+        $schedule->call(function () {
+            SupplierRequest::with('user')
+                ->where('state', 'finished')
+                ->where('rated', false)
+                ->where('closed_at', '<', now()->subDays(45))
+                ->whereDoesntHave('user.stopNotifications', function ($query) {
+                    $query->where('notification_type', 'rate-supplier-request');
+                })
+                ->get()
+                ->each(function ($supplierRequest) {
+                    $supplierRequest->user->notify(new RateSupplierRequestNotification($supplierRequest, $supplierRequest->user->locale));
+                });
+        })->monthlyOn(13, '9:00');
 
         //        $schedule->call(function () {
         //            Company::with('user')
