@@ -219,12 +219,11 @@ class Kernel extends ConsoleKernel
                 ->whereDoesntHave('user.stopNotifications', function ($query) {
                     $query->where('notification_type', 'rate-supplier-request');
                 })
-                ->where('user_id', 31)
                 ->get()
                 ->each(function ($supplierRequest) {
                     $supplierRequest->user->notify(new RateSupplierRequestNotification($supplierRequest, $supplierRequest->user->locale));
                 });
-        })->dailyAt('17:36');
+        })->monthlyOn(13, '9:00');
 
         //        $schedule->call(function () {
         //            Company::with('user')
