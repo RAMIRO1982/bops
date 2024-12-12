@@ -31,6 +31,7 @@ class SupplierRequest extends Model
         'seller_community_short_url_id',
         'state',
         'closed_at',
+        'rated',
     ];
 
     protected $casts = [

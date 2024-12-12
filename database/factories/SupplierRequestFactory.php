@@ -28,7 +28,7 @@ class SupplierRequestFactory extends Factory
             'related_suppliers' => ! $bool,
             'sos' => $this->faker->boolean(),
             'state' => $this->faker->randomElement(SupplierRequest::STATE),
-
+            'rated' => $this->faker->boolean(),
             'user_id' => User::factory(),
         ];
     }

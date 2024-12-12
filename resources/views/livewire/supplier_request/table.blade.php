@@ -59,7 +59,7 @@
                     <flux:cell>
                         @if($supplierRequest->state == 'active')
                             <flux:dropdown>
-                                <flux:button variant="ghost" icon="ellipsis-horizontal"></flux:button>
+                                <flux:button variant="ghost" icon="ellipsis-vertical"></flux:button>
 
                                 <flux:menu>
                                     <flux:menu.item icon="pencil-square"
@@ -85,6 +85,10 @@
                                     </flux:menu.item>
                                 </flux:menu>
                             </flux:dropdown>
+                        @elseif(!$supplierRequest->rated)
+                            <flux:button variant="ghost" icon="star" class="!text-gray-400 hover:!text-yellow-400"
+                                         x-tooltip="{{ __('Rate supplier') }}"
+                                         x-on:click="loading = true; $dispatch('rate-supplier', {id: {{ $supplierRequest->id }}})"></flux:button>
                         @endif
                     </flux:cell>
                 </flux:row>
