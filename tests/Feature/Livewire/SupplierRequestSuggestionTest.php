@@ -145,5 +145,5 @@ test('if there is no suggestion, the user should see a message', function () {
 
     // Then the user should see the message
     livewire(SupplierRequestSuggestions::class, ['supplierRequest' => $this->supplierRequest])
-        ->assertSee(__('There are no suggestions for this request'));
+        ->assertSee(__('There are no suggestions for this request yet'));
 });
