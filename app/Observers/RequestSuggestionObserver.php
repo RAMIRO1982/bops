@@ -12,17 +12,17 @@ class RequestSuggestionObserver
     public function created(RequestSuggestion $requestSuggestion): void
     {
         $user = $requestSuggestion->supplierRequest->user;
-//        if (config('app.env') == 'production') {
-            $user->notify((new SentRequestSuggestion($requestSuggestion))->locale($user->locale));
+        //        if (config('app.env') == 'production') {
+        $user->notify((new SentRequestSuggestion($requestSuggestion))->locale($user->locale));
 
-            event(new SupplierRequestSuggestedEvent($user->id));
+        event(new SupplierRequestSuggestedEvent($user->id));
 
-            if (is_null($requestSuggestion->email)) {
-                if ($requestSuggestion->company->user_id == null) {
-                    $requestSuggestion->notify(new SuggestedNewSellerNotification($requestSuggestion));
-                }
+        if (is_null($requestSuggestion->email)) {
+            if ($requestSuggestion->company->user_id == null) {
+                $requestSuggestion->notify(new SuggestedNewSellerNotification($requestSuggestion));
             }
-//        }
+        }
+        //        }
 
         $requestSuggestion->supplierRequest->touch();
     }

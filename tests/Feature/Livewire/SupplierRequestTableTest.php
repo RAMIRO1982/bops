@@ -1,11 +1,12 @@
 <?php
 
+use App\Livewire\SupplierRequestTable;
 use App\Models\Coverage;
 use App\Models\RequestSuggestion;
 use App\Models\Segment;
-use App\Livewire\SupplierRequestTable;
 use App\Models\SupplierRequest;
 use App\Models\User;
+
 use function Pest\Laravel\actingAs;
 use function Pest\Livewire\livewire;
 
@@ -45,7 +46,7 @@ it('when a date range is searched, the correct supplier request should appear on
 
     // Given a user and 2 supplier requests
     $otherSupplierRequest = SupplierRequest::factory()->recycle($this->buyer)->create([
-        'created_at' => now()->subMonths(5)
+        'created_at' => now()->subMonths(5),
     ]);
 
     // When a date range is searched, the correct supplier request should appear on the table list
@@ -137,7 +138,7 @@ it('if a supplier request is finished, should appeared the state and the closed 
     // Given a buyer with a supplier request
     $this->supplierRequest->update([
         'state' => 'finished',
-        'closed_at' => now()
+        'closed_at' => now(),
     ]);
 
     // Then the state and the remaining time should appear on the supplier request table
@@ -163,7 +164,7 @@ it('When a supplier request is closed, the buyer should see the rating button', 
     $this->supplierRequest->update([
         'state' => 'finished',
         'closed_at' => now(),
-        'rated' => false
+        'rated' => false,
     ]);
 
     RequestSuggestion::factory()->recycle($this->supplierRequest)->create();
@@ -178,7 +179,7 @@ it('When a supplier request is closed and rated, the buyer should not see the ra
     $this->supplierRequest->update([
         'state' => 'finished',
         'closed_at' => now(),
-        'rated' => true
+        'rated' => true,
     ]);
 
     // Then the buyer should see the rating button

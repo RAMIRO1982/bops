@@ -26,7 +26,6 @@ beforeEach(function () {
     ];
 });
 
-
 it('Only the buyer owner of the supplier request can access this page', function () {
 
     Volt::test('RateSupplierRequest', ['supplierRequest' => $this->supplierRequest])
@@ -65,12 +64,12 @@ it('A buyer can rate a recommended supplier', function () {
 
     $this->assertDatabaseHas('reviews', [
         ...$this->validData,
-        'company_id' => $this->suggestions->first()->company_id
+        'company_id' => $this->suggestions->first()->company_id,
     ]);
 
     $this->assertDatabaseHas('supplier_requests', [
         'id' => $this->supplierRequest->id,
-        'rated' => true
+        'rated' => true,
     ]);
 });
 
@@ -108,12 +107,12 @@ it('A buyer can rate a company that does not exit', function () {
 
     $this->assertDatabaseHas('supplier_requests', [
         'id' => $this->supplierRequest->id,
-        'rated' => true
+        'rated' => true,
     ]);
 
     $this->assertDatabaseHas('companies', [
         'name' => 'new company',
-        'suggested' => true
+        'suggested' => true,
     ]);
 });
 
@@ -163,12 +162,12 @@ it('A buyer can rate company in the system', function () {
 
     $this->assertDatabaseHas('reviews', [
         ...$this->validData,
-        'company_id' => $this->companies[0]->id
+        'company_id' => $this->companies[0]->id,
     ]);
 
     $this->assertDatabaseHas('supplier_requests', [
         'id' => $this->supplierRequest->id,
-        'rated' => true
+        'rated' => true,
     ]);
 });
 
@@ -195,7 +194,7 @@ it('A buyer can rate a product_service with 0 to 5', function (array $badData, a
 ]);
 
 it('A buyer can rate punctuality with 0 to 5', function (array $badData, array|string $error) {
-   actingAs($this->buyer);
+    actingAs($this->buyer);
     Volt::test('RateSupplierRequest', ['supplierRequest' => $this->supplierRequest])
         ->set('form.product_service_rating', $this->validData['product_service_rating'])
         ->set('form.punctuality', $badData['punctuality'])
