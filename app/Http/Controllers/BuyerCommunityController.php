@@ -13,6 +13,10 @@ class BuyerCommunityController extends Controller
 
     public function createSuggestion(SupplierRequest $supplierRequest)
     {
+        if (auth()->user()->isSeller()) {
+            return redirect()->route('seller-suggestion', $supplierRequest);
+        }
+
         return view('buyer_community.create_suggestion', [
             'supplierRequest' => $supplierRequest,
         ]);

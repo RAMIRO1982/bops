@@ -7,6 +7,7 @@ use App\Http\Controllers\CompanyVisitsController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\SellerSuggestionController;
 use App\Http\Controllers\SupplierRequestController;
+use App\Models\SupplierRequest;
 use Illuminate\Support\Facades\Route;
 use Laravel\Jetstream\Http\Controllers\Livewire\UserProfileController;
 
@@ -64,12 +65,10 @@ Route::middleware([
         ->middleware('buyer');
 
     Route::get('buyer-suggestion/{supplierRequest}', [BuyerCommunityController::class, 'createSuggestion'])
-        ->name('buyer-suggestion')
-        ->middleware('buyer');
+        ->name('buyer-suggestion');
 
     Route::get('seller-suggestion/{supplierRequest}', SellerSuggestionController::class)
-        ->name('seller-suggestion')
-        ->middleware('seller');
+        ->name('seller-suggestion');
 
     //    Route::get('company-visits', CompanyVisitsController::class)
     //        ->name('company-visits.index')

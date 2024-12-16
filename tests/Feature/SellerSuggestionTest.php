@@ -6,13 +6,13 @@ use App\Models\User;
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\get;
 
-test('only a seller can access the seller suggestion form', function () {
-    $supplierRequest = SupplierRequest::factory()->finished()->create();
+test('if a buyer want to access the seller suggestion form, he should be redirected to the buyer suggestion form', function () {
+    $supplierRequest = SupplierRequest::factory()->create();
     $buyer = User::factory()->buyer()->create();
     actingAs($buyer);
 
     get(route('seller-suggestion', ['supplierRequest' => $supplierRequest->id]))
-        ->assertStatus(302);
+        ->assertRedirect(route('buyer-suggestion', $supplierRequest));
 });
 
 test('seller sees a message if the supplier request is finished', function () {
