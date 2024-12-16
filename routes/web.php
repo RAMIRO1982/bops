@@ -7,7 +7,6 @@ use App\Http\Controllers\CompanyVisitsController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\SellerSuggestionController;
 use App\Http\Controllers\SupplierRequestController;
-use App\Models\SupplierRequest;
 use Illuminate\Support\Facades\Route;
 use Laravel\Jetstream\Http\Controllers\Livewire\UserProfileController;
 
