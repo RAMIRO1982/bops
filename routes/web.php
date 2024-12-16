@@ -39,7 +39,7 @@ Route::get('companies/{company:slug}', CompanyController::class)
 
 Route::get('/auth/linkedin', function () {
     $clientId = env('LINKEDIN_CLIENT_ID'); // Asegúrate de que esto esté en tu archivo .env
-    $redirectUri = config('app.url') . '/linkedin-access-token'; // Usar config('app.url') para construir la URL
+    $redirectUri = config('app.url').'/linkedin-access-token'; // Usar config('app.url') para construir la URL
 
     return redirect("https://www.linkedin.com/oauth/v2/authorization?response_type=code&client_id=$clientId&redirect_uri=$redirectUri&scope=w_organization_social%20r_organization_social");
 });
@@ -47,13 +47,13 @@ Route::get('/auth/linkedin', function () {
 Route::get('linkedin-access-token', function () {
     $code = request('code');
 
-    if (!$code) {
-        return "No se obtuvo el código de autorización.";
+    if (! $code) {
+        return 'No se obtuvo el código de autorización.';
     }
 
     $clientId = env('LINKEDIN_CLIENT_ID');
     $clientSecret = env('LINKEDIN_CLIENT_SECRET');
-    $redirectUri = config('app.url') . '/linkedin-access-token'; // Usar config('app.url') aquí también
+    $redirectUri = config('app.url').'/linkedin-access-token'; // Usar config('app.url') aquí también
 
     // Intercambiar el código por un token de acceso
     $response = Http::asForm()->post('https://www.linkedin.com/oauth/v2/accessToken', [
@@ -74,9 +74,9 @@ Route::get('linkedin-access-token', function () {
             'expires_at' => now()->addSeconds($expiresIn),
         ]);
 
-        return "Token de acceso obtenido y almacenado exitosamente.";
+        return 'Token de acceso obtenido y almacenado exitosamente.';
     } else {
-        return "Error obteniendo el token: " . $response->body();
+        return 'Error obteniendo el token: '.$response->body();
     }
 });
 
