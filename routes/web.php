@@ -37,13 +37,6 @@ Route::get('companies/{company:slug}', CompanyController::class)
     ->middleware('share.coverages')
     ->name('company.show');
 
-Route::get('/auth/linkedin', function () {
-    $clientId = env('LINKEDIN_CLIENT_ID'); // Asegúrate de que esto esté en tu archivo .env
-    $redirectUri = config('app.url').'/auth/linkedin/callback'; // Usar config('app.url') para construir la URL
-
-    return redirect("https://www.linkedin.com/oauth/v2/authorization?response_type=code&client_id=$clientId&redirect_uri=$redirectUri&scope=w_member_social");
-});
-
 Route::get('auth/linkedin/callback', function () {
     $code = request('code');
 
@@ -51,21 +44,15 @@ Route::get('auth/linkedin/callback', function () {
         return 'No se obtuvo el código de autorización.';
     }
 
-    $clientId = env('LINKEDIN_CLIENT_ID');
-    $clientSecret = env('LINKEDIN_CLIENT_SECRET');
-    $redirectUri = config('app.url').'/auth/linkedin/callback'; // Usar config('app.url') aquí también
-
-    // Intercambiar el código por un token de acceso
     $response = Http::asForm()->post('https://www.linkedin.com/oauth/v2/accessToken', [
         'grant_type' => 'authorization_code',
         'code' => $code,
-        'redirect_uri' => $redirectUri,
-        'client_id' => $clientId,
-        'client_secret' => $clientSecret,
+        'redirect_uri' => config('linkedin.redirect_uri'),
+        'client_id' => config('linkedin.client_id'),
+        'client_secret' => config('linkedin.client_secret'),
     ]);
 
     if ($response->successful()) {
-        // Almacenar el token y la fecha de expiración
         $accessToken = $response->json()['access_token'];
         $expiresIn = $response->json()['expires_in'];
 
@@ -83,6 +70,13 @@ Route::get('auth/linkedin/callback', function () {
 Route::middleware([
     'auth:sanctum', config('jetstream.auth_session'), 'verified', 'share.coverages', 'share.segments',
 ])->group(function () {
+
+    Route::get('/auth/linkedin', function () {
+        $clientId = config('linkedin.client_id');
+        $redirectUri = config('linkedin.redirect_uri');
+
+        return redirect("https://www.linkedin.com/oauth/v2/authorization?response_type=code&client_id=$clientId&redirect_uri=$redirectUri&scope=w_member_social");
+    });
 
     Route::get('dashboard', DashboardController::class)
         ->name('dashboard');
