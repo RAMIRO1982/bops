@@ -17,7 +17,7 @@ class PostToLinkedInJob implements ShouldQueue
         $tokenData = \DB::table('linkedin_tokens')->first();
 
         // Verificar si el token es válido
-        if (!$tokenData || now()->greaterThan($tokenData->expires_at)) {
+        if (! $tokenData || now()->greaterThan($tokenData->expires_at)) {
             // Manejar el caso donde el token es inválido o ha expirado
             return;
         }
@@ -25,7 +25,7 @@ class PostToLinkedInJob implements ShouldQueue
         // Publicar usando el access token
         $organizationId = env('LINKEDIN_COMPANY_ID'); // Asegúrate de usar tu propio ID de organización
         $response = \Http::withToken($tokenData->access_token)->post('https://api.linkedin.com/v2/ugcPosts', [
-            'author' => 'urn:li:organization:' . $organizationId,
+            'author' => 'urn:li:organization:'.$organizationId,
             'lifecycleState' => 'PUBLISHED',
             'specificContent' => [
                 'com.linkedin.ugc.ShareContent' => [
@@ -42,7 +42,7 @@ class PostToLinkedInJob implements ShouldQueue
 
         if ($response->failed()) {
             // Manejar errores aquí, por ejemplo, registrar
-            \Log::error('Error al publicar en LinkedIn: ' . $response->body());
+            \Log::error('Error al publicar en LinkedIn: '.$response->body());
         }
     }
 }
