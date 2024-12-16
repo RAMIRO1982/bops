@@ -35,7 +35,7 @@ class Kernel extends ConsoleKernel
     {
         // $schedule->command('inspire')->hourly();
 
-//        $schedule->job(new PostToLinkedInJob)->dailyAt('14:34');
+        //        $schedule->job(new PostToLinkedInJob)->dailyAt('14:34');
         $schedule->call(function () {
 
             $tokenData = \DB::table('linkedin_tokens')->first();
