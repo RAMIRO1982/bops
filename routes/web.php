@@ -41,7 +41,7 @@ Route::get('/auth/linkedin', function () {
     $clientId = env('LINKEDIN_CLIENT_ID'); // Asegúrate de que esto esté en tu archivo .env
     $redirectUri = config('app.url').'/auth/linkedin/callback'; // Usar config('app.url') para construir la URL
 
-    return redirect("https://www.linkedin.com/oauth/v2/authorization?response_type=code&client_id=$clientId&redirect_uri=$redirectUri&scope=r_liteprofile%20r_emailaddress");
+    return redirect("https://www.linkedin.com/oauth/v2/authorization?response_type=code&client_id=$clientId&redirect_uri=$redirectUri&scope=w_member_social");
 });
 
 Route::get('auth/linkedin/callback', function () {
