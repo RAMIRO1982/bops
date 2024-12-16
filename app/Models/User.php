@@ -6,6 +6,7 @@ use Filament\Models\Contracts\FilamentUser;
 use Filament\Models\Contracts\HasAvatar;
 use Filament\Panel;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -140,6 +141,7 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, MustVerif
         //        return in_array($this->email, User::where('admin', true)->get()->pluck('email')->toArray());
     }
 
+
     public function receivedSupplierRequests(): \Illuminate\Database\Eloquent\Collection
     {
         return User::with('supplierRequests')
@@ -259,5 +261,10 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, MustVerif
     public function visitors(): BelongsToMany
     {
         return $this->belongsToMany(Company::class, 'company_visitors')->withTimestamps();
+    }
+
+    public function scopeIsBops(Builder $query): Builder
+    {
+        return $query->whereIn('email', ['ramirorimoldi@gmail.com', 'andresf.rojasl@gmail.com', 'dolmusm@gmail.com']);
     }
 }

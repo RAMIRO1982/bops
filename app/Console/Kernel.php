@@ -35,81 +35,61 @@ class Kernel extends ConsoleKernel
     {
         // $schedule->command('inspire')->hourly();
 
-        // Send notifications to buyers 2 days after registration to post their first supplier request
+        /************************************************************************
+         * TUESDAY BETWEEN 10:00 TO 10:30 - BUYERS
+         ************************************************************************/
+
+        // Send notifications to buyers to post their first supplier request
         $schedule->call(function () {
-            $startDate = Carbon::now()->subDays(2)->startOfDay();
-            $endDate = Carbon::now()->subDays(2)->endOfDay();
+
+            $startDate = now()->subDays(7)->startOfDay();
 
             User::where('type', 'buyer')
-                ->whereBetween('created_at', [$startDate, $endDate])
+                ->where('created_at', '>', $startDate)
                 ->whereDoesntHave('supplierRequests')
                 ->get()
                 ->each(function ($user) {
                     $user->notify(new PostFirstSupplierRequestNotification($user->locale));
                 });
-        })->dailyAt('9:00');
+        })->weeklyOn(2, '10:00');
 
-        // Send notifications to buyers 4 days after registration to advise them to suggest suppliers
+
+        //Send notifications to buyers who have completed supplier requests for rate. It must have closed more than 45 days ago
         $schedule->call(function () {
-            $startDate = Carbon::now()->subDays(4)->startOfDay();
-            $endDate = Carbon::now()->subDays(4)->endOfDay();
-
-            User::where('type', 'buyer')
-                ->whereBetween('created_at', [$startDate, $endDate])
+            SupplierRequest::with('user')
+                ->where('state', 'finished')
+                ->where('rated', false)
+                ->where('closed_at', '<', now()->subDays(45))
+                ->whereDoesntHave('user', function ($query) {
+                    $query->isBops();
+                })
+                ->whereDoesntHave('user.stopNotifications', function ($query) {
+                    $query->where('notification_type', 'rate-supplier-request');
+                })
                 ->get()
-                ->each(function ($user) {
-                    $user->notify(new SuggestSellersNotification($user->locale));
+                ->each(function ($supplierRequest) {
+                    $supplierRequest->user->notify(new RateSupplierRequestNotification($supplierRequest, $supplierRequest->user->locale));
                 });
-        })->dailyAt('9:00');
+        })->weeklyOn(2, '10:30')->when(function () {
+            return now()->firstOfMonth()->isTuesday();
+        });
+
+        /************************************************************************
+         * TUESDAY BETWEEN 10:00 TO 10:30 - SELLERS
+         ************************************************************************/
 
         // Send notifications to sellers 2 days after registration to complete their profile
         $schedule->call(function () {
-            $startDate = Carbon::now()->subDays(2)->startOfDay();
-            $endDate = Carbon::now()->subDays(2)->endOfDay();
+
+            $startDate = now()->subDays(7)->startOfDay();
 
             User::where('type', 'seller')
-                ->whereBetween('created_at', [$startDate, $endDate])
+                ->where('created_at', '>', $startDate)
                 ->get()
                 ->each(function ($user) {
                     $user->notify(new CompleteProfileSellerNotification($user->locale));
                 });
-        })->dailyAt('9:00');
-
-        // Send notifications to sellers 4 days after registration to advise them to explore sales opportunities
-        $schedule->call(function () {
-            $startDate = Carbon::now()->subDays(4)->startOfDay();
-            $endDate = Carbon::now()->subDays(4)->endOfDay();
-
-            User::where('type', 'seller')
-                ->whereBetween('created_at', [$startDate, $endDate])
-                ->get()
-                ->each(function ($user) {
-                    $user->notify(new SellerOpportunitiesNotification($user->locale));
-                });
-        })->dailyAt('9:00');
-
-        $schedule->call(function () {
-            SupplierRequest::with('user', 'segments')
-                ->where('state', 'active')
-                ->where('related_suppliers', true)
-                ->where('created_at', '>', now()->subDay()->startOfDay())
-                ->get()
-                ->each(function ($supplierRequest) {
-                    User::where('id', '!=', $supplierRequest->user_id)
-                        ->where('type', 'seller')
-                        ->where('company_id', '!=', $supplierRequest->user->company_id)
-                        ->whereHas('company.segments', function ($segment) use ($supplierRequest) {
-                            $segment->whereIn('segments.id', $supplierRequest->segments->pluck('id'));
-                        })
-                        ->whereDoesntHave('stopNotifications', function ($query) {
-                            $query->where('notification_type', 'supplier-request-seller-notification');
-                        })
-                        ->get()
-                        ->each(function ($seller) use ($supplierRequest) {
-                            $seller->notify(new SupplierRequestSellerNotification($supplierRequest, $seller->locale));
-                        });
-                });
-        })->dailyAt('9:00');
+        })->weeklyOn(2, '10:00');
 
         // Send notifications to sellers with supplier requests that match their industries
         $schedule->call(function () {
@@ -121,10 +101,13 @@ class Kernel extends ConsoleKernel
                 ->each(function ($seller) {
 
                     $supplierRequests = SupplierRequest::whereHas('segments', function ($segment) use ($seller) {
-                        $segment->whereIn('segments.industry_id', $seller->company->segments->pluck('industry_id'));
-                    })
+                            $segment->whereIn('segments.industry_id', $seller->company->segments->pluck('industry_id'));
+                        })
                         ->whereDoesntHave('user', function ($user) use ($seller) {
-                            $user->where('company_id', $seller->company_id);
+                            $user->where('company_id', $seller->company_id)
+                                ->orWhere(function ($query) {
+                                    $query->isBops();
+                                });
                         })
                         ->where('state', 'active')
                         ->where('related_suppliers', true)
@@ -134,8 +117,9 @@ class Kernel extends ConsoleKernel
                         $seller->notify(new SupplierRequestsByIndustrySellerNotification($supplierRequests, $seller->locale));
                     }
                 });
-        })->weeklyOn(1, '9:00');
+        })->weeklyOn(2, '10:30');
 
+        // Send notifications to not registered sellers with request suggestions that match their industries
         $schedule->call(function () {
             RequestSuggestion::with('supplierRequest.segments')
                 ->whereDoesntHave('stopNotifications', function ($query) {
@@ -154,19 +138,67 @@ class Kernel extends ConsoleKernel
                     })
                         ->where('state', 'active')
                         ->where('related_suppliers', true)
+                        ->whereDoesntHave('user', function ($query) {
+                            $query->isBops();
+                        })
                         ->get();
 
                     if ($supplierRequests->count() > 0) {
                         $requestSuggestion->notify(new SupplierRequestsByIndustrySellerNotification($supplierRequests, 'es'));
                     }
                 });
-        })->weeklyOn(1, '9:00');
+        })->weeklyOn(2, '10:30');
 
+        /************************************************************************
+         * THURSDAY BETWEEN 10:00 TO 10:30 - BUYERS
+         ************************************************************************/
+
+        // Send notifications to buyers to advise them to suggest suppliers
         $schedule->call(function () {
+
+            $startDate = now()->subDays(7)->startOfDay();
+
+            User::where('type', 'buyer')
+                ->where('created_at', '>', $startDate)
+                ->get()
+                ->each(function ($user) {
+                    $user->notify(new SuggestSellersNotification($user->locale));
+                });
+        })->weeklyOn(4, '10:00');
+
+
+        /************************************************************************
+         * THURSDAY BETWEEN 10:00 TO 10:30 - SELLERS
+         ************************************************************************/
+
+        // Send notifications to sellers to advise them to explore sales opportunities
+        $schedule->call(function () {
+
+            $startDate = now()->subDays(7)->startOfDay();
+
+            User::where('type', 'seller')
+                ->where('created_at', '>', $startDate)
+                ->get()
+                ->each(function ($user) {
+                    $user->notify(new SellerOpportunitiesNotification($user->locale));
+                });
+        })->weeklyOn(4, '10:00');
+
+
+        /************************************************************************
+         * DAILY AT 11:00 - BUYERS
+         ************************************************************************/
+
+        // Send notifications to buyers with supplier requests that match their segments of interest
+        $schedule->call(function () {
+
             SupplierRequest::with('user', 'segments')
                 ->where('state', 'active')
                 ->where('network_buyers', true)
                 ->where('created_at', '>', now()->subDay()->startOfDay())
+                ->whereDoesntHave('user', function ($query) {
+                    $query->isBops();
+                })
                 ->get()
                 ->each(function ($supplierRequest) {
                     User::where('id', '!=', $supplierRequest->user_id)
@@ -182,15 +214,52 @@ class Kernel extends ConsoleKernel
                             $buyer->notify(new SentSupplierRequest($supplierRequest, $buyer->locale));
                         });
                 });
-        })->dailyAt('9:00');
+        })->dailyAt('11:00');
+
+
+        /************************************************************************
+         * DAILY AT 11:00 - SELLERS
+         ************************************************************************/
+
+        // Send notifications to sellers with supplier requests that match their segments
+        $schedule->call(function () {
+            SupplierRequest::with('user', 'segments')
+                ->where('state', 'active')
+                ->where('related_suppliers', true)
+                ->where('created_at', '>', now()->subDay()->startOfDay())
+                ->whereDoesntHave('user', function ($query) {
+                    $query->isBops();
+                })
+                ->get()
+                ->each(function ($supplierRequest) {
+                    User::where('id', '!=', $supplierRequest->user_id)
+                        ->where('type', 'seller')
+                        ->where('company_id', '!=', $supplierRequest->user->company_id)
+                        ->whereHas('company.segments', function ($segment) use ($supplierRequest) {
+                            $segment->whereIn('segments.id', $supplierRequest->segments->pluck('id'));
+                        })
+                        ->whereDoesntHave('stopNotifications', function ($query) {
+                            $query->where('notification_type', 'supplier-request-seller-notification');
+                        })
+                        ->get()
+                        ->each(function ($seller) use ($supplierRequest) {
+                            $seller->notify(new SupplierRequestSellerNotification($supplierRequest, $seller->locale));
+                        });
+                });
+        })->dailyAt('11:00');
+
+
+        /************************************************************************
+         * DAILY AT 11:30 - BUYERS & SELLERS
+         ************************************************************************/
 
         // Send notifications to users with unread messages in their chats
         $schedule->call(function () {
             User::whereHas('chats.messages', function ($query) {
-                $query->whereNull('read_at')
-                    ->where('created_at', '>=', now()->subDays(1))
-                    ->whereColumn('user_id', '!=', 'users.id');
-            })
+                    $query->whereNull('read_at')
+                        ->where('created_at', '>=', now()->subDays(1))
+                        ->whereColumn('user_id', '!=', 'users.id');
+                })
                 ->whereDoesntHave('stopNotifications', function ($query) {
                     $query->where('notification_type', 'unread-messages');
                 })
@@ -208,22 +277,10 @@ class Kernel extends ConsoleKernel
                             $user->notify(new NewMessageNotification($sender, $user->locale));
                         });
                 });
-        })->dailyAt('9:00');
+        })->dailyAt('11:30');
 
-        //Send notifications to buyers who have completed supplier requests for rate. It must have closed more than 45 days ago
-        $schedule->call(function () {
-            SupplierRequest::with('user')
-                ->where('state', 'finished')
-                ->where('rated', false)
-                ->where('closed_at', '<', now()->subDays(45))
-                ->whereDoesntHave('user.stopNotifications', function ($query) {
-                    $query->where('notification_type', 'rate-supplier-request');
-                })
-                ->get()
-                ->each(function ($supplierRequest) {
-                    $supplierRequest->user->notify(new RateSupplierRequestNotification($supplierRequest, $supplierRequest->user->locale));
-                });
-        })->monthlyOn(13, '9:00');
+
+        /************************************************************************/
 
         //        $schedule->call(function () {
         //            Company::with('user')
