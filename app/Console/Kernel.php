@@ -2,6 +2,7 @@
 
 namespace App\Console;
 
+use App\Jobs\PostToLinkedInJob;
 use App\Models\RequestSuggestion;
 use App\Models\SupplierRequest;
 use App\Models\User;
@@ -33,6 +34,8 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule): void
     {
         // $schedule->command('inspire')->hourly();
+
+        $schedule->job(new PostToLinkedInJob())->dailyAt('12:48');
 
         /************************************************************************
          * TUESDAY BETWEEN 10:00 TO 10:30 - BUYERS
