@@ -141,7 +141,6 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, MustVerif
         //        return in_array($this->email, User::where('admin', true)->get()->pluck('email')->toArray());
     }
 
-
     public function receivedSupplierRequests(): \Illuminate\Database\Eloquent\Collection
     {
         return User::with('supplierRequests')

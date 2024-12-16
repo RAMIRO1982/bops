@@ -14,7 +14,6 @@ use App\Notifications\SentSupplierRequest;
 use App\Notifications\SuggestSellersNotification;
 use App\Notifications\SupplierRequestsByIndustrySellerNotification;
 use App\Notifications\SupplierRequestSellerNotification;
-use Carbon\Carbon;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 
@@ -52,7 +51,6 @@ class Kernel extends ConsoleKernel
                     $user->notify(new PostFirstSupplierRequestNotification($user->locale));
                 });
         })->weeklyOn(2, '10:00');
-
 
         //Send notifications to buyers who have completed supplier requests for rate. It must have closed more than 45 days ago
         $schedule->call(function () {
@@ -101,8 +99,8 @@ class Kernel extends ConsoleKernel
                 ->each(function ($seller) {
 
                     $supplierRequests = SupplierRequest::whereHas('segments', function ($segment) use ($seller) {
-                            $segment->whereIn('segments.industry_id', $seller->company->segments->pluck('industry_id'));
-                        })
+                        $segment->whereIn('segments.industry_id', $seller->company->segments->pluck('industry_id'));
+                    })
                         ->whereDoesntHave('user', function ($user) use ($seller) {
                             $user->where('company_id', $seller->company_id)
                                 ->orWhere(function ($query) {
@@ -166,7 +164,6 @@ class Kernel extends ConsoleKernel
                 });
         })->weeklyOn(4, '10:00');
 
-
         /************************************************************************
          * THURSDAY BETWEEN 10:00 TO 10:30 - SELLERS
          ************************************************************************/
@@ -183,7 +180,6 @@ class Kernel extends ConsoleKernel
                     $user->notify(new SellerOpportunitiesNotification($user->locale));
                 });
         })->weeklyOn(4, '10:00');
-
 
         /************************************************************************
          * DAILY AT 11:00 - BUYERS
@@ -216,7 +212,6 @@ class Kernel extends ConsoleKernel
                 });
         })->dailyAt('11:00');
 
-
         /************************************************************************
          * DAILY AT 11:00 - SELLERS
          ************************************************************************/
@@ -248,7 +243,6 @@ class Kernel extends ConsoleKernel
                 });
         })->dailyAt('11:00');
 
-
         /************************************************************************
          * DAILY AT 11:30 - BUYERS & SELLERS
          ************************************************************************/
@@ -256,10 +250,10 @@ class Kernel extends ConsoleKernel
         // Send notifications to users with unread messages in their chats
         $schedule->call(function () {
             User::whereHas('chats.messages', function ($query) {
-                    $query->whereNull('read_at')
-                        ->where('created_at', '>=', now()->subDays(1))
-                        ->whereColumn('user_id', '!=', 'users.id');
-                })
+                $query->whereNull('read_at')
+                    ->where('created_at', '>=', now()->subDays(1))
+                    ->whereColumn('user_id', '!=', 'users.id');
+            })
                 ->whereDoesntHave('stopNotifications', function ($query) {
                     $query->where('notification_type', 'unread-messages');
                 })
@@ -278,7 +272,6 @@ class Kernel extends ConsoleKernel
                         });
                 });
         })->dailyAt('11:30');
-
 
         /************************************************************************/
 
