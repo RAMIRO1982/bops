@@ -35,7 +35,7 @@ class Kernel extends ConsoleKernel
     {
         // $schedule->command('inspire')->hourly();
 
-        $schedule->job(new PostToLinkedInJob)->dailyAt('14:19');
+        $schedule->job(new PostToLinkedInJob)->dailyAt('14:28');
 
         /************************************************************************
          * TUESDAY BETWEEN 10:00 TO 10:30 - BUYERS
