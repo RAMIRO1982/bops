@@ -19,6 +19,7 @@ class PostToLinkedInJob implements ShouldQueue
         // Verificar si el token es válido
         if (! $tokenData || now()->greaterThan($tokenData->expires_at)) {
             \Log::error('No se encontró un token de LinkedIn válido.');
+
             return;
         }
 
