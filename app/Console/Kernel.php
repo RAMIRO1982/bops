@@ -35,7 +35,40 @@ class Kernel extends ConsoleKernel
     {
         // $schedule->command('inspire')->hourly();
 
-        $schedule->job(new PostToLinkedInJob)->dailyAt('14:34');
+//        $schedule->job(new PostToLinkedInJob)->dailyAt('14:34');
+        $schedule->call(function () {
+
+            $tokenData = \DB::table('linkedin_tokens')->first();
+
+            // Verificar si el token es válido
+            if (! $tokenData || now()->greaterThan($tokenData->expires_at)) {
+                \Log::error('No se encontró un token de LinkedIn válido.');
+
+                return;
+            }
+
+            \Log::info('urn:li:organization:'.config('linkedin.company_id'));
+
+            $response = \Http::withToken($tokenData->access_token)->post('https://api.linkedin.com/v2/ugcPosts', [
+                'author' => 'urn:li:organization:'.config('linkedin.company_id'),
+                'lifecycleState' => 'PUBLISHED',
+                'specificContent' => [
+                    'com.linkedin.ugc.ShareContent' => [
+                        'shareCommentary' => [
+                            'text' => '¡Tu mensaje automatizado aquí!',
+                        ],
+                        'shareMediaCategory' => 'NONE',
+                    ],
+                ],
+                'visibility' => [
+                    'com.linkedin.ugc.MemberNetworkVisibility' => 'PUBLIC',
+                ],
+            ]);
+
+            if ($response->failed()) {
+                \Log::error('Error al publicar en LinkedIn: '.$response->body());
+            }
+        })->dailyAt('15:09');
 
         /************************************************************************
          * TUESDAY BETWEEN 10:00 TO 10:30 - BUYERS
