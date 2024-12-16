@@ -18,8 +18,7 @@ class PostToLinkedInJob implements ShouldQueue
 
         // Verificar si el token es válido
         if (! $tokenData || now()->greaterThan($tokenData->expires_at)) {
-            mail('ramirorimoldi@gmail.com', 'Error al publicar en LinkedIn', 'El token de LinkedIn ha expirado.');
-
+            \Log::error('No se encontró un token de LinkedIn válido.');
             return;
         }
 
@@ -41,8 +40,6 @@ class PostToLinkedInJob implements ShouldQueue
 
         if ($response->failed()) {
             \Log::error('Error al publicar en LinkedIn: '.$response->body());
-
-            mail('ramirorimoldi@gmail.com', 'Error al publicar en LinkedIn', 'Error al publicar en LinkedIn: '.$response->body());
         }
     }
 }

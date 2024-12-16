@@ -75,7 +75,7 @@ Route::middleware([
         $clientId = config('linkedin.client_id');
         $redirectUri = config('linkedin.redirect_uri');
 
-        return redirect("https://www.linkedin.com/oauth/v2/authorization?response_type=code&client_id=$clientId&redirect_uri=$redirectUri&scope=w_ugc_post");
+        return redirect("https://www.linkedin.com/oauth/v2/authorization?response_type=code&client_id=$clientId&redirect_uri=$redirectUri&scope=w_organization_social");
     });
 
     Route::get('dashboard', DashboardController::class)
