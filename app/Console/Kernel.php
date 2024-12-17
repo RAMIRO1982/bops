@@ -75,7 +75,7 @@ class Kernel extends ConsoleKernel
                 }
             }
 
-        })->weeklyOn([2, 3, 4], '8:30');
+        })->weeklyOn(2, '9:00');
 
         $schedule->call(function () {
 
@@ -118,7 +118,7 @@ class Kernel extends ConsoleKernel
                 }
             }
 
-        })->weeklyOn([2, 3, 4], '9:00');
+        })->weeklyOn(3, '9:00');
 
         $schedule->call(function () {
 
@@ -161,7 +161,7 @@ class Kernel extends ConsoleKernel
                 }
             }
 
-        })->weeklyOn([2, 3, 4], '9:30');
+        })->weeklyOn(4, '9:00');
 
         /************************************************************************
          * TUESDAY BETWEEN 10:00 TO 10:30 - BUYERS
