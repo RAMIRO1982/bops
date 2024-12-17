@@ -148,7 +148,7 @@ class Kernel extends ConsoleKernel
                     'specificContent' => [
                         'com.linkedin.ugc.ShareContent' => [
                             'shareCommentary' => [
-                                'text' => $supplierRequests[3]->getLinkedInMessage(),
+                                'text' => $supplierRequests[2]->getLinkedInMessage(),
                             ],
                             'shareMediaCategory' => 'NONE',
                         ],
