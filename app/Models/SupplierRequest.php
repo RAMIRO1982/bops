@@ -117,6 +117,64 @@ class SupplierRequest extends Model
             ->where('network_buyers', 1);
     }
 
+    public function getLinkedInMessage(): string
+    {
+        $title = self::toBold($this->required_product);
+
+        if ($this->coverages->count() > 0) {
+            $title .= ' '.__('in').' '.implode(', ', $this->coverages->map(fn($coverage
+                ) => SupplierRequest::toBold($coverage->coverageable->name))->toArray());
+        }
+
+        $activity = '';
+        if ($this->activities->count() > 0) {
+            $activity = "\n📌 ".__('Seeking').': ';
+            $activity .= implode(', ', $this->activities->map(fn($activity
+            ) => SupplierRequest::toBold($activity->description))->toArray());
+        }
+
+        $segments = '';
+        if ($this->segments->count() > 0) {
+            $segments = "\n🔖 ".__('Categories').': ';
+            $segments .= implode(', ',
+                $this->segments->map(fn($segment) => SupplierRequest::toBold($segment->name))->toArray());
+        }
+
+        $deadline = '⏳ '.__('Ends').': '.SupplierRequest::toBold($this->closed_at->format('d/m/Y'));
+
+        $hashtags = '';
+        if ($this->coverages->count() > 0) {
+            $hashtags .= '#'.implode(' #',
+                    $this->coverages->map(fn($coverage) => ucfirst(\Str::camel(\Str::replace(' ', '',
+                        ucwords($coverage->coverageable->name)))))->toArray());
+        }
+
+        if ($this->segments->count() > 0) {
+            $hashtags .= ' #'.implode(' #',
+                    $this->segments->map(fn($segment) => ucfirst(\Str::camel(\Str::replace(' ', '',
+                        ucwords($segment->name)))))->toArray());
+        }
+
+        if ($this->activities->count() > 0) {
+            $hashtags .= ' #'.implode(' #',
+                    $this->activities->map(fn($activity) => ucfirst(\Str::camel(\Str::replace(' ', '',
+                        ucwords($activity->description)))))->toArray());
+        }
+
+        $message = "
+                🔍 {$title}
+                {$activity}
+                {$segments}
+
+                {$deadline}
+
+                🚀 ".__('Apply now').": {$this->sellerCommunityShortUrl->default_short_url}
+
+                {$hashtags}
+            ";
+        return $message;
+    }
+
     public static function toBold($text): string
     {
         $alphabet = [

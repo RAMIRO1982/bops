@@ -46,18 +46,38 @@ class Kernel extends ConsoleKernel
                 return;
             }
 
-            $supplierRequest = SupplierRequest::whereDoesntHave('user', function ($user) {
-                $user->isBops();
-            })
+            $supplierRequest = SupplierRequest::with('coverages.coverageable', 'activities', 'segments')
+                ->whereDoesntHave('user', function ($user) {
+                    $user->isBops();
+                })
                 ->where('state', 'active')
                 ->orderBy('closed_at', 'asc')
                 ->first();
 
             if ($supplierRequest) {
-                PostToLinkedInJob::dispatch($supplierRequest, $tokenData->access_token, config('linkedin.company_id'));
+
+                $response = \Http::withToken($tokenData->access_token)->post('https://api.linkedin.com/v2/ugcPosts', [
+                    'author' => 'urn:li:organization:'.config('linkedin.company_id'),
+                    'lifecycleState' => 'PUBLISHED',
+                    'specificContent' => [
+                        'com.linkedin.ugc.ShareContent' => [
+                            'shareCommentary' => [
+                                'text' => $supplierRequest->getLinkedInMessage(),
+                            ],
+                            'shareMediaCategory' => 'NONE',
+                        ],
+                    ],
+                    'visibility' => [
+                        'com.linkedin.ugc.MemberNetworkVisibility' => 'PUBLIC',
+                    ],
+                ]);
+
+                if ($response->failed()) {
+                    \Log::error('Error al publicar en LinkedIn: '.$response->body());
+                }
             }
 
-        })->dailyAt('5:31');
+        })->dailyAt('5:50');
 
         $schedule->call(function () {
 
@@ -78,10 +98,29 @@ class Kernel extends ConsoleKernel
                 ->get();
 
             if ($supplierRequests->count() == 2) {
-                PostToLinkedInJob::dispatch($supplierRequests[1], $tokenData->access_token, config('linkedin.company_id'));
+
+                $response = \Http::withToken($tokenData->access_token)->post('https://api.linkedin.com/v2/ugcPosts', [
+                    'author' => 'urn:li:organization:'.config('linkedin.company_id'),
+                    'lifecycleState' => 'PUBLISHED',
+                    'specificContent' => [
+                        'com.linkedin.ugc.ShareContent' => [
+                            'shareCommentary' => [
+                                'text' => $supplierRequests[1]->getLinkedInMessage(),
+                            ],
+                            'shareMediaCategory' => 'NONE',
+                        ],
+                    ],
+                    'visibility' => [
+                        'com.linkedin.ugc.MemberNetworkVisibility' => 'PUBLIC',
+                    ],
+                ]);
+
+                if ($response->failed()) {
+                    \Log::error('Error al publicar en LinkedIn: '.$response->body());
+                }
             }
 
-        })->dailyAt('5:32');
+        })->dailyAt('5:51');
 
         $schedule->call(function () {
 
@@ -102,10 +141,29 @@ class Kernel extends ConsoleKernel
                 ->get();
 
             if ($supplierRequests->count() == 3) {
-                PostToLinkedInJob::dispatch($supplierRequests[2], $tokenData->access_token, config('linkedin.company_id'));
+
+                $response = \Http::withToken($tokenData->access_token)->post('https://api.linkedin.com/v2/ugcPosts', [
+                    'author' => 'urn:li:organization:'.config('linkedin.company_id'),
+                    'lifecycleState' => 'PUBLISHED',
+                    'specificContent' => [
+                        'com.linkedin.ugc.ShareContent' => [
+                            'shareCommentary' => [
+                                'text' => $supplierRequests[3]->getLinkedInMessage(),
+                            ],
+                            'shareMediaCategory' => 'NONE',
+                        ],
+                    ],
+                    'visibility' => [
+                        'com.linkedin.ugc.MemberNetworkVisibility' => 'PUBLIC',
+                    ],
+                ]);
+
+                if ($response->failed()) {
+                    \Log::error('Error al publicar en LinkedIn: '.$response->body());
+                }
             }
 
-        })->dailyAt('5:33');
+        })->dailyAt('5:52');
 
         /************************************************************************
          * TUESDAY BETWEEN 10:00 TO 10:30 - BUYERS
