@@ -47,7 +47,17 @@ class Kernel extends ConsoleKernel
                 return;
             }
 
-            \Log::info('urn:li:organization:'.config('linkedin.company_id'));
+            $message = "
+                🔍 **Servicios de organización de eventos en Bogotá**
+
+                📌 **Se busca:** Prestador de servicios
+
+                🔖 **Categorías:** Servicios de Gestión de Eventos
+
+                ⏳ **Fecha límite para envíos de propuestas:** [30 de diciembre de 2024](https://tu-link-a-mas-informacion.com)
+
+                #Eventos #GestiónDeEventos #Oportunidades #Proveedores #Bogotá
+            ";
 
             $response = \Http::withToken($tokenData->access_token)->post('https://api.linkedin.com/v2/ugcPosts', [
                 'author' => 'urn:li:organization:'.config('linkedin.company_id'),
@@ -55,7 +65,7 @@ class Kernel extends ConsoleKernel
                 'specificContent' => [
                     'com.linkedin.ugc.ShareContent' => [
                         'shareCommentary' => [
-                            'text' => '¡Tu mensaje automatizado aquí!',
+                            'text' => $message,
                         ],
                         'shareMediaCategory' => 'NONE',
                     ],
@@ -68,7 +78,7 @@ class Kernel extends ConsoleKernel
             if ($response->failed()) {
                 \Log::error('Error al publicar en LinkedIn: '.$response->body());
             }
-        })->dailyAt('15:09');
+        })->dailyAt('3:30');
 
         /************************************************************************
          * TUESDAY BETWEEN 10:00 TO 10:30 - BUYERS
