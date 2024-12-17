@@ -46,10 +46,42 @@ class Kernel extends ConsoleKernel
                 ->first();
 
             if ($supplierRequest) {
-                PostToLinkedInJob::dispatch($supplierRequest);
+                PostToLinkedInJob::dispatch($supplierRequest, config('linkedin.company_id'));
             }
 
-        })->dailyAt('5:12');
+        })->dailyAt('5:21');
+
+        $schedule->call(function () {
+
+            $supplierRequests = SupplierRequest::whereDoesntHave('user', function ($user) {
+                $user->isBops();
+            })
+                ->where('state', 'active')
+                ->orderBy('closed_at', 'asc')
+                ->take(2)
+                ->get();
+
+            if ($supplierRequests->count() == 2) {
+                PostToLinkedInJob::dispatch($supplierRequests[1], config('linkedin.company_id'));
+            }
+
+        })->dailyAt('5:22');
+
+        $schedule->call(function () {
+
+            $supplierRequests = SupplierRequest::whereDoesntHave('user', function ($user) {
+                $user->isBops();
+            })
+                ->where('state', 'active')
+                ->orderBy('closed_at', 'asc')
+                ->take(3)
+                ->get();
+
+            if ($supplierRequests->count() == 3) {
+                PostToLinkedInJob::dispatch($supplierRequests[2], config('linkedin.company_id'));
+            }
+
+        })->dailyAt('5:23');
 
         /************************************************************************
          * TUESDAY BETWEEN 10:00 TO 10:30 - BUYERS

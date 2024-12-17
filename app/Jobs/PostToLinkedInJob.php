@@ -14,10 +14,12 @@ class PostToLinkedInJob implements ShouldQueue
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
     public SupplierRequest $supplierRequest;
+    public $linkedinCompanyId;
 
-    public function __construct(SupplierRequest $supplierRequest)
+    public function __construct(SupplierRequest $supplierRequest, $linkedinCompanyId)
     {
         $this->supplierRequest = $supplierRequest;
+        $this->linkedinCompanyId = $linkedinCompanyId;
     }
 
     public function handle(): void
@@ -76,7 +78,7 @@ class PostToLinkedInJob implements ShouldQueue
             ";
 
         $response = \Http::withToken($tokenData->access_token)->post('https://api.linkedin.com/v2/ugcPosts', [
-            'author' => 'urn:li:organization:'.config('linkedin.company_id'),
+            'author' => 'urn:li:organization:'.$this->linkedinCompanyId,
             'lifecycleState' => 'PUBLISHED',
             'specificContent' => [
                 'com.linkedin.ugc.ShareContent' => [
