@@ -14,26 +14,18 @@ class PostToLinkedInJob implements ShouldQueue
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
     public SupplierRequest $supplierRequest;
-
+    public $accessToken;
     public $linkedinCompanyId;
 
-    public function __construct(SupplierRequest $supplierRequest, $linkedinCompanyId)
+    public function __construct(SupplierRequest $supplierRequest, $accessToken, $linkedinCompanyId)
     {
         $this->supplierRequest = $supplierRequest;
+        $this->accessToken = $accessToken;
         $this->linkedinCompanyId = $linkedinCompanyId;
     }
 
     public function handle(): void
     {
-        $tokenData = \DB::table('linkedin_tokens')->first();
-
-        // Verificar si el token es válido
-        if (! $tokenData || now()->greaterThan($tokenData->expires_at)) {
-            \Log::error('No se encontró un token de LinkedIn válido.');
-
-            return;
-        }
-
         $title = SupplierRequest::toBold($this->supplierRequest->required_product);
         if ($this->supplierRequest->coverages->count() > 0) {
             $title .= ' '.__('in').' '.implode(', ', $this->supplierRequest->coverages->map(fn ($coverage) => SupplierRequest::toBold($coverage->coverageable->name))->toArray());
@@ -78,7 +70,7 @@ class PostToLinkedInJob implements ShouldQueue
                 {$hashtags}
             ";
 
-        $response = \Http::withToken($tokenData->access_token)->post('https://api.linkedin.com/v2/ugcPosts', [
+        $response = \Http::withToken($this->accessToken)->post('https://api.linkedin.com/v2/ugcPosts', [
             'author' => 'urn:li:organization:105764510',
             'lifecycleState' => 'PUBLISHED',
             'specificContent' => [

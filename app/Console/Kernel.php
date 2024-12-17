@@ -38,6 +38,14 @@ class Kernel extends ConsoleKernel
         //        $schedule->job(new PostToLinkedInJob)->dailyAt('14:34');
         $schedule->call(function () {
 
+            $tokenData = \DB::table('linkedin_tokens')->first();
+
+            if (! $tokenData || now()->greaterThan($tokenData->expires_at)) {
+                \Log::error('No se encontró un token de LinkedIn válido.');
+
+                return;
+            }
+
             $supplierRequest = SupplierRequest::whereDoesntHave('user', function ($user) {
                 $user->isBops();
             })
@@ -46,12 +54,20 @@ class Kernel extends ConsoleKernel
                 ->first();
 
             if ($supplierRequest) {
-                PostToLinkedInJob::dispatch($supplierRequest, config('linkedin.company_id'));
+                PostToLinkedInJob::dispatch($supplierRequest, $tokenData->access_token, config('linkedin.company_id'));
             }
 
-        })->dailyAt('5:27');
+        })->dailyAt('5:31');
 
         $schedule->call(function () {
+
+            $tokenData = \DB::table('linkedin_tokens')->first();
+
+            if (! $tokenData || now()->greaterThan($tokenData->expires_at)) {
+                \Log::error('No se encontró un token de LinkedIn válido.');
+
+                return;
+            }
 
             $supplierRequests = SupplierRequest::whereDoesntHave('user', function ($user) {
                 $user->isBops();
@@ -62,12 +78,20 @@ class Kernel extends ConsoleKernel
                 ->get();
 
             if ($supplierRequests->count() == 2) {
-                PostToLinkedInJob::dispatch($supplierRequests[1], config('linkedin.company_id'));
+                PostToLinkedInJob::dispatch($supplierRequests[1], $tokenData->access_token, config('linkedin.company_id'));
             }
 
-        })->dailyAt('5:28');
+        })->dailyAt('5:32');
 
         $schedule->call(function () {
+
+            $tokenData = \DB::table('linkedin_tokens')->first();
+
+            if (! $tokenData || now()->greaterThan($tokenData->expires_at)) {
+                \Log::error('No se encontró un token de LinkedIn válido.');
+
+                return;
+            }
 
             $supplierRequests = SupplierRequest::whereDoesntHave('user', function ($user) {
                 $user->isBops();
@@ -78,10 +102,10 @@ class Kernel extends ConsoleKernel
                 ->get();
 
             if ($supplierRequests->count() == 3) {
-                PostToLinkedInJob::dispatch($supplierRequests[2], config('linkedin.company_id'));
+                PostToLinkedInJob::dispatch($supplierRequests[2], $tokenData->access_token, config('linkedin.company_id'));
             }
 
-        })->dailyAt('5:29');
+        })->dailyAt('5:33');
 
         /************************************************************************
          * TUESDAY BETWEEN 10:00 TO 10:30 - BUYERS
