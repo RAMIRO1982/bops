@@ -2,7 +2,6 @@
 
 namespace App\Console;
 
-use App\Jobs\PostToLinkedInJob;
 use App\Models\RequestSuggestion;
 use App\Models\SupplierRequest;
 use App\Models\User;
