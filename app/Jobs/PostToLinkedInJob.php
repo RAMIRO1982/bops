@@ -78,7 +78,7 @@ class PostToLinkedInJob implements ShouldQueue
             ";
 
         $response = \Http::withToken($tokenData->access_token)->post('https://api.linkedin.com/v2/ugcPosts', [
-            'author' => 'urn:li:organization:'.$this->linkedinCompanyId,
+            'author' => 'urn:li:organization:105764510',
             'lifecycleState' => 'PUBLISHED',
             'specificContent' => [
                 'com.linkedin.ugc.ShareContent' => [

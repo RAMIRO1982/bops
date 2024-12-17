@@ -49,7 +49,7 @@ class Kernel extends ConsoleKernel
                 PostToLinkedInJob::dispatch($supplierRequest, config('linkedin.company_id'));
             }
 
-        })->dailyAt('5:21');
+        })->dailyAt('5:27');
 
         $schedule->call(function () {
 
@@ -65,7 +65,7 @@ class Kernel extends ConsoleKernel
                 PostToLinkedInJob::dispatch($supplierRequests[1], config('linkedin.company_id'));
             }
 
-        })->dailyAt('5:22');
+        })->dailyAt('5:28');
 
         $schedule->call(function () {
 
@@ -81,7 +81,7 @@ class Kernel extends ConsoleKernel
                 PostToLinkedInJob::dispatch($supplierRequests[2], config('linkedin.company_id'));
             }
 
-        })->dailyAt('5:23');
+        })->dailyAt('5:29');
 
         /************************************************************************
          * TUESDAY BETWEEN 10:00 TO 10:30 - BUYERS
