@@ -48,41 +48,41 @@ class Kernel extends ConsoleKernel
             }
 
             $supplierRequest = SupplierRequest::whereDoesntHave('user', function ($user) {
-                    $user->isBops();
-                })
+                $user->isBops();
+            })
                 ->where('state', 'active')
                 ->orderBy('closed_at', 'desc')
                 ->first();
 
             $title = \Str::upper($supplierRequest->required_product);
-            if($supplierRequest->coverages->count() > 0) {
-                $title .= __('in') . ' ' . implode(', ', $supplierRequest->coverages->map(fn ($coverage) => $coverage->coverageable->name)->toArray());
+            if ($supplierRequest->coverages->count() > 0) {
+                $title .= __('in').' '.implode(', ', $supplierRequest->coverages->map(fn ($coverage) => $coverage->coverageable->name)->toArray());
             }
 
             $activity = '';
-            if($supplierRequest->activities->count() > 0) {
-                $activity = "\n📌 **" . __('Seeking') . ":** ";
+            if ($supplierRequest->activities->count() > 0) {
+                $activity = "\n📌 **".__('Seeking').':** ';
                 $activity .= implode(', ', $supplierRequest->activities->map(fn ($activity) => $activity->description)->toArray());
             }
 
             $segments = '';
-            if($supplierRequest->segments->count() > 0) {
-                $segments = "\n🔖 **" . __('Categories') . ":** ";
+            if ($supplierRequest->segments->count() > 0) {
+                $segments = "\n🔖 **".__('Categories').':** ';
                 $segments .= implode(', ', $supplierRequest->segments->map(fn ($segment) => $segment->name)->toArray());
             }
 
-            $deadline = "⏳ **" . __('Ends') . ":** [" . $supplierRequest->closed_at->format('d/m/Y') . "]";
+            $deadline = '⏳ **'.__('Ends').':** ['.$supplierRequest->closed_at->format('d/m/Y').']';
 
             $hashtags = '';
-            if($supplierRequest->coverages->count() > 0) {
+            if ($supplierRequest->coverages->count() > 0) {
                 $hashtags .= '#'.implode(' #', $supplierRequest->coverages->map(fn ($coverage) => \Str::camel(\Str::replace(' ', '', ucwords($coverage->coverageable->name))))->toArray());
             }
 
-            if($supplierRequest->segments->count() > 0) {
+            if ($supplierRequest->segments->count() > 0) {
                 $hashtags .= ' #'.implode(' #', $supplierRequest->segments->map(fn ($segment) => \Str::camel(\Str::replace(' ', '', ucwords($segment->name))))->toArray());
             }
 
-            if($supplierRequest->activities->count() > 0) {
+            if ($supplierRequest->activities->count() > 0) {
                 $hashtags .= ' #'.implode(' #', $supplierRequest->activities->map(fn ($activity) => \Str::camel(\Str::replace(' ', '', ucwords($activity->description))))->toArray());
             }
 
@@ -93,11 +93,10 @@ class Kernel extends ConsoleKernel
 
                 {$deadline}
 
-                🚀 **" . __('Apply now') . ":** [".__('View Supplier Search')."]({$supplierRequest->sellerCommunityShortUrl->default_short_url})
+                🚀 **".__('Apply now').':** ['.__('View Supplier Search')."]({$supplierRequest->sellerCommunityShortUrl->default_short_url})
 
                 {$hashtags}
             ";
-
 
             $response = \Http::withToken($tokenData->access_token)->post('https://api.linkedin.com/v2/ugcPosts', [
                 'author' => 'urn:li:organization:'.config('linkedin.company_id'),
