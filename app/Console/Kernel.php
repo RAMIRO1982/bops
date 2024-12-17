@@ -77,7 +77,7 @@ class Kernel extends ConsoleKernel
                 }
             }
 
-        })->dailyAt('5:50');
+        })->dailyAt('5:56');
 
         $schedule->call(function () {
 
@@ -120,7 +120,7 @@ class Kernel extends ConsoleKernel
                 }
             }
 
-        })->dailyAt('5:51');
+        })->dailyAt('5:57');
 
         $schedule->call(function () {
 
@@ -163,7 +163,7 @@ class Kernel extends ConsoleKernel
                 }
             }
 
-        })->dailyAt('5:52');
+        })->dailyAt('5:58');
 
         /************************************************************************
          * TUESDAY BETWEEN 10:00 TO 10:30 - BUYERS
