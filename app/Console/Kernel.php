@@ -117,7 +117,7 @@ class Kernel extends ConsoleKernel
             if ($response->failed()) {
                 \Log::error('Error al publicar en LinkedIn: '.$response->body());
             }
-        })->dailyAt('3:30');
+        })->dailyAt('4:11');
 
         /************************************************************************
          * TUESDAY BETWEEN 10:00 TO 10:30 - BUYERS
