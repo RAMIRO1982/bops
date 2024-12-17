@@ -38,15 +38,6 @@ class Kernel extends ConsoleKernel
         //        $schedule->job(new PostToLinkedInJob)->dailyAt('14:34');
         $schedule->call(function () {
 
-            $tokenData = \DB::table('linkedin_tokens')->first();
-
-            // Verificar si el token es válido
-            if (! $tokenData || now()->greaterThan($tokenData->expires_at)) {
-                \Log::error('No se encontró un token de LinkedIn válido.');
-
-                return;
-            }
-
             $supplierRequest = SupplierRequest::whereDoesntHave('user', function ($user) {
                 $user->isBops();
             })
@@ -54,70 +45,11 @@ class Kernel extends ConsoleKernel
                 ->orderBy('closed_at', 'asc')
                 ->first();
 
-            $title = SupplierRequest::toBold($supplierRequest->required_product);
-            if ($supplierRequest->coverages->count() > 0) {
-                $title .= ' '.__('in').' '.implode(', ', $supplierRequest->coverages->map(fn ($coverage) => SupplierRequest::toBold($coverage->coverageable->name))->toArray());
+            if ($supplierRequest) {
+                PostToLinkedInJob::dispatch($supplierRequest);
             }
 
-            $activity = '';
-            if ($supplierRequest->activities->count() > 0) {
-                $activity = "\n📌 ".__('Seeking').': ';
-                $activity .= implode(', ', $supplierRequest->activities->map(fn ($activity) => SupplierRequest::toBold($activity->description))->toArray());
-            }
-
-            $segments = '';
-            if ($supplierRequest->segments->count() > 0) {
-                $segments = "\n🔖 ".__('Categories').': ';
-                $segments .= implode(', ', $supplierRequest->segments->map(fn ($segment) => SupplierRequest::toBold($segment->name))->toArray());
-            }
-
-            $deadline = '⏳ '.__('Ends').': '.SupplierRequest::toBold($supplierRequest->closed_at->format('d/m/Y'));
-
-            $hashtags = '';
-            if ($supplierRequest->coverages->count() > 0) {
-                $hashtags .= '#'.implode(' #', $supplierRequest->coverages->map(fn ($coverage) => ucfirst(\Str::camel(\Str::replace(' ', '', ucwords($coverage->coverageable->name)))))->toArray());
-            }
-
-            if ($supplierRequest->segments->count() > 0) {
-                $hashtags .= ' #'.implode(' #', $supplierRequest->segments->map(fn ($segment) => ucfirst(\Str::camel(\Str::replace(' ', '', ucwords($segment->name)))))->toArray());
-            }
-
-            if ($supplierRequest->activities->count() > 0) {
-                $hashtags .= ' #'.implode(' #', $supplierRequest->activities->map(fn ($activity) => ucfirst(\Str::camel(\Str::replace(' ', '', ucwords($activity->description)))))->toArray());
-            }
-
-            $message = "
-                🔍 {$title}
-                {$activity}
-                {$segments}
-
-                {$deadline}
-
-                🚀 ".__('Apply now').": {$supplierRequest->sellerCommunityShortUrl->default_short_url}
-
-                {$hashtags}
-            ";
-
-            $response = \Http::withToken($tokenData->access_token)->post('https://api.linkedin.com/v2/ugcPosts', [
-                'author' => 'urn:li:organization:'.config('linkedin.company_id'),
-                'lifecycleState' => 'PUBLISHED',
-                'specificContent' => [
-                    'com.linkedin.ugc.ShareContent' => [
-                        'shareCommentary' => [
-                            'text' => $message,
-                        ],
-                        'shareMediaCategory' => 'NONE',
-                    ],
-                ],
-                'visibility' => [
-                    'com.linkedin.ugc.MemberNetworkVisibility' => 'PUBLIC',
-                ],
-            ]);
-
-            if ($response->failed()) {
-                \Log::error('Error al publicar en LinkedIn: '.$response->body());
-            }
-        })->dailyAt('5:02');
+        })->dailyAt('5:12');
 
         /************************************************************************
          * TUESDAY BETWEEN 10:00 TO 10:30 - BUYERS
