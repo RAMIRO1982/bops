@@ -35,7 +35,6 @@ class Kernel extends ConsoleKernel
     {
         // $schedule->command('inspire')->hourly();
 
-        //        $schedule->job(new PostToLinkedInJob)->dailyAt('14:34');
         $schedule->call(function () {
 
             $tokenData = \DB::table('linkedin_tokens')->first();
@@ -77,7 +76,7 @@ class Kernel extends ConsoleKernel
                 }
             }
 
-        })->dailyAt('5:56');
+        })->weeklyOn([2, 3, 4], '8:30');
 
         $schedule->call(function () {
 
@@ -120,7 +119,7 @@ class Kernel extends ConsoleKernel
                 }
             }
 
-        })->dailyAt('5:57');
+        })->weeklyOn([2, 3, 4], '9:00');
 
         $schedule->call(function () {
 
@@ -163,7 +162,7 @@ class Kernel extends ConsoleKernel
                 }
             }
 
-        })->dailyAt('5:58');
+        })->weeklyOn([2, 3, 4], '9:30');
 
         /************************************************************************
          * TUESDAY BETWEEN 10:00 TO 10:30 - BUYERS
