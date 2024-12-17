@@ -47,7 +47,7 @@ class Kernel extends ConsoleKernel
                 return;
             }
 
-            $message = "
+            $message = '
                 🔍 **Servicios de organización de eventos en Bogotá**
 
                 📌 **Se busca:** Prestador de servicios
@@ -57,7 +57,7 @@ class Kernel extends ConsoleKernel
                 ⏳ **Fecha límite para envíos de propuestas:** [30 de diciembre de 2024](https://tu-link-a-mas-informacion.com)
 
                 #Eventos #GestiónDeEventos #Oportunidades #Proveedores #Bogotá
-            ";
+            ';
 
             $response = \Http::withToken($tokenData->access_token)->post('https://api.linkedin.com/v2/ugcPosts', [
                 'author' => 'urn:li:organization:'.config('linkedin.company_id'),
