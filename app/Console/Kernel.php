@@ -51,7 +51,7 @@ class Kernel extends ConsoleKernel
                 $user->isBops();
             })
                 ->where('state', 'active')
-                ->orderBy('closed_at', 'desc')
+                ->orderBy('closed_at', 'asc')
                 ->first();
 
             $title = SupplierRequest::toBold($supplierRequest->required_product);
@@ -117,7 +117,7 @@ class Kernel extends ConsoleKernel
             if ($response->failed()) {
                 \Log::error('Error al publicar en LinkedIn: '.$response->body());
             }
-        })->dailyAt('4:53');
+        })->dailyAt('5:02');
 
         /************************************************************************
          * TUESDAY BETWEEN 10:00 TO 10:30 - BUYERS
