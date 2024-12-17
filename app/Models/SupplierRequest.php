@@ -122,14 +122,14 @@ class SupplierRequest extends Model
         $title = self::toBold($this->required_product);
 
         if ($this->coverages->count() > 0) {
-            $title .= ' '.__('in').' '.implode(', ', $this->coverages->map(fn($coverage
-                ) => SupplierRequest::toBold($coverage->coverageable->name))->toArray());
+            $title .= ' '.__('in').' '.implode(', ', $this->coverages->map(fn ($coverage
+            ) => SupplierRequest::toBold($coverage->coverageable->name))->toArray());
         }
 
         $activity = '';
         if ($this->activities->count() > 0) {
             $activity = "\n📌 ".__('Seeking').': ';
-            $activity .= implode(', ', $this->activities->map(fn($activity
+            $activity .= implode(', ', $this->activities->map(fn ($activity
             ) => SupplierRequest::toBold($activity->description))->toArray());
         }
 
@@ -137,7 +137,7 @@ class SupplierRequest extends Model
         if ($this->segments->count() > 0) {
             $segments = "\n🔖 ".__('Categories').': ';
             $segments .= implode(', ',
-                $this->segments->map(fn($segment) => SupplierRequest::toBold($segment->name))->toArray());
+                $this->segments->map(fn ($segment) => SupplierRequest::toBold($segment->name))->toArray());
         }
 
         $deadline = '⏳ '.__('Ends').': '.SupplierRequest::toBold($this->closed_at->format('d/m/Y'));
@@ -145,20 +145,20 @@ class SupplierRequest extends Model
         $hashtags = '';
         if ($this->coverages->count() > 0) {
             $hashtags .= '#'.implode(' #',
-                    $this->coverages->map(fn($coverage) => ucfirst(\Str::camel(\Str::replace(' ', '',
-                        ucwords($coverage->coverageable->name)))))->toArray());
+                $this->coverages->map(fn ($coverage) => ucfirst(\Str::camel(\Str::replace(' ', '',
+                    ucwords($coverage->coverageable->name)))))->toArray());
         }
 
         if ($this->segments->count() > 0) {
             $hashtags .= ' #'.implode(' #',
-                    $this->segments->map(fn($segment) => ucfirst(\Str::camel(\Str::replace(' ', '',
-                        ucwords($segment->name)))))->toArray());
+                $this->segments->map(fn ($segment) => ucfirst(\Str::camel(\Str::replace(' ', '',
+                    ucwords($segment->name)))))->toArray());
         }
 
         if ($this->activities->count() > 0) {
             $hashtags .= ' #'.implode(' #',
-                    $this->activities->map(fn($activity) => ucfirst(\Str::camel(\Str::replace(' ', '',
-                        ucwords($activity->description)))))->toArray());
+                $this->activities->map(fn ($activity) => ucfirst(\Str::camel(\Str::replace(' ', '',
+                    ucwords($activity->description)))))->toArray());
         }
 
         $message = "
@@ -172,6 +172,7 @@ class SupplierRequest extends Model
 
                 {$hashtags}
             ";
+
         return $message;
     }
 
