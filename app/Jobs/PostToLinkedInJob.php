@@ -14,7 +14,9 @@ class PostToLinkedInJob implements ShouldQueue
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
     public SupplierRequest $supplierRequest;
+
     public $accessToken;
+
     public $linkedinCompanyId;
 
     public function __construct(SupplierRequest $supplierRequest, $accessToken, $linkedinCompanyId)
