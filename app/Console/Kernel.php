@@ -98,6 +98,7 @@ class Kernel extends ConsoleKernel
                 {$hashtags}
             ";
 
+
             $response = \Http::withToken($tokenData->access_token)->post('https://api.linkedin.com/v2/ugcPosts', [
                 'author' => 'urn:li:organization:'.config('linkedin.company_id'),
                 'lifecycleState' => 'PUBLISHED',
