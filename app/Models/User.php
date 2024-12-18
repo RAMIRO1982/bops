@@ -137,7 +137,7 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, MustVerif
     public function canAccessPanel(Panel $panel): bool
     {
         //        return str_ends_with($this->email, '@yourdomain.com') && $this->hasVerifiedEmail();
-        return in_array($this->email, ['ramirorimoldi@gmail.com', 'andresf.rojasl@gmail.com', 'dolmusm@gmail.com']);
+        return in_array($this->email, ['ramirorimoldi@gmail.com', 'andresf.rojasl@gmail.com', 'dolmusm@gmail.com', 'joragar_av@hotmail.com']);
         //        return in_array($this->email, User::where('admin', true)->get()->pluck('email')->toArray());
     }
 
@@ -264,6 +264,6 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, MustVerif
 
     public function scopeIsBops(Builder $query): Builder
     {
-        return $query->whereIn('email', ['ramirorimoldi@gmail.com', 'andresf.rojasl@gmail.com', 'dolmusm@gmail.com']);
+        return $query->whereIn('email', ['ramirorimoldi@gmail.com', 'andresf.rojasl@gmail.com', 'dolmusm@gmail.com', 'joragar_av@hotmail.com']);
     }
 }
