@@ -146,7 +146,7 @@ class Kernel extends ConsoleKernel
                     'specificContent' => [
                         'com.linkedin.ugc.ShareContent' => [
                             'shareCommentary' => [
-                                'text' => $supplierRequests[2]->getLinkedInMessage(),
+                                'text' => $supplierRequests[0]->getLinkedInMessage(),
                             ],
                             'shareMediaCategory' => 'NONE',
                         ],
@@ -161,7 +161,7 @@ class Kernel extends ConsoleKernel
                 }
             }
 
-        })->weeklyOn(4, '10:58');
+        })->weeklyOn(4, '11:02');
 
         /************************************************************************
          * TUESDAY BETWEEN 10:00 TO 10:30 - BUYERS
