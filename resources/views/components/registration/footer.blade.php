@@ -2,6 +2,6 @@
     {{ __('Remind me later') }}
 </x-secondary-button>
 
-<x-button type="submit" class="ml-4" wire:click="save" wire:loading.attr="disabled" x-on:click="loading = true">
+<x-button type="submit" class="ml-4" wire:click="save" wire:loading.attr="disabled">
     {{ __('Next') }}
 </x-button>
