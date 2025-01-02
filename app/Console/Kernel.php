@@ -181,7 +181,7 @@ class Kernel extends ConsoleKernel
                 });
         })->weeklyOn(2, '10:00');
 
-        //Send notifications to buyers who have completed supplier requests for rate. It must have closed more than 45 days ago
+        // Send notifications to buyers who have completed supplier requests for rate. It must have closed more than 45 days ago
         $schedule->call(function () {
             SupplierRequest::with('user')
                 ->where('state', 'finished')

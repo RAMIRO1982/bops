@@ -16,7 +16,7 @@ beforeEach(function () {
     ]);
 });
 
-//A buyer can see other buyer's publications
+// A buyer can see other buyer's publications
 test('a buyer can see other buyer\'s publications', function () {
 
     Volt::test('create-buyer-publication-response')
@@ -39,7 +39,7 @@ test('a buyer can see other buyer\'s publications', function () {
         ->assertSee($this->publicationResponses[2]->created_at->diffForHumans());
 });
 
-//A buyer can reply a publication
+// A buyer can reply a publication
 test('a buyer can reply a publication', function () {
 
     Volt::test('create-buyer-publication-response')

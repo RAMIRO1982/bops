@@ -83,7 +83,7 @@ test('buyer should see the volt component on the page buyerpost', function () {
         ->assertSeeVolt('create-buyer-publication');
 });
 
-//if a publication is a reply, the buyer should see the parent publication
+// if a publication is a reply, the buyer should see the parent publication
 test('buyer should see the parent publication when a publication is a reply', function () {
 
     $buyerPublication = BuyerPublication::factory()->create();

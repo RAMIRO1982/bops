@@ -16,7 +16,7 @@ beforeEach(function () {
 });
 
 //
-//it('When the required_product field is empty, and the "Send request" button is clicked, then an error message should be shown',
+// it('When the required_product field is empty, and the "Send request" button is clicked, then an error message should be shown',
 //    function () {
 //        // Given a user, coverages, and activities
 //
@@ -48,7 +48,7 @@ beforeEach(function () {
 //            ->assertHasErrors('form.required_product');
 //    });
 //
-//it('When the coverage field is empty, and the "Send request" button is clicked, then an error message should be shown',
+// it('When the coverage field is empty, and the "Send request" button is clicked, then an error message should be shown',
 //    function () {
 //        // Given a user, coverages, and activities
 //
@@ -80,7 +80,7 @@ beforeEach(function () {
 //            ->assertHasErrors('form.coverages');
 //    });
 //
-//it('When the purchase_email field is empty, and the "Send request" button is clicked, then an error message should be shown',
+// it('When the purchase_email field is empty, and the "Send request" button is clicked, then an error message should be shown',
 //    function () {
 //        // Given a user, coverages, and activities
 //
@@ -112,7 +112,7 @@ beforeEach(function () {
 //            ->assertHasErrors('form.purchase_email');
 //    });
 //
-//it('When the segment field is empty, and the "Send request" button is clicked, then an error message should be shown',
+// it('When the segment field is empty, and the "Send request" button is clicked, then an error message should be shown',
 //    function () {
 //        // Given a user, coverages, and activities
 //
@@ -144,7 +144,7 @@ beforeEach(function () {
 //            ->assertHasErrors('form.segment_id');
 //    });
 //
-//it('When the description field is empty, and the "Send request" button is clicked, then an error message should be shown',
+// it('When the description field is empty, and the "Send request" button is clicked, then an error message should be shown',
 //    function () {
 //        // Given a user, coverages, and activities
 //
@@ -176,7 +176,7 @@ beforeEach(function () {
 //            ->assertHasErrors('form.description');
 //    });
 //
-//it('When the form is fully fill and the "Send request" button is clicked, then no error message should be shown',
+// it('When the form is fully fill and the "Send request" button is clicked, then no error message should be shown',
 //    function () {
 //        // Given a user, coverages, and activities
 //

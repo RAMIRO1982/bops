@@ -15,7 +15,7 @@ beforeEach(function () {
     actingAs($this->buyer);
 });
 
-//when the user click on the members link, the user should see the members list
+// when the user click on the members link, the user should see the members list
 test('A buyer should see the members list when clicking on the members link', function () {
 
     Volt::test('community-members')
