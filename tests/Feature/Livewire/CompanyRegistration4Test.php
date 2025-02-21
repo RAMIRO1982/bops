@@ -80,7 +80,7 @@ it('When the "Next" button is clicked and the form is completed, then the form 5
     ]);
 });
 
-//it('When the products field is empty, the user is a seller and the "Next" button is clicked, then the error message should be shown',
+// it('When the products field is empty, the user is a seller and the "Next" button is clicked, then the error message should be shown',
 //    function () {
 //        // Given a user and an incomplete company
 //        $company = \App\Models\Company::factory()->create();
@@ -110,7 +110,7 @@ it('When the "Next" button is clicked and the form is completed, then the form 5
 //            ->assertHasErrors('form4.products');
 //    });
 
-//it('When the clients field is empty, the user is a seller and the "Next" button is clicked, then the error message should be shown',
+// it('When the clients field is empty, the user is a seller and the "Next" button is clicked, then the error message should be shown',
 //    function () {
 //        // Given a user and an incomplete company
 //        $company = \App\Models\Company::factory()->create();

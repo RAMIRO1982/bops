@@ -108,7 +108,7 @@ class RegistrationTest extends TestCase
             ->assertSee(__('You must enter your personal email'));
     }
 
-    //A user who chooses an existing company without an admin becomes its admin
+    // A user who chooses an existing company without an admin becomes its admin
     public function test_user_becomes_company_admin(): void
     {
         if (! Features::enabled(Features::registration())) {

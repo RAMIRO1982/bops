@@ -97,7 +97,7 @@ test('if a company has no description, then no error should have shown', functio
         ->assertOk();
 });
 
-//if a logged user that is not the owner of the company and is not from BOPS company visits the page, he should be stored in the visitors table
+// if a logged user that is not the owner of the company and is not from BOPS company visits the page, he should be stored in the visitors table
 test('if a logged user that is not the owner of the company and is not from BOPS company visits the page, he should be stored in the visitors table', function () {
     // Given a company and a user that is not the owner of the company and is not from BOPS company, when the user visit the company profile, should be stored in the visitors table
     actingAs($this->buyer)
@@ -106,7 +106,7 @@ test('if a logged user that is not the owner of the company and is not from BOPS
     expect($this->company->visitors()->count())->toBe(1);
 });
 
-//if a logged user that is the owner of the company visits the page, he should not be stored in the visitors table
+// if a logged user that is the owner of the company visits the page, he should not be stored in the visitors table
 test('if a member of a company visits the page, he should not be stored in the visitors table', function () {
     // Given a company and a user that is the owner of the company, when the user visit the company profile, should not be stored in the visitors table
     $this->company->user->update(['company_id' => $this->company->id]);
@@ -117,7 +117,7 @@ test('if a member of a company visits the page, he should not be stored in the v
     expect($this->company->visitors()->count())->toBe(0);
 });
 
-//if a logged user that is from BOPS company visits the page, he should not be stored in the visitors table
+// if a logged user that is from BOPS company visits the page, he should not be stored in the visitors table
 test('if a logged user that is from BOPS company visits the page, he should not be stored in the visitors table', function () {
     // Given a company and a user that is from BOPS company, when the user visit the company profile, should not be stored in the visitors table
     $bops = Company::factory()->create(['name' => 'BOPS']);

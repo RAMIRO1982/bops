@@ -105,7 +105,7 @@ it('When the company to contact does not have a seller, then the message should 
         $company = Company::factory()->create();
         $contactUser = User::factory()->create(['email' => 'contactoproveedor@bops.com.co']);
 
-        //, when the "Contact" button is clicked and the description is empty, then an error message should be shown
+        // , when the "Contact" button is clicked and the description is empty, then an error message should be shown
         livewire(ContactCompany::class, ['coverages' => $this->coverages])
             ->dispatch('show-contact-company', $company->id)
             ->set('form.required_product', 'Some product')

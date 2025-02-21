@@ -135,7 +135,7 @@ test('if a seller made a supplier suggestion, the user should not see the "Send 
 
 });
 
-//if there is no suggestion, the user should see a message
+// if there is no suggestion, the user should see a message
 test('if there is no suggestion, the user should see a message', function () {
     // Given a supplier request without suggestions
     $this->supplierRequest->suggestions()->delete();
