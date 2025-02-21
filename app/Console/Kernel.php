@@ -127,7 +127,7 @@ class Kernel extends ConsoleKernel
             if (! $tokenData || now()->greaterThan($tokenData->expires_at)) {
                 \Log::error('No se encontró un token de LinkedIn válido.');
 
-//                return;
+                //                return;
             }
 
             $supplierRequests = SupplierRequest::whereDoesntHave('user', function ($user) {
