@@ -161,7 +161,7 @@ class Kernel extends ConsoleKernel
                 }
             }
 
-        })->weeklyOn(5, '9:09');
+        })->weeklyOn(5, '9:19');
 
         /************************************************************************
          * TUESDAY BETWEEN 10:00 TO 10:30 - BUYERS
