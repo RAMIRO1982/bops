@@ -119,7 +119,7 @@ class SupplierRequest extends Model
 
     public function getLinkedInMessage(): string
     {
-        $title = "🔍 ".self::toBold($this->required_product);
+        $title = '🔍 '.self::toBold($this->required_product);
 
         if ($this->coverages->count() > 0) {
             $title .= ' '.__('in').' '.implode(', ', $this->coverages->map(fn ($coverage
