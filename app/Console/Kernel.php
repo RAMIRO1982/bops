@@ -138,7 +138,7 @@ class Kernel extends ConsoleKernel
                 ->take(4)
                 ->get();
 
-            if ($supplierRequests->count() == 3) {
+            if ($supplierRequests->count() == 4) {
 
                 $response = \Http::withToken($tokenData->access_token)->post('https://api.linkedin.com/v2/ugcPosts', [
                     'author' => 'urn:li:organization:'.config('linkedin.company_id'),
