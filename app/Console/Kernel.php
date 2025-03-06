@@ -135,10 +135,10 @@ class Kernel extends ConsoleKernel
             })
                 ->where('state', 'active')
                 ->orderBy('closed_at', 'asc')
-                ->take(4)
+                ->take(3)
                 ->get();
 
-            if ($supplierRequests->count() == 4) {
+            if ($supplierRequests->count() == 3) {
 
                 $response = \Http::withToken($tokenData->access_token)->post('https://api.linkedin.com/v2/ugcPosts', [
                     'author' => 'urn:li:organization:'.config('linkedin.company_id'),
@@ -146,7 +146,7 @@ class Kernel extends ConsoleKernel
                     'specificContent' => [
                         'com.linkedin.ugc.ShareContent' => [
                             'shareCommentary' => [
-                                'text' => $supplierRequests[3]->getLinkedInMessage(),
+                                'text' => $supplierRequests[2]->getLinkedInMessage(),
                             ],
                             'shareMediaCategory' => 'NONE',
                         ],
@@ -161,7 +161,7 @@ class Kernel extends ConsoleKernel
                 }
             }
 
-        })->weeklyOn(4, '9:47');
+        })->weeklyOn(4, '9:00');
 
         /************************************************************************
          * TUESDAY BETWEEN 10:00 TO 10:30 - BUYERS
