@@ -119,7 +119,7 @@ class SupplierRequest extends Model
 
     public function getLinkedInMessage(): string
     {
-        $title = self::toBold($this->required_product);
+        $title = "🔍 ".self::toBold($this->required_product);
 
         if ($this->coverages->count() > 0) {
             $title .= ' '.__('in').' '.implode(', ', $this->coverages->map(fn ($coverage
@@ -140,9 +140,11 @@ class SupplierRequest extends Model
                 $this->segments->map(fn ($segment) => SupplierRequest::toBold($segment->name))->toArray());
         }
 
-        $deadline = '⏳ '.__('Ends').': '.SupplierRequest::toBold($this->closed_at->format('d/m/Y'));
+        $deadline = "\n⏳ ".__('Ends').': '.SupplierRequest::toBold($this->closed_at->format('d/m/Y'));
 
-        $hashtags = '';
+        $applyNow = "\n🚀 ".__('Apply now').": {$this->sellerCommunityShortUrl->default_short_url}";
+
+        $hashtags = "\n";
         if ($this->coverages->count() > 0) {
             $hashtags .= '#'.implode(' #',
                 $this->coverages->map(fn ($coverage) => ucfirst(\Str::camel(\Str::replace(' ', '',
@@ -161,19 +163,14 @@ class SupplierRequest extends Model
                     ucwords($activity->description)))))->toArray());
         }
 
-        $message = "
-                🔍 {$title}
+        return "
+                {$title}
                 {$activity}
                 {$segments}
-
                 {$deadline}
-
-                🚀 ".__('Apply now').": {$this->sellerCommunityShortUrl->default_short_url}
-
+                {$applyNow}
                 {$hashtags}
             ";
-
-        return $message;
     }
 
     public static function toBold($text): string

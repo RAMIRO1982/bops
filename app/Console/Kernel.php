@@ -135,7 +135,7 @@ class Kernel extends ConsoleKernel
             })
                 ->where('state', 'active')
                 ->orderBy('closed_at', 'asc')
-                ->take(3)
+                ->take(4)
                 ->get();
 
             if ($supplierRequests->count() == 3) {
@@ -146,7 +146,7 @@ class Kernel extends ConsoleKernel
                     'specificContent' => [
                         'com.linkedin.ugc.ShareContent' => [
                             'shareCommentary' => [
-                                'text' => $supplierRequests[2]->getLinkedInMessage(),
+                                'text' => $supplierRequests[3]->getLinkedInMessage(),
                             ],
                             'shareMediaCategory' => 'NONE',
                         ],
@@ -161,7 +161,7 @@ class Kernel extends ConsoleKernel
                 }
             }
 
-        })->weeklyOn(4, '9:00');
+        })->weeklyOn(4, '9:47');
 
         /************************************************************************
          * TUESDAY BETWEEN 10:00 TO 10:30 - BUYERS
