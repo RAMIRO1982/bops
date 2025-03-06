@@ -5,22 +5,23 @@
             <div class="flex justify-between items-center px-5 pt-5 pb-3 mb-3 border-b">
                 <flux:heading size="xl" class="!text-[#336699]">{{ __('My Requests') }}</flux:heading>
                 <div class="flex flex-row justify-end items-center space-x-2">
-                    <x-button type="button" icon="user-plus" iconVariant="outline"
-                                 x-tooltip="{{ __('Request a supplier') }}"
-                                 x-on:click="loading = true; $dispatch('show-supplier-request-modal')">
+                    <x-button type="button" x-tooltip="{{ __('Request a supplier') }}"
+                              x-on:click="loading = true; $dispatch('show-supplier-request-modal')">
+                        <flux:icon.user-plus/>
                         {{ __('Request') }}
                     </x-button>
-                    <x-button type="button" href="{{ route('buyer-communities.index') }}" icon="hand-thumb-up"
-                                 iconVariant="outline" x-tooltip="{{ __('Recommend a supplier') }}"
-                                 x-on:click="loading = true" class="hidden md:flex">
+                    <x-button type="button" href="{{ route('buyer-communities.index') }}"
+                              x-tooltip="{{ __('Recommend a supplier') }}"
+                              x-on:click="loading = true" class="hidden md:flex">
+                        <flux:icon.hand-thumb-up/>
                         {{ __('Recommend') }}
                     </x-button>
                 </div>
             </div>
             <livewire:supplier-request-searches/>
-            <livewire:supplier-request-filters :$coverages :$segments lazy />
-            <livewire:supplier-request-table :arrayCoverages="$coverages" :arraySegments="$segments" />
+            <livewire:supplier-request-filters :$coverages :$segments lazy/>
+            <livewire:supplier-request-table :arrayCoverages="$coverages" :arraySegments="$segments"/>
         </div>
-        <livewire:create-supplier-request :$coverages :$segments />
+        <livewire:create-supplier-request :$coverages :$segments/>
     </div>
 </x-app-layout>

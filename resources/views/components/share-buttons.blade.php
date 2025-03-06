@@ -1,8 +1,9 @@
 <div {{ $attributes->class(['flex items-center justify-center']) }}>
-    <flux:button icon="document-duplicate" variant="ghost" icon-variant="outline" x-tooltip="{{ __('Copy link') }}"
+    <flux:button variant="ghost" x-tooltip="{{ __('Copy link') }}" class="!text-zinc-500 !px-1" size="xs"
                  x-on:click="navigator.clipboard.writeText('{{ $shortUrl }}'); $dispatch('notify', { content: '{{ __('Link copied to clipboard.') }}', type: 'success'})"
-                class="!text-zinc-500" size="xs"
-    ></flux:button>
+    >
+        <flux:icon.document-duplicate/>
+    </flux:button>
     <flux:button variant="ghost" icon-variant="outline" x-tooltip="{{ __('Share on whatsapp') }}" size="xs"
                  x-on:click="window.open('whatsapp://send?text={{ $message }}: {{ $shortUrl}}', '_blank')"
                 class="!text-zinc-500"

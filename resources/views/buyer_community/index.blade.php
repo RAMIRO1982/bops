@@ -14,9 +14,9 @@
             <div class="flex justify-between items-center py-3 px-5 space-x-1">
                 <livewire:community-members/>
                 <div class="flex flex-row justify-end items-center space-x-2">
-                    <x-button type="button" icon="user-plus" iconVariant="outline"
-                                 x-tooltip="{{ __('Request a supplier') }}"
+                    <x-button type="button" x-tooltip="{{ __('Request a supplier') }}"
                                  x-on:click="loading = true; $dispatch('show-supplier-request-modal')">
+                        <flux:icon.user-plus/>
                         {{ __('Request') }}
                     </x-button>
                 </div>

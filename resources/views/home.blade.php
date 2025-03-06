@@ -18,20 +18,22 @@
                             {{ __('What would you like to do with BOPS?') }}
                         </flux:heading>
                         <div class="mt-6 flex flex-col sm:flex-row gap-3">
-                            <flux:button variant="ghost" icon="magnifying-glass" icon-variant="outline"
+                            <flux:button variant="ghost"
                                          class="!bg-[#336699] !text-lg !text-white hover:!bg-cyan-600 w-96 h-fit text-pretty"
                                          x-on:click="findSuppliers = true; getClients = false;
                                             $nextTick(() => {
                                                 setTimeout(() => { $refs.findSuppliers.scrollIntoView({ behavior: 'smooth' }) }, 100)
                                             })">
+                                <flux:icon.magnifying-glass/>
                                 {{ __('Finding suppliers and improving purchasing management') }}
                             </flux:button>
-                            <flux:button variant="ghost" icon="user-group" icon-variant="outline"
+                            <flux:button variant="ghost"
                                          class="!text-[#336699] !text-lg border-2 !border-[#336699] hover:!bg-blue-100  w-96 h-fit text-pretty"
                                          x-on:click="getClients=true; findSuppliers=false;
                                             $nextTick(() => {
                                                 setTimeout(() => { $refs.getClients.scrollIntoView({ behavior: 'smooth' }) }, 100)
                                             })">
+                                <flux:icon.user-group />
                                 {{ __('Get clients and increase the visibility of your company') }}
                             </flux:button>
                         </div>

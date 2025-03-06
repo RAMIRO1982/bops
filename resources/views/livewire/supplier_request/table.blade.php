@@ -44,9 +44,10 @@
                     <flux:cell>
                         <div class="flex justify-center">
                             <flux:button :href="route('supplier-requests.show', $supplierRequest)" variant="ghost"
-                                         icon="envelope" iconVariant="outline" x-on:click="loading = true"
+                                         x-on:click="loading = true"
                                          x-tooltip="{{ $supplierRequest->suggestions_count }} {{ __('Messages') }}"
                             >
+                                <flux:icon.envelope/>
                                 <div
                                     class="absolute top-0 right-1.5 h-4 w-4 rounded-full ring-2 ring-yellow-500 bg-[#f8d525]">
                                     <div class="font-bold text-center w-4 text-gray-700 text-xs">

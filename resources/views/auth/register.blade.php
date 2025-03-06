@@ -8,6 +8,8 @@
 
         <form method="POST" action="{{ route('register') }}" autocomplete="off" class="space-y-6 -mt-6">
             @csrf
+            <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response">
+
             <div class="md:flex space-y-4 md:space-y-0 md:space-x-4">
                 <div class="w-full md:w-1/2">
                     <flux:input wire:model="name" label="{{ __('Name') }}" :badge="__('Required')"
@@ -111,12 +113,27 @@
             </div>
         </form>
     </x-authentication-card>
-    @push('js')
+
+@push('js')
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"
                 integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg=="
                 crossorigin="anonymous" referrerpolicy="no-referrer"></script>
         <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet"/>
         <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/i18n/es.min.js"></script>
-    @endpush
+
+        @push('js')
+            <script src="https://www.google.com/recaptcha/api.js?render={{ env('NOCAPTCHA_SITEKEY') }}"></script>
+
+            <script>
+                document.addEventListener("DOMContentLoaded", function() {
+                    grecaptcha.ready(function() {
+                        grecaptcha.execute("{{ env('NOCAPTCHA_SITEKEY') }}", { action: "forgot_password" }).then(function(token) {
+                            document.getElementById("g-recaptcha-response").value = token;
+                        });
+                    });
+                });
+            </script>
+        @endpush
+@endpush
 </x-guest-layout>

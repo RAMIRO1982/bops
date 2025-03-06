@@ -14,6 +14,7 @@
 
         <form method="POST" action="{{ route('password.email') }}">
             @csrf
+            <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response">
 
             <flux:input wire:model="email" type="email" label="{{ __('Email') }}" :value="old('email')"/>
 
@@ -22,4 +23,17 @@
             </div>
         </form>
     </x-authentication-card>
+    @push('js')
+        <script src="https://www.google.com/recaptcha/api.js?render={{ env('NOCAPTCHA_SITEKEY') }}"></script>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                grecaptcha.ready(function() {
+                    grecaptcha.execute("{{ env('NOCAPTCHA_SITEKEY') }}", { action: "forgot_password" }).then(function(token) {
+                        document.getElementById("g-recaptcha-response").value = token;
+                    });
+                });
+            });
+        </script>
+    @endpush
 </x-guest-layout>

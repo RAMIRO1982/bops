@@ -40,16 +40,16 @@
             <div class="flex justify-end sm:items-center sm:ml-4 space-x-3" x-data>
                 <div class="flex sm:items-center">
                     @auth
-                        <flux:button href="{{ route('chat.index') }}" icon="chat-bubble-bottom-center-text"
-                                     variant="ghost" iconVariant="outline" x-on:click="loading = true"
+                        <flux:button href="{{ route('chat.index') }}" variant="ghost" x-on:click="loading = true"
                                      @class(['!text-[#336699] !size-12 mt-3.5 md:mt-0', '!bg-gray-100' => request()->routeIs('chat.index') || request()->routeIs('chat.open')])
                          >
+                            <flux:icon.chat-bubble-bottom-center-text/>
                             <livewire:chatcounter lazy />
                         </flux:button>
 
-                        <flux:button icon="bell" variant="ghost" iconVariant="outline"
-                                     class="!text-[#336699] !size-12 mt-3.5 md:mt-0"
+                        <flux:button variant="ghost" class="!text-[#336699] !size-12 mt-3.5 md:mt-0"
                                      x-on:click="loading = true; $dispatch('show-notifications')">
+                            <flux:icon.bell/>
                             <livewire:bellcounter lazy />
 
                         </flux:button>

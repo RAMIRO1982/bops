@@ -67,17 +67,19 @@
                 </div>
             </div>
 
-            <div class="flex items-center">
+            <div class="flex flex-row items-center justify-end -space-x-2">
                 <div @click="otherFilters=!otherFilters">
-                    <flux:button variant="ghost" icon="adjustments-vertical" icon-variant="outline"
-                                 x-bind:class="{'hidden' : otherFilters === true}" x-tooltip="{{ __('Other Filters') }}"
-                    />
-                    <flux:button variant="ghost" icon="minus-circle" icon-variant="outline"
-                                 x-bind:class="{'hidden' : otherFilters === false}"/>
+                    <flux:button variant="ghost"
+                                 x-bind:class="{'hidden' : otherFilters === true}" x-tooltip="{{ __('Other Filters') }}">
+                        <flux:icon.adjustments-vertical/>
+                    </flux:button>
+                    <flux:button variant="ghost" x-bind:class="{'hidden' : otherFilters === false}">
+                        <flux:icon.minus-circle/>
+                    </flux:button>
                 </div>
-                <flux:button variant="ghost" icon="trash" icon-variant="outline"
-                             @click="$dispatch('clear-filters'); search=''; $dispatch('clearFilters')"
-                             x-tooltip="{{ __('Remove selected filters') }}">
+                <flux:button variant="ghost" x-tooltip="{{ __('Remove selected filters') }}"
+                             @click="$dispatch('clear-filters'); search=''; $dispatch('clearFilters')">
+                    <flux:icon.trash/>
                 </flux:button>
             </div>
         </div>

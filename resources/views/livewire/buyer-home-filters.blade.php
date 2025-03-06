@@ -74,17 +74,21 @@
                 </flux:autocomplete>
             </div>
 
-            <div class="flex items-center">
+            <div class="flex flex-row items-center justify-end -space-x-4">
                 <div @click="otherFilters=!otherFilters">
-                    <flux:button variant="ghost" icon="adjustments-vertical" icon-variant="outline"
+                    <flux:button variant="ghost"
                                  x-bind:class="{'hidden' : otherFilters === true}" x-tooltip="{{ __('Other Filters') }}"
-                    />
-                    <flux:button variant="ghost" icon="minus-circle" icon-variant="outline"
-                                 x-bind:class="{'hidden' : otherFilters === false}"/>
+                    >
+                        <flux:icon.adjustments-vertical/>
+                    </flux:button>
+                    <flux:button variant="ghost" x-bind:class="{'hidden' : otherFilters === false}">
+                        <flux:icon.minus-circle/>
+                    </flux:button>
                 </div>
-                <flux:button variant="ghost" icon="trash" icon-variant="outline"
+                <flux:button variant="ghost"
                              @click="$dispatch('clear-filters'); search=''; $dispatch('clearFilters')"
                              x-tooltip="{{ __('Remove selected filters') }}">
+                    <flux:icon.trash/>
                 </flux:button>
             </div>
         </div>
